@@ -1,0 +1,7644 @@
+% Procedural ABC test corpus for Orvlet row 1564. License: CC0-1.0.
+X:1
+T:Cedar March 1
+M:4/4
+L:1/8
+K:G
+| B2 B2 c4 | c B c c e2 ^f2 | e4 c2 B2 | A A A2 c2 B2 |
+| B2 B2 c4 | c B c c e2 ^f2 | e4 c2 B2 | B2 c z d2 d2 |]
+
+X:2
+T:River Waltz 2
+M:3/4
+L:1/8
+K:Am
+| g3 f3 | e6 | d c d d e2 | e d c2 d2 |
+| g3 f3 | e6 | d c d d e2 | g f g e c2 |]
+
+X:3
+T:Meadow Dance 3
+M:4/4
+L:1/8
+K:Em
+| c2 B2 c4 | d2 d2 c4 | d d d z d2 d2 | c2 d2 d4 |
+| d2 d2 d2 d2 | d2 d2 d4 | z4 d4 | c2 A2 B4 |
+| d2 d2 d2 d2 | d2 d2 d4 | z4 d4 | c2 A2 B4 |]
+
+X:4
+T:Lantern Dance 4
+M:3/4
+L:1/8
+K:F
+| e c A2 A2 | c c z z _B2 | c d e d z2 | c2 _B2 A2 |
+| e c A2 A2 | c c z z _B2 | c d e d z2 | F G F2 F2 |
+| F3 F3 | F2 F4 | F6 | F2 z2 z2 |]
+
+X:5
+T:Orchard Reel 5
+M:4/4
+L:1/8
+K:Gm
+| c2 A z _B2 c2 | A2 G A c2 c2 | _e2 z2 c2 _B2 | A2 c2 c d d2 |
+| c2 A z _B2 c2 | A2 G A c2 c2 | _e2 z2 c2 _B2 | _B d _e d d2 _e2 |]
+
+X:6
+T:River Song 6
+M:2/4
+L:1/8
+K:Am
+| z B z A | B A B2 | d c e2 | d c z d |
+| c2 z d | d z c c | e2 d2 | B d e2 |
+| c2 z d | d z c c | e2 d2 | B d e2 |]
+
+X:7
+T:Ember Waltz 7
+M:2/4
+L:1/8
+K:D
+| E2 D ^F | E G G2 | ^F z ^F G | ^F ^F D D |
+| E2 D ^F | E G G2 | ^F z ^F G | z2 ^c ^c |]
+
+X:8
+T:Harvest Dance 8
+M:4/4
+L:1/8
+K:Am
+| g g g2 g2 f2 | g2 f2 z e f2 | d4 d4 | c d e2 f2 g2 |
+| g g g2 g2 f2 | g2 f2 z e f2 | d4 d4 | d2 c2 d c d2 |
+| e2 e2 f4 | d2 c2 z e d2 | c2 d z e2 d2 | e2 g2 f2 z2 |]
+
+X:9
+T:Meadow Song 9
+M:4/4
+L:1/8
+K:Gm
+| z c _B d _e2 f2 | f4 f4 | _e2 f2 f4 | _e2 c2 _B2 _B2 |
+| z4 d2 z2 | c _B c z d2 _B2 | A4 c4 | d4 c4 |
+| z4 d2 z2 | c _B c z d2 _B2 | A4 c4 | d4 c4 |]
+
+X:10
+T:Harvest Dance 10
+M:6/8
+L:1/8
+K:Em
+| B2 A2 A2 | G ^F A G3 | A2 z A3 | G6 |
+| G A G A3 | c6 | d2 c2 z2 | c3 A3 |
+| G A G A3 | c6 | d2 c2 z2 | c3 A3 |]
+
+X:11
+T:Morning March 11
+M:3/4
+L:1/8
+K:F
+| d e d z e2 | z6 | e6 | e4 d2 |
+| d e d z e2 | z6 | e6 | c z _B c _B2 |
+| c A G2 G2 | A3 G3 | _B4 G2 | F z A A c2 |]
+
+X:12
+T:Compass March 12
+M:2/4
+L:1/8
+K:Am
+| g e c2 | A2 z2 | B4 | B2 d2 |
+| g e c2 | A2 z2 | B4 | d z z c |]
+
+X:13
+T:Ember March 13
+M:4/4
+L:1/8
+K:G
+| B z A z c2 d2 | ^f ^f z2 ^f2 e2 | d2 B A G2 z2 | z2 G2 z A G2 |
+| B z A z c2 d2 | ^f ^f z2 ^f2 e2 | d2 B A G2 z2 | c2 d c B2 c2 |
+| G A z2 G2 A2 | G4 A4 | G4 G2 G2 | A G G2 B2 c2 |]
+
+X:14
+T:Lowland Round 14
+M:2/4
+L:1/8
+K:G
+| d4 | c B z2 | c4 | z B G2 |
+| d4 | c B z2 | c4 | B4 |
+| G A B2 | B A z2 | B c B G | A4 |]
+
+X:15
+T:Compass Dance 15
+M:3/4
+L:1/8
+K:D
+| ^F6 | z3 ^F3 | A6 | A G ^F2 z2 |
+| G2 ^F4 | E D D D E2 | G2 G4 | A6 |]
+
+X:16
+T:Harbour Round 16
+M:3/4
+L:1/8
+K:Em
+| c z B G E2 | G E E2 E2 | E4 E2 | E ^F G E z2 |
+| c z B G E2 | G E E2 E2 | E4 E2 | E2 E4 |
+| ^F E G2 E2 | E3 E3 | z3 E3 | E6 |]
+
+X:17
+T:Ember Waltz 17
+M:2/4
+L:1/8
+K:Dm
+| A _B A2 | A2 _B A | A G E2 | F4 |
+| E D z2 | D4 | E z G A | c4 |]
+
+X:18
+T:Willow Round 18
+M:2/4
+L:1/8
+K:G
+| c d e e | ^f ^f ^f2 | z e d z | e ^f z2 |
+| ^f z ^f2 | z4 | ^f ^f z ^f | z ^f e2 |]
+
+X:19
+T:Willow March 19
+M:2/4
+L:1/8
+K:F
+| c2 _B c | c c d e | e2 d c | A _B A2 |
+| c2 _B c | c c d e | e2 d c | G2 F G |
+| z2 z A | c d _B G | F2 G2 | F4 |]
+
+X:20
+T:Meadow March 20
+M:6/8
+L:1/8
+K:Bb
+| z _e f _e3 | _e3 f3 | d3 d2 _e | f2 f2 z2 |
+| z _e f _e3 | _e3 f3 | d3 d2 _e | a2 g a3 |
+| g f d f3 | f2 _e f3 | g a g g3 | a3 a3 |]
+
+X:21
+T:Lantern Song 21
+M:6/8
+L:1/8
+K:Dm
+| A3 F3 | A2 G2 E2 | F2 E D3 | z3 F2 D |
+| z D E D3 | D3 E2 D | F2 A2 _B2 | c2 A z3 |]
+
+X:22
+T:Meadow Round 22
+M:4/4
+L:1/8
+K:Am
+| d c e2 d2 d2 | z2 d2 z2 f2 | g2 z z e2 f2 | z4 f4 |
+| d c e2 d2 d2 | z2 d2 z2 f2 | g2 z z e2 f2 | e4 d2 f2 |
+| g4 e2 f2 | e2 d2 f4 | g2 g2 z4 | z2 f2 d2 c2 |]
+
+X:23
+T:Orchard Song 23
+M:4/4
+L:1/8
+K:C
+| B2 A2 B B B2 | B4 G2 F2 | A2 z2 F E D2 | z4 E4 |
+| B2 A2 B B B2 | B4 G2 F2 | A2 z2 F E D2 | E F A B A2 G2 |
+| z F E2 E2 C2 | z E C D F2 D2 | D4 C4 | D2 C2 C4 |]
+
+X:24
+T:Compass Dance 24
+M:6/8
+L:1/8
+K:A
+| B2 A2 B2 | d e2 d3 | e2 e2 ^g2 | ^g2 ^f2 ^g2 |
+| B2 A2 B2 | d e2 d3 | e2 e2 ^g2 | A2 B2 ^c2 |]
+
+X:25
+T:Compass Waltz 25
+M:6/8
+L:1/8
+K:Em
+| B A B c3 | A2 z B3 | d3 z2 d | c d2 c3 |
+| B A B c3 | A2 z B3 | d3 z2 d | ^F ^F2 G3 |]
+
+X:26
+T:Compass Air 26
+M:4/4
+L:1/8
+K:Em
+| A2 B d d2 c2 | d2 z2 B2 c2 | A4 B4 | d z d2 d2 B2 |
+| A2 B d d2 c2 | d2 z2 B2 c2 | A4 B4 | d2 c2 z2 B2 |
+| B c d2 d2 c2 | d4 z2 B2 | B2 c2 c2 c2 | d d d z c2 z2 |]
+
+X:27
+T:Lowland Dance 27
+M:4/4
+L:1/8
+K:Bb
+| a2 a2 f _e d2 | _e2 z2 g a a2 | z2 a2 g g a2 | g4 z4 |
+| f4 d2 c2 | d2 c2 z4 | d _e f2 _e2 g2 | a f _e d z2 c2 |
+| f4 d2 c2 | d2 c2 z4 | d _e f2 _e2 g2 | a f _e d z2 c2 |]
+
+X:28
+T:Lantern Reel 28
+M:6/8
+L:1/8
+K:A
+| z d2 d3 | e2 ^c2 d2 | ^c3 ^c3 | d ^c2 e3 |
+| z d2 d3 | e2 ^c2 d2 | ^c3 ^c3 | A3 A2 z |
+| e e2 d3 | B ^c B B3 | ^c3 B2 A | A2 A2 A2 |]
+
+X:29
+T:Meadow Jig 29
+M:2/4
+L:1/8
+K:G
+| d c A2 | G2 z G | A2 G G | G z G2 |
+| G2 G2 | G B A B | G G z2 | A G G G |
+| G2 G2 | G B A B | G G z2 | A G G G |]
+
+X:30
+T:Cedar March 30
+M:4/4
+L:1/8
+K:F
+| c2 z2 z _B A2 | z2 _B2 A G A2 | A4 A4 | A F F2 F2 F2 |
+| c2 z2 z _B A2 | z2 _B2 A G A2 | A4 A4 | c2 A2 z4 |
+| F2 G z _B2 z2 | c2 z2 d2 c2 | d d _B c _B2 z2 | d2 e2 d2 e2 |]
+
+X:31
+T:Lantern Waltz 31
+M:4/4
+L:1/8
+K:D
+| z4 D2 E2 | D4 ^F4 | G ^F G2 G2 z2 | z2 ^F2 ^F E G2 |
+| z4 D2 E2 | D4 ^F4 | G ^F G2 G2 z2 | z2 ^c B z2 ^c2 |]
+
+X:32
+T:Harvest Waltz 32
+M:6/8
+L:1/8
+K:Em
+| ^F2 A2 G2 | z6 | z2 B G3 | E3 ^F2 E |
+| G z2 E3 | E E E E3 | E3 E3 | ^F3 E3 |]
+
+X:33
+T:Willow Round 33
+M:4/4
+L:1/8
+K:Em
+| A G G2 G2 A2 | ^F E E ^F E2 E2 | G2 ^F2 A4 | ^F4 z4 |
+| z4 G2 B2 | c4 c4 | A2 G2 z4 | ^F2 G A B2 G2 |]
+
+X:34
+T:Morning Dance 34
+M:4/4
+L:1/8
+K:F
+| c4 d4 | _B2 d2 c2 e2 | d c _B2 c2 d2 | d z e d c2 c2 |
+| z e z d e2 e2 | z4 e2 e2 | z4 e2 e2 | d2 e2 e e e2 |
+| z e z d e2 e2 | z4 e2 e2 | z4 e2 e2 | d2 e2 e e e2 |]
+
+X:35
+T:Lowland Song 35
+M:4/4
+L:1/8
+K:G
+| A G B2 c2 c2 | e2 d2 B4 | A c d2 ^f2 e2 | c c c d e2 d2 |
+| A G B2 c2 c2 | e2 d2 B4 | A c d2 ^f2 e2 | ^f4 e2 e2 |]
+
+X:36
+T:Ember March 36
+M:3/4
+L:1/8
+K:Bb
+| d3 _B3 | d6 | f g g a g2 | f3 d3 |
+| c _B _B2 _B2 | _B4 _B2 | _B3 c3 | _B _B c _B c2 |
+| c _B _B2 _B2 | _B4 _B2 | _B3 c3 | _B _B c _B c2 |]
+
+X:37
+T:Willow Round 37
+M:6/8
+L:1/8
+K:G
+| e6 | c3 e3 | z6 | d3 e3 |
+| e d2 z3 | B c e d3 | c B c d3 | z6 |]
+
+X:38
+T:Lowland Dance 38
+M:3/4
+L:1/8
+K:Bb
+| g a f2 _e2 | f g f g a2 | f4 g2 | f2 g2 a2 |
+| a3 f3 | f d c d z2 | _e6 | z z d _e d2 |
+| a3 f3 | f d c d z2 | _e6 | z z d _e d2 |]
+
+X:39
+T:Morning Song 39
+M:4/4
+L:1/8
+K:G
+| G A B2 d2 c2 | d2 B c e2 d2 | B d ^f2 ^f2 ^f2 | d c c2 B2 c2 |
+| G A B2 d2 c2 | d2 B c e2 d2 | B d ^f2 ^f2 ^f2 | e2 ^f2 ^f2 ^f2 |]
+
+X:40
+T:Harbour Round 40
+M:2/4
+L:1/8
+K:G
+| B A G2 | z4 | G G z A | B2 A2 |
+| B A G2 | z4 | G G z A | A B A2 |]
+
+X:41
+T:Lowland Air 41
+M:4/4
+L:1/8
+K:Bb
+| a a g z z2 f2 | _e z z2 c2 c2 | _e z d2 _e2 z2 | c c _B z d2 d2 |
+| f a g g f2 a2 | z4 a4 | g2 a2 f g g2 | f2 a2 f g z2 |
+| f a g g f2 a2 | z4 a4 | g2 a2 f g g2 | f2 a2 f g z2 |]
+
+X:42
+T:Morning Jig 42
+M:2/4
+L:1/8
+K:C
+| A B z A | B4 | A4 | A4 |
+| A B z A | B4 | A4 | F E z2 |]
+
+X:43
+T:Willow Jig 43
+M:3/4
+L:1/8
+K:Gm
+| _B2 _B2 c2 | A6 | _B z z2 A2 | _B4 A2 |
+| _B2 _B2 c2 | A6 | _B z z2 A2 | d c d2 _e2 |]
+
+X:44
+T:River Dance 44
+M:4/4
+L:1/8
+K:A
+| ^g2 ^g2 z4 | ^f2 z2 ^g4 | ^g2 ^g2 z ^g z2 | z2 ^g2 ^g4 |
+| ^g2 ^g2 z4 | ^f2 z2 ^g4 | ^g2 ^g2 z ^g z2 | A4 A2 A2 |]
+
+X:45
+T:Harvest March 45
+M:6/8
+L:1/8
+K:Bb
+| _e6 | d3 _e2 d | _e6 | z6 |
+| _e6 | d3 _e2 d | _e6 | f3 _e2 g |
+| f f2 g3 | z2 g f3 | g6 | _e3 g3 |]
+
+X:46
+T:Willow Air 46
+M:3/4
+L:1/8
+K:A
+| ^c4 e2 | ^g3 e3 | ^f ^g ^f ^g ^f2 | ^g ^g z2 ^f2 |
+| ^g4 ^g2 | z3 ^f3 | z2 ^g4 | ^f4 ^g2 |
+| ^g4 ^g2 | z3 ^f3 | z2 ^g4 | ^f4 ^g2 |]
+
+X:47
+T:Ember Song 47
+M:3/4
+L:1/8
+K:Em
+| G3 ^F3 | G3 z3 | E ^F G2 G2 | G A c B c2 |
+| B A G ^F G2 | ^F2 G4 | G3 A3 | G A A2 G2 |]
+
+X:48
+T:Willow Waltz 48
+M:6/8
+L:1/8
+K:Am
+| z3 g3 | g2 f g3 | g2 z2 g2 | f f g g3 |
+| g3 g3 | g2 z g3 | g6 | g f e f3 |
+| g3 g3 | g2 z g3 | g6 | g f e f3 |]
+
+X:49
+T:Harbour March 49
+M:3/4
+L:1/8
+K:Gm
+| G3 G3 | z3 G3 | A4 z2 | A4 z2 |
+| G3 G3 | z3 G3 | A4 z2 | A2 _B2 c2 |
+| A G G G A2 | _B d d2 _e2 | d6 | _B2 z4 |]
+
+X:50
+T:Orchard Dance 50
+M:6/8
+L:1/8
+K:A
+| B2 d2 z2 | B6 | ^c3 d2 d | e3 ^c3 |
+| B2 d2 z2 | B6 | ^c3 d2 d | A A2 A3 |]
+
+X:51
+T:Meadow Reel 51
+M:4/4
+L:1/8
+K:D
+| ^F E E2 z2 D2 | D D ^F2 E2 ^F2 | ^F2 A2 A4 | z z B2 ^c2 ^c2 |
+| ^F E E2 z2 D2 | D D ^F2 E2 ^F2 | ^F2 A2 A4 | A2 G2 z2 z2 |]
+
+X:52
+T:Harbour Reel 52
+M:4/4
+L:1/8
+K:Bb
+| _B2 c d c2 _B2 | d4 c2 d2 | z4 z2 f2 | g2 f2 g a g2 |
+| a2 a2 z4 | a2 g a a2 a2 | a4 a4 | a a g a z2 f2 |]
+
+X:53
+T:Lowland March 53
+M:6/8
+L:1/8
+K:G
+| z3 G2 G | z2 G B3 | z G G G3 | G2 G B3 |
+| z G2 A3 | B2 A2 c2 | d2 e c3 | z3 e3 |]
+
+X:54
+T:Ember Waltz 54
+M:4/4
+L:1/8
+K:C
+| C4 z2 C2 | D2 E2 F D F2 | G2 A B z2 B2 | B2 A2 A F G2 |
+| G2 B B A2 G2 | z4 A2 G2 | F4 D4 | D2 C2 C4 |]
+
+X:55
+T:Lantern Waltz 55
+M:6/8
+L:1/8
+K:Am
+| g2 f d3 | c6 | e2 f2 g2 | g g z z3 |
+| g2 f d3 | c6 | e2 f2 g2 | g g2 g3 |]
+
+X:56
+T:Meadow Dance 56
+M:2/4
+L:1/8
+K:C
+| A G A G | F2 G2 | z z F E | E4 |
+| A G A G | F2 G2 | z z F E | C2 C D |
+| G2 F2 | D4 | C2 C2 | D4 |]
+
+X:57
+T:River Jig 57
+M:6/8
+L:1/8
+K:Bb
+| f z2 _e3 | f3 a3 | a2 f2 g2 | _e3 c3 |
+| f z2 _e3 | f3 a3 | a2 f2 g2 | _B d2 _e3 |]
+
+X:58
+T:Lowland Song 58
+M:6/8
+L:1/8
+K:Dm
+| G6 | F6 | D3 z2 F | G6 |
+| G6 | F6 | D3 z2 F | D6 |]
+
+X:59
+T:Meadow Air 59
+M:6/8
+L:1/8
+K:Em
+| B3 B2 c | c3 d2 d | d6 | c d d d3 |
+| B3 B2 c | c3 d2 d | d6 | E E G G3 |
+| d2 d2 d2 | d2 c2 A2 | A3 G3 | z3 A2 G |]
+
+X:60
+T:Compass Waltz 60
+M:6/8
+L:1/8
+K:Bb
+| c6 | c d c _B3 | c2 _B _B3 | c2 _B c3 |
+| c6 | c d c _B3 | c2 _B _B3 | _e d2 z3 |]
+
+X:61
+T:Meadow Dance 61
+M:3/4
+L:1/8
+K:A
+| e2 e2 ^f2 | e6 | e4 ^f2 | ^g2 ^g4 |
+| e2 e2 ^f2 | e6 | e4 ^f2 | ^g3 ^g3 |]
+
+X:62
+T:Harvest March 62
+M:3/4
+L:1/8
+K:F
+| G2 z4 | F6 | A c e e d2 | _B A z G z2 |
+| G2 z4 | F6 | A c e e d2 | F F G F F2 |]
+
+X:63
+T:Harbour Dance 63
+M:4/4
+L:1/8
+K:Bb
+| z4 _e2 z2 | z4 z4 | g2 a2 z f _e2 | f2 a2 a2 a2 |
+| z4 _e2 z2 | z4 z4 | g2 a2 z f _e2 | g4 _e4 |
+| z4 a2 a2 | a2 g g z2 z2 | a2 a2 a4 | a2 g2 g _e f2 |]
+
+X:64
+T:Morning March 64
+M:4/4
+L:1/8
+K:D
+| E D D E D2 z2 | ^F2 E2 G A B2 | ^c2 B2 ^c ^c ^c2 | ^c2 A2 z2 ^F2 |
+| E D D E D2 z2 | ^F2 E2 G A B2 | ^c2 B2 ^c ^c ^c2 | ^c2 B G ^F2 G2 |]
+
+X:65
+T:Willow Jig 65
+M:3/4
+L:1/8
+K:Am
+| z c B2 B2 | A6 | A B c2 z2 | e4 z2 |
+| z c B2 B2 | A6 | A B c2 z2 | g f d2 c2 |]
+
+X:66
+T:Lowland Song 66
+M:2/4
+L:1/8
+K:D
+| E2 ^F2 | z A G ^F | G ^F G ^F | z2 E ^F |
+| E2 ^F2 | z A G ^F | G ^F G ^F | D4 |
+| D D D D | ^F2 G2 | ^F4 | E2 z2 |]
+
+X:67
+T:Morning Waltz 67
+M:3/4
+L:1/8
+K:Bb
+| d6 | _e _e f d _e2 | c c d2 _B2 | _B6 |
+| d6 | _e _e f d _e2 | c c d2 _B2 | _B2 z4 |
+| c2 _B4 | c6 | _B4 _B2 | _B2 _B2 _B2 |]
+
+X:68
+T:Lowland March 68
+M:3/4
+L:1/8
+K:C
+| B z B2 G2 | B4 B2 | G G G z B2 | B6 |
+| B z B2 G2 | B4 B2 | G G G z B2 | A4 B2 |
+| B4 A2 | B4 B2 | z6 | B2 B4 |]
+
+X:69
+T:Willow Round 69
+M:6/8
+L:1/8
+K:C
+| A3 G3 | G E2 F3 | D2 E2 C2 | E D2 F3 |
+| F G2 A3 | z B B B3 | A B G A3 | B2 B G3 |
+| F G2 A3 | z B B B3 | A B G A3 | B2 B G3 |]
+
+X:70
+T:River Reel 70
+M:6/8
+L:1/8
+K:Dm
+| G z2 F3 | D3 E2 z | z3 z2 G | A2 _B c3 |
+| z2 _B2 c2 | A6 | F6 | G2 _B z3 |
+| z2 _B2 c2 | A6 | F6 | G2 _B z3 |]
+
+X:71
+T:Lantern Reel 71
+M:3/4
+L:1/8
+K:Bb
+| d3 _B3 | c6 | _B z _B _B c2 | _e2 _e2 f2 |
+| _e d _e g a2 | z4 f2 | f g g2 z2 | g3 f3 |]
+
+X:72
+T:Morning Jig 72
+M:3/4
+L:1/8
+K:G
+| A4 z2 | B d e2 d2 | e6 | d ^f ^f d e2 |
+| A4 z2 | B d e2 d2 | e6 | e4 d2 |]
+
+X:73
+T:River Air 73
+M:6/8
+L:1/8
+K:Bb
+| _B3 c3 | _e3 g2 a | f f d c3 | _e f2 g3 |
+| _e3 d3 | c2 z c3 | _B2 c d3 | c3 d2 _B |]
+
+X:74
+T:Willow Dance 74
+M:4/4
+L:1/8
+K:F
+| c4 e2 e2 | c2 A2 c2 A2 | A2 _B2 d z e2 | e e e c _B2 c2 |
+| _B4 c2 _B2 | d2 e2 e4 | d2 d c d2 z2 | c4 _B4 |
+| _B4 c2 _B2 | d2 e2 e4 | d2 d c d2 z2 | c4 _B4 |]
+
+X:75
+T:Lowland Reel 75
+M:6/8
+L:1/8
+K:Bb
+| a3 a3 | g a g f3 | _e f f z3 | z3 _e2 c |
+| a3 a3 | g a g f3 | _e f f z3 | c3 d3 |]
+
+X:76
+T:Harbour Dance 76
+M:6/8
+L:1/8
+K:D
+| B2 B2 ^c2 | B6 | B3 ^c3 | ^c6 |
+| ^c2 B B3 | ^c2 ^c2 ^c2 | ^c2 ^c B3 | ^c2 B B3 |]
+
+X:77
+T:Cedar Reel 77
+M:2/4
+L:1/8
+K:F
+| z2 G F | F F z F | z2 z2 | F4 |
+| z2 G F | F F z F | z2 z2 | A2 c A |]
+
+X:78
+T:Orchard March 78
+M:4/4
+L:1/8
+K:D
+| A2 ^c2 A4 | B ^c z ^c ^c2 A2 | G4 ^F4 | A2 z G E2 ^F2 |
+| A2 ^c2 A4 | B ^c z ^c ^c2 A2 | G4 ^F4 | ^F2 D2 D ^F G2 |]
+
+X:79
+T:Cedar Song 79
+M:3/4
+L:1/8
+K:Em
+| G G ^F2 z2 | E4 E2 | E2 G4 | A2 G2 z2 |
+| G G ^F2 z2 | E4 E2 | E2 G4 | A6 |
+| A4 A2 | z4 B2 | A2 ^F4 | G2 B4 |]
+
+X:80
+T:Orchard Round 80
+M:6/8
+L:1/8
+K:Dm
+| A2 z G3 | A A G F3 | F3 D3 | E F2 z3 |
+| A2 z G3 | A A G F3 | F3 D3 | D D E D3 |]
+
+X:81
+T:Morning Air 81
+M:4/4
+L:1/8
+K:Am
+| z d f g g2 f2 | g2 g f g2 e2 | f2 e d c2 A2 | A2 A2 B2 d2 |
+| z d f g g2 f2 | g2 g f g2 e2 | f2 e d c2 A2 | d2 c2 c2 d2 |]
+
+X:82
+T:Cedar Song 82
+M:6/8
+L:1/8
+K:F
+| c3 d2 c | d e e e3 | z3 e3 | c d2 e3 |
+| e2 c2 z2 | e3 e2 d | d3 e3 | z2 z e3 |
+| e2 c2 z2 | e3 e2 d | d3 e3 | z2 z e3 |]
+
+X:83
+T:Cedar Waltz 83
+M:6/8
+L:1/8
+K:D
+| A ^F2 E3 | D2 ^F2 A2 | ^c3 ^c2 z | ^c3 B3 |
+| A ^F2 E3 | D2 ^F2 A2 | ^c3 ^c2 z | D3 E2 D |]
+
+X:84
+T:Orchard Dance 84
+M:3/4
+L:1/8
+K:G
+| ^f3 ^f3 | z2 z2 ^f2 | ^f2 d4 | e e ^f e ^f2 |
+| ^f3 ^f3 | z2 z2 ^f2 | ^f2 d4 | e2 ^f2 ^f2 |
+| ^f3 ^f3 | d c c e ^f2 | d4 e2 | z2 ^f4 |]
+
+X:85
+T:Harbour March 85
+M:2/4
+L:1/8
+K:G
+| ^f ^f ^f2 | e ^f e d | c2 d2 | d e ^f2 |
+| ^f ^f ^f2 | e ^f e d | c2 d2 | c z B d |]
+
+X:86
+T:Willow Waltz 86
+M:2/4
+L:1/8
+K:Gm
+| c _B G2 | z4 | A c A c | _B2 c2 |
+| _B2 z c | _e2 z2 | _e2 f2 | f2 f z |]
+
+X:87
+T:Willow Air 87
+M:2/4
+L:1/8
+K:Bb
+| c _e d2 | f a g a | z z a a | a a a2 |
+| c _e d2 | f a g a | z z a a | g2 _e2 |
+| a z a a | a4 | a2 g a | a4 |]
+
+X:88
+T:Morning Waltz 88
+M:3/4
+L:1/8
+K:D
+| E D D2 z2 | D6 | E2 z4 | D6 |
+| E D D2 z2 | D6 | E2 z4 | E6 |
+| D2 D2 E2 | D2 D2 E2 | D4 ^F2 | D6 |]
+
+X:89
+T:Cedar Air 89
+M:3/4
+L:1/8
+K:Am
+| e f d2 e2 | d6 | c d e g g2 | g2 e2 e2 |
+| e f d2 e2 | d6 | c d e g g2 | d6 |
+| z f g2 g2 | f2 z4 | e6 | c4 e2 |]
+
+X:90
+T:Lantern Air 90
+M:6/8
+L:1/8
+K:Em
+| B2 c d3 | d d d z3 | d3 d2 d | B2 G B3 |
+| B2 c d3 | d d d z3 | d3 d2 d | ^F2 ^F2 G2 |]
+
+X:91
+T:Willow Jig 91
+M:6/8
+L:1/8
+K:A
+| e3 d2 e | z3 z3 | ^f2 ^g2 ^g2 | ^g2 ^f ^g3 |
+| e3 d2 e | z3 z3 | ^f2 ^g2 ^g2 | ^c3 z2 A |]
+
+X:92
+T:River Round 92
+M:4/4
+L:1/8
+K:G
+| c2 c2 d d z2 | d4 d4 | z4 ^f2 z2 | e4 d4 |
+| c2 c2 d d z2 | d4 d4 | z4 ^f2 z2 | e4 d4 |
+| z4 e4 | d ^f ^f2 e2 ^f2 | ^f2 ^f ^f e2 d2 | e ^f e z z2 z2 |]
+
+X:93
+T:Harvest Round 93
+M:4/4
+L:1/8
+K:Bb
+| z4 z2 _B2 | c _B d _e _e2 z2 | c4 d2 _B2 | z c _B c _B2 _B2 |
+| z4 z2 _B2 | c _B d _e _e2 z2 | c4 d2 _B2 | z2 c z z2 _B2 |]
+
+X:94
+T:Cedar Reel 94
+M:6/8
+L:1/8
+K:F
+| e2 e e3 | c2 _B2 d2 | c6 | _B3 d2 e |
+| e2 e e3 | c2 _B2 d2 | c6 | _B3 _B2 d |]
+
+X:95
+T:Morning Air 95
+M:4/4
+L:1/8
+K:C
+| A2 G2 F2 D2 | C C C D C2 C2 | D E C z D2 C2 | D E G G B2 B2 |
+| B2 B2 B B A2 | z B B2 B2 A2 | B A B G A2 B2 | B B A2 F2 E2 |]
+
+X:96
+T:Meadow Jig 96
+M:3/4
+L:1/8
+K:C
+| z6 | E F E2 F2 | E E F2 G2 | E6 |
+| z6 | E F E2 F2 | E E F2 G2 | D2 C2 C2 |]
+
+X:97
+T:Cedar Song 97
+M:2/4
+L:1/8
+K:A
+| ^c B z z | B2 A A | A2 A z | ^c d ^c d |
+| ^c B z z | B2 A A | A2 A z | z2 ^g2 |]
+
+X:98
+T:Compass Song 98
+M:2/4
+L:1/8
+K:C
+| A2 G A | A2 B2 | G E G A | F G E2 |
+| A2 G A | A2 B2 | G E G A | C4 |]
+
+X:99
+T:Lowland Waltz 99
+M:4/4
+L:1/8
+K:D
+| ^c2 A2 B2 ^c2 | ^c2 z A A2 G2 | A G ^F2 E2 E2 | ^F4 A2 G2 |
+| ^c2 A2 B2 ^c2 | ^c2 z A A2 G2 | A G ^F2 E2 E2 | ^c2 A2 G ^F E2 |]
+
+X:100
+T:Meadow Dance 100
+M:6/8
+L:1/8
+K:Am
+| e3 c2 e | f2 g g3 | g3 g2 g | f2 e2 g2 |
+| e3 c2 e | f2 g g3 | g3 g2 g | e6 |
+| e2 d2 c2 | d B2 d3 | d3 f2 e | z3 d2 f |]
+
+X:101
+T:Ember Waltz 101
+M:3/4
+L:1/8
+K:G
+| G4 B2 | d2 e4 | z ^f ^f e d2 | c3 B3 |
+| B6 | G4 z2 | A G G2 G2 | G6 |]
+
+X:102
+T:Harbour Dance 102
+M:2/4
+L:1/8
+K:Em
+| A2 G2 | ^F E E E | E2 E E | ^F4 |
+| A2 G2 | ^F E E E | E2 E E | z E E ^F |]
+
+X:103
+T:Lowland Song 103
+M:3/4
+L:1/8
+K:Gm
+| d6 | c4 d2 | f2 d2 c2 | c4 _B2 |
+| d6 | c4 d2 | f2 d2 c2 | A4 G2 |
+| c z A z G2 | G4 G2 | A G G _B A2 | _B6 |]
+
+X:104
+T:Harbour Reel 104
+M:4/4
+L:1/8
+K:Gm
+| d2 f2 f2 f2 | _e4 f4 | f2 _e2 d2 c2 | A z G G G2 _B2 |
+| d2 f2 f2 f2 | _e4 f4 | f2 _e2 d2 c2 | A2 A _B d2 c2 |]
+
+X:105
+T:Morning Dance 105
+M:3/4
+L:1/8
+K:C
+| B4 A2 | F G G2 A2 | B4 A2 | F4 z2 |
+| B4 A2 | F G G2 A2 | B4 A2 | C C C C D2 |
+| D6 | D6 | C3 C3 | z C C C C2 |]
+
+X:106
+T:Morning Air 106
+M:2/4
+L:1/8
+K:G
+| c2 z d | c2 c2 | B A G A | A B c2 |
+| d2 z2 | z2 d z | ^f ^f e2 | ^f z e2 |
+| d2 z2 | z2 d z | ^f ^f e2 | ^f z e2 |]
+
+X:107
+T:Meadow Waltz 107
+M:2/4
+L:1/8
+K:Em
+| E4 | ^F4 | ^F4 | ^F2 E2 |
+| E G A2 | B2 c A | B4 | A A G2 |]
+
+X:108
+T:Orchard Reel 108
+M:2/4
+L:1/8
+K:A
+| ^c2 A B | A B z A | A2 A2 | A B B B |
+| ^c2 A B | A B z A | A2 A2 | ^f2 ^f e |
+| ^c ^c A A | A A A2 | B2 ^c2 | e4 |]
+
+X:109
+T:Willow March 109
+M:4/4
+L:1/8
+K:F
+| _B2 c2 A c _B2 | d2 d z c2 c2 | _B4 z2 z2 | _B4 G2 F2 |
+| F4 F4 | G4 F4 | G2 F2 G4 | F2 F2 A4 |]
+
+X:110
+T:Compass Air 110
+M:6/8
+L:1/8
+K:A
+| ^c B2 ^c3 | d ^c2 B3 | ^c3 d3 | ^c3 B3 |
+| ^c B2 ^c3 | d ^c2 B3 | ^c3 d3 | e d2 ^f3 |
+| B3 ^c3 | d3 B2 A | z A2 ^c3 | z2 e2 ^f2 |]
+
+X:111
+T:Meadow Air 111
+M:2/4
+L:1/8
+K:Em
+| A A B2 | B d d2 | d2 d d | c B B d |
+| z d d d | d2 z2 | d4 | d2 d c |]
+
+X:112
+T:Willow Jig 112
+M:3/4
+L:1/8
+K:Am
+| d6 | f g g2 z2 | g4 f2 | g2 g2 g2 |
+| f2 g2 z2 | f3 g3 | g4 g2 | e2 f2 d2 |
+| f2 g2 z2 | f3 g3 | g4 g2 | e2 f2 d2 |]
+
+X:113
+T:Cedar Air 113
+M:2/4
+L:1/8
+K:G
+| G A z2 | G A A G | A4 | B2 c B |
+| G A z2 | G A A G | A4 | B A A z |]
+
+X:114
+T:Harvest Song 114
+M:2/4
+L:1/8
+K:F
+| d2 c2 | d2 c _B | A2 _B2 | A c A2 |
+| d2 c2 | d2 c _B | A2 _B2 | _B2 A2 |
+| _B A G2 | F2 A2 | F F z2 | F F A G |]
+
+X:115
+T:Harbour Waltz 115
+M:3/4
+L:1/8
+K:G
+| G2 G2 G2 | B2 d4 | c3 d3 | e c A2 G2 |
+| G A z2 G2 | A2 A4 | G2 A2 B2 | c3 A3 |]
+
+X:116
+T:River Dance 116
+M:4/4
+L:1/8
+K:Am
+| d2 f2 g4 | g2 f2 d2 e2 | d2 e2 d z d2 | z2 B z c2 A2 |
+| d2 f2 g4 | g2 f2 d2 e2 | d2 e2 d z d2 | e2 z2 d e c2 |]
+
+X:117
+T:Orchard Dance 117
+M:4/4
+L:1/8
+K:F
+| z2 _B d d2 e2 | c2 d z e2 e2 | d c z2 c2 d2 | c2 c _B z2 _B2 |
+| A4 c4 | _B2 G2 _B2 c2 | e2 e2 e d e2 | z2 c z _B2 d2 |
+| A4 c4 | _B2 G2 _B2 c2 | e2 e2 e d e2 | z2 c z _B2 d2 |]
+
+X:118
+T:Harvest Reel 118
+M:6/8
+L:1/8
+K:Am
+| B c2 B3 | A A2 z3 | z A2 A3 | c2 z2 d2 |
+| B c2 B3 | A A2 z3 | z A2 A3 | e2 g2 g2 |
+| f6 | g6 | g2 f e3 | d3 d2 e |]
+
+X:119
+T:Cedar Round 119
+M:4/4
+L:1/8
+K:F
+| F F z2 F2 F2 | F4 G4 | F F F F A2 G2 | A2 F2 A A G2 |
+| A2 G2 F4 | G4 _B2 c2 | _B2 A A G2 G2 | F4 F4 |
+| A2 G2 F4 | G4 _B2 c2 | _B2 A A G2 G2 | F4 F4 |]
+
+X:120
+T:River March 120
+M:4/4
+L:1/8
+K:Dm
+| A4 G2 A2 | A _B _B A z2 c2 | c2 _B2 c c c2 | _B c c A z2 G2 |
+| A4 G2 A2 | A _B _B A z2 c2 | c2 _B2 c c c2 | _B G A _B G2 A2 |
+| A4 _B2 _B2 | c c c _B z2 A2 | c4 c4 | c2 _B2 z4 |]
+
+X:121
+T:Cedar Air 121
+M:6/8
+L:1/8
+K:F
+| _B G z F3 | z2 G2 F2 | G3 _B2 A | G2 F2 G2 |
+| F2 F2 F2 | G F2 F3 | F G2 A3 | G3 A2 G |
+| F2 F2 F2 | G F2 F3 | F G2 A3 | G3 A2 G |]
+
+X:122
+T:Compass Waltz 122
+M:4/4
+L:1/8
+K:G
+| z2 B z z2 A2 | G2 A2 G2 A2 | A4 c4 | c e d z e2 d2 |
+| c d z2 ^f2 d2 | B c B d c2 e2 | ^f ^f ^f2 e2 d2 | ^f2 e2 d4 |
+| c d z2 ^f2 d2 | B c B d c2 e2 | ^f ^f ^f2 e2 d2 | ^f2 e2 d4 |]
+
+X:123
+T:Lantern Air 123
+M:4/4
+L:1/8
+K:Gm
+| A G G2 A2 _B2 | A c d f d2 _e2 | d4 f2 _e2 | z2 f2 _e d _e2 |
+| A G G2 A2 _B2 | A c d f d2 _e2 | d4 f2 _e2 | z4 G2 G2 |
+| d4 _e4 | c2 z2 z2 _B2 | z G G2 A2 G2 | G G A G z2 G2 |]
+
+X:124
+T:Cedar Dance 124
+M:4/4
+L:1/8
+K:Bb
+| c4 _B4 | z2 c2 z4 | d4 d4 | d2 _e2 c2 _B2 |
+| c4 _B4 | z2 c2 z4 | d4 d4 | _B2 _B2 d2 c2 |
+| c4 d4 | d4 c4 | c2 z2 c4 | z4 _B4 |]
+
+X:125
+T:Morning Dance 125
+M:3/4
+L:1/8
+K:A
+| ^g3 ^f3 | z2 z4 | ^g2 z2 ^g2 | ^g4 ^f2 |
+| ^g3 ^f3 | z2 z4 | ^g2 z2 ^g2 | ^g3 ^g3 |
+| e2 ^f2 z2 | ^f3 ^g3 | ^g ^g ^g ^f e2 | ^f2 ^g2 ^g2 |]
+
+X:126
+T:Ember Round 126
+M:4/4
+L:1/8
+K:Dm
+| c2 z2 A G z2 | _B4 c4 | _B4 c4 | _B4 G4 |
+| c2 z2 A G z2 | _B4 c4 | _B4 c4 | _B2 _B2 _B4 |
+| z4 z4 | A2 c2 z2 c2 | z4 c2 c2 | c4 c4 |]
+
+X:127
+T:Lantern Waltz 127
+M:3/4
+L:1/8
+K:Am
+| B4 z2 | c6 | z2 e4 | c B d c A2 |
+| B4 z2 | c6 | z2 e4 | e2 f2 g2 |]
+
+X:128
+T:Cedar March 128
+M:3/4
+L:1/8
+K:A
+| d ^c e2 z2 | ^f2 ^g4 | ^f d e ^f ^g2 | ^g6 |
+| ^g3 ^g3 | ^f6 | e6 | z ^f ^f2 ^g2 |
+| ^g3 ^g3 | ^f6 | e6 | z ^f ^f2 ^g2 |]
+
+X:129
+T:Harbour Song 129
+M:3/4
+L:1/8
+K:A
+| ^f6 | e ^g e2 ^f2 | ^g ^g ^g2 ^f2 | d3 ^f3 |
+| d2 e2 d2 | e6 | ^c2 B4 | A A A A A2 |]
+
+X:130
+T:Harvest Reel 130
+M:3/4
+L:1/8
+K:C
+| z2 G4 | F2 G2 z2 | F6 | E F D C C2 |
+| z2 G4 | F2 G2 z2 | F6 | B2 A2 B2 |]
+
+X:131
+T:Lowland Round 131
+M:6/8
+L:1/8
+K:Bb
+| f2 f2 z2 | g3 f3 | g2 a a3 | g a f g3 |
+| f3 a2 a | a2 a a3 | z2 a a3 | g3 f2 g |]
+
+X:132
+T:Morning Song 132
+M:3/4
+L:1/8
+K:A
+| ^f ^f ^g2 ^g2 | z2 ^g4 | ^g2 ^f4 | z2 z2 z2 |
+| ^f3 ^g3 | ^g4 ^g2 | ^g ^g ^f2 ^f2 | z ^f z ^g e2 |
+| ^f3 ^g3 | ^g4 ^g2 | ^g ^g ^f2 ^f2 | z ^f z ^g e2 |]
+
+X:133
+T:Orchard Jig 133
+M:6/8
+L:1/8
+K:C
+| E3 F3 | G3 A2 B | A B A B3 | B B2 B3 |
+| E3 F3 | G3 A2 B | A B A B3 | F2 G2 E2 |
+| G2 E F3 | E2 E C3 | E F E F3 | E3 E3 |]
+
+X:134
+T:Compass Round 134
+M:2/4
+L:1/8
+K:G
+| c2 B G | G2 A2 | z2 z2 | B2 B B |
+| B2 c2 | B B B A | c4 | A G A2 |
+| B2 c2 | B B B A | c4 | A G A2 |]
+
+X:135
+T:Compass Air 135
+M:3/4
+L:1/8
+K:Gm
+| f6 | z f _e f f2 | _e2 f2 _e2 | f2 f2 _e2 |
+| f6 | z f _e f f2 | _e2 f2 _e2 | d2 _e2 _e2 |
+| d _e d _e f2 | f _e _e2 c2 | _e4 f2 | f2 _e4 |]
+
+X:136
+T:Cedar Air 136
+M:4/4
+L:1/8
+K:F
+| F2 F2 F4 | G4 F4 | F2 A c d2 e2 | e4 d4 |
+| F2 F2 F4 | G4 F4 | F2 A c d2 e2 | F2 F2 G F G2 |
+| e2 e2 c2 _B2 | z A _B c e2 c2 | c2 _B2 c _B G2 | A2 A2 G2 F2 |]
+
+X:137
+T:Ember Round 137
+M:4/4
+L:1/8
+K:G
+| e2 z2 ^f4 | e2 c2 B2 G2 | B B d2 e2 ^f2 | ^f2 ^f2 z d c2 |
+| e2 z2 ^f4 | e2 c2 B2 G2 | B B d2 e2 ^f2 | B4 c2 c2 |]
+
+X:138
+T:Harbour Waltz 138
+M:2/4
+L:1/8
+K:Bb
+| c4 | _B c d c | _B _B c _e | d2 _e f |
+| c4 | _B c d c | _B _B c _e | c _B _B2 |
+| _e c _B2 | _B _B c2 | _B4 | _B _B _B _B |]
+
+X:139
+T:Lantern Waltz 139
+M:3/4
+L:1/8
+K:F
+| _B2 A4 | _B2 G2 z2 | _B z G A c2 | e6 |
+| e3 e3 | d3 z3 | c3 z3 | d e z2 e2 |]
+
+X:140
+T:Ember Waltz 140
+M:3/4
+L:1/8
+K:Bb
+| _B2 d2 _e2 | d d z2 c2 | c _B c2 z2 | _B d d2 _B2 |
+| _B2 _B2 c2 | _B _B _B2 _B2 | d3 z3 | _e4 _e2 |
+| _B2 _B2 c2 | _B _B _B2 _B2 | d3 z3 | _e4 _e2 |]
+
+X:141
+T:Lowland Reel 141
+M:3/4
+L:1/8
+K:Bb
+| _B _B _B d d2 | c _B _B2 _B2 | _B6 | _B6 |
+| _B _B _B d d2 | c _B _B2 _B2 | _B6 | z3 c3 |]
+
+X:142
+T:Ember Round 142
+M:4/4
+L:1/8
+K:F
+| F2 z2 F2 F2 | F2 F2 z4 | z4 F2 F2 | z G F2 F2 F2 |
+| F2 z2 F2 F2 | F2 F2 z4 | z4 F2 F2 | F F F2 F2 A2 |]
+
+X:143
+T:Lantern Waltz 143
+M:4/4
+L:1/8
+K:Am
+| B4 c2 e2 | e2 g2 z4 | g4 g4 | g4 z4 |
+| B4 c2 e2 | e2 g2 z4 | g4 g4 | d2 f2 f2 d2 |]
+
+X:144
+T:Lantern Waltz 144
+M:2/4
+L:1/8
+K:C
+| E2 E D | E C C2 | C4 | D2 E2 |
+| E2 E D | E C C2 | C4 | E F G2 |
+| z F z D | C2 z2 | C2 C2 | C4 |]
+
+X:145
+T:Willow Dance 145
+M:3/4
+L:1/8
+K:Am
+| e2 f2 g2 | g2 g4 | f3 d3 | d3 B3 |
+| e2 f2 g2 | g2 g4 | f3 d3 | A6 |]
+
+X:146
+T:Lowland Dance 146
+M:4/4
+L:1/8
+K:G
+| z2 z z e2 c2 | z B c c c2 d2 | e2 d2 ^f ^f ^f2 | ^f e z ^f d2 d2 |
+| z2 z z e2 c2 | z B c c c2 d2 | e2 d2 ^f ^f ^f2 | G2 G2 A2 G2 |]
+
+X:147
+T:Lantern Reel 147
+M:6/8
+L:1/8
+K:Bb
+| c2 z2 d2 | d6 | _e3 c3 | z d _e d3 |
+| c2 z2 d2 | d6 | _e3 c3 | _e3 g3 |
+| _e g2 g3 | f6 | a3 z3 | g2 a f3 |]
+
+X:148
+T:Morning Song 148
+M:4/4
+L:1/8
+K:Dm
+| E2 F2 z D z2 | E2 D2 z E D2 | D2 E2 D D D2 | E4 G2 z2 |
+| E2 F2 z D z2 | E2 D2 z E D2 | D2 E2 D D D2 | E4 F2 D2 |]
+
+X:149
+T:Meadow Waltz 149
+M:2/4
+L:1/8
+K:C
+| C D C2 | C D z2 | C E C2 | E2 D2 |
+| C D C2 | C D z2 | C E C2 | E2 F G |]
+
+X:150
+T:Cedar March 150
+M:4/4
+L:1/8
+K:C
+| A2 G2 A2 B2 | A2 B2 A2 B2 | B2 G2 A4 | B B G2 F2 F2 |
+| E2 C C C2 D2 | C2 C2 D2 z2 | C C E D z2 C2 | C4 C2 E2 |
+| E2 C C C2 D2 | C2 C2 D2 z2 | C C E D z2 C2 | C4 C2 E2 |]
+
+X:151
+T:Willow Round 151
+M:6/8
+L:1/8
+K:A
+| z e2 d3 | B A2 A3 | ^c B2 ^c3 | B3 z3 |
+| z e2 d3 | B A2 A3 | ^c B2 ^c3 | ^g6 |
+| A3 A3 | B d2 ^c3 | e3 ^f3 | ^g e2 ^f3 |]
+
+X:152
+T:Harbour Song 152
+M:3/4
+L:1/8
+K:D
+| ^F G ^F2 z2 | G2 G4 | ^F2 G4 | G4 A2 |
+| ^F G ^F2 z2 | G2 G4 | ^F2 G4 | A2 G4 |
+| B6 | A G B A z2 | G3 ^F3 | E2 z2 G2 |]
+
+X:153
+T:Harvest Waltz 153
+M:4/4
+L:1/8
+K:Bb
+| z f d f a2 g2 | g a a f z2 _e2 | d c _e2 f2 _e2 | f2 d2 _e _e _e2 |
+| z f d f a2 g2 | g a a f z2 _e2 | d c _e2 f2 _e2 | f2 f2 g z g2 |
+| _e2 g2 _e2 f2 | _e d f2 a2 g2 | f _e _e d f2 z2 | g4 f2 _e2 |]
+
+X:154
+T:Lowland Air 154
+M:6/8
+L:1/8
+K:A
+| e3 ^c3 | B ^c d e3 | d6 | e6 |
+| e3 ^c3 | B ^c d e3 | d6 | ^g3 ^g3 |
+| ^f6 | e2 d d3 | ^f3 e3 | ^g ^f e ^g3 |]
+
+X:155
+T:Harvest Round 155
+M:2/4
+L:1/8
+K:C
+| C C C E | F2 G F | D2 E F | F2 E2 |
+| C C C E | F2 G F | D2 E F | z B A z |
+| C2 D2 | D E C C | z2 E F | G2 B2 |]
+
+X:156
+T:River March 156
+M:4/4
+L:1/8
+K:Em
+| c4 d2 z2 | z2 d2 d4 | d d c d B2 c2 | d z d c d2 d2 |
+| d2 B2 z c d2 | d d B c d2 d2 | z2 d2 c z A2 | A2 c2 z4 |
+| d2 B2 z c d2 | d d B c d2 d2 | z2 d2 c z A2 | A2 c2 z4 |]
+
+X:157
+T:Harbour Jig 157
+M:6/8
+L:1/8
+K:G
+| B c A B3 | G3 A3 | G3 G3 | G2 B c3 |
+| d B d c3 | A G2 A3 | G G G G3 | A2 B c3 |
+| d B d c3 | A G2 A3 | G G G G3 | A2 B c3 |]
+
+X:158
+T:Meadow Song 158
+M:6/8
+L:1/8
+K:F
+| c6 | d c z d3 | c3 d2 z | e3 e3 |
+| c6 | d c z d3 | c3 d2 z | F3 G3 |]
+
+X:159
+T:Morning Song 159
+M:3/4
+L:1/8
+K:Dm
+| F G z G F2 | F2 F2 F2 | G2 A4 | c c c2 c2 |
+| c4 c2 | _B c _B2 _B2 | c c c _B A2 | G3 F3 |]
+
+X:160
+T:River Dance 160
+M:6/8
+L:1/8
+K:F
+| _B2 c _B3 | G6 | G3 A3 | c d2 c3 |
+| _B2 c _B3 | G6 | G3 A3 | c _B z z3 |
+| _B3 c2 d | e e2 d3 | d6 | e3 z2 d |]
+
+X:161
+T:Cedar Reel 161
+M:6/8
+L:1/8
+K:Dm
+| D D2 F3 | G6 | A6 | _B2 A G3 |
+| F6 | G z2 E3 | G2 F2 A2 | _B2 G G3 |
+| F6 | G z2 E3 | G2 F2 A2 | _B2 G G3 |]
+
+X:162
+T:River March 162
+M:2/4
+L:1/8
+K:Am
+| c B d e | d2 e2 | f e d z | c4 |
+| c B d e | d2 e2 | f e d z | d c d2 |
+| A2 A A | A z B2 | c2 B2 | B2 A B |]
+
+X:163
+T:Willow Reel 163
+M:3/4
+L:1/8
+K:Am
+| z4 e2 | z z d f g2 | g6 | f6 |
+| z4 e2 | z z d f g2 | g6 | A3 A3 |]
+
+X:164
+T:River Reel 164
+M:2/4
+L:1/8
+K:C
+| F F E F | A2 F2 | A2 B2 | B A B2 |
+| F F E F | A2 F2 | A2 B2 | B4 |
+| B4 | B4 | B2 B A | B z z B |]
+
+X:165
+T:Meadow Dance 165
+M:6/8
+L:1/8
+K:Dm
+| A3 G2 F | z E E F3 | F E2 D3 | E3 D2 E |
+| z2 D z3 | D2 D D3 | D z E E3 | G2 F2 G2 |
+| z2 D z3 | D2 D D3 | D z E E3 | G2 F2 G2 |]
+
+X:166
+T:Compass Round 166
+M:2/4
+L:1/8
+K:D
+| D2 E z | G ^F z2 | D2 z2 | E2 z2 |
+| ^F ^F E2 | G ^F A ^c | ^c2 B2 | z2 A2 |
+| ^F ^F E2 | G ^F A ^c | ^c2 B2 | z2 A2 |]
+
+X:167
+T:Cedar Song 167
+M:4/4
+L:1/8
+K:F
+| c d e2 d2 c2 | d z c _B A2 c2 | _B z G2 F2 A2 | A4 _B4 |
+| G2 F G F2 G2 | z4 G2 z2 | _B2 d2 c z e2 | e4 d2 z2 |
+| G2 F G F2 G2 | z4 G2 z2 | _B2 d2 c z e2 | e4 d2 z2 |]
+
+X:168
+T:Meadow Air 168
+M:3/4
+L:1/8
+K:Dm
+| E6 | D z D D D2 | E D E2 D2 | z2 E4 |
+| E6 | D z D D D2 | E D E2 D2 | E E E2 z2 |]
+
+X:169
+T:Harvest March 169
+M:6/8
+L:1/8
+K:Em
+| B3 B3 | d2 B A3 | G z A z3 | B c A A3 |
+| B3 B3 | d2 B A3 | G z A z3 | z2 d c3 |]
+
+X:170
+T:Lantern Reel 170
+M:6/8
+L:1/8
+K:Dm
+| _B3 A3 | G6 | _B2 G2 z2 | z E2 z3 |
+| _B3 A3 | G6 | _B2 G2 z2 | D3 D2 F |
+| G6 | F3 F2 G | F3 D2 F | E D2 E3 |]
+
+X:171
+T:Lantern Jig 171
+M:3/4
+L:1/8
+K:Gm
+| G _B c2 d2 | f2 _e4 | c2 d4 | f2 f2 f2 |
+| G _B c2 d2 | f2 _e4 | c2 d4 | c _B G2 _B2 |]
+
+X:172
+T:River Dance 172
+M:4/4
+L:1/8
+K:G
+| B2 c c B2 c2 | A2 c c c2 e2 | ^f z ^f d e2 z2 | ^f2 ^f2 e4 |
+| B2 c c B2 c2 | A2 c c c2 e2 | ^f z ^f d e2 z2 | c2 d2 e ^f d2 |
+| d2 z2 e4 | ^f2 ^f2 ^f4 | e2 c2 A2 z2 | B2 d z c2 B2 |]
+
+X:173
+T:Willow Dance 173
+M:6/8
+L:1/8
+K:Am
+| f3 e3 | f3 g2 z | e6 | f g2 f3 |
+| f3 e3 | f3 g2 z | e6 | f3 g3 |
+| e3 g2 g | g3 g2 g | g6 | g z z z3 |]
+
+X:174
+T:Lantern Round 174
+M:2/4
+L:1/8
+K:Am
+| g g e2 | f g f z | d c d c | e2 e e |
+| f4 | g e f g | g g g2 | e d e g |
+| f4 | g e f g | g g g2 | e d e g |]
+
+X:175
+T:Cedar Dance 175
+M:4/4
+L:1/8
+K:G
+| d z B2 A2 B2 | d4 ^f4 | ^f4 ^f4 | e2 c2 z2 d2 |
+| e ^f ^f2 e2 c2 | B2 c d B2 B2 | A2 z G A2 B2 | c4 d2 ^f2 |
+| e ^f ^f2 e2 c2 | B2 c d B2 B2 | A2 z G A2 B2 | c4 d2 ^f2 |]
+
+X:176
+T:Lantern Jig 176
+M:2/4
+L:1/8
+K:Am
+| e2 d z | z2 c2 | B4 | c2 B2 |
+| e2 d z | z2 c2 | B4 | c4 |
+| A z B c | e d c2 | c2 B2 | d4 |]
+
+X:177
+T:Compass Round 177
+M:3/4
+L:1/8
+K:Dm
+| E4 E2 | E4 D2 | D2 z2 F2 | F2 D4 |
+| E4 E2 | E4 D2 | D2 z2 F2 | E3 D3 |
+| D F G F D2 | D2 z4 | E4 D2 | D4 D2 |]
+
+X:178
+T:Harbour Waltz 178
+M:3/4
+L:1/8
+K:G
+| c2 B4 | c6 | z2 A2 z2 | G2 B4 |
+| A6 | B G A2 G2 | G A G G A2 | G z B2 c2 |]
+
+X:179
+T:Meadow Round 179
+M:6/8
+L:1/8
+K:G
+| G2 G B3 | d2 d2 e2 | ^f ^f d e3 | e3 c2 d |
+| G2 G B3 | d2 d2 e2 | ^f ^f d e3 | ^f ^f ^f ^f3 |]
+
+X:180
+T:Orchard Dance 180
+M:6/8
+L:1/8
+K:A
+| A A2 z3 | z3 B2 A | B2 d2 ^c2 | e3 d2 B |
+| A A2 z3 | z3 B2 A | B2 d2 ^c2 | B6 |]
+
+X:181
+T:Lantern Reel 181
+M:3/4
+L:1/8
+K:Em
+| G6 | B2 c2 B2 | c6 | z3 d3 |
+| G6 | B2 c2 B2 | c6 | z2 B2 d2 |]
+
+X:182
+T:Morning Reel 182
+M:4/4
+L:1/8
+K:Bb
+| a2 a2 g a a2 | z4 g4 | a4 z2 f2 | g2 f2 a2 a2 |
+| a2 a2 g a a2 | z4 g4 | a4 z2 f2 | g2 a2 a a a2 |
+| f4 d2 f2 | z2 f2 g4 | z2 f2 a4 | a2 a z g2 a2 |]
+
+X:183
+T:River Waltz 183
+M:6/8
+L:1/8
+K:Gm
+| G3 A3 | G2 z2 A2 | c3 d3 | f2 _e2 f2 |
+| G3 A3 | G2 z2 A2 | c3 d3 | G2 G2 A2 |
+| f3 f2 d | c2 _B2 c2 | _B3 G3 | G6 |]
+
+X:184
+T:Cedar Song 184
+M:3/4
+L:1/8
+K:Dm
+| _B2 c4 | c3 c3 | c4 z2 | c _B A2 G2 |
+| F6 | z2 z4 | D D E2 F2 | A _B z2 c2 |
+| F6 | z2 z4 | D D E2 F2 | A _B z2 c2 |]
+
+X:185
+T:Lantern Waltz 185
+M:4/4
+L:1/8
+K:D
+| G2 z2 z2 A2 | A2 z2 G2 A2 | A4 B2 ^c2 | z ^c ^c ^c ^c2 B2 |
+| G2 z2 z2 A2 | A2 z2 G2 A2 | A4 B2 ^c2 | B2 ^c ^c B2 ^c2 |
+| B2 A2 B4 | G4 G2 G2 | B4 B2 A2 | G A G2 A2 B2 |]
+
+X:186
+T:Lantern Air 186
+M:2/4
+L:1/8
+K:C
+| E F z2 | D F D2 | D4 | C4 |
+| E F z2 | D F D2 | D4 | D2 C2 |
+| z D C2 | D2 F E | D C C2 | C2 E2 |]
+
+X:187
+T:Lowland Song 187
+M:2/4
+L:1/8
+K:G
+| e4 | ^f ^f ^f d | c e ^f ^f | ^f2 ^f ^f |
+| e4 | ^f ^f ^f d | c e ^f ^f | ^f ^f e c |
+| ^f ^f z ^f | ^f2 e2 | ^f2 ^f e | ^f e ^f ^f |]
+
+X:188
+T:Orchard Jig 188
+M:2/4
+L:1/8
+K:Em
+| z G ^F E | E2 G2 | z4 | ^F2 G2 |
+| z G ^F E | E2 G2 | z4 | B G A2 |
+| ^F2 E2 | G G A2 | c2 B A | z2 c c |]
+
+X:189
+T:River Waltz 189
+M:3/4
+L:1/8
+K:Bb
+| z6 | _B _B _B2 _B2 | _B2 _B4 | _B _B c _e c2 |
+| z6 | _B _B _B2 _B2 | _B2 _B4 | c2 _B2 c2 |
+| _B c _B c c2 | z z z2 c2 | c4 c2 | _B _B c2 _B2 |]
+
+X:190
+T:Cedar Jig 190
+M:6/8
+L:1/8
+K:G
+| G G B d3 | ^f2 z e3 | ^f ^f e d3 | e2 z c3 |
+| G G B d3 | ^f2 z e3 | ^f ^f e d3 | G3 B3 |]
+
+X:191
+T:Ember Jig 191
+M:6/8
+L:1/8
+K:A
+| ^g6 | ^f2 z2 e2 | d B2 A3 | A3 ^c2 ^c |
+| A2 B ^c3 | d3 ^f2 e | z6 | z3 d2 ^c |]
+
+X:192
+T:Orchard Jig 192
+M:3/4
+L:1/8
+K:Am
+| z4 A2 | z3 A3 | A B A2 A2 | A A c d c2 |
+| z4 A2 | z3 A3 | A B A2 A2 | d2 e4 |]
+
+X:193
+T:Cedar Reel 193
+M:3/4
+L:1/8
+K:Gm
+| c c d _e f2 | f4 f2 | f f d2 _B2 | A G _B2 _B2 |
+| c c d _e f2 | f4 f2 | f f d2 _B2 | G3 z3 |]
+
+X:194
+T:Meadow Jig 194
+M:6/8
+L:1/8
+K:D
+| D D D E3 | D ^F ^F A3 | G3 ^F2 G | A B A ^c3 |
+| D D D E3 | D ^F ^F A3 | G3 ^F2 G | B ^c2 z3 |
+| ^c2 B2 B2 | G2 A B3 | ^c A ^F E3 | ^F3 A3 |]
+
+X:195
+T:Cedar March 195
+M:6/8
+L:1/8
+K:D
+| z D2 D3 | E2 D D3 | D ^F2 D3 | z6 |
+| E3 D2 E | D2 D2 z2 | E2 D ^F3 | z A G G3 |]
+
+X:196
+T:Morning Song 196
+M:2/4
+L:1/8
+K:A
+| d d B2 | ^c d e d | ^c2 e ^f | ^g4 |
+| d d B2 | ^c d e d | ^c2 e ^f | ^g4 |
+| ^g ^g ^g2 | ^f4 | ^f e z2 | e2 ^f ^g |]
+
+X:197
+T:Compass Dance 197
+M:3/4
+L:1/8
+K:Gm
+| A2 _B2 A2 | G2 A4 | G3 G3 | G z _B A G2 |
+| A2 _B2 A2 | G2 A4 | G3 G3 | _e c d2 z2 |]
+
+X:198
+T:Willow Round 198
+M:6/8
+L:1/8
+K:Am
+| A2 z2 c2 | z2 B2 A2 | A3 B2 z | A2 A A3 |
+| A2 z2 c2 | z2 B2 A2 | A3 B2 z | g6 |
+| z A A B3 | A3 c2 A | c3 e2 f | e2 z g3 |]
+
+X:199
+T:Cedar Waltz 199
+M:6/8
+L:1/8
+K:Gm
+| _B3 G3 | A2 G G3 | G6 | z A2 G3 |
+| _B3 G3 | A2 G G3 | G6 | _B d z _e3 |]
+
+X:200
+T:River Round 200
+M:6/8
+L:1/8
+K:F
+| F2 F F3 | z3 z2 A | G3 A3 | _B2 z2 d2 |
+| F2 F F3 | z3 z2 A | G3 A3 | z2 G2 F2 |
+| z6 | c3 c3 | e3 e2 d | e2 c A3 |]
+
+X:201
+T:Lowland Air 201
+M:2/4
+L:1/8
+K:Dm
+| F E D2 | F E D F | E G A z | F4 |
+| F E D2 | F E D F | E G A z | E G E2 |]
+
+X:202
+T:Lowland Song 202
+M:3/4
+L:1/8
+K:A
+| ^g2 ^g4 | ^g3 ^f3 | ^g e ^f2 e2 | e4 d2 |
+| ^g2 ^g4 | ^g3 ^f3 | ^g e ^f2 e2 | e3 z3 |]
+
+X:203
+T:Harbour Song 203
+M:6/8
+L:1/8
+K:G
+| B A G G3 | A B2 A3 | G B d B3 | A3 z3 |
+| B A G G3 | A B2 A3 | G B d B3 | G A2 G3 |]
+
+X:204
+T:Morning Reel 204
+M:3/4
+L:1/8
+K:Dm
+| z _B _B2 c2 | z2 _B4 | z2 A2 A2 | A2 c4 |
+| z _B _B2 c2 | z2 _B4 | z2 A2 A2 | F6 |
+| c2 c4 | c2 _B4 | c6 | A4 F2 |]
+
+X:205
+T:Lowland Jig 205
+M:2/4
+L:1/8
+K:C
+| E D z2 | C4 | C2 E G | F2 D2 |
+| C C C2 | C2 D C | C E z G | B2 A A |
+| C C C2 | C2 D C | C E z G | B2 A A |]
+
+X:206
+T:Meadow March 206
+M:6/8
+L:1/8
+K:Am
+| g2 f2 d2 | B B A z3 | A2 A2 z2 | A2 A2 A2 |
+| A z A A3 | A2 A A3 | B2 B2 A2 | A B2 A3 |
+| A z A A3 | A2 A A3 | B2 B2 A2 | A B2 A3 |]
+
+X:207
+T:Harbour Reel 207
+M:4/4
+L:1/8
+K:D
+| z B ^c ^c ^c2 ^c2 | A4 G4 | ^F4 ^F2 E2 | D z D ^F E2 D2 |
+| z B ^c ^c ^c2 ^c2 | A4 G4 | ^F4 ^F2 E2 | z2 D D E2 z2 |]
+
+X:208
+T:Meadow Song 208
+M:6/8
+L:1/8
+K:Bb
+| c2 _B2 z2 | _B3 _B2 c | _e3 f2 g | g2 z f3 |
+| c2 _B2 z2 | _B3 _B2 c | _e3 f2 g | g2 f2 z2 |
+| f2 _e2 f2 | g2 a2 z2 | g6 | a2 a a3 |]
+
+X:209
+T:River Round 209
+M:4/4
+L:1/8
+K:Dm
+| E2 F2 G A F2 | G4 F4 | G4 G2 A2 | z2 _B A _B2 A2 |
+| E2 F2 G A F2 | G4 F4 | G4 G2 A2 | D4 D4 |]
+
+X:210
+T:Compass Reel 210
+M:3/4
+L:1/8
+K:Em
+| G6 | G2 A2 B2 | A2 B4 | A A z2 G2 |
+| z2 B2 A2 | G2 ^F4 | G4 A2 | ^F2 E2 E2 |]
+
+X:211
+T:River Air 211
+M:3/4
+L:1/8
+K:Gm
+| _e _e f2 d2 | _e f f2 f2 | f f _e2 f2 | z f _e f f2 |
+| _e _e f2 d2 | _e f f2 f2 | f f _e2 f2 | z d d2 c2 |]
+
+X:212
+T:Lantern Round 212
+M:6/8
+L:1/8
+K:F
+| z d2 e3 | e2 z2 d2 | d3 e2 e | e6 |
+| z d2 e3 | e2 z2 d2 | d3 e2 e | F2 F F3 |
+| d3 z3 | d2 d z3 | c2 _B G3 | A3 F2 G |]
+
+X:213
+T:Willow Waltz 213
+M:6/8
+L:1/8
+K:Gm
+| G3 G2 G | z z G _B3 | _B2 c d3 | d _e2 f3 |
+| G3 G2 G | z z G _B3 | _B2 c d3 | _B3 d3 |]
+
+X:214
+T:Willow Waltz 214
+M:3/4
+L:1/8
+K:Bb
+| _e3 _e3 | c4 _B2 | c2 d4 | c2 _e2 g2 |
+| _e3 _e3 | c4 _B2 | c2 d4 | g3 f3 |]
+
+X:215
+T:Willow Jig 215
+M:4/4
+L:1/8
+K:F
+| G2 A2 _B2 G2 | A2 A2 z4 | _B2 c z _B2 A2 | _B4 A4 |
+| G2 A2 _B2 G2 | A2 A2 z4 | _B2 c z _B2 A2 | _B2 z2 z4 |
+| _B d c2 d2 d2 | z2 d e e2 d2 | e2 z e e2 c2 | e c e d z2 _B2 |]
+
+X:216
+T:Harbour Reel 216
+M:4/4
+L:1/8
+K:C
+| B2 z2 B G z2 | A4 B2 B2 | A2 B2 A G E2 | C C C C C2 C2 |
+| B2 z2 B G z2 | A4 B2 B2 | A2 B2 A G E2 | F2 A2 G4 |
+| D2 C2 C4 | D2 E2 C4 | z4 C2 E2 | E4 F4 |]
+
+X:217
+T:Cedar Song 217
+M:3/4
+L:1/8
+K:Em
+| E2 G4 | ^F2 ^F2 z2 | G4 A2 | A G ^F ^F G2 |
+| E2 G4 | ^F2 ^F2 z2 | G4 A2 | z6 |
+| A2 G4 | E6 | E E G G B2 | c6 |]
+
+X:218
+T:Lowland Round 218
+M:2/4
+L:1/8
+K:Em
+| A4 | B c z2 | B2 d c | z2 c2 |
+| A4 | B c z2 | B2 d c | A4 |]
+
+X:219
+T:Cedar Waltz 219
+M:3/4
+L:1/8
+K:Bb
+| f3 g3 | g3 a3 | a2 g2 f2 | _e g a g a2 |
+| f3 g3 | g3 a3 | a2 g2 f2 | _e4 c2 |
+| a3 a3 | g2 a4 | a2 a2 f2 | g2 a2 f2 |]
+
+X:220
+T:Harbour Waltz 220
+M:4/4
+L:1/8
+K:Gm
+| _e2 f _e _e2 c2 | _B2 _B A G2 A2 | G4 A4 | G4 G2 G2 |
+| G _B c2 _B2 d2 | _B z _B2 d2 z2 | f4 f2 z2 | f2 f2 f4 |]
+
+X:221
+T:Harbour Song 221
+M:3/4
+L:1/8
+K:C
+| A6 | B3 A3 | A3 B3 | A3 G3 |
+| A6 | B3 A3 | A3 B3 | A A G2 A2 |]
+
+X:222
+T:Compass Round 222
+M:3/4
+L:1/8
+K:A
+| A A z2 A2 | z z B A A2 | B2 z2 ^c2 | A2 A4 |
+| A3 A3 | ^c6 | z2 A4 | A A B2 B2 |]
+
+X:223
+T:Harbour Waltz 223
+M:6/8
+L:1/8
+K:Gm
+| A _B A G3 | G G2 z3 | _B _B z _B3 | A3 A2 _B |
+| A _B A G3 | G G2 z3 | _B _B z _B3 | _e6 |
+| d6 | c d d _e3 | f _e f f3 | z3 z2 f |]
+
+X:224
+T:Lowland March 224
+M:6/8
+L:1/8
+K:D
+| D D2 ^F3 | A ^c2 ^c3 | ^c3 ^c3 | B A B z3 |
+| D D2 ^F3 | A ^c2 ^c3 | ^c3 ^c3 | ^c2 ^c ^c3 |]
+
+X:225
+T:Lantern Jig 225
+M:3/4
+L:1/8
+K:Bb
+| a4 z2 | g a z2 a2 | g2 a4 | a a f2 g2 |
+| a4 z2 | g a z2 a2 | g2 a4 | f _e f2 a2 |
+| f2 g2 f2 | a2 a2 g2 | f4 f2 | a2 g4 |]
+
+X:226
+T:Ember Reel 226
+M:6/8
+L:1/8
+K:Bb
+| z3 c2 d | f2 f z3 | a6 | g3 g3 |
+| z3 c2 d | f2 f z3 | a6 | g2 g a3 |
+| a3 a2 f | z2 a a3 | g3 f2 _e | z6 |]
+
+X:227
+T:Willow March 227
+M:4/4
+L:1/8
+K:D
+| z A ^F ^F E2 ^F2 | G4 E2 G2 | B z B2 ^c2 z2 | ^c2 A2 G2 ^F2 |
+| E2 D2 z2 D2 | D2 E2 ^F4 | E2 E2 D2 D2 | ^F2 z2 G4 |
+| E2 D2 z2 D2 | D2 E2 ^F4 | E2 E2 D2 D2 | ^F2 z2 G4 |]
+
+X:228
+T:Compass Reel 228
+M:3/4
+L:1/8
+K:Am
+| e f e g f2 | g6 | f g g z z2 | g e d z c2 |
+| z4 A2 | c d c d B2 | A4 A2 | A2 A2 A2 |
+| z4 A2 | c d c d B2 | A4 A2 | A2 A2 A2 |]
+
+X:229
+T:Orchard Dance 229
+M:3/4
+L:1/8
+K:C
+| G A F F D2 | E3 F3 | G A G G F2 | D C C2 C2 |
+| G A F F D2 | E3 F3 | G A G G F2 | z6 |
+| z2 C4 | C6 | D E E2 F2 | E D z C C2 |]
+
+X:230
+T:Morning March 230
+M:3/4
+L:1/8
+K:Am
+| d e e d e2 | c2 d2 f2 | d2 c4 | z A B2 A2 |
+| d e e d e2 | c2 d2 f2 | d2 c4 | d6 |]
+
+X:231
+T:Compass March 231
+M:3/4
+L:1/8
+K:Gm
+| _e6 | z6 | z3 f3 | d6 |
+| _e6 | z6 | z3 f3 | d2 d4 |]
+
+X:232
+T:Lantern March 232
+M:3/4
+L:1/8
+K:G
+| A G A c A2 | B2 G4 | G2 A2 G2 | A B d2 c2 |
+| A G A c A2 | B2 G4 | G2 A2 G2 | G6 |
+| B2 G2 A2 | G4 G2 | A3 z3 | G6 |]
+
+X:233
+T:Willow Waltz 233
+M:2/4
+L:1/8
+K:D
+| ^c4 | ^c2 B G | A B ^c A | z G B2 |
+| ^c4 | z4 | ^c2 A ^F | D z D ^F |]
+
+X:234
+T:Harvest Air 234
+M:2/4
+L:1/8
+K:Dm
+| z z c _B | _B2 c _B | A2 G A | _B2 c2 |
+| A2 z2 | z2 A2 | A2 A _B | _B2 _B c |
+| A2 z2 | z2 A2 | A2 A _B | _B2 _B c |]
+
+X:235
+T:Cedar March 235
+M:2/4
+L:1/8
+K:Bb
+| z f f2 | g2 a a | g a a2 | g2 a2 |
+| z f f2 | g2 a a | g a a2 | a a a f |
+| g _e f a | a2 a a | a2 a a | a2 a z |]
+
+X:236
+T:Harbour Waltz 236
+M:6/8
+L:1/8
+K:F
+| F2 z2 F2 | F G2 _B3 | _B c d e3 | e3 c2 c |
+| e2 c c3 | z2 d2 c2 | e3 e3 | d c2 c3 |]
+
+X:237
+T:Lantern Waltz 237
+M:4/4
+L:1/8
+K:Am
+| z2 z2 c4 | d2 B2 A2 B2 | A2 A2 z4 | A4 A4 |
+| z2 z2 c4 | d2 B2 A2 B2 | A2 A2 z4 | f g g g f2 d2 |]
+
+X:238
+T:Cedar Dance 238
+M:4/4
+L:1/8
+K:Gm
+| f4 z2 _e2 | d2 c2 _e d f2 | z2 _e2 z4 | d2 _B2 _B2 d2 |
+| f4 z2 _e2 | d2 c2 _e d f2 | z2 _e2 z4 | c2 _B G A2 z2 |
+| _e2 c2 _e4 | d2 _B2 A _B G2 | z2 A c _e2 d2 | d c _e _e c2 d2 |]
+
+X:239
+T:Meadow Song 239
+M:3/4
+L:1/8
+K:Dm
+| _B4 _B2 | A G F F F2 | z4 F2 | F6 |
+| A4 _B2 | A4 F2 | A3 G3 | F4 G2 |
+| A4 _B2 | A4 F2 | A3 G3 | F4 G2 |]
+
+X:240
+T:Morning March 240
+M:4/4
+L:1/8
+K:D
+| A2 B2 z2 B2 | A2 B2 ^c2 A2 | G2 G2 A B ^c2 | ^c2 ^c2 B4 |
+| A2 B2 z2 B2 | A2 B2 ^c2 A2 | G2 G2 A B ^c2 | ^c4 A2 G2 |
+| ^c z B2 ^c2 ^c2 | ^c2 B ^c ^c2 ^c2 | A2 G2 B ^c ^c2 | B4 z2 B2 |]
+
+X:241
+T:Willow Waltz 241
+M:3/4
+L:1/8
+K:C
+| E6 | C C E2 z2 | D6 | z6 |
+| E6 | C C E2 z2 | D6 | E2 F2 E2 |
+| C2 z4 | D6 | E F F2 z2 | F2 E2 F2 |]
+
+X:242
+T:Compass Round 242
+M:6/8
+L:1/8
+K:D
+| E D E E3 | D3 D2 ^F | E6 | D z E D3 |
+| E D E E3 | D3 D2 ^F | E6 | D D ^F D3 |
+| D3 z2 ^F | E3 ^F2 D | E ^F2 E3 | G z ^F D3 |]
+
+X:243
+T:Meadow Reel 243
+M:2/4
+L:1/8
+K:G
+| B2 c A | G A B2 | G G A2 | B c B2 |
+| c c d c | B4 | d e z z | c2 B2 |]
+
+X:244
+T:Meadow Dance 244
+M:3/4
+L:1/8
+K:G
+| G3 G3 | G4 G2 | A G z G G2 | G6 |
+| G3 G3 | G4 G2 | A G z G G2 | c3 e3 |
+| B A G G A2 | z G A G B2 | d6 | z3 d3 |]
+
+X:245
+T:Harbour Song 245
+M:3/4
+L:1/8
+K:C
+| A2 G2 A2 | F2 F4 | z4 D2 | z2 C2 z2 |
+| C2 z4 | D E z G G2 | F6 | z6 |]
+
+X:246
+T:Ember Reel 246
+M:6/8
+L:1/8
+K:D
+| ^F2 D z3 | z D D E3 | z D2 z3 | D6 |
+| E ^F z G3 | ^F6 | E3 ^F3 | G2 G B3 |]
+
+X:247
+T:Willow March 247
+M:6/8
+L:1/8
+K:G
+| G2 G2 A2 | B2 c2 z2 | z e z ^f3 | ^f3 ^f3 |
+| ^f6 | d2 B c3 | z d2 d3 | B2 A2 c2 |
+| ^f6 | d2 B c3 | z d2 d3 | B2 A2 c2 |]
+
+X:248
+T:Compass Dance 248
+M:6/8
+L:1/8
+K:Dm
+| F2 G A3 | G2 A _B3 | c2 z _B3 | c6 |
+| c2 c2 c2 | c c c _B3 | c2 _B2 c2 | c _B c c3 |
+| c2 c2 c2 | c c c _B3 | c2 _B2 c2 | c _B c c3 |]
+
+X:249
+T:Harvest Song 249
+M:4/4
+L:1/8
+K:Bb
+| a2 z2 g4 | z4 z2 a2 | a4 a2 g2 | a4 a4 |
+| a2 z2 g4 | z4 z2 a2 | a4 a2 g2 | f2 g2 z2 a2 |]
+
+X:250
+T:River March 250
+M:4/4
+L:1/8
+K:A
+| ^c4 d4 | ^f2 ^g ^g ^g2 ^g2 | ^g2 ^g2 ^f4 | ^f4 e4 |
+| ^c4 d4 | ^f2 ^g ^g ^g2 ^g2 | ^g2 ^g2 ^f4 | d4 ^f2 ^g2 |
+| ^f4 ^f2 ^g2 | ^g ^g ^g2 ^g2 z2 | ^g ^g z ^f e2 ^f2 | e4 e4 |]
+
+X:251
+T:Willow March 251
+M:4/4
+L:1/8
+K:Gm
+| _B d f2 _e2 _e2 | f4 f2 _e2 | d4 c2 d2 | _e _e _e d c2 z2 |
+| _B d f2 _e2 _e2 | f4 f2 _e2 | d4 c2 d2 | c2 d _e d2 _e2 |]
+
+X:252
+T:Morning Reel 252
+M:6/8
+L:1/8
+K:Am
+| A3 A2 z | A3 z2 A | c2 B2 d2 | f6 |
+| f3 d3 | z c2 d3 | d3 f3 | g3 g3 |]
+
+X:253
+T:Harvest Waltz 253
+M:3/4
+L:1/8
+K:A
+| ^c2 d4 | z6 | ^c2 d4 | B4 ^c2 |
+| ^c2 d4 | z6 | ^c2 d4 | B2 ^c2 ^c2 |]
+
+X:254
+T:Orchard Jig 254
+M:4/4
+L:1/8
+K:Bb
+| c2 _B2 _B4 | d2 c2 _B4 | _B2 c2 d4 | d c _B _B c2 z2 |
+| _B _B _B c _B2 c2 | z4 c2 _B2 | c4 _B2 c2 | c2 _B d d2 d2 |]
+
+X:255
+T:Compass Waltz 255
+M:2/4
+L:1/8
+K:Am
+| g z g g | g e d2 | d d c2 | z2 z2 |
+| g z g g | g e d2 | d d c2 | z c d2 |
+| d2 e2 | d2 e2 | g2 g2 | g2 f e |]
+
+X:256
+T:Harvest Song 256
+M:4/4
+L:1/8
+K:F
+| z2 c2 d4 | e4 d2 d2 | e2 e c A2 _B2 | c _B _B c d2 e2 |
+| z2 c2 d4 | e4 d2 d2 | e2 e c A2 _B2 | z4 e2 z2 |
+| e z e2 e2 e2 | e4 d2 _B2 | A2 z2 z z z2 | c2 d2 e4 |]
+
+X:257
+T:Compass Reel 257
+M:2/4
+L:1/8
+K:Gm
+| A G G G | _B c d2 | d4 | d _e z d |
+| A G G G | _B c d2 | d4 | G2 G2 |]
+
+X:258
+T:Compass Round 258
+M:3/4
+L:1/8
+K:Dm
+| A _B c2 c2 | A6 | A3 z3 | A2 _B4 |
+| c2 z2 _B2 | _B G F2 A2 | F6 | E2 D4 |
+| c2 z2 _B2 | _B G F2 A2 | F6 | E2 D4 |]
+
+X:259
+T:Orchard Waltz 259
+M:3/4
+L:1/8
+K:Am
+| d4 f2 | g3 z3 | g g g g z2 | e c z d c2 |
+| d4 f2 | g3 z3 | g g g g z2 | c6 |
+| c2 d2 B2 | c6 | z B A A B2 | c6 |]
+
+X:260
+T:Ember Air 260
+M:3/4
+L:1/8
+K:Bb
+| z4 g2 | a2 a4 | a f z f g2 | a2 a4 |
+| z4 a2 | a2 a4 | g2 a2 a2 | a2 z2 a2 |]
+
+X:261
+T:Meadow March 261
+M:4/4
+L:1/8
+K:G
+| ^f2 ^f e d2 z2 | e4 c4 | d2 c2 d4 | z4 B4 |
+| ^f2 ^f e d2 z2 | e4 c4 | d2 c2 d4 | ^f2 d ^f e2 ^f2 |
+| c2 B2 z B B2 | c2 A2 B4 | c2 c2 d e d2 | c d e c e2 e2 |]
+
+X:262
+T:Compass Jig 262
+M:6/8
+L:1/8
+K:F
+| _B d2 c3 | _B2 c2 A2 | _B c2 e3 | e2 e d3 |
+| _B d2 c3 | _B2 c2 A2 | _B c2 e3 | d3 c3 |
+| _B2 d _B3 | c2 z z3 | d3 c3 | z2 z d3 |]
+
+X:263
+T:Harvest Waltz 263
+M:2/4
+L:1/8
+K:Gm
+| z4 | _B2 G G | G4 | G2 G A |
+| z4 | _B2 G G | G4 | _B G A z |
+| G2 A2 | _B c c A | G4 | A2 G G |]
+
+X:264
+T:Willow Waltz 264
+M:4/4
+L:1/8
+K:C
+| F4 F4 | z D C2 C2 C2 | z4 C4 | E G z F E2 F2 |
+| F4 F4 | z D C2 C2 C2 | z4 C4 | A4 F4 |
+| G A B2 A2 F2 | z2 E2 E F D2 | C D E C D2 D2 | F4 z4 |]
+
+X:265
+T:Morning Air 265
+M:4/4
+L:1/8
+K:Bb
+| z a g a a2 g2 | a2 g2 f _e f2 | d4 c4 | z d _e _e f2 a2 |
+| z a g a a2 g2 | a2 g2 f _e f2 | d4 c4 | a2 a2 f2 g2 |]
+
+X:266
+T:Orchard Waltz 266
+M:6/8
+L:1/8
+K:D
+| ^F3 D3 | D D E z3 | ^F2 G A3 | B2 A ^F3 |
+| ^F3 D3 | D D E z3 | ^F2 G A3 | G3 B3 |
+| G2 ^F2 G2 | A3 A2 ^F | G G2 ^F3 | E6 |]
+
+X:267
+T:Harvest Dance 267
+M:2/4
+L:1/8
+K:Gm
+| d f f _e | f2 f _e | z c A _B | z4 |
+| A _B z2 | _B2 c A | G4 | _B d f _e |]
+
+X:268
+T:River Jig 268
+M:3/4
+L:1/8
+K:Bb
+| z6 | d2 z2 c2 | _B2 d4 | z4 _e2 |
+| _e3 c3 | _B3 _B3 | _B6 | d z d2 _B2 |]
+
+X:269
+T:Harbour Dance 269
+M:4/4
+L:1/8
+K:Dm
+| G4 G2 E2 | G2 F2 z4 | E4 D2 D2 | D2 z2 F2 G2 |
+| A2 F2 z E D2 | E D F G A2 G2 | A2 _B2 z c c2 | z4 A4 |]
+
+X:270
+T:Harvest Waltz 270
+M:6/8
+L:1/8
+K:C
+| G E2 D3 | D3 C3 | C E C E3 | E D E G3 |
+| G E2 D3 | D3 C3 | C E C E3 | G2 A2 G2 |]
+
+X:271
+T:Morning Jig 271
+M:3/4
+L:1/8
+K:G
+| d3 B3 | A G A2 G2 | G2 G4 | G2 z4 |
+| d3 B3 | A G A2 G2 | G2 G4 | z d c A G2 |]
+
+X:272
+T:Lantern Air 272
+M:4/4
+L:1/8
+K:Dm
+| z2 _B2 c _B z2 | c4 c2 z2 | A2 G2 E4 | D D F2 z2 z2 |
+| z2 _B2 c _B z2 | c4 c2 z2 | A2 G2 E4 | A2 F2 G2 E2 |
+| E4 F2 G2 | F2 z A z2 _B2 | z2 A2 _B4 | _B4 _B4 |]
+
+X:273
+T:Morning Dance 273
+M:3/4
+L:1/8
+K:C
+| B4 A2 | G2 G2 F2 | z2 z4 | E F D F D2 |
+| B4 A2 | G2 G2 F2 | z2 z4 | E4 C2 |]
+
+X:274
+T:Cedar Waltz 274
+M:3/4
+L:1/8
+K:G
+| B6 | A G G z A2 | G6 | G G B2 c2 |
+| B6 | A G G z A2 | G6 | B2 c4 |]
+
+X:275
+T:Compass Waltz 275
+M:3/4
+L:1/8
+K:Bb
+| f2 _e2 g2 | z2 a2 g2 | a g a g _e2 | f2 f2 _e2 |
+| f2 _e2 g2 | z2 a2 g2 | a g a g _e2 | f3 g3 |
+| _e2 f4 | _e z f d z2 | _e g f2 z2 | z _e d2 z2 |]
+
+X:276
+T:Lantern Dance 276
+M:6/8
+L:1/8
+K:Bb
+| _B3 d3 | d d d _B3 | _B2 c d3 | _B _B _B _B3 |
+| _B3 d3 | d d d _B3 | _B2 c d3 | _B6 |
+| _B d c d3 | z6 | f2 g f3 | z d2 c3 |]
+
+X:277
+T:Harbour Waltz 277
+M:2/4
+L:1/8
+K:Gm
+| _e f _e2 | z2 d2 | _e2 f2 | f2 f z |
+| _e f _e2 | z2 d2 | _e2 f2 | _e f _e2 |]
+
+X:278
+T:Harvest Song 278
+M:2/4
+L:1/8
+K:Gm
+| _e f _e f | f4 | f f _e2 | z c d2 |
+| _e f _e f | f4 | f f _e2 | G2 A2 |]
+
+X:279
+T:Cedar Round 279
+M:2/4
+L:1/8
+K:Dm
+| _B2 c2 | c c _B z | c A F F | D2 z F |
+| _B2 c2 | c c _B z | c A F F | A G z F |
+| G _B c c | c c c2 | _B2 G2 | G2 G F |]
+
+X:280
+T:Harvest Air 280
+M:4/4
+L:1/8
+K:G
+| d2 e2 d e d2 | B4 B4 | d4 B4 | d2 e2 ^f2 ^f2 |
+| e ^f ^f ^f ^f2 ^f2 | e2 ^f2 ^f z e2 | z2 ^f2 d B A2 | B4 c4 |]
+
+X:281
+T:Meadow Waltz 281
+M:3/4
+L:1/8
+K:C
+| F A F2 G2 | E2 C4 | E2 F2 A2 | B B G2 F2 |
+| F A F2 G2 | E2 C4 | E2 F2 A2 | B B B B B2 |
+| A3 B3 | B2 B2 B2 | A2 B4 | B B B2 B2 |]
+
+X:282
+T:Ember Waltz 282
+M:3/4
+L:1/8
+K:G
+| c B c c z2 | d6 | e2 ^f2 e2 | ^f6 |
+| c B c c z2 | d6 | e2 ^f2 e2 | G B A G A2 |
+| ^f6 | ^f4 e2 | c4 B2 | A3 G3 |]
+
+X:283
+T:Orchard Reel 283
+M:2/4
+L:1/8
+K:A
+| e2 d ^c | z A B2 | A2 B A | B A ^c2 |
+| e2 d ^c | z A B2 | A2 B A | ^g2 ^g2 |]
+
+X:284
+T:Cedar March 284
+M:2/4
+L:1/8
+K:Gm
+| G2 G2 | G2 _B2 | z2 A _B | c2 z2 |
+| G2 G2 | G2 _B2 | z2 A _B | c4 |]
+
+X:285
+T:Willow Air 285
+M:6/8
+L:1/8
+K:G
+| B3 A3 | A6 | G A z B3 | A6 |
+| B3 A3 | A6 | G A z B3 | d3 B3 |
+| G A2 B3 | d d2 ^f3 | ^f e ^f ^f3 | ^f3 ^f2 ^f |]
+
+X:286
+T:Ember Reel 286
+M:4/4
+L:1/8
+K:G
+| e2 d2 ^f2 z2 | e ^f e c d2 e2 | ^f ^f e2 d2 ^f2 | d4 c4 |
+| A2 c2 B A z2 | G4 G4 | G2 z2 G4 | A2 z2 G4 |]
+
+X:287
+T:Lowland Waltz 287
+M:2/4
+L:1/8
+K:Em
+| G2 A c | d2 B d | d4 | d4 |
+| G2 A c | d2 B d | d4 | A4 |]
+
+X:288
+T:Lantern Dance 288
+M:4/4
+L:1/8
+K:A
+| ^c4 A2 z2 | A z ^c2 z2 B2 | ^c d e d d2 d2 | z2 B2 d2 z2 |
+| ^c4 A2 z2 | A z ^c2 z2 B2 | ^c d e d d2 d2 | e2 ^g2 ^g2 e2 |
+| e2 e ^f ^f2 ^f2 | e2 z e ^g2 e2 | ^g2 e2 d4 | e2 ^f z z2 ^f2 |]
+
+X:289
+T:Harvest Waltz 289
+M:3/4
+L:1/8
+K:C
+| B B A2 B2 | z A B B G2 | z6 | G2 B2 A2 |
+| B2 B4 | B B B2 B2 | z z B2 B2 | B B B2 z2 |
+| B2 B4 | B B B2 B2 | z z B2 B2 | B B B2 z2 |]
+
+X:290
+T:Lantern Song 290
+M:6/8
+L:1/8
+K:C
+| B B2 B3 | B3 A2 G | G3 F3 | G2 B z3 |
+| B B2 B3 | B3 A2 G | G3 F3 | G F2 D3 |
+| B2 B2 B2 | B B G F3 | G6 | F D C E3 |]
+
+X:291
+T:Willow Reel 291
+M:6/8
+L:1/8
+K:Gm
+| _e3 f2 z | z2 f2 f2 | d2 z2 c2 | A c _e d3 |
+| _e3 f2 z | z2 f2 f2 | d2 z2 c2 | f f d c3 |
+| _e3 f2 _e | z3 d2 z | d f f f3 | f f2 f3 |]
+
+X:292
+T:River Song 292
+M:4/4
+L:1/8
+K:A
+| d ^c B z A2 B2 | B A A2 B2 A2 | A A A B B2 A2 | A2 ^c2 d ^c ^c2 |
+| d ^c B z A2 B2 | B A A2 B2 A2 | A A A B B2 A2 | B2 ^c e ^f2 ^g2 |]
+
+X:293
+T:Ember Reel 293
+M:3/4
+L:1/8
+K:Am
+| g f e2 f2 | d2 f2 e2 | c z c d z2 | c2 d2 c2 |
+| g f e2 f2 | d2 f2 e2 | c z c d z2 | z c c2 z2 |
+| d f d f g2 | g3 g3 | f2 e4 | z2 e4 |]
+
+X:294
+T:Orchard Jig 294
+M:2/4
+L:1/8
+K:Em
+| z2 B2 | B2 c2 | c4 | B2 G2 |
+| z2 B2 | B2 c2 | c4 | G4 |]
+
+X:295
+T:River Jig 295
+M:2/4
+L:1/8
+K:Bb
+| _e z f g | f g a a | g4 | a a a g |
+| _e z f g | f g a a | g4 | g4 |
+| a4 | z2 a2 | g4 | a g f2 |]
+
+X:296
+T:Harbour Dance 296
+M:2/4
+L:1/8
+K:Am
+| g4 | g2 e e | f4 | f d c2 |
+| g4 | g2 e e | f4 | g4 |]
+
+X:297
+T:Willow Waltz 297
+M:4/4
+L:1/8
+K:Dm
+| E2 E2 D F E2 | D4 z2 D2 | F2 F z D2 z2 | F E G2 z2 E2 |
+| E2 E2 D F E2 | D4 z2 D2 | F2 F z D2 z2 | G G A F G2 F2 |
+| F4 E2 F2 | F2 z2 D2 E2 | G2 G z A2 _B2 | c2 A2 G4 |]
+
+X:298
+T:Orchard Waltz 298
+M:3/4
+L:1/8
+K:Dm
+| G2 F4 | E2 F2 A2 | z _B A _B _B2 | G6 |
+| A4 c2 | z3 c3 | _B4 c2 | c4 c2 |]
+
+X:299
+T:Compass Dance 299
+M:4/4
+L:1/8
+K:D
+| ^F A G2 z2 G2 | ^F E G2 z2 E2 | G4 A4 | ^c B G2 G2 E2 |
+| ^F A G2 z2 G2 | ^F E G2 z2 E2 | G4 A4 | ^F G ^F2 G2 E2 |]
+
+X:300
+T:Harbour March 300
+M:2/4
+L:1/8
+K:F
+| G G F A | F z G2 | F2 F2 | A c z2 |
+| G G F A | F z G2 | F2 F2 | z2 c2 |
+| A F A2 | z2 F F | G2 A2 | c z A _B |]
+
+X:301
+T:River Dance 301
+M:2/4
+L:1/8
+K:Am
+| d4 | f g e2 | f e d2 | e2 e2 |
+| d4 | f g e2 | f e d2 | z2 B2 |
+| f4 | f2 g2 | z2 f2 | d4 |]
+
+X:302
+T:River Reel 302
+M:4/4
+L:1/8
+K:Em
+| E z E2 E2 G2 | ^F4 E4 | E2 E E ^F2 G2 | ^F2 G2 E2 z2 |
+| E z E2 E2 G2 | ^F4 E4 | E2 E E ^F2 G2 | ^F2 A2 G2 A2 |
+| G2 ^F2 G A B2 | c B c2 d2 c2 | d B c2 A2 z2 | B2 A2 A ^F G2 |]
+
+X:303
+T:Willow Air 303
+M:4/4
+L:1/8
+K:D
+| G2 A2 G4 | z4 E2 ^F2 | E2 E ^F ^F2 E2 | ^F4 z4 |
+| G2 A2 G4 | z4 E2 ^F2 | E2 E ^F ^F2 E2 | G2 z E D2 D2 |]
+
+X:304
+T:Cedar March 304
+M:4/4
+L:1/8
+K:Am
+| B z B c A2 B2 | z4 A4 | c4 d2 e2 | f4 g2 z2 |
+| B z B c A2 B2 | z4 A4 | c4 d2 e2 | g2 g2 g2 g2 |]
+
+X:305
+T:Cedar Reel 305
+M:4/4
+L:1/8
+K:F
+| G2 F F A2 c2 | _B4 A4 | G4 G2 A2 | F2 F2 F F A2 |
+| G2 F F A2 c2 | _B4 A4 | G4 G2 A2 | _B2 A2 c2 _B2 |
+| A F G F F2 F2 | F2 G2 _B A _B2 | z2 z2 _B c e2 | d2 c d _B2 c2 |]
+
+X:306
+T:Meadow March 306
+M:6/8
+L:1/8
+K:D
+| D3 z2 z | D6 | D3 E2 ^F | z2 A2 G2 |
+| D3 z2 z | D6 | D3 E2 ^F | z2 G2 G2 |]
+
+X:307
+T:Harvest Air 307
+M:6/8
+L:1/8
+K:D
+| ^F6 | D3 ^F2 z | A2 G A3 | ^F3 G2 z |
+| ^F6 | D3 ^F2 z | A2 G A3 | ^F2 z2 A2 |
+| ^F G A B3 | ^c2 A B3 | z ^c2 ^c3 | ^c3 ^c2 A |]
+
+X:308
+T:Orchard Jig 308
+M:4/4
+L:1/8
+K:F
+| F2 z2 z4 | F F A2 z2 G2 | A G A2 F2 F2 | G _B G F F2 z2 |
+| F2 z2 z4 | F F A2 z2 G2 | A G A2 F2 F2 | c2 _B2 d4 |]
+
+X:309
+T:Ember Reel 309
+M:2/4
+L:1/8
+K:Dm
+| A4 | A _B c2 | A4 | z4 |
+| A4 | A _B c2 | A4 | _B2 c _B |]
+
+X:310
+T:Compass Air 310
+M:4/4
+L:1/8
+K:F
+| z2 e2 c2 c2 | _B2 A2 z4 | F2 A2 G F F2 | F F F2 G2 G2 |
+| A _B c A G2 G2 | G2 G F A2 c2 | z _B A2 _B2 _B2 | d2 d2 z4 |]
+
+X:311
+T:Meadow Jig 311
+M:2/4
+L:1/8
+K:Dm
+| c z c z | c2 c z | A z _B2 | _B4 |
+| c z c z | c2 c z | A z _B2 | c2 c2 |]
+
+X:312
+T:Willow Song 312
+M:4/4
+L:1/8
+K:D
+| D4 D4 | E4 ^F4 | E E D2 D2 z2 | D2 D2 z4 |
+| D4 D4 | E4 ^F4 | E E D2 D2 z2 | A2 G A B2 ^c2 |
+| E2 z2 E D ^F2 | A2 B A B2 A2 | B ^c B2 A2 A2 | B2 G2 B4 |]
+
+X:313
+T:Lowland Dance 313
+M:4/4
+L:1/8
+K:F
+| F2 F F z2 F2 | z F z2 z2 z2 | z A _B2 c2 e2 | d2 z2 _B c A2 |
+| G4 F4 | F A _B d _B2 c2 | z2 d2 c4 | d2 c _B _B2 c2 |]
+
+X:314
+T:Ember Jig 314
+M:2/4
+L:1/8
+K:G
+| G2 B c | d z e z | ^f e e2 | d2 e2 |
+| G2 B c | d z e z | ^f e e2 | ^f2 d z |]
+
+X:315
+T:Compass Air 315
+M:3/4
+L:1/8
+K:Dm
+| D z D2 E2 | F F G F F2 | F E D F D2 | F2 D4 |
+| E2 G4 | G2 A2 z2 | G z E2 z2 | F2 A2 _B2 |]
+
+X:316
+T:Lowland Reel 316
+M:3/4
+L:1/8
+K:Am
+| A6 | B A A2 A2 | A2 A4 | B4 c2 |
+| A6 | B A A2 A2 | A2 A4 | z2 A4 |
+| d4 e2 | z d c e f2 | e3 z3 | d4 B2 |]
+
+X:317
+T:Harbour Jig 317
+M:4/4
+L:1/8
+K:F
+| A4 A4 | G F G A _B2 G2 | z2 A2 c d e2 | e2 e z e2 e2 |
+| d2 e2 c _B c2 | d c d e e2 e2 | e2 e c _B2 A2 | G2 _B c d2 e2 |
+| d2 e2 c _B c2 | d c d e e2 e2 | e2 e c _B2 A2 | G2 _B c d2 e2 |]
+
+X:318
+T:Harbour Air 318
+M:3/4
+L:1/8
+K:Gm
+| _e2 f2 d2 | z6 | c _e f f _e2 | f6 |
+| _e2 f2 d2 | z6 | c _e f f _e2 | c2 c2 c2 |
+| z _e d2 d2 | c3 d3 | _e z d d c2 | z2 d2 z2 |]
+
+X:319
+T:Meadow Air 319
+M:6/8
+L:1/8
+K:Gm
+| A _B2 _B3 | z d2 _B3 | _B6 | c _e f f3 |
+| A _B2 _B3 | z d2 _B3 | _B6 | _B2 A G3 |]
+
+X:320
+T:Harbour March 320
+M:3/4
+L:1/8
+K:A
+| ^g2 e2 ^g2 | ^g ^f z ^f ^g2 | z e ^f ^g ^f2 | d2 e4 |
+| ^g2 e2 ^g2 | ^g ^f z ^f ^g2 | z e ^f ^g ^f2 | ^c z B A z2 |]
+
+X:321
+T:Meadow Dance 321
+M:6/8
+L:1/8
+K:Dm
+| A6 | c3 z3 | c2 _B A3 | _B2 A2 z2 |
+| A6 | c3 z3 | c2 _B A3 | G2 F2 D2 |]
+
+X:322
+T:Harbour Dance 322
+M:3/4
+L:1/8
+K:Em
+| c d z2 z2 | d c c2 z2 | B4 d2 | d6 |
+| c d z2 z2 | d c c2 z2 | B4 d2 | G3 z3 |]
+
+X:323
+T:Harbour Song 323
+M:3/4
+L:1/8
+K:Dm
+| z2 F4 | A3 z3 | A2 _B4 | c2 c2 c2 |
+| z2 F4 | A3 z3 | A2 _B4 | F3 G3 |]
+
+X:324
+T:Morning March 324
+M:4/4
+L:1/8
+K:Em
+| E G A A ^F2 z2 | z ^F E2 G2 z2 | B2 z2 z z c2 | d4 d4 |
+| B2 c2 A c d2 | d2 z c B2 G2 | E2 E2 E4 | E4 E2 E2 |]
+
+X:325
+T:Harvest Air 325
+M:3/4
+L:1/8
+K:A
+| A A A A A2 | A B z2 d2 | ^c d e2 e2 | d ^c B2 A2 |
+| ^c4 B2 | d4 e2 | ^f6 | e2 z4 |]
+
+X:326
+T:Orchard Dance 326
+M:3/4
+L:1/8
+K:F
+| _B2 G2 z2 | F6 | A6 | c2 c4 |
+| _B2 G2 z2 | F6 | A6 | F2 F4 |
+| c d d e e2 | z4 d2 | c6 | z A F G F2 |]
+
+X:327
+T:River March 327
+M:2/4
+L:1/8
+K:Em
+| d2 B G | G E E G | ^F2 G2 | z2 ^F2 |
+| d2 B G | G E E G | ^F2 G2 | A2 G A |]
+
+X:328
+T:Ember Song 328
+M:3/4
+L:1/8
+K:C
+| D2 D4 | F6 | E6 | F4 A2 |
+| D2 D4 | F6 | E6 | E D F2 A2 |
+| B B G2 F2 | z D E2 z2 | z2 F4 | G E D C D2 |]
+
+X:329
+T:Meadow Song 329
+M:4/4
+L:1/8
+K:Dm
+| G2 F2 A4 | z G G A G2 _B2 | c c _B z c2 c2 | _B2 A2 c c c2 |
+| G2 F2 A4 | z G G A G2 _B2 | c c _B z c2 c2 | c2 c A F2 G2 |
+| _B2 c2 c c c2 | c c c2 A2 c2 | c2 _B2 c4 | z2 _B2 _B2 A2 |]
+
+X:330
+T:Orchard Jig 330
+M:3/4
+L:1/8
+K:Gm
+| f f f _e f2 | _e d c _B G2 | G G G2 G2 | G2 _B2 c2 |
+| f f f _e f2 | _e d c _B G2 | G G G2 G2 | z2 _e2 f2 |
+| _B6 | d c _e c c2 | d6 | f6 |]
+
+X:331
+T:Lowland Reel 331
+M:2/4
+L:1/8
+K:Dm
+| E G F2 | z2 D D | D D D2 | D2 D2 |
+| D D D2 | E2 G G | F E F2 | D2 D D |
+| D D D2 | E2 G G | F E F2 | D2 D D |]
+
+X:332
+T:Willow Reel 332
+M:3/4
+L:1/8
+K:Bb
+| _B4 _B2 | _B3 d3 | _B2 _B2 _B2 | z4 _B2 |
+| _B4 z2 | _B _B _B _B c2 | _B4 _B2 | d2 f4 |]
+
+X:333
+T:Lantern Round 333
+M:4/4
+L:1/8
+K:F
+| c c _B2 A2 c2 | _B2 A A z2 _B2 | c c A2 _B2 A2 | c4 _B2 c2 |
+| c c _B2 A2 c2 | _B2 A A z2 _B2 | c c A2 _B2 A2 | _B2 d2 _B4 |
+| c4 _B2 d2 | d2 e2 e d d2 | _B4 _B2 c2 | _B2 c2 d e c2 |]
+
+X:334
+T:Harvest Dance 334
+M:2/4
+L:1/8
+K:Gm
+| _B2 z _B | c _e f f | f f f2 | _e d _e d |
+| _B2 z _B | c _e f f | f f f2 | A2 G z |]
+
+X:335
+T:Meadow Reel 335
+M:6/8
+L:1/8
+K:Dm
+| c c c A3 | _B3 _B3 | z2 c2 _B2 | G2 F D3 |
+| c c c A3 | _B3 _B3 | z2 c2 _B2 | z3 c3 |]
+
+X:336
+T:Lowland Dance 336
+M:2/4
+L:1/8
+K:D
+| z A G2 | E2 D D | D2 ^F G | E D ^F2 |
+| z A G2 | E2 D D | D2 ^F G | ^c ^c ^c A |]
+
+X:337
+T:River Song 337
+M:4/4
+L:1/8
+K:F
+| F4 z4 | F2 F A A2 z2 | _B2 c2 _B2 A2 | c2 c A G2 F2 |
+| F4 z4 | F2 F A A2 z2 | _B2 c2 _B2 A2 | e2 z2 d d d2 |
+| z4 F4 | F2 F A c2 c2 | z2 _B2 d4 | e4 z2 c2 |]
+
+X:338
+T:Harbour Round 338
+M:2/4
+L:1/8
+K:Bb
+| _B4 | _B c d2 | _e g a g | f z g f |
+| _B4 | _B c d2 | _e g a g | d2 f g |]
+
+X:339
+T:Orchard Round 339
+M:6/8
+L:1/8
+K:D
+| B G G ^F3 | G z2 z3 | z3 B2 ^c | A2 A G3 |
+| E D2 D3 | D3 ^F2 E | ^F3 ^F2 ^F | E D D D3 |
+| E D2 D3 | D3 ^F2 E | ^F3 ^F2 ^F | E D D D3 |]
+
+X:340
+T:Lowland March 340
+M:6/8
+L:1/8
+K:Gm
+| z3 G3 | G3 G3 | A3 G3 | A G2 A3 |
+| z3 G3 | G3 G3 | A3 G3 | d2 _e _e3 |
+| c6 | z3 _e3 | f2 f d3 | d c _e c3 |]
+
+X:341
+T:Orchard Waltz 341
+M:4/4
+L:1/8
+K:G
+| z2 G A G2 G2 | G2 z2 B4 | B4 z2 c2 | A B A A G2 z2 |
+| z2 G A G2 G2 | G2 z2 B4 | B4 z2 c2 | A2 B2 G G G2 |]
+
+X:342
+T:Orchard Waltz 342
+M:2/4
+L:1/8
+K:F
+| d d d2 | z2 d c | _B2 d d | c _B A2 |
+| d d d2 | z2 d c | _B2 d d | F F F2 |]
+
+X:343
+T:River Jig 343
+M:6/8
+L:1/8
+K:G
+| A3 B3 | c2 z2 c2 | d3 e2 e | d2 c2 z2 |
+| A3 B3 | c2 z2 c2 | d3 e2 e | ^f3 d3 |]
+
+X:344
+T:Willow Dance 344
+M:3/4
+L:1/8
+K:Dm
+| _B z z A G2 | F4 E2 | F3 D3 | D3 D3 |
+| z4 E2 | D3 F3 | D4 D2 | D D E2 F2 |
+| z4 E2 | D3 F3 | D4 D2 | D D E2 F2 |]
+
+X:345
+T:Harbour Round 345
+M:6/8
+L:1/8
+K:Gm
+| f6 | f2 f2 _e2 | f3 d3 | c3 d2 _e |
+| f6 | f2 f2 _e2 | f3 d3 | A3 G2 G |
+| _e d2 z3 | _e2 d f3 | _e d2 c3 | _B2 c2 _B2 |]
+
+X:346
+T:Cedar March 346
+M:4/4
+L:1/8
+K:G
+| ^f4 e2 ^f2 | ^f2 e2 d4 | e2 ^f ^f z2 z2 | e4 e2 ^f2 |
+| ^f4 e2 ^f2 | ^f2 e2 d4 | e2 ^f ^f z2 z2 | e2 z2 c d d2 |
+| ^f4 ^f2 ^f2 | e4 d2 c2 | e2 ^f2 ^f2 e2 | c2 z2 z4 |]
+
+X:347
+T:Lantern Round 347
+M:2/4
+L:1/8
+K:F
+| z c e c | _B2 z2 | c2 d2 | _B2 G A |
+| z c e c | _B2 z2 | c2 d2 | d4 |]
+
+X:348
+T:Willow Song 348
+M:4/4
+L:1/8
+K:C
+| A4 B2 B2 | A2 G2 z2 G2 | z2 F2 E2 E2 | D2 E z C2 C2 |
+| A4 B2 B2 | A2 G2 z2 G2 | z2 F2 E2 E2 | E2 z2 G4 |
+| E z D C D2 C2 | D4 z2 F2 | z4 z4 | D2 D2 C2 C2 |]
+
+X:349
+T:Harvest Waltz 349
+M:3/4
+L:1/8
+K:Em
+| E3 E3 | z6 | E E E E z2 | ^F3 G3 |
+| E3 E3 | z6 | E E E E z2 | G6 |]
+
+X:350
+T:Cedar Waltz 350
+M:6/8
+L:1/8
+K:F
+| F3 F2 A | G F2 z3 | z F F G3 | F F z G3 |
+| F2 G2 F2 | G3 G3 | F F F G3 | F F F F3 |
+| F2 G2 F2 | G3 G3 | F F F G3 | F F F F3 |]
+
+X:351
+T:Lantern Reel 351
+M:3/4
+L:1/8
+K:Gm
+| A6 | z3 _B3 | A6 | _B d _e _e f2 |
+| _e2 f2 _e2 | c6 | _e3 d3 | _e2 d4 |]
+
+X:352
+T:River Waltz 352
+M:6/8
+L:1/8
+K:D
+| A2 A2 ^c2 | B3 A3 | G G2 G3 | G3 A2 G |
+| A2 A2 ^c2 | B3 A3 | G G2 G3 | D E D D3 |]
+
+X:353
+T:Harbour Song 353
+M:4/4
+L:1/8
+K:Am
+| f g z2 f2 g2 | g4 e4 | g2 g2 g4 | g g g g g2 g2 |
+| g4 g2 f2 | g2 g2 f2 d2 | c2 B2 z B c2 | d2 d2 f2 g2 |
+| g4 g2 f2 | g2 g2 f2 d2 | c2 B2 z B c2 | d2 d2 f2 g2 |]
+
+X:354
+T:Orchard Waltz 354
+M:6/8
+L:1/8
+K:Gm
+| _B3 _B2 c | c c2 _e3 | f2 _e d3 | f2 f f3 |
+| _B3 _B2 c | c c2 _e3 | f2 _e d3 | G6 |]
+
+X:355
+T:Morning Song 355
+M:3/4
+L:1/8
+K:Am
+| c z e z e2 | d3 f3 | e2 f2 e2 | d4 z2 |
+| c4 B2 | A6 | A A A2 A2 | c3 B3 |]
+
+X:356
+T:Harbour Jig 356
+M:2/4
+L:1/8
+K:G
+| G A G B | B z B B | c2 z c | c e c e |
+| c A G2 | A4 | B G G G | z G A A |]
+
+X:357
+T:Morning Reel 357
+M:6/8
+L:1/8
+K:D
+| z G2 A3 | A2 B2 ^c2 | ^c A2 z3 | ^c3 ^c2 B |
+| z G2 A3 | A2 B2 ^c2 | ^c A2 z3 | A z ^c z3 |
+| ^c3 A2 ^c | z2 ^c2 z2 | B6 | ^c6 |]
+
+X:358
+T:River Jig 358
+M:3/4
+L:1/8
+K:Dm
+| z2 G4 | A4 c2 | c c c2 c2 | _B G A2 G2 |
+| z2 G4 | A4 c2 | c c c2 c2 | G2 A2 G2 |
+| E F z2 E2 | G2 z2 G2 | F4 z2 | A4 G2 |]
+
+X:359
+T:Harvest Reel 359
+M:2/4
+L:1/8
+K:A
+| A2 ^c A | B d z2 | ^c4 | ^c2 z2 |
+| B ^c B2 | A2 A A | B z ^c2 | B A ^c2 |
+| B ^c B2 | A2 A A | B z ^c2 | B A ^c2 |]
+
+X:360
+T:Meadow Jig 360
+M:6/8
+L:1/8
+K:Dm
+| _B A A _B3 | z6 | G6 | G2 z _B3 |
+| _B A A _B3 | z6 | G6 | c _B2 G3 |
+| z c2 c3 | c c c c3 | _B2 c2 c2 | _B2 c2 z2 |]
+
+X:361
+T:Ember Air 361
+M:6/8
+L:1/8
+K:A
+| ^g3 ^g2 ^f | ^g2 ^g e3 | d6 | e2 e d3 |
+| ^g3 ^g2 ^f | ^g2 ^g e3 | d6 | A3 A2 ^c |
+| e6 | d ^c B A3 | A6 | A A2 B3 |]
+
+X:362
+T:Lowland Waltz 362
+M:6/8
+L:1/8
+K:Bb
+| z6 | g a2 g3 | a2 z2 a2 | a2 f d3 |
+| z6 | g a2 g3 | a2 z2 a2 | z2 _e2 d2 |]
+
+X:363
+T:Harvest Reel 363
+M:4/4
+L:1/8
+K:Em
+| B2 A2 G ^F E2 | E2 E E E2 E2 | E z ^F E z2 G2 | E G ^F2 E2 ^F2 |
+| B2 A2 G ^F E2 | E2 E E E2 E2 | E z ^F E z2 G2 | G2 ^F2 G2 ^F2 |
+| E4 ^F4 | ^F2 E2 ^F ^F G2 | ^F E E E E2 ^F2 | E4 E4 |]
+
+X:364
+T:Compass Jig 364
+M:6/8
+L:1/8
+K:D
+| ^F3 D3 | D2 E2 E2 | ^F D D D3 | ^F6 |
+| ^F3 D3 | D2 E2 E2 | ^F D D D3 | ^F3 A2 B |]
+
+X:365
+T:Ember Round 365
+M:2/4
+L:1/8
+K:Em
+| A B c d | d d B d | c2 d2 | d d z d |
+| A B c d | d d B d | c2 d2 | z2 z z |
+| d4 | d d c z | z4 | d2 d2 |]
+
+X:366
+T:Lowland Reel 366
+M:2/4
+L:1/8
+K:Bb
+| _B2 z _B | _B z z c | _e4 | f2 a2 |
+| _B2 z _B | _B z z c | _e4 | _e2 f2 |]
+
+X:367
+T:Meadow Dance 367
+M:6/8
+L:1/8
+K:Em
+| ^F3 G2 B | B3 G2 G | E E2 E3 | E2 ^F ^F3 |
+| ^F3 G2 B | B3 G2 G | E E2 E3 | d3 d2 d |
+| G ^F ^F G3 | B6 | d2 d2 B2 | d3 c2 d |]
+
+X:368
+T:Orchard Round 368
+M:6/8
+L:1/8
+K:Em
+| E3 E2 E | E3 ^F3 | G6 | B3 A3 |
+| E3 E2 E | E3 ^F3 | G6 | c6 |
+| B3 B3 | G3 G3 | G3 A3 | c2 c2 B2 |]
+
+X:369
+T:Ember Waltz 369
+M:2/4
+L:1/8
+K:F
+| F G F2 | G2 A2 | c2 d e | e d e e |
+| F G F2 | G2 A2 | c2 d e | A G F2 |
+| e4 | d z d2 | z e e e | d e e c |]
+
+X:370
+T:Compass Air 370
+M:3/4
+L:1/8
+K:C
+| z3 D3 | z6 | E2 C2 z2 | C E F2 A2 |
+| z3 D3 | z6 | E2 C2 z2 | B A B A B2 |]
+
+X:371
+T:Lantern Round 371
+M:6/8
+L:1/8
+K:D
+| D E2 ^F3 | ^F3 E2 D | D3 D2 D | D2 E2 D2 |
+| D E2 ^F3 | ^F3 E2 D | D3 D2 D | D D D E3 |
+| D2 D E3 | ^F3 E3 | z2 E E3 | ^F3 E2 D |]
+
+X:372
+T:Cedar Song 372
+M:2/4
+L:1/8
+K:Gm
+| _e2 d z | _B2 d2 | c2 A A | c4 |
+| _e2 d z | _B2 d2 | c2 A A | d2 _B G |
+| d _B c2 | d4 | c _B _B2 | _B c _e2 |]
+
+X:373
+T:Morning Dance 373
+M:6/8
+L:1/8
+K:Em
+| A2 z B3 | c3 B3 | c A G A3 | G6 |
+| A2 z B3 | c3 B3 | c A G A3 | E6 |
+| ^F6 | z6 | ^F2 G ^F3 | E6 |]
+
+X:374
+T:Harbour Air 374
+M:4/4
+L:1/8
+K:G
+| ^f2 ^f2 e c B2 | B2 G2 A c d2 | ^f4 ^f4 | ^f2 z2 z2 d2 |
+| ^f2 ^f2 e c B2 | B2 G2 A c d2 | ^f4 ^f4 | z2 ^f d e2 z2 |]
+
+X:375
+T:Lantern Dance 375
+M:6/8
+L:1/8
+K:Bb
+| _e2 c2 _B2 | _B _B c _B3 | d6 | d3 c2 d |
+| _e2 c2 _B2 | _B _B c _B3 | d6 | z3 _B2 z |
+| c3 _B2 c | _B3 z2 _B | _B3 _B2 _B | _B3 _B3 |]
+
+X:376
+T:Lantern Dance 376
+M:4/4
+L:1/8
+K:C
+| B2 B B G2 G2 | F2 G2 F4 | A2 B A z2 F2 | G F F G A2 G2 |
+| G F G F D2 E2 | F2 G B B2 B2 | B2 B2 B4 | A4 A4 |]
+
+X:377
+T:Ember Waltz 377
+M:6/8
+L:1/8
+K:G
+| A A2 B3 | d6 | z3 d2 e | c6 |
+| A A2 B3 | d6 | z3 d2 e | d2 c z3 |
+| d e e ^f3 | ^f2 d2 B2 | c6 | z d ^f e3 |]
+
+X:378
+T:River Air 378
+M:6/8
+L:1/8
+K:Em
+| B3 B3 | c2 B c3 | z z2 B3 | d6 |
+| B3 B3 | c2 B c3 | z z2 B3 | d3 c3 |
+| B3 c3 | c d2 d3 | c2 d2 d2 | d c z d3 |]
+
+X:379
+T:Meadow Waltz 379
+M:4/4
+L:1/8
+K:Am
+| c2 z2 d4 | c4 d2 d2 | c2 A2 A2 A2 | A4 A4 |
+| c2 z2 d4 | c4 d2 d2 | c2 A2 A2 A2 | A A c z B2 A2 |
+| A2 A2 A2 A2 | c4 A2 B2 | B4 c2 A2 | B A A2 z2 A2 |]
+
+X:380
+T:Lantern Waltz 380
+M:2/4
+L:1/8
+K:D
+| ^c B B A | ^c2 B B | B2 A B | z ^c ^c2 |
+| ^c B B A | ^c2 B B | B2 A B | D2 D z |]
+
+X:381
+T:Lowland Jig 381
+M:2/4
+L:1/8
+K:Gm
+| _e4 | f f z2 | f4 | f _e d c |
+| _e4 | f f z2 | f4 | c4 |
+| d2 z _e | c4 | A4 | A2 _B2 |]
+
+X:382
+T:Harbour Reel 382
+M:6/8
+L:1/8
+K:F
+| G2 z _B3 | A2 z F3 | G G G _B3 | A A c d3 |
+| G2 z _B3 | A2 z F3 | G G G _B3 | c2 e2 e2 |
+| d3 d2 z | d3 c2 z | e3 c2 A | G3 F2 A |]
+
+X:383
+T:Compass Jig 383
+M:2/4
+L:1/8
+K:Bb
+| f2 z2 | z _e f a | a2 a a | a4 |
+| g4 | a2 a z | z4 | z2 a z |]
+
+X:384
+T:Harvest Song 384
+M:2/4
+L:1/8
+K:C
+| z C C C | z C D2 | E2 G F | G2 F E |
+| C2 C2 | E F G2 | E2 F F | F G z2 |
+| C2 C2 | E F G2 | E2 F F | F G z2 |]
+
+X:385
+T:Compass Reel 385
+M:3/4
+L:1/8
+K:Gm
+| f3 z3 | f d z _e f2 | d6 | f _e _e2 d2 |
+| f3 z3 | f d z _e f2 | d6 | f3 f3 |]
+
+X:386
+T:Harvest Round 386
+M:6/8
+L:1/8
+K:Am
+| B3 c3 | B6 | A A A A3 | B3 A3 |
+| B3 c3 | B6 | A A A A3 | B2 c e3 |
+| A A A B3 | c2 B c3 | d z z c3 | B d2 z3 |]
+
+X:387
+T:Cedar Waltz 387
+M:2/4
+L:1/8
+K:F
+| d c A A | F2 G2 | F2 F2 | F F F A |
+| d c A A | F2 G2 | F2 F2 | _B2 c c |
+| F2 A2 | c z z A | A _B _B2 | c2 _B2 |]
+
+X:388
+T:Compass March 388
+M:2/4
+L:1/8
+K:Bb
+| a2 a2 | z g f f | a g a2 | z a z2 |
+| a2 a f | _e2 z _e | c4 | _B d d c |
+| a2 a f | _e2 z _e | c4 | _B d d c |]
+
+X:389
+T:River Air 389
+M:3/4
+L:1/8
+K:Gm
+| _e3 f3 | _e4 f2 | f d _e f d2 | _e c z _B A2 |
+| _e3 f3 | _e4 f2 | f d _e f d2 | f2 f4 |
+| z3 _B3 | c2 _e2 d2 | d4 d2 | c A _B d _e2 |]
+
+X:390
+T:Cedar Round 390
+M:3/4
+L:1/8
+K:Gm
+| z3 A3 | z6 | z6 | A4 _B2 |
+| z3 A3 | z6 | z6 | G6 |]
+
+X:391
+T:Morning Reel 391
+M:4/4
+L:1/8
+K:C
+| D2 E2 z z F2 | E4 F4 | E2 G2 B B B2 | A4 B4 |
+| D2 E2 z z F2 | E4 F4 | E2 G2 B B B2 | B2 G2 F G A2 |
+| A A z B G2 B2 | G F z2 A2 B2 | B A B2 B2 B2 | B4 B2 B2 |]
+
+X:392
+T:Orchard Jig 392
+M:3/4
+L:1/8
+K:A
+| z6 | ^g3 e3 | ^c2 B4 | B6 |
+| z2 ^c2 B2 | B6 | A6 | A3 A3 |]
+
+X:393
+T:Morning Air 393
+M:3/4
+L:1/8
+K:Dm
+| _B c _B2 A2 | _B2 A4 | _B2 c2 c2 | _B3 c3 |
+| _B c _B2 A2 | _B2 A4 | _B2 c2 c2 | _B c c c c2 |]
+
+X:394
+T:Orchard Dance 394
+M:3/4
+L:1/8
+K:F
+| _B G _B A _B2 | A _B z d e2 | c _B c2 A2 | G6 |
+| _B G _B A _B2 | A _B z d e2 | c _B c2 A2 | _B2 _B2 G2 |
+| F2 A2 F2 | F F F F F2 | F2 G2 _B2 | d2 c2 A2 |]
+
+X:395
+T:Lowland Jig 395
+M:6/8
+L:1/8
+K:Em
+| E2 E E3 | G2 ^F E3 | E G E E3 | E2 z E3 |
+| E2 E E3 | G2 ^F E3 | E G E E3 | G3 B2 A |]
+
+X:396
+T:Compass Waltz 396
+M:4/4
+L:1/8
+K:F
+| e z d _B d2 c2 | e2 d2 d2 e2 | e e e e c2 d2 | c _B c A z2 A2 |
+| e z d _B d2 c2 | e2 d2 d2 e2 | e e e e c2 d2 | _B2 A G G2 A2 |
+| G4 A2 G2 | _B2 _B2 G4 | _B2 z2 A _B A2 | _B4 c4 |]
+
+X:397
+T:Orchard March 397
+M:2/4
+L:1/8
+K:A
+| e2 ^c ^c | A2 B2 | A2 A A | A z A2 |
+| e2 ^c ^c | A2 B2 | A2 A A | z d d2 |]
+
+X:398
+T:Meadow March 398
+M:3/4
+L:1/8
+K:F
+| A3 G3 | F G F2 F2 | G4 A2 | A2 c2 z2 |
+| A3 G3 | F G F2 F2 | G4 A2 | _B6 |]
+
+X:399
+T:Harbour March 399
+M:6/8
+L:1/8
+K:Am
+| g2 g2 g2 | g6 | g2 g2 g2 | f3 e3 |
+| f6 | g g f d3 | f3 d3 | e2 f2 g2 |
+| f6 | g g f d3 | f3 d3 | e2 f2 g2 |]
+
+X:400
+T:Harvest Air 400
+M:2/4
+L:1/8
+K:C
+| A B B z | B2 G z | F2 F2 | G2 z E |
+| A B B z | B2 G z | F2 F2 | G2 B B |
+| F G A2 | A4 | A B B2 | B B z2 |]
+
+X:401
+T:Ember Jig 401
+M:2/4
+L:1/8
+K:D
+| ^F G E D | D4 | E ^F E D | D E G2 |
+| ^F G E D | D4 | E ^F E D | D D E ^F |
+| E D D D | ^F E E D | ^F2 D2 | D D E D |]
+
+X:402
+T:Lowland March 402
+M:2/4
+L:1/8
+K:Am
+| A4 | B B A2 | A2 A A | B2 z2 |
+| A4 | B B A2 | A2 A A | d2 e2 |
+| c2 d e | f4 | e d e2 | c2 z2 |]
+
+X:403
+T:Ember Round 403
+M:4/4
+L:1/8
+K:Bb
+| f2 g2 _e2 g2 | g2 a2 f4 | f2 g a z2 f2 | d2 d c _B2 z2 |
+| f2 g2 _e2 g2 | g2 a2 f4 | f2 g a z2 f2 | c2 _B2 z _B c2 |
+| c2 _B _B _B2 c2 | _B2 _B c _B2 _B2 | _B d c _B _B2 d2 | c _B _B2 c2 d2 |]
+
+X:404
+T:Lantern Air 404
+M:4/4
+L:1/8
+K:F
+| z2 c _B z2 G2 | A G _B _B A2 F2 | G2 A _B _B2 A2 | c _B G2 _B2 c2 |
+| z2 c _B z2 G2 | A G _B _B A2 F2 | G2 A _B _B2 A2 | c4 z2 _B2 |]
+
+X:405
+T:Morning Waltz 405
+M:6/8
+L:1/8
+K:Em
+| ^F3 G2 z | E3 ^F2 ^F | G ^F2 E3 | ^F6 |
+| ^F3 G2 z | E3 ^F2 ^F | G ^F2 E3 | c6 |]
+
+X:406
+T:Lantern Jig 406
+M:6/8
+L:1/8
+K:Dm
+| c2 c z3 | _B3 A3 | _B A z F3 | D6 |
+| c2 c z3 | _B3 A3 | _B A z F3 | F2 E D3 |
+| F F E F3 | z F2 G3 | E2 F2 E2 | z3 G3 |]
+
+X:407
+T:River Round 407
+M:2/4
+L:1/8
+K:G
+| e2 d2 | e2 d c | d4 | z z e2 |
+| ^f4 | ^f2 ^f2 | ^f4 | ^f d e2 |
+| ^f4 | ^f2 ^f2 | ^f4 | ^f d e2 |]
+
+X:408
+T:Orchard Round 408
+M:6/8
+L:1/8
+K:Em
+| z d2 B3 | A6 | A2 B A3 | G3 B3 |
+| z d2 B3 | A6 | A2 B A3 | c3 B2 c |
+| A z B B3 | A B2 A3 | ^F2 G B3 | A3 B3 |]
+
+X:409
+T:Cedar Song 409
+M:2/4
+L:1/8
+K:G
+| z2 B c | e2 d2 | d4 | e4 |
+| z2 c e | z2 ^f ^f | z4 | ^f e c2 |]
+
+X:410
+T:Orchard Round 410
+M:2/4
+L:1/8
+K:Gm
+| z z d2 | z4 | c z d z | _B4 |
+| z z d2 | z4 | c z d z | G2 G2 |
+| d2 _B A | G G A2 | G4 | G2 G2 |]
+
+X:411
+T:Cedar Air 411
+M:4/4
+L:1/8
+K:Am
+| A4 A4 | A2 A2 A2 c2 | d2 B2 B4 | d2 c2 d4 |
+| A4 A4 | A2 A2 A2 c2 | d2 B2 B4 | g4 g2 f2 |
+| e z d2 d2 d2 | f2 d2 e4 | d2 f2 z2 g2 | g2 f2 g e f2 |]
+
+X:412
+T:Harbour Dance 412
+M:4/4
+L:1/8
+K:F
+| d4 e2 c2 | d2 _B2 A _B c2 | e2 e2 e4 | e2 d d e2 d2 |
+| c2 d e c2 d2 | e4 e2 e2 | d2 e e c2 e2 | d2 e d d2 c2 |]
+
+X:413
+T:River Reel 413
+M:3/4
+L:1/8
+K:Em
+| z4 ^F2 | G2 ^F4 | G6 | ^F6 |
+| E2 E2 G2 | ^F G z ^F z2 | ^F4 G2 | A3 c3 |]
+
+X:414
+T:Cedar Dance 414
+M:2/4
+L:1/8
+K:C
+| G F A2 | G A G2 | A2 G F | z2 G B |
+| G F A2 | G A G2 | A2 G F | C D F2 |]
+
+X:415
+T:Ember Air 415
+M:2/4
+L:1/8
+K:Gm
+| _B2 A c | c d _e f | f f z2 | z f d2 |
+| _B2 A c | c d _e f | f f z2 | G2 A _B |]
+
+X:416
+T:Lowland Reel 416
+M:3/4
+L:1/8
+K:C
+| D C D2 C2 | C2 E4 | C3 C3 | C C D E F2 |
+| D C D2 C2 | C2 E4 | C3 C3 | z G A B B2 |]
+
+X:417
+T:Lantern Waltz 417
+M:4/4
+L:1/8
+K:D
+| G B G ^F G2 G2 | ^F4 E4 | D z D2 E2 ^F2 | G2 E2 z D D2 |
+| G B G ^F G2 G2 | ^F4 E4 | D z D2 E2 ^F2 | ^F G ^F E D2 D2 |]
+
+X:418
+T:Cedar Song 418
+M:2/4
+L:1/8
+K:F
+| G _B d2 | d2 e2 | e2 d _B | A4 |
+| G _B d2 | d2 e2 | e2 d _B | G2 _B2 |]
+
+X:419
+T:Lowland Round 419
+M:6/8
+L:1/8
+K:C
+| z3 C3 | C6 | D2 E D3 | E3 z2 z |
+| z3 C3 | C6 | D2 E D3 | F3 A3 |]
+
+X:420
+T:Cedar Dance 420
+M:4/4
+L:1/8
+K:D
+| A2 G2 ^F4 | E4 E4 | E2 D2 E2 D2 | D4 ^F2 G2 |
+| A2 G2 ^F4 | E4 E4 | E2 D2 E2 D2 | ^c2 ^c z ^c2 ^c2 |]
+
+X:421
+T:Meadow March 421
+M:3/4
+L:1/8
+K:Em
+| A c d d d2 | d4 c2 | z6 | d6 |
+| d4 B2 | B A z ^F E2 | ^F6 | G4 E2 |]
+
+X:422
+T:Willow Jig 422
+M:4/4
+L:1/8
+K:G
+| d4 B4 | c2 d2 c4 | d4 B2 c2 | B A B2 d2 e2 |
+| d4 B4 | c2 d2 c4 | d4 B2 c2 | e2 ^f2 ^f e c2 |
+| d e e2 ^f2 ^f2 | ^f4 ^f4 | ^f4 e2 ^f2 | ^f2 e ^f e2 ^f2 |]
+
+X:423
+T:Willow Dance 423
+M:3/4
+L:1/8
+K:Am
+| g2 g4 | g g g e f2 | d z c A A2 | A2 A4 |
+| g2 g4 | g g g e f2 | d z c A A2 | z4 A2 |]
+
+X:424
+T:Orchard March 424
+M:3/4
+L:1/8
+K:Am
+| c z B d B2 | c6 | d3 c3 | c3 B3 |
+| c z B d B2 | c6 | d3 c3 | e6 |]
+
+X:425
+T:Willow Dance 425
+M:4/4
+L:1/8
+K:C
+| E4 z4 | F2 D D C2 z2 | E2 z2 C4 | C4 C2 z2 |
+| E4 z4 | F2 D D C2 z2 | E2 z2 C4 | E E D D F2 A2 |
+| D2 E2 C4 | D2 C2 C2 C2 | C C z2 C2 D2 | C4 D2 F2 |]
+
+X:426
+T:River Jig 426
+M:2/4
+L:1/8
+K:Am
+| z z B A | B2 B2 | d z f z | f2 g f |
+| z z B A | B2 B2 | d z f z | g4 |]
+
+X:427
+T:Harvest Round 427
+M:4/4
+L:1/8
+K:Dm
+| G2 A2 A2 A2 | c2 A2 c2 c2 | c4 _B4 | A2 F2 G2 G2 |
+| G2 A2 A2 A2 | c2 A2 c2 c2 | c4 _B4 | D D F A A2 G2 |]
+
+X:428
+T:River Song 428
+M:3/4
+L:1/8
+K:Bb
+| a g a g z2 | f4 d2 | z6 | d z c2 z2 |
+| _B2 _B4 | c4 d2 | _e3 d3 | z2 d4 |]
+
+X:429
+T:Lantern Song 429
+M:2/4
+L:1/8
+K:Gm
+| d2 c2 | z2 c2 | c _B d f | z4 |
+| f4 | z d _e d | f _e c c | d2 z _B |
+| f4 | z d _e d | f _e c c | d2 z _B |]
+
+X:430
+T:Compass Waltz 430
+M:3/4
+L:1/8
+K:Am
+| e4 d2 | e4 e2 | g2 g2 f2 | f f z2 e2 |
+| e4 d2 | e4 e2 | g2 g2 f2 | A A A2 A2 |
+| c B d c e2 | c2 B4 | A6 | A6 |]
+
+X:431
+T:Compass Song 431
+M:3/4
+L:1/8
+K:A
+| A2 A2 A2 | A2 A4 | A A A2 A2 | A3 ^c3 |
+| A2 A2 A2 | A2 A4 | A A A2 A2 | ^g3 ^g3 |]
+
+X:432
+T:Lantern March 432
+M:6/8
+L:1/8
+K:F
+| G3 A2 c | _B6 | G F F A3 | F3 F3 |
+| G3 A3 | _B G2 z3 | F3 F2 F | F F G F3 |
+| G3 A3 | _B G2 z3 | F3 F2 F | F F G F3 |]
+
+X:433
+T:Compass March 433
+M:4/4
+L:1/8
+K:Dm
+| G2 A2 _B2 c2 | c4 c4 | c4 c4 | _B z c2 A2 _B2 |
+| G2 A2 _B2 c2 | c4 c4 | c4 c4 | _B _B A2 G2 z2 |]
+
+X:434
+T:Compass Round 434
+M:6/8
+L:1/8
+K:C
+| C6 | C D D F3 | z E2 F3 | G3 z3 |
+| C6 | C D D F3 | z E2 F3 | G3 G2 z |
+| z2 z2 z2 | z3 G2 A | B B2 B3 | A A2 B3 |]
+
+X:435
+T:Orchard March 435
+M:3/4
+L:1/8
+K:Dm
+| _B3 c3 | c c c c c2 | _B3 _B3 | c c _B c c2 |
+| _B3 c3 | c c c c c2 | _B3 _B3 | _B c c c c2 |
+| c6 | c6 | _B A z2 A2 | _B3 c3 |]
+
+X:436
+T:Orchard Dance 436
+M:3/4
+L:1/8
+K:G
+| G4 G2 | G3 G3 | G4 G2 | G6 |
+| G G z A z2 | G G G2 G2 | G2 A2 A2 | B2 A2 G2 |]
+
+X:437
+T:Ember Air 437
+M:6/8
+L:1/8
+K:G
+| G6 | G3 G2 A | G2 G G3 | A3 B3 |
+| G6 | G3 G2 A | G2 G G3 | e2 d B3 |]
+
+X:438
+T:Lowland Song 438
+M:6/8
+L:1/8
+K:Bb
+| a3 a2 f | z2 _e2 g2 | f2 a a3 | a a a f3 |
+| f3 _e3 | f g f g3 | f _e2 f3 | _e2 f d3 |
+| f3 _e3 | f g f g3 | f _e2 f3 | _e2 f d3 |]
+
+X:439
+T:Lantern Air 439
+M:2/4
+L:1/8
+K:Dm
+| z2 G2 | G4 | A _B G2 | A2 c2 |
+| z2 G2 | G4 | A _B G2 | _B c c2 |
+| A _B A2 | G4 | G2 F F | G z G2 |]
+
+X:440
+T:Orchard Dance 440
+M:6/8
+L:1/8
+K:Bb
+| _e3 d3 | c3 _B3 | c3 _B3 | z6 |
+| _e3 d3 | c3 _B3 | c3 _B3 | c d2 d3 |]
+
+X:441
+T:Lowland Waltz 441
+M:4/4
+L:1/8
+K:C
+| E2 D z C2 D2 | z4 C2 C2 | C4 C2 C2 | C4 D4 |
+| E2 D z C2 D2 | z4 C2 C2 | C4 C2 C2 | z4 B4 |
+| C4 C2 E2 | z2 C2 C2 C2 | E2 G2 F4 | G A B2 B2 B2 |]
+
+X:442
+T:Compass March 442
+M:4/4
+L:1/8
+K:Dm
+| F4 E4 | D D D2 D2 D2 | E z z F E2 E2 | E4 F2 z2 |
+| F4 E4 | D D D2 D2 D2 | E z z F E2 E2 | E4 F4 |]
+
+X:443
+T:Cedar Song 443
+M:6/8
+L:1/8
+K:Am
+| f3 f2 g | g e2 d3 | d3 c2 B | c3 d3 |
+| e3 f3 | e2 d z3 | f2 d f3 | z3 f2 z |
+| e3 f3 | e2 d z3 | f2 d f3 | z3 f2 z |]
+
+X:444
+T:Willow Reel 444
+M:6/8
+L:1/8
+K:C
+| G3 A2 B | B2 B2 B2 | A2 z2 G2 | G6 |
+| z3 F2 G | z2 B A3 | B z G B3 | B A2 F3 |]
+
+X:445
+T:Morning Waltz 445
+M:3/4
+L:1/8
+K:Am
+| f3 g3 | g3 f3 | e2 z2 e2 | g3 g3 |
+| f3 d3 | z2 c4 | e g z g g2 | g z g z g2 |]
+
+X:446
+T:Willow Jig 446
+M:3/4
+L:1/8
+K:Gm
+| A4 A2 | A2 z2 z2 | _B3 d3 | c6 |
+| A4 A2 | A2 z2 z2 | _B3 d3 | z4 G2 |
+| d4 d2 | _e f d _e d2 | z3 c3 | _B A G z G2 |]
+
+X:447
+T:Lowland Song 447
+M:4/4
+L:1/8
+K:G
+| ^f4 d2 c2 | e2 ^f2 ^f2 ^f2 | z2 e ^f ^f2 ^f2 | e4 d4 |
+| ^f4 d2 c2 | e2 ^f2 ^f2 ^f2 | z2 e ^f ^f2 ^f2 | d4 ^f4 |
+| z2 c2 z c A2 | B2 A B B2 c2 | e2 ^f e ^f2 ^f2 | e4 z2 ^f2 |]
+
+X:448
+T:Cedar Reel 448
+M:3/4
+L:1/8
+K:Bb
+| a a a2 a2 | a f d _B z2 | _B6 | _B4 z2 |
+| a a a2 a2 | a f d _B z2 | _B6 | f g a2 g2 |
+| _B c z d z2 | c _e f _e c2 | _e2 _e2 f2 | _e2 _e4 |]
+
+X:449
+T:Lantern Dance 449
+M:2/4
+L:1/8
+K:Gm
+| f2 f2 | f f d2 | z z _e f | d4 |
+| f2 f2 | f f d2 | z z _e f | f2 f2 |
+| z4 | c4 | z d _e2 | d _e f f |]
+
+X:450
+T:Lantern Waltz 450
+M:4/4
+L:1/8
+K:Bb
+| _e2 d2 c2 _e2 | d2 c2 _B4 | _B2 c2 _B2 _B2 | _B2 d2 z f g2 |
+| _e2 d2 c2 _e2 | d2 c2 _B4 | _B2 c2 _B2 _B2 | a4 a4 |]
+
+X:451
+T:Meadow Air 451
+M:6/8
+L:1/8
+K:Am
+| B3 A2 c | e3 f2 d | e2 f2 f2 | d3 c3 |
+| d3 e2 c | e6 | f z2 f3 | e f2 g3 |
+| d3 e2 c | e6 | f z2 f3 | e f2 g3 |]
+
+X:452
+T:Ember Air 452
+M:6/8
+L:1/8
+K:Bb
+| z6 | f d2 f3 | z3 g2 _e | f3 z3 |
+| z6 | f d2 f3 | z3 g2 _e | a2 g2 a2 |
+| g z2 a3 | z6 | a f g z3 | g2 g2 a2 |]
+
+X:453
+T:Orchard Jig 453
+M:6/8
+L:1/8
+K:Am
+| e2 f f3 | g3 g3 | f2 g2 f2 | g g2 g3 |
+| e2 f f3 | g3 g3 | f2 g2 f2 | g3 g2 g |
+| f2 g2 f2 | d3 c3 | c3 e2 g | g6 |]
+
+X:454
+T:Meadow Reel 454
+M:4/4
+L:1/8
+K:A
+| ^c4 B4 | A2 A2 A4 | A2 A2 A2 z2 | B A A B A2 A2 |
+| ^c4 B4 | A2 A2 A4 | A2 A2 A2 z2 | B2 A ^c d2 B2 |
+| A2 A z A2 ^c2 | ^c4 ^c4 | ^c4 d4 | e z ^f ^f d2 ^c2 |]
+
+X:455
+T:Morning Dance 455
+M:3/4
+L:1/8
+K:Gm
+| f f z f z2 | z4 _e2 | f f _e2 z2 | d6 |
+| z4 _e2 | z4 c2 | _e4 d2 | _e _e _e f f2 |
+| z4 _e2 | z4 c2 | _e4 d2 | _e _e _e f f2 |]
+
+X:456
+T:Cedar Song 456
+M:4/4
+L:1/8
+K:Em
+| c4 A4 | G G A2 z2 z2 | G B A2 B2 A2 | G2 ^F2 ^F4 |
+| c4 A4 | G G A2 z2 z2 | G B A2 B2 A2 | ^F ^F z E E2 ^F2 |
+| E2 E2 E E E2 | E4 E2 E2 | ^F2 ^F2 E2 E2 | E4 G4 |]
+
+X:457
+T:Orchard Air 457
+M:4/4
+L:1/8
+K:Gm
+| d2 c2 c2 d2 | c2 c2 _B A c2 | _B4 A2 c2 | _B2 z A G2 G2 |
+| d2 c2 c2 d2 | c2 c2 _B A c2 | _B4 A2 c2 | f2 z2 d2 _B2 |
+| G G G _B c2 d2 | d2 c2 A _B c2 | d _e d c d2 _e2 | z d f2 f2 _e2 |]
+
+X:458
+T:Orchard Round 458
+M:4/4
+L:1/8
+K:Dm
+| G2 z2 A2 _B2 | A2 c2 z4 | A2 G2 A2 z2 | A4 _B2 c2 |
+| A _B A G z2 E2 | D2 F2 E2 F2 | E2 D2 D2 D2 | D D D F z2 E2 |
+| A _B A G z2 E2 | D2 F2 E2 F2 | E2 D2 D2 D2 | D D D F z2 E2 |]
+
+X:459
+T:Lowland March 459
+M:3/4
+L:1/8
+K:Em
+| B c c B A2 | G4 z2 | z ^F A2 ^F2 | z2 E4 |
+| ^F2 E4 | z4 E2 | G2 G4 | ^F A G2 G2 |
+| ^F2 E4 | z4 E2 | G2 G4 | ^F A G2 G2 |]
+
+X:460
+T:Morning Jig 460
+M:3/4
+L:1/8
+K:F
+| e4 d2 | c A c2 e2 | e4 d2 | c A _B2 c2 |
+| z2 d2 d2 | d2 z2 e2 | z2 d4 | e6 |]
+
+X:461
+T:Lantern Dance 461
+M:4/4
+L:1/8
+K:Em
+| ^F2 E2 ^F4 | E4 ^F2 E2 | z2 G E z2 G2 | E ^F E2 E2 G2 |
+| ^F2 E2 ^F4 | E4 ^F2 E2 | z2 G E z2 G2 | G E ^F z E2 ^F2 |]
+
+X:462
+T:Lowland March 462
+M:6/8
+L:1/8
+K:D
+| z6 | D2 z z3 | z2 D E3 | G A G A3 |
+| A ^c2 B3 | A3 z3 | G ^F D D3 | E3 z3 |]
+
+X:463
+T:Meadow Waltz 463
+M:6/8
+L:1/8
+K:Dm
+| F6 | G3 G3 | A z F G3 | G A F G3 |
+| F6 | G3 G3 | A z F G3 | c c2 c3 |]
+
+X:464
+T:Lowland Waltz 464
+M:6/8
+L:1/8
+K:Gm
+| f3 f2 _e | f2 _e d3 | c2 d c3 | A6 |
+| f3 f2 _e | f2 _e d3 | c2 d c3 | f3 _e2 f |
+| z G2 z3 | G _B d d3 | c3 d2 f | f f _e z3 |]
+
+X:465
+T:Compass March 465
+M:6/8
+L:1/8
+K:Bb
+| c3 z2 d | c3 d3 | _e3 c2 _e | g2 g a3 |
+| c3 z2 d | c3 d3 | _e3 c2 _e | g6 |
+| a6 | g a a g3 | z a2 a3 | a2 g a3 |]
+
+X:466
+T:Ember Reel 466
+M:2/4
+L:1/8
+K:F
+| F4 | z F F F | F2 G F | F2 G F |
+| F4 | z F F F | F2 G F | G F G G |]
+
+X:467
+T:River Song 467
+M:2/4
+L:1/8
+K:F
+| d c d2 | z4 | c2 A G | F4 |
+| d c d2 | z4 | c2 A G | F G G F |
+| F G _B G | G2 A2 | G4 | G4 |]
+
+X:468
+T:Orchard Air 468
+M:4/4
+L:1/8
+K:F
+| F4 F4 | G2 G G F2 G2 | G2 G2 A c _B2 | G A _B2 _B2 d2 |
+| F4 F4 | G2 G G F2 G2 | G2 G2 A c _B2 | z4 c4 |
+| d2 e2 c2 e2 | e2 d e d2 c2 | _B4 c4 | e4 e2 d2 |]
+
+X:469
+T:Cedar Air 469
+M:6/8
+L:1/8
+K:A
+| ^c2 B2 A2 | A3 z3 | A B2 A3 | A3 A3 |
+| ^c2 B2 A2 | A3 z3 | A B2 A3 | A6 |]
+
+X:470
+T:Harbour Reel 470
+M:3/4
+L:1/8
+K:Am
+| A2 A2 A2 | A2 A2 A2 | A6 | A c B c A2 |
+| A2 A2 A2 | A2 A2 A2 | A6 | f z g g g2 |
+| z B A2 A2 | A A B B d2 | e2 e4 | d6 |]
+
+X:471
+T:Harvest Air 471
+M:6/8
+L:1/8
+K:C
+| G F E F3 | F G2 A3 | B B B A3 | B2 G A3 |
+| G F E F3 | F G2 A3 | B B B A3 | F2 D C3 |]
+
+X:472
+T:Morning March 472
+M:6/8
+L:1/8
+K:Dm
+| F G2 A3 | G3 _B2 c | c3 _B3 | c2 c2 _B2 |
+| F G2 A3 | G3 _B2 c | c3 _B3 | D3 z2 D |
+| A3 c3 | c2 c2 _B2 | G z A G3 | F E E z3 |]
+
+X:473
+T:Compass March 473
+M:6/8
+L:1/8
+K:Em
+| B3 A2 B | z2 d d3 | c2 d2 d2 | d d d c3 |
+| B3 A2 B | z2 d d3 | c2 d2 d2 | c2 z d3 |]
+
+X:474
+T:Ember Waltz 474
+M:6/8
+L:1/8
+K:C
+| A3 B2 A | A6 | G F G z3 | G2 F A3 |
+| A3 B2 A | A6 | G F G z3 | G6 |
+| G6 | F6 | z D2 C3 | E3 F3 |]
+
+X:475
+T:Lantern Waltz 475
+M:4/4
+L:1/8
+K:D
+| E2 G2 E2 ^F2 | ^F2 E ^F E2 E2 | G4 E4 | D4 D2 z2 |
+| E2 G2 E2 ^F2 | ^F2 E ^F E2 E2 | G4 E4 | z4 ^c2 ^c2 |]
+
+X:476
+T:River Dance 476
+M:3/4
+L:1/8
+K:Dm
+| z2 D2 F2 | z2 F2 z2 | z2 E4 | D2 D2 E2 |
+| z2 D2 F2 | z2 F2 z2 | z2 E4 | F G F2 A2 |
+| F2 z4 | D6 | D z D2 D2 | D4 D2 |]
+
+X:477
+T:River Round 477
+M:6/8
+L:1/8
+K:C
+| G F E D3 | C3 C3 | E3 z2 D | E2 E2 D2 |
+| G F E D3 | C3 C3 | E3 z2 D | G2 A2 z2 |
+| E D2 C3 | D z C E3 | z z G z3 | B A2 B3 |]
+
+X:478
+T:Cedar Dance 478
+M:4/4
+L:1/8
+K:C
+| D4 C2 D2 | C z C C E2 D2 | E4 z4 | F2 G2 A z z2 |
+| D4 C2 D2 | C z C C E2 D2 | E4 z4 | G2 A G F2 A2 |]
+
+X:479
+T:Cedar Jig 479
+M:4/4
+L:1/8
+K:G
+| d c d2 B2 d2 | d e ^f e ^f2 d2 | d4 e2 ^f2 | e4 ^f4 |
+| d c d2 B2 d2 | d e ^f e ^f2 d2 | d4 e2 ^f2 | d e e2 d2 c2 |]
+
+X:480
+T:Harvest Waltz 480
+M:2/4
+L:1/8
+K:D
+| D D z2 | E2 D2 | E D D E | D2 ^F2 |
+| D D z2 | E2 D2 | E D D E | z2 D2 |]
+
+X:481
+T:Willow Air 481
+M:6/8
+L:1/8
+K:C
+| z3 B3 | A B2 B3 | A2 B2 z2 | z2 B2 B2 |
+| z3 B3 | A B2 B3 | A2 B2 z2 | B6 |
+| B2 A2 B2 | B3 B2 B | B2 B z3 | B2 A2 B2 |]
+
+X:482
+T:Harbour Reel 482
+M:4/4
+L:1/8
+K:Bb
+| g2 f d f2 _e2 | f a f a g2 f2 | z2 a2 a4 | a2 z2 a4 |
+| g2 a2 g4 | g a a z g2 f2 | g2 _e2 g2 _e2 | d _e d _e g2 g2 |]
+
+X:483
+T:Harvest Round 483
+M:6/8
+L:1/8
+K:Em
+| ^F E2 G3 | G2 ^F2 E2 | E3 z2 z | E6 |
+| ^F E2 G3 | G2 ^F2 E2 | E3 z2 z | ^F3 G2 G |
+| E3 E2 E | E2 z2 z2 | E2 E2 E2 | z3 z2 E |]
+
+X:484
+T:Orchard Song 484
+M:6/8
+L:1/8
+K:Dm
+| G3 F3 | D3 D2 D | F6 | A2 G2 _B2 |
+| G3 F3 | D3 D2 D | F6 | D F2 F3 |]
+
+X:485
+T:Lowland Reel 485
+M:4/4
+L:1/8
+K:C
+| C4 C4 | C2 C2 z2 z2 | D C C2 z2 C2 | E F z2 G2 F2 |
+| C4 C4 | C2 C2 z2 z2 | D C C2 z2 C2 | z4 B2 z2 |
+| G4 F2 G2 | E z D2 D2 E2 | F2 G2 A B B2 | B4 z4 |]
+
+X:486
+T:Compass Reel 486
+M:4/4
+L:1/8
+K:Em
+| c4 B4 | A2 A2 B2 A2 | c2 B2 A4 | G4 z2 E2 |
+| E2 ^F2 G4 | ^F2 A2 ^F4 | A4 ^F4 | E2 E E E2 ^F2 |]
+
+X:487
+T:Ember Reel 487
+M:3/4
+L:1/8
+K:Am
+| B4 c2 | d6 | d3 e3 | z3 d3 |
+| f4 e2 | c A A2 c2 | e4 d2 | f g g g g2 |
+| f4 e2 | c A A2 c2 | e4 d2 | f g g g g2 |]
+
+X:488
+T:Lantern Round 488
+M:2/4
+L:1/8
+K:C
+| B B B2 | z2 B B | A G F D | C C C2 |
+| B B B2 | z2 B B | A G F D | E2 G A |
+| D2 C z | C2 D2 | C2 C E | G G F2 |]
+
+X:489
+T:Lowland Dance 489
+M:6/8
+L:1/8
+K:Em
+| d2 d c3 | B z B G3 | G3 ^F3 | G A2 ^F3 |
+| ^F2 ^F2 E2 | E6 | ^F2 ^F z3 | A6 |
+| ^F2 ^F2 E2 | E6 | ^F2 ^F z3 | A6 |]
+
+X:490
+T:Harbour Air 490
+M:2/4
+L:1/8
+K:F
+| G4 | F F G A | _B2 z2 | G2 z2 |
+| F F F F | F2 F G | G G F2 | F z F A |
+| F F F F | F2 F G | G G F2 | F z F A |]
+
+X:491
+T:Ember March 491
+M:4/4
+L:1/8
+K:C
+| C2 C C E2 F2 | z2 E2 F4 | G2 A2 G A z2 | A2 A2 F F F2 |
+| C2 C C E2 F2 | z2 E2 F4 | G2 A2 G A z2 | z F A A B2 A2 |]
+
+X:492
+T:Cedar Waltz 492
+M:6/8
+L:1/8
+K:D
+| G6 | ^F2 z2 ^F2 | G2 E ^F3 | A ^F z A3 |
+| G z2 B3 | G B2 ^c3 | ^c6 | B z2 B3 |]
+
+X:493
+T:Harvest Song 493
+M:2/4
+L:1/8
+K:Bb
+| a4 | f _e d c | c4 | _B c _B _B |
+| a4 | f _e d c | c4 | d4 |
+| _B2 _B2 | z2 _B z | _B4 | d d z d |]
+
+X:494
+T:Ember Round 494
+M:4/4
+L:1/8
+K:G
+| G2 A2 B A G2 | G B B2 B2 d2 | z e z d c2 A2 | c2 d2 z4 |
+| G2 A2 B A G2 | G B B2 B2 d2 | z e z d c2 A2 | A2 G B c2 A2 |
+| z2 c2 d2 z2 | d4 e4 | e2 d2 B2 G2 | z G G G G2 G2 |]
+
+X:495
+T:Orchard Waltz 495
+M:3/4
+L:1/8
+K:Dm
+| E D E2 D2 | D2 E4 | F3 G3 | G A F2 z2 |
+| E D E2 D2 | D2 E4 | F3 G3 | A2 _B4 |
+| A z c A z2 | F4 D2 | F2 G2 A2 | _B A A A F2 |]
+
+X:496
+T:Compass Reel 496
+M:4/4
+L:1/8
+K:C
+| B2 B2 A2 B2 | B2 G2 A G F2 | E D z D z2 E2 | F2 E2 z C D2 |
+| B2 B2 A2 B2 | B2 G2 A G F2 | E D z D z2 E2 | C4 C2 D2 |
+| E G E2 C2 C2 | D4 C4 | E2 D2 C C D2 | E4 D4 |]
+
+X:497
+T:Willow Round 497
+M:2/4
+L:1/8
+K:Gm
+| d2 _e2 | f z f2 | d z _e _e | f4 |
+| d2 _e2 | f z f2 | d z _e _e | d z z2 |]
+
+X:498
+T:River Jig 498
+M:3/4
+L:1/8
+K:Bb
+| f6 | _e4 g2 | a3 a3 | a6 |
+| a a f _e f2 | _e _e f g a2 | f3 _e3 | d2 _e2 g2 |]
+
+X:499
+T:Lantern Song 499
+M:4/4
+L:1/8
+K:F
+| d2 c _B _B2 A2 | G G z F F2 F2 | A G F F F2 F2 | z2 z2 G F F2 |
+| F4 A4 | z2 F F F2 F2 | F4 G2 G2 | F F A _B c2 d2 |]
+
+X:500
+T:Lowland Song 500
+M:3/4
+L:1/8
+K:A
+| A6 | B d z2 e2 | z6 | ^c A A2 A2 |
+| A6 | B d z2 e2 | z6 | ^c3 e3 |
+| B A B2 ^c2 | ^c A A A A2 | A2 A2 A2 | B2 A4 |]
+
+X:501
+T:Compass Air 501
+M:6/8
+L:1/8
+K:Am
+| d c B c3 | e f2 d3 | z3 e3 | f3 d3 |
+| d c B c3 | e f2 d3 | z3 e3 | d2 d c3 |
+| c3 e3 | f3 g2 g | g2 z g3 | g2 e2 z2 |]
+
+X:502
+T:Meadow Dance 502
+M:3/4
+L:1/8
+K:A
+| e2 d2 e2 | e2 ^g4 | ^f3 ^f3 | ^f6 |
+| e2 d2 e2 | e2 ^g4 | ^f3 ^f3 | ^c4 ^c2 |]
+
+X:503
+T:Meadow Round 503
+M:3/4
+L:1/8
+K:D
+| ^c6 | ^c2 B4 | B6 | A4 G2 |
+| z4 z2 | ^F G E D D2 | D ^F E2 D2 | z4 D2 |
+| z4 z2 | ^F G E D D2 | D ^F E2 D2 | z4 D2 |]
+
+X:504
+T:Meadow Air 504
+M:4/4
+L:1/8
+K:G
+| G4 G4 | G B A B c2 B2 | G G G2 G2 G2 | B2 c2 z2 d2 |
+| G4 G4 | G B A B c2 B2 | G G G2 G2 G2 | ^f4 e4 |
+| c4 B2 G2 | B2 A2 G4 | G2 A A c2 d2 | e4 e4 |]
+
+X:505
+T:Harvest Dance 505
+M:2/4
+L:1/8
+K:Em
+| d B d c | d2 d c | d4 | z d d2 |
+| d B d c | d2 d c | d4 | z2 A G |
+| c2 d c | d d c2 | B4 | A ^F z ^F |]
+
+X:506
+T:Harvest Dance 506
+M:4/4
+L:1/8
+K:Gm
+| z2 c2 _B2 A2 | G4 G4 | A2 _B2 c4 | d2 f _e d2 c2 |
+| z2 c2 _B2 A2 | G4 G4 | A2 _B2 c4 | d _e d2 f2 f2 |]
+
+X:507
+T:Harvest Song 507
+M:4/4
+L:1/8
+K:C
+| B4 G2 F2 | A4 G2 F2 | z4 A4 | z2 A2 G4 |
+| B4 G2 F2 | A4 G2 F2 | z4 A4 | B4 B4 |
+| E2 D2 E2 G2 | A G B2 B2 z2 | B2 B2 z4 | B2 B2 B4 |]
+
+X:508
+T:Harvest Jig 508
+M:2/4
+L:1/8
+K:F
+| G2 A F | F2 F F | z F A G | G A _B2 |
+| d2 _B A | A2 _B2 | A4 | G F z2 |]
+
+X:509
+T:Morning Air 509
+M:4/4
+L:1/8
+K:D
+| G A B2 ^c2 B2 | z G z2 G2 ^F2 | E4 D4 | D4 z4 |
+| z2 D2 D E D2 | z D D D D2 ^F2 | D D E2 G2 ^F2 | E2 E ^F A2 A2 |]
+
+X:510
+T:Morning Waltz 510
+M:3/4
+L:1/8
+K:A
+| B6 | A4 A2 | A A A A A2 | ^c2 z2 d2 |
+| B6 | A4 A2 | A A A A A2 | z6 |]
+
+X:511
+T:Meadow March 511
+M:3/4
+L:1/8
+K:F
+| c6 | c2 c2 _B2 | d _B G2 F2 | F6 |
+| c6 | c2 c2 _B2 | d _B G2 F2 | A3 G3 |]
+
+X:512
+T:Lantern Jig 512
+M:6/8
+L:1/8
+K:Am
+| g2 f2 g2 | f z g f3 | z3 g2 f | f3 d3 |
+| g2 f2 g2 | f z g f3 | z3 g2 f | c2 z B3 |
+| B A2 A3 | A2 B2 c2 | d B2 A3 | A3 A3 |]
+
+X:513
+T:Compass Reel 513
+M:6/8
+L:1/8
+K:A
+| d6 | e ^c ^c d3 | e6 | e6 |
+| d6 | e ^c ^c d3 | e6 | A2 z A3 |
+| ^g2 e2 ^g2 | z2 ^f e3 | ^c A2 A3 | A2 A2 B2 |]
+
+X:514
+T:Compass Dance 514
+M:4/4
+L:1/8
+K:Bb
+| z2 f2 f2 a2 | a2 g2 f2 g2 | a2 f2 g4 | a a a g _e2 _e2 |
+| z2 f2 f2 a2 | a2 g2 f2 g2 | a2 f2 g4 | g _e z2 f2 g2 |]
+
+X:515
+T:Lantern Air 515
+M:6/8
+L:1/8
+K:Dm
+| c6 | c3 c3 | c2 z2 z2 | c A2 F3 |
+| c6 | c3 c3 | c2 z2 z2 | c3 z3 |]
+
+X:516
+T:River Round 516
+M:2/4
+L:1/8
+K:Em
+| G G E G | A4 | B z B2 | B2 c d |
+| G G E G | A4 | B z B2 | z B A B |
+| B2 B2 | d d B2 | A4 | B2 A2 |]
+
+X:517
+T:Harbour Reel 517
+M:6/8
+L:1/8
+K:D
+| E3 ^F2 E | E3 ^F3 | G A2 z3 | G2 A A3 |
+| ^c2 ^c ^c3 | A3 z3 | B2 B G3 | E D2 D3 |
+| ^c2 ^c ^c3 | A3 z3 | B2 B G3 | E D2 D3 |]
+
+X:518
+T:Ember Song 518
+M:2/4
+L:1/8
+K:D
+| E2 D2 | ^F2 ^F E | G4 | G2 ^F D |
+| E2 D2 | ^F2 ^F E | G4 | ^c4 |
+| E2 z2 | ^F A B G | G4 | ^F G B B |]
+
+X:519
+T:Harvest Waltz 519
+M:4/4
+L:1/8
+K:A
+| e2 ^g2 ^g2 ^g2 | z ^g ^f2 ^g2 ^g2 | ^g2 ^g2 ^f4 | e2 ^c ^c z2 d2 |
+| e2 ^g2 ^g2 ^g2 | z ^g ^f2 ^g2 ^g2 | ^g2 ^g2 ^f4 | z2 ^f2 ^g2 ^f2 |
+| ^f4 ^g2 ^f2 | e4 e2 d2 | ^c2 d2 ^f2 e2 | ^g4 z2 ^g2 |]
+
+X:520
+T:Willow Round 520
+M:6/8
+L:1/8
+K:A
+| ^c A A ^c3 | d6 | ^f2 ^g ^g3 | e ^c2 e3 |
+| ^c A A ^c3 | d6 | ^f2 ^g ^g3 | ^g6 |]
+
+X:521
+T:Cedar Song 521
+M:3/4
+L:1/8
+K:A
+| ^f6 | e4 ^g2 | z ^f e2 d2 | ^c2 d4 |
+| ^c6 | A6 | A6 | A A B z ^c2 |]
+
+X:522
+T:Meadow Air 522
+M:4/4
+L:1/8
+K:G
+| ^f2 ^f e c2 d2 | ^f z e ^f d2 e2 | ^f2 e2 d2 e2 | ^f ^f ^f2 ^f2 d2 |
+| ^f2 ^f2 ^f d z2 | e ^f ^f2 e2 e2 | ^f4 ^f4 | e4 d4 |]
+
+X:523
+T:Willow Air 523
+M:4/4
+L:1/8
+K:Bb
+| _e4 z2 g2 | f4 a2 g2 | f4 g2 _e2 | f a g2 g2 f2 |
+| _e4 z2 g2 | f4 a2 g2 | f4 g2 _e2 | a g g2 g2 a2 |
+| f4 _e4 | f g _e _e f2 _e2 | f4 d4 | f g g g a2 z2 |]
+
+X:524
+T:River Jig 524
+M:2/4
+L:1/8
+K:D
+| ^F4 | E D D D | E E ^F2 | z ^F G2 |
+| ^F4 | E D D D | E E ^F2 | D D E2 |]
+
+X:525
+T:Orchard Waltz 525
+M:2/4
+L:1/8
+K:Gm
+| f z f f | z2 f2 | z2 _e f | f f _e2 |
+| f z f f | z2 f2 | z2 _e f | c d c2 |]
+
+X:526
+T:Willow Waltz 526
+M:3/4
+L:1/8
+K:Dm
+| D6 | D3 E3 | F E z2 D2 | D2 E2 D2 |
+| D6 | D3 E3 | F E z2 D2 | A3 z3 |]
+
+X:527
+T:Orchard Air 527
+M:3/4
+L:1/8
+K:Em
+| d4 c2 | d c d d z2 | z3 c3 | d z d2 c2 |
+| d4 c2 | d c d d z2 | z3 c3 | A B c B c2 |
+| z4 z2 | c B G ^F G2 | z3 ^F3 | G3 ^F3 |]
+
+X:528
+T:Orchard Round 528
+M:6/8
+L:1/8
+K:A
+| ^g2 ^f2 d2 | d d ^c ^c3 | ^c2 d2 e2 | ^c d2 e3 |
+| ^g2 ^f2 d2 | d d ^c ^c3 | ^c2 d2 e2 | z3 B3 |]
+
+X:529
+T:Orchard Song 529
+M:4/4
+L:1/8
+K:Gm
+| _B4 c4 | c4 _e2 _e2 | f2 z2 f2 f2 | _e2 d2 c2 _B2 |
+| _B4 c4 | c4 _e2 _e2 | f2 z2 f2 f2 | d4 _B2 c2 |
+| _B2 A2 z _B d2 | c d d d _e2 _e2 | d2 f f _e2 d2 | c2 A c z2 z2 |]
+
+X:530
+T:Orchard Reel 530
+M:2/4
+L:1/8
+K:D
+| ^c A ^F E | D2 D2 | D2 D2 | ^F2 G2 |
+| G4 | E E E2 | z D E ^F | A ^c A2 |
+| G4 | E E E2 | z D E ^F | A ^c A2 |]
+
+X:531
+T:Cedar March 531
+M:6/8
+L:1/8
+K:Dm
+| c2 z2 A2 | G3 A3 | _B c2 c3 | c c A c3 |
+| A2 F2 A2 | _B6 | _B3 _B2 c | _B c c c3 |]
+
+X:532
+T:Harvest Waltz 532
+M:4/4
+L:1/8
+K:C
+| C4 D4 | C2 C2 D C z2 | z4 D4 | E2 D2 C2 C2 |
+| C4 D4 | C2 C2 D C z2 | z4 D4 | C C C2 C2 C2 |
+| C C D2 D2 C2 | z2 C2 C2 E2 | E2 D C C2 C2 | z4 C4 |]
+
+X:533
+T:Compass Waltz 533
+M:2/4
+L:1/8
+K:Gm
+| c A G G | _B _B G G | G2 A c | c _e d2 |
+| d4 | _B2 _B A | G4 | G A G G |
+| d4 | _B2 _B A | G4 | G A G G |]
+
+X:534
+T:Morning Reel 534
+M:4/4
+L:1/8
+K:Bb
+| _B2 _B2 _B z _B2 | _B2 d2 c2 _B2 | c d _B2 _B2 c2 | c _B _B _B c2 d2 |
+| _B2 _B2 _B z _B2 | _B2 d2 c2 _B2 | c d _B2 _B2 c2 | f2 g2 f d f2 |]
+
+X:535
+T:Orchard Round 535
+M:2/4
+L:1/8
+K:C
+| E C C z | C C E2 | G2 A B | A B A2 |
+| G z F2 | z2 F G | G A B A | B2 A2 |]
+
+X:536
+T:Lowland Jig 536
+M:3/4
+L:1/8
+K:Am
+| B4 z2 | c6 | e3 f3 | d2 c4 |
+| z2 d2 c2 | z2 d2 c2 | d4 e2 | z4 g2 |]
+
+X:537
+T:Harvest Round 537
+M:2/4
+L:1/8
+K:G
+| ^f2 z2 | z2 ^f2 | ^f ^f e2 | d2 e2 |
+| ^f2 z2 | z2 ^f2 | ^f ^f e2 | ^f d c2 |]
+
+X:538
+T:Harbour Jig 538
+M:4/4
+L:1/8
+K:F
+| A z z F A2 z2 | F2 F2 A2 F2 | F2 A2 _B4 | A F F2 G2 z2 |
+| A z z F A2 z2 | F2 F2 A2 F2 | F2 A2 _B4 | c4 A2 G2 |
+| G2 _B G A2 c2 | e d z c c2 e2 | d2 e e e2 d2 | e4 d4 |]
+
+X:539
+T:Lantern Dance 539
+M:3/4
+L:1/8
+K:C
+| F4 G2 | G2 A2 G2 | A2 A4 | B2 A2 B2 |
+| G3 E3 | F z E C z2 | C E F E D2 | z4 C2 |]
+
+X:540
+T:Compass March 540
+M:6/8
+L:1/8
+K:Dm
+| _B3 A3 | _B6 | A3 c2 z | _B3 c2 _B |
+| _B3 A3 | _B6 | A3 c2 z | G3 G3 |
+| A2 z2 G2 | F G2 _B3 | z3 c2 A | G6 |]
+
+X:541
+T:Willow Jig 541
+M:3/4
+L:1/8
+K:G
+| d3 z3 | c2 z2 B2 | A3 c3 | e e ^f e ^f2 |
+| d3 z3 | c2 z2 B2 | A3 c3 | ^f2 ^f2 z2 |
+| e z ^f ^f e2 | e ^f ^f ^f d2 | e3 d3 | e6 |]
+
+X:542
+T:Meadow March 542
+M:2/4
+L:1/8
+K:Am
+| g g f g | z g f2 | e4 | g2 g2 |
+| g g f g | z g f2 | e4 | e4 |
+| f4 | f2 g2 | g g g z | g2 g f |]
+
+X:543
+T:Compass Jig 543
+M:2/4
+L:1/8
+K:Bb
+| _B2 _B2 | _B _B _B2 | c _B _B d | z2 d2 |
+| _B2 _B2 | _B _B _B2 | c _B _B d | d4 |]
+
+X:544
+T:Lowland Air 544
+M:3/4
+L:1/8
+K:A
+| d2 ^c4 | d e ^c2 e2 | ^f3 z3 | d4 e2 |
+| d2 ^c4 | d e ^c2 e2 | ^f3 z3 | ^g2 ^g4 |
+| z2 ^f2 ^g2 | e2 ^f4 | ^g6 | ^g2 ^g2 z2 |]
+
+X:545
+T:Morning Air 545
+M:3/4
+L:1/8
+K:Bb
+| d2 c2 _e2 | c3 _B3 | c _B z2 d2 | c _e d c c2 |
+| d2 c2 _e2 | c3 _B3 | c _B z2 d2 | a g g2 a2 |]
+
+X:546
+T:Compass Dance 546
+M:6/8
+L:1/8
+K:C
+| z2 z B3 | B2 z2 A2 | B2 G B3 | A3 F2 A |
+| z2 z B3 | B2 z2 A2 | B2 G B3 | z2 F A3 |
+| A2 B2 B2 | A2 z2 G2 | F F2 E3 | F2 F2 E2 |]
+
+X:547
+T:Lowland Round 547
+M:4/4
+L:1/8
+K:C
+| F2 E2 z4 | G2 E2 F E F2 | E2 D2 z2 D2 | z2 E2 F F F2 |
+| F2 E2 z4 | G2 E2 F E F2 | E2 D2 z2 D2 | A G E2 C2 D2 |
+| G4 G2 F2 | E F E2 F2 A2 | F4 G4 | z2 G2 B4 |]
+
+X:548
+T:Compass March 548
+M:6/8
+L:1/8
+K:C
+| E2 z2 F2 | E3 z3 | G z2 A3 | B3 z2 B |
+| E2 z2 F2 | E3 z3 | G z2 A3 | D C C z3 |
+| B3 A2 G | B3 G3 | F2 F D3 | F2 E F3 |]
+
+X:549
+T:Harvest Round 549
+M:3/4
+L:1/8
+K:F
+| G G _B d c2 | A6 | G4 _B2 | c3 d3 |
+| G G _B d c2 | A6 | G4 _B2 | G2 G4 |
+| e2 c2 d2 | d4 d2 | c2 _B2 c2 | A6 |]
+
+X:550
+T:Compass Dance 550
+M:4/4
+L:1/8
+K:Am
+| g4 f2 g2 | g4 z4 | e2 g2 f4 | d2 z2 e e f2 |
+| g4 f2 g2 | g4 z4 | e2 g2 f4 | z2 c2 z2 A2 |]
+
+X:551
+T:Meadow Air 551
+M:3/4
+L:1/8
+K:Am
+| g z g2 g2 | g6 | f z e2 c2 | A6 |
+| g z g2 g2 | g6 | f z e2 c2 | A2 c2 B2 |]
+
+X:552
+T:River Waltz 552
+M:2/4
+L:1/8
+K:D
+| G4 | ^F2 A G | E2 ^F G | E ^F ^F E |
+| D D D D | D2 E D | D4 | D2 D2 |
+| D D D D | D2 E D | D4 | D2 D2 |]
+
+X:553
+T:Cedar Reel 553
+M:4/4
+L:1/8
+K:G
+| z c B2 G2 G2 | B z z B B2 z2 | B2 d2 e2 ^f2 | e ^f e d c2 B2 |
+| z c B2 G2 G2 | B z z B B2 z2 | B2 d2 e2 ^f2 | c2 c2 e d ^f2 |
+| A G A G A2 G2 | G2 G A G2 z2 | B4 A4 | A2 B A B2 A2 |]
+
+X:554
+T:Harvest Waltz 554
+M:6/8
+L:1/8
+K:Em
+| c z2 B3 | z c2 d3 | d3 B3 | G B z d3 |
+| c z2 B3 | z c2 d3 | d3 B3 | ^F3 G3 |]
+
+X:555
+T:Meadow Air 555
+M:4/4
+L:1/8
+K:Bb
+| _e2 f2 a a a2 | a4 a4 | g2 _e2 f f _e2 | z2 d _e d2 _B2 |
+| _e2 f2 a a a2 | a4 a4 | g2 _e2 f f _e2 | a4 g4 |]
+
+X:556
+T:Cedar Air 556
+M:3/4
+L:1/8
+K:Gm
+| _e2 z2 f2 | z6 | f4 f2 | f2 f4 |
+| _e2 z2 f2 | z6 | f4 f2 | f2 f4 |
+| _e2 d4 | _e4 f2 | f2 f2 f2 | f6 |]
+
+X:557
+T:Compass Reel 557
+M:2/4
+L:1/8
+K:F
+| d2 e e | e2 e e | d e e2 | z2 e2 |
+| d2 e e | e2 e e | d e e2 | z2 e d |
+| e2 d2 | e e e2 | z4 | d2 e e |]
+
+X:558
+T:Harbour Jig 558
+M:2/4
+L:1/8
+K:D
+| B2 G A | ^c4 | ^c B ^c2 | B2 G2 |
+| B2 ^c2 | ^c4 | B z ^c B | ^c ^c ^c A |]
+
+X:559
+T:Lantern Reel 559
+M:4/4
+L:1/8
+K:F
+| F4 F2 F2 | A z G A c2 c2 | _B2 d2 _B4 | A2 _B2 c2 c2 |
+| F4 F2 F2 | A z G A c2 c2 | _B2 d2 _B4 | z F F F F2 F2 |]
+
+X:560
+T:Harvest Reel 560
+M:2/4
+L:1/8
+K:Gm
+| _e2 f2 | f2 f f | z2 _e2 | z2 f2 |
+| _e2 f2 | f2 f f | z2 _e2 | _e f _e2 |]
+
+X:561
+T:Harvest Waltz 561
+M:2/4
+L:1/8
+K:F
+| F2 F2 | G2 A c | e2 z e | d z c2 |
+| F2 F2 | G2 A c | e2 z e | z d e2 |]
+
+X:562
+T:Compass Air 562
+M:4/4
+L:1/8
+K:Bb
+| a2 a2 g a a2 | z g z2 _e2 d2 | f a g z a2 g2 | a2 a2 a a a2 |
+| a2 a2 g a a2 | z g z2 _e2 d2 | f a g z a2 g2 | c2 d2 z4 |]
+
+X:563
+T:Willow Reel 563
+M:2/4
+L:1/8
+K:G
+| c B c A | z4 | A2 B A | G G G2 |
+| c B c A | z4 | A2 B A | B G G G |
+| G2 G2 | B4 | A G G2 | z2 A2 |]
+
+X:564
+T:Cedar Waltz 564
+M:4/4
+L:1/8
+K:A
+| d2 z2 B4 | ^c2 B2 A B ^c2 | z4 A4 | ^c4 B4 |
+| d2 z2 B4 | ^c2 B2 A B ^c2 | z4 A4 | ^c2 z e ^f2 ^f2 |]
+
+X:565
+T:Meadow Reel 565
+M:6/8
+L:1/8
+K:A
+| B2 z d3 | ^f3 e2 e | d3 B3 | A3 B2 z |
+| A B A A3 | B2 ^c B3 | z A A B3 | A3 z2 B |
+| A B A A3 | B2 ^c B3 | z A A B3 | A3 z2 B |]
+
+X:566
+T:Harbour March 566
+M:2/4
+L:1/8
+K:Em
+| E ^F G2 | B B d2 | d c B A | B2 A2 |
+| z B A B | G2 ^F G | z E E E | E E ^F A |
+| z B A B | G2 ^F G | z E E E | E E ^F A |]
+
+X:567
+T:Ember Air 567
+M:3/4
+L:1/8
+K:A
+| A2 A4 | A A A A A2 | A4 z2 | B ^c ^c2 d2 |
+| ^c6 | A3 ^c3 | B2 ^c4 | e6 |]
+
+X:568
+T:Lantern Dance 568
+M:4/4
+L:1/8
+K:G
+| d d z e ^f2 ^f2 | e4 z4 | ^f2 d2 ^f ^f e2 | ^f4 ^f2 d2 |
+| d d z e ^f2 ^f2 | e4 z4 | ^f2 d2 ^f ^f e2 | e2 ^f2 z ^f ^f2 |]
+
+X:569
+T:Cedar Air 569
+M:6/8
+L:1/8
+K:Gm
+| f2 _e f3 | z3 f2 f | f6 | f2 d2 c2 |
+| f2 _e f3 | z3 f2 f | f6 | z2 d2 _e2 |
+| d _e f z3 | d c c _e3 | _e d2 _e3 | f2 f2 f2 |]
+
+X:570
+T:Compass Air 570
+M:2/4
+L:1/8
+K:Em
+| B4 | A2 ^F E | ^F2 A2 | z2 A ^F |
+| B4 | A2 ^F E | ^F2 A2 | ^F G ^F G |]
+
+X:571
+T:Ember Waltz 571
+M:2/4
+L:1/8
+K:Dm
+| z2 c2 | c2 c _B | c4 | z2 _B2 |
+| c4 | A2 G G | G F F G | F4 |]
+
+X:572
+T:Cedar Round 572
+M:6/8
+L:1/8
+K:Am
+| e6 | c B c d3 | d2 c2 d2 | e3 g2 f |
+| e6 | c B c d3 | d2 c2 d2 | d e2 d3 |
+| g3 g3 | g z2 f3 | e f2 g3 | g f d d3 |]
+
+X:573
+T:Orchard Round 573
+M:2/4
+L:1/8
+K:F
+| d e e2 | e e e e | z2 e2 | e d d2 |
+| d e e2 | e e e e | z2 e2 | A _B c c |
+| d4 | e2 e z | z e e e | e e c _B |]
+
+X:574
+T:River Round 574
+M:6/8
+L:1/8
+K:Bb
+| d6 | _e2 f2 a2 | a2 f d3 | c d2 _e3 |
+| d6 | _e2 f2 a2 | a2 f d3 | _B3 c2 _B |]
+
+X:575
+T:Ember Reel 575
+M:6/8
+L:1/8
+K:G
+| ^f ^f e e3 | ^f3 d3 | e2 ^f d3 | e6 |
+| ^f ^f e e3 | ^f3 d3 | e2 ^f d3 | G3 A3 |]
+
+X:576
+T:Willow Air 576
+M:2/4
+L:1/8
+K:G
+| A G A2 | B2 z c | B2 c2 | A2 z2 |
+| G2 G A | c2 B2 | c2 d B | c2 B2 |]
+
+X:577
+T:Lantern Song 577
+M:4/4
+L:1/8
+K:A
+| ^c4 B2 ^c2 | d2 B2 z2 A2 | A2 B2 ^c4 | A B A A ^c2 d2 |
+| ^c4 B2 ^c2 | d2 B2 z2 A2 | A2 B2 ^c4 | ^c2 B2 A2 B2 |]
+
+X:578
+T:Lowland Jig 578
+M:4/4
+L:1/8
+K:F
+| G2 G _B c2 z2 | A A c2 z2 _B2 | d4 c4 | A _B G2 F2 F2 |
+| F G _B A c2 A2 | _B2 d2 c2 c2 | c4 c4 | c _B _B2 A2 F2 |
+| F G _B A c2 A2 | _B2 d2 c2 c2 | c4 c4 | c _B _B2 A2 F2 |]
+
+X:579
+T:Ember Dance 579
+M:6/8
+L:1/8
+K:A
+| A6 | A ^c2 B3 | ^c2 d B3 | d3 d2 ^f |
+| A6 | A ^c2 B3 | ^c2 d B3 | B A2 A3 |]
+
+X:580
+T:Willow Air 580
+M:4/4
+L:1/8
+K:A
+| d e d ^c B2 A2 | ^c2 e2 z ^g ^f2 | ^f2 ^g2 ^g4 | ^g2 e d z2 B2 |
+| d e d ^c B2 A2 | ^c2 e2 z ^g ^f2 | ^f2 ^g2 ^g4 | A2 B2 A A A2 |
+| A2 A2 B4 | A A ^c2 B2 A2 | A4 A2 A2 | A4 z2 A2 |]
+
+X:581
+T:Orchard Round 581
+M:6/8
+L:1/8
+K:Am
+| A2 c B3 | d3 c3 | B A2 z3 | c B2 c3 |
+| B3 c3 | c3 z2 z | B3 A3 | z A2 A3 |
+| B3 c3 | c3 z2 z | B3 A3 | z A2 A3 |]
+
+X:582
+T:Harbour Jig 582
+M:3/4
+L:1/8
+K:C
+| z2 B2 A2 | B z A B B2 | A2 B2 B2 | z6 |
+| A B B2 B2 | A6 | B2 z4 | B2 B2 B2 |
+| A B B2 B2 | A6 | B2 z4 | B2 B2 B2 |]
+
+X:583
+T:Lantern March 583
+M:2/4
+L:1/8
+K:Am
+| e2 f2 | e4 | e2 f2 | z4 |
+| e2 f2 | e4 | e2 f2 | A2 B2 |]
+
+X:584
+T:Cedar Reel 584
+M:4/4
+L:1/8
+K:Dm
+| G4 A4 | c2 c2 _B4 | A2 z2 c z c2 | z4 z2 _B2 |
+| A _B _B G A2 G2 | A2 F2 E F A2 | F2 G F A2 G2 | F2 A2 A _B c2 |]
+
+X:585
+T:Orchard Song 585
+M:3/4
+L:1/8
+K:Am
+| e2 f2 d2 | z2 B2 d2 | d2 c4 | c d f g z2 |
+| g2 f4 | g2 g4 | g2 g2 g2 | f2 d4 |]
+
+X:586
+T:Ember Air 586
+M:4/4
+L:1/8
+K:D
+| ^c4 ^c4 | A ^c A2 B2 ^c2 | ^c4 B4 | B2 A2 G4 |
+| ^c4 ^c4 | A ^c A2 B2 ^c2 | ^c4 B4 | z2 B2 ^c2 B2 |
+| A2 ^c2 ^c4 | ^c4 ^c4 | ^c2 B B A2 ^c2 | B2 ^c ^c ^c2 ^c2 |]
+
+X:587
+T:Willow Reel 587
+M:6/8
+L:1/8
+K:Dm
+| D2 F E3 | D D E F3 | D6 | E z2 E3 |
+| D F2 F3 | z z2 E3 | E2 z D3 | D3 D2 D |
+| D F2 F3 | z z2 E3 | E2 z D3 | D3 D2 D |]
+
+X:588
+T:Lantern Waltz 588
+M:2/4
+L:1/8
+K:D
+| G2 ^F2 | G4 | ^F E D2 | D D D ^F |
+| G2 ^F2 | G4 | ^F E D2 | E D ^F2 |]
+
+X:589
+T:Morning Song 589
+M:3/4
+L:1/8
+K:C
+| E4 C2 | z6 | C2 z2 C2 | D z z2 C2 |
+| E4 C2 | z6 | C2 z2 C2 | G B B2 B2 |]
+
+X:590
+T:Lantern Jig 590
+M:6/8
+L:1/8
+K:G
+| e6 | ^f3 z3 | e3 ^f2 ^f | d6 |
+| e2 d e3 | ^f2 ^f2 ^f2 | ^f ^f2 d3 | c6 |]
+
+X:591
+T:Harbour Air 591
+M:3/4
+L:1/8
+K:D
+| ^c6 | ^c B B2 ^c2 | B4 A2 | G G z2 B2 |
+| ^c6 | ^c B B2 ^c2 | B4 A2 | A2 G2 z2 |]
+
+X:592
+T:Lantern March 592
+M:2/4
+L:1/8
+K:F
+| _B2 d2 | z4 | e4 | c A G _B |
+| _B2 d2 | z4 | e4 | A A c2 |
+| A F F F | F2 F F | F F F2 | F2 z2 |]
+
+X:593
+T:Cedar March 593
+M:2/4
+L:1/8
+K:A
+| d4 | e4 | d d ^c e | ^f2 e e |
+| ^c2 z d | e2 ^f e | d ^f ^g e | ^f ^g z2 |
+| ^c2 z d | e2 ^f e | d ^f ^g e | ^f ^g z2 |]
+
+X:594
+T:Ember March 594
+M:2/4
+L:1/8
+K:G
+| ^f ^f ^f2 | d2 d2 | z e ^f ^f | ^f2 ^f2 |
+| ^f ^f ^f2 | d2 d2 | z e ^f ^f | e d c d |]
+
+X:595
+T:Harvest Waltz 595
+M:3/4
+L:1/8
+K:D
+| G4 z2 | G2 B2 A2 | B2 ^c2 ^c2 | ^c B A2 ^F2 |
+| z2 E4 | D2 E2 E2 | D2 D4 | E2 ^F2 z2 |
+| z2 E4 | D2 E2 E2 | D2 D4 | E2 ^F2 z2 |]
+
+X:596
+T:Orchard Jig 596
+M:4/4
+L:1/8
+K:A
+| ^g2 ^f2 ^g4 | ^f4 z4 | e ^f e e z2 d2 | z2 d2 z2 d2 |
+| d z ^c ^c d2 e2 | e2 ^c d ^c2 z2 | d e d ^f ^f2 ^g2 | ^f4 ^g4 |]
+
+X:597
+T:Meadow Round 597
+M:3/4
+L:1/8
+K:Em
+| d d z c d2 | d6 | B2 B2 d2 | c6 |
+| d d z c d2 | d6 | B2 B2 d2 | B4 z2 |]
+
+X:598
+T:Orchard Waltz 598
+M:4/4
+L:1/8
+K:Am
+| g f f2 g2 f2 | z4 e2 c2 | B2 c e c2 d2 | f2 d2 f4 |
+| g f f2 g2 f2 | z4 e2 c2 | B2 c e c2 d2 | z A A2 A2 z2 |]
+
+X:599
+T:Morning Reel 599
+M:3/4
+L:1/8
+K:D
+| ^c B G G B2 | A6 | A3 z3 | B2 z4 |
+| ^c B G G B2 | A6 | A3 z3 | E4 D2 |]
+
+X:600
+T:Lantern Dance 600
+M:2/4
+L:1/8
+K:D
+| ^c A z G | B4 | A ^F G2 | A B A B |
+| ^c4 | ^c2 ^c z | A A G2 | ^F D D D |]
+
+X:601
+T:Meadow March 601
+M:3/4
+L:1/8
+K:G
+| ^f4 e2 | d3 z3 | B2 A4 | B2 d4 |
+| ^f4 e2 | d3 z3 | B2 A4 | G A c2 A2 |
+| ^f3 e3 | d4 z2 | c4 z2 | d c B G B2 |]
+
+X:602
+T:Ember March 602
+M:6/8
+L:1/8
+K:F
+| e6 | d z2 c3 | c2 c2 A2 | A3 c2 A |
+| e6 | d z2 c3 | c2 c2 A2 | F2 A2 _B2 |]
+
+X:603
+T:Willow Air 603
+M:3/4
+L:1/8
+K:D
+| z3 G3 | ^F G A ^c B2 | ^c z A2 G2 | G2 z2 G2 |
+| z3 G3 | ^F G A ^c B2 | ^c z A2 G2 | ^F E D2 D2 |
+| E2 G4 | B3 ^c3 | z ^c ^c2 ^c2 | B2 G4 |]
+
+X:604
+T:Harbour Song 604
+M:3/4
+L:1/8
+K:Em
+| G3 E3 | E z ^F2 G2 | A6 | A G ^F2 G2 |
+| G3 E3 | E z ^F2 G2 | A6 | A c d d d2 |
+| G2 E4 | E3 ^F3 | G z A2 z2 | ^F z ^F2 A2 |]
+
+X:605
+T:Cedar Song 605
+M:4/4
+L:1/8
+K:F
+| z4 G2 F2 | F2 A2 F2 F2 | G2 F2 G2 F2 | G4 _B2 A2 |
+| c4 e2 e2 | e2 c2 d e d2 | d2 c2 e z e2 | e c d2 e2 e2 |]
+
+X:606
+T:River March 606
+M:6/8
+L:1/8
+K:Em
+| z z E E3 | G6 | B2 c z3 | B3 c2 B |
+| z z E E3 | G6 | B2 c z3 | ^F E2 G3 |]
+
+X:607
+T:Willow Reel 607
+M:6/8
+L:1/8
+K:Bb
+| z2 _e2 c2 | d _e2 f3 | f g g _e3 | g3 g2 a |
+| g6 | z z a g3 | f3 z3 | f3 z3 |
+| g6 | z z a g3 | f3 z3 | f3 z3 |]
+
+X:608
+T:Willow Waltz 608
+M:4/4
+L:1/8
+K:C
+| D C D2 C2 C2 | C C C C D2 F2 | z2 G E D2 E2 | F2 z2 F4 |
+| D C D2 C2 C2 | C C C C D2 F2 | z2 G E D2 E2 | C2 C C D2 C2 |]
+
+X:609
+T:Lowland Round 609
+M:3/4
+L:1/8
+K:Gm
+| _B2 d2 f2 | f4 f2 | z4 f2 | f2 f4 |
+| _B2 d2 f2 | f4 f2 | z4 f2 | d2 c4 |]
+
+X:610
+T:Lowland March 610
+M:2/4
+L:1/8
+K:Am
+| c4 | e2 e2 | f2 g g | g f g2 |
+| c4 | e2 e2 | f2 g g | f2 g g |
+| z g f e | d e f g | z g f2 | f z e2 |]
+
+X:611
+T:Cedar Reel 611
+M:3/4
+L:1/8
+K:Gm
+| d4 _e2 | d z _B A G2 | A3 _B3 | A6 |
+| d4 _e2 | d z _B A G2 | A3 _B3 | f f f _e f2 |
+| A c d c d2 | f f f2 d2 | _e3 _e3 | f6 |]
+
+X:612
+T:River Dance 612
+M:3/4
+L:1/8
+K:Gm
+| G G A _B G2 | _B3 A3 | G3 A3 | c2 _e2 z2 |
+| G G A _B G2 | _B3 A3 | G3 A3 | _e4 _e2 |]
+
+X:613
+T:Lantern Reel 613
+M:3/4
+L:1/8
+K:D
+| G4 ^F2 | G G B A ^F2 | A4 G2 | A4 G2 |
+| G4 ^F2 | G G B A ^F2 | A4 G2 | G4 z2 |
+| ^F6 | G6 | A A ^F ^F E2 | ^F D ^F2 z2 |]
+
+X:614
+T:Lowland Reel 614
+M:2/4
+L:1/8
+K:Em
+| d d d z | B4 | z2 d2 | c A ^F2 |
+| G4 | B c c A | G B c2 | B A c B |
+| G4 | B c c A | G B c2 | B A c B |]
+
+X:615
+T:Willow Jig 615
+M:6/8
+L:1/8
+K:Bb
+| a2 f _e3 | f2 _e2 g2 | z6 | f3 a3 |
+| a2 f _e3 | f2 _e2 g2 | z6 | f3 g2 a |
+| g a g z3 | g a2 a3 | a2 z2 f2 | _e3 d2 _e |]
+
+X:616
+T:Willow March 616
+M:6/8
+L:1/8
+K:Am
+| d2 z e3 | z3 d3 | B2 B2 A2 | B A2 A3 |
+| d2 z e3 | z3 d3 | B2 B2 A2 | d3 d3 |]
+
+X:617
+T:Harvest Reel 617
+M:3/4
+L:1/8
+K:Am
+| f6 | e f e g g2 | g2 e4 | f2 z4 |
+| f6 | e f e g g2 | g2 e4 | B4 A2 |]
+
+X:618
+T:Lowland March 618
+M:2/4
+L:1/8
+K:D
+| z E D2 | D D ^F2 | z4 | A G ^F ^F |
+| z E D2 | D D ^F2 | z4 | ^c4 |
+| E2 E2 | D D D ^F | A2 B2 | ^c2 ^c B |]
+
+X:619
+T:Meadow Jig 619
+M:2/4
+L:1/8
+K:Gm
+| A G G G | G2 A G | G4 | _B2 G A |
+| A G G G | G2 A G | G4 | G2 G z |]
+
+X:620
+T:River Reel 620
+M:6/8
+L:1/8
+K:Bb
+| _B6 | _B c2 d3 | c3 _e2 f | d2 c2 _B2 |
+| c3 _B2 c | _B d c _B3 | z2 _B2 c2 | c3 _B3 |]
+
+X:621
+T:Lowland March 621
+M:2/4
+L:1/8
+K:F
+| A2 c2 | d2 e2 | z e e2 | z4 |
+| A2 c2 | d2 e2 | z e e2 | e4 |
+| c4 | d d c z | z z d2 | e e d2 |]
+
+X:622
+T:Morning Waltz 622
+M:2/4
+L:1/8
+K:Gm
+| f f z f | f f f2 | f2 f f | f4 |
+| f f z f | f f f2 | f2 f f | _e2 c2 |
+| d2 z2 | z4 | _e _e z d | c z d f |]
+
+X:623
+T:Harbour Dance 623
+M:2/4
+L:1/8
+K:Em
+| A4 | B G B2 | z4 | z A B2 |
+| A4 | B G B2 | z4 | d2 d2 |
+| d2 c A | A A z2 | B2 d d | d2 d c |]
+
+X:624
+T:Morning Air 624
+M:3/4
+L:1/8
+K:Am
+| g4 g2 | g6 | e3 c3 | d3 f3 |
+| g2 g4 | g3 f3 | e2 d4 | z e f f g2 |
+| g2 g4 | g3 f3 | e2 d4 | z e f f g2 |]
+
+X:625
+T:Meadow Dance 625
+M:6/8
+L:1/8
+K:G
+| A6 | G2 A B3 | G3 A2 A | c6 |
+| A6 | G2 A B3 | G3 A2 A | d c2 B3 |
+| d c2 d3 | c3 A2 G | B6 | c d2 B3 |]
+
+X:626
+T:Harbour Round 626
+M:2/4
+L:1/8
+K:G
+| e2 d2 | d c d2 | z4 | ^f e ^f d |
+| e2 d2 | d c d2 | z4 | A4 |
+| d ^f ^f2 | d4 | z2 ^f ^f | d2 B2 |]
+
+X:627
+T:Harbour Song 627
+M:4/4
+L:1/8
+K:Am
+| e g g2 g2 z2 | g g g e d2 c2 | c2 B2 B2 z2 | A2 A2 c2 d2 |
+| e g g2 g2 z2 | g g g e d2 c2 | c2 B2 B2 z2 | e2 d2 e d c2 |]
+
+X:628
+T:Harvest March 628
+M:3/4
+L:1/8
+K:Dm
+| z G A c c2 | A c _B2 G2 | F E G F E2 | G2 E4 |
+| z G A c c2 | A c _B2 G2 | F E G F E2 | F6 |]
+
+X:629
+T:Harbour Air 629
+M:3/4
+L:1/8
+K:G
+| ^f2 e2 ^f2 | e2 ^f4 | d3 c3 | B G z2 G2 |
+| G4 z2 | z6 | B3 c3 | B3 A3 |
+| G4 z2 | z6 | B3 c3 | B3 A3 |]
+
+X:630
+T:Harbour Jig 630
+M:2/4
+L:1/8
+K:Am
+| g f z g | g4 | e e d2 | d B B2 |
+| g f z g | g4 | e e d2 | f4 |
+| d c c2 | e4 | d4 | z c d2 |]
+
+X:631
+T:Cedar Reel 631
+M:6/8
+L:1/8
+K:Em
+| z3 B3 | d2 c z3 | z d2 c3 | z3 d2 c |
+| z3 B3 | d2 c z3 | z d2 c3 | A3 G3 |
+| d3 d3 | d6 | c B2 B3 | c2 d2 B2 |]
+
+X:632
+T:Lantern March 632
+M:2/4
+L:1/8
+K:D
+| ^F E ^F2 | ^F G B A | G2 B2 | A4 |
+| B A ^F E | D z D2 | E2 G ^F | D D D2 |
+| B A ^F E | D z D2 | E2 G ^F | D D D2 |]
+
+X:633
+T:Lantern Waltz 633
+M:6/8
+L:1/8
+K:C
+| C2 E C3 | C6 | C2 D C3 | z2 D D3 |
+| E D F A3 | F2 z2 D2 | C2 D E3 | F3 E2 C |
+| E D F A3 | F2 z2 D2 | C2 D E3 | F3 E2 C |]
+
+X:634
+T:Lowland Song 634
+M:4/4
+L:1/8
+K:G
+| G2 G2 z2 B2 | A2 B2 G2 G2 | z A G2 B2 c2 | d2 B2 B2 A2 |
+| G2 G2 z2 B2 | A2 B2 G2 G2 | z A G2 B2 c2 | G B z B c2 B2 |]
+
+X:635
+T:Lowland Waltz 635
+M:2/4
+L:1/8
+K:Dm
+| D E z2 | G4 | F4 | D4 |
+| D E z2 | G4 | F4 | _B G E2 |]
+
+X:636
+T:Orchard Jig 636
+M:6/8
+L:1/8
+K:F
+| z3 G2 _B | d3 z3 | c3 A2 c | e2 d c3 |
+| z3 G2 _B | d3 z3 | c3 A2 c | F F F G3 |
+| c3 _B2 z | A3 z2 A | G3 z3 | F6 |]
+
+X:637
+T:Harbour Air 637
+M:2/4
+L:1/8
+K:D
+| z4 | A4 | B2 G2 | B A ^c2 |
+| z4 | A4 | B2 G2 | G2 E2 |
+| ^c B ^c A | ^F2 E2 | D2 ^F2 | z4 |]
+
+X:638
+T:Harvest Jig 638
+M:4/4
+L:1/8
+K:Em
+| G2 ^F2 z G ^F2 | E4 E4 | ^F2 A B c2 B2 | d4 B2 z2 |
+| A B c2 c2 c2 | z2 d2 z d d2 | d4 B4 | c2 z2 c4 |
+| A B c2 c2 c2 | z2 d2 z d d2 | d4 B4 | c2 z2 c4 |]
+
+X:639
+T:Willow Dance 639
+M:4/4
+L:1/8
+K:G
+| c4 d2 c2 | A4 B2 z2 | A4 G4 | A4 G2 G2 |
+| z G z A c2 B2 | G4 G2 z2 | G G B G z2 A2 | A G G2 B2 B2 |]
+
+X:640
+T:River Air 640
+M:3/4
+L:1/8
+K:D
+| D3 D3 | D3 D3 | D6 | E D z D D2 |
+| D E G B A2 | z ^c B2 B2 | ^c ^c ^c ^c ^c2 | A6 |
+| D E G B A2 | z ^c B2 B2 | ^c ^c ^c ^c ^c2 | A6 |]
+
+X:641
+T:Willow Song 641
+M:3/4
+L:1/8
+K:D
+| ^F4 z2 | A2 G2 z2 | ^F2 A4 | z4 z2 |
+| ^F4 z2 | A2 G2 z2 | ^F2 A4 | z2 ^c4 |]
+
+X:642
+T:Ember Waltz 642
+M:2/4
+L:1/8
+K:Em
+| d4 | d d d2 | z d d2 | z2 c2 |
+| d4 | d d d2 | z d d2 | z d B B |]
+
+X:643
+T:Cedar Reel 643
+M:4/4
+L:1/8
+K:Gm
+| G2 A2 z2 z2 | _B2 c2 _e d c2 | _B4 z2 c2 | _e4 f2 d2 |
+| G2 A2 z2 z2 | _B2 c2 _e d c2 | _B4 z2 c2 | _e2 _e2 z2 d2 |]
+
+X:644
+T:Meadow Air 644
+M:4/4
+L:1/8
+K:G
+| B4 G4 | G2 z2 G2 A2 | A z B2 G2 G2 | G4 G2 G2 |
+| B4 G4 | G2 z2 G2 A2 | A z B2 G2 G2 | B4 B2 G2 |
+| A B d e ^f2 d2 | z2 B B B2 A2 | G2 B2 G2 A2 | B B B c z2 d2 |]
+
+X:645
+T:River Jig 645
+M:4/4
+L:1/8
+K:Am
+| B A B2 B2 A2 | A B A2 A2 A2 | c2 B2 c2 d2 | e4 d2 B2 |
+| B A B2 B2 A2 | A B A2 A2 A2 | c2 B2 c2 d2 | c2 c B A2 A2 |]
+
+X:646
+T:Cedar Jig 646
+M:6/8
+L:1/8
+K:F
+| A3 _B2 A | A _B2 A3 | F2 A c3 | _B2 G2 G2 |
+| F6 | G3 A3 | G3 z3 | F3 F2 F |
+| F6 | G3 A3 | G3 z3 | F3 F2 F |]
+
+X:647
+T:Morning Dance 647
+M:2/4
+L:1/8
+K:Gm
+| d _e d2 | _e f _e _e | z2 f2 | _e2 d _B |
+| d _e d2 | _e f _e _e | z2 f2 | _B c z2 |]
+
+X:648
+T:River Dance 648
+M:2/4
+L:1/8
+K:Bb
+| _e2 g z | a2 a a | z a f d | c z _B2 |
+| _e2 g z | a2 a a | z a f d | c2 _B _B |
+| c _B c2 | _B _B _B _B | c2 _B2 | _B2 c z |]
+
+X:649
+T:Compass Jig 649
+M:3/4
+L:1/8
+K:F
+| d2 z4 | e3 e3 | z3 e3 | d2 c4 |
+| d2 z4 | e3 e3 | z3 e3 | A2 G4 |
+| d e e e d2 | c6 | z3 z3 | d2 d2 c2 |]
+
+X:650
+T:Harbour Air 650
+M:4/4
+L:1/8
+K:A
+| e2 e2 ^g2 e2 | ^c4 d4 | e2 d e d2 B2 | A ^c A A A2 A2 |
+| e2 e2 ^g2 e2 | ^c4 d4 | e2 d e d2 B2 | A z z A A2 A2 |]
+
+X:651
+T:Meadow Jig 651
+M:2/4
+L:1/8
+K:G
+| G A G2 | G2 A z | G z A B | c2 d c |
+| G A G2 | G2 A z | G z A B | e4 |
+| B A G2 | G G G G | G4 | G B c d |]
+
+X:652
+T:River Dance 652
+M:2/4
+L:1/8
+K:Bb
+| d f g2 | f z z2 | g2 a2 | f a a a |
+| d f g2 | f z z2 | g2 a2 | z d d2 |
+| a g f _e | f g _e d | c z _B2 | d2 _e2 |]
+
+X:653
+T:Meadow March 653
+M:4/4
+L:1/8
+K:G
+| A A G2 G2 G2 | B2 G G z2 B2 | d4 z4 | ^f2 e2 c2 z2 |
+| A A G2 G2 G2 | B2 G G z2 B2 | d4 z4 | c2 A B c2 c2 |
+| d B A2 G2 B2 | z2 c2 e4 | ^f4 ^f2 z2 | ^f2 ^f2 e4 |]
+
+X:654
+T:Harvest Air 654
+M:2/4
+L:1/8
+K:G
+| ^f2 e2 | z4 | e ^f ^f2 | d2 d2 |
+| ^f2 e2 | z4 | e ^f ^f2 | c4 |]
+
+X:655
+T:Harbour Dance 655
+M:6/8
+L:1/8
+K:Gm
+| z3 G3 | G3 G3 | A3 A2 A | A3 G2 G |
+| z3 G3 | G3 G3 | A3 A2 A | d c c d3 |]
+
+X:656
+T:Lowland Waltz 656
+M:4/4
+L:1/8
+K:Em
+| d2 c2 z2 B2 | G4 ^F2 A2 | G2 A2 B4 | G A ^F2 z2 E2 |
+| ^F4 G2 E2 | G2 G2 A2 c2 | z4 d2 c2 | d2 c2 c B A2 |
+| ^F4 G2 E2 | G2 G2 A2 c2 | z4 d2 c2 | d2 c2 c B A2 |]
+
+X:657
+T:Lantern Reel 657
+M:2/4
+L:1/8
+K:Em
+| d d d d | d c c2 | d d c c | B c z2 |
+| d d d d | d c c2 | d d c c | z G ^F2 |]
+
+X:658
+T:River Jig 658
+M:3/4
+L:1/8
+K:C
+| D2 E4 | C3 C3 | C C C2 z2 | C z E2 G2 |
+| D2 E4 | C3 C3 | C C C2 z2 | G6 |
+| z2 A4 | G2 A4 | F2 E4 | D4 F2 |]
+
+X:659
+T:River Song 659
+M:6/8
+L:1/8
+K:A
+| B2 d2 ^f2 | e ^f ^g ^g3 | e6 | ^f ^g ^g ^g3 |
+| ^f6 | ^f2 ^g2 e2 | d3 e3 | z6 |
+| ^f6 | ^f2 ^g2 e2 | d3 e3 | z6 |]
+
+X:660
+T:Orchard Dance 660
+M:2/4
+L:1/8
+K:Gm
+| G2 G2 | G2 _B A | _B2 c c | d d c2 |
+| G2 G2 | G2 _B A | _B2 c c | _B2 d2 |]
+
+X:661
+T:Lantern Jig 661
+M:6/8
+L:1/8
+K:G
+| B3 A3 | z A2 G3 | A c2 c3 | B3 z2 B |
+| B3 A3 | z A2 G3 | A c2 c3 | z2 z ^f3 |]
+
+X:662
+T:Willow Song 662
+M:2/4
+L:1/8
+K:C
+| F A G2 | F2 E E | G4 | A z F2 |
+| A G A2 | A G G A | G B B A | B G F2 |]
+
+X:663
+T:Harbour Song 663
+M:2/4
+L:1/8
+K:C
+| F2 A B | z2 B2 | B2 B B | A2 G A |
+| F2 A B | z2 B2 | B2 B B | G A B2 |]
+
+X:664
+T:Ember Air 664
+M:4/4
+L:1/8
+K:Em
+| G4 A4 | B4 G4 | G2 ^F2 z G ^F2 | ^F E z ^F E2 z2 |
+| G4 A4 | B4 G4 | G2 ^F2 z G ^F2 | ^F2 ^F2 A G ^F2 |]
+
+X:665
+T:Compass Air 665
+M:6/8
+L:1/8
+K:C
+| C3 C2 z | C2 z D3 | D z E C3 | C2 D2 C2 |
+| C3 C2 z | C2 z D3 | D z E C3 | z B B B3 |
+| C2 C2 z2 | E2 F A3 | B B B B3 | A G B A3 |]
+
+X:666
+T:Harbour Dance 666
+M:6/8
+L:1/8
+K:D
+| B ^c2 B3 | ^c ^c2 ^c3 | ^c6 | B z ^c ^c3 |
+| B2 G z3 | ^F z2 A3 | B G z ^F3 | E D E G3 |]
+
+X:667
+T:Ember Air 667
+M:6/8
+L:1/8
+K:Dm
+| E2 D D3 | D3 D2 F | E3 D3 | D3 D3 |
+| D3 D3 | E F2 F3 | F3 E2 D | F3 E2 E |]
+
+X:668
+T:Harbour Dance 668
+M:4/4
+L:1/8
+K:A
+| A2 A2 B B A2 | A4 B4 | A4 B4 | z2 A2 A2 A2 |
+| A2 A2 B B A2 | A4 B4 | A4 B4 | d4 ^c4 |
+| ^c2 A2 A4 | B2 A2 A2 A2 | A2 ^c2 B2 A2 | z A ^c2 d2 ^c2 |]
+
+X:669
+T:Harvest Round 669
+M:6/8
+L:1/8
+K:C
+| F2 F2 F2 | D3 C2 C | D C2 C3 | E6 |
+| F2 F2 F2 | D3 C2 C | D C2 C3 | A A B B3 |]
+
+X:670
+T:Harvest Waltz 670
+M:3/4
+L:1/8
+K:Em
+| z3 z3 | ^F3 G3 | E3 E3 | E E E G A2 |
+| z3 z3 | ^F3 G3 | E3 E3 | z3 d3 |]
+
+X:671
+T:Lowland Air 671
+M:6/8
+L:1/8
+K:D
+| ^F6 | G3 A3 | z2 z2 G2 | B2 G2 ^F2 |
+| ^F6 | G3 A3 | z2 z2 G2 | D z E D3 |
+| D2 z D3 | D3 E2 z | ^F6 | E3 D2 D |]
+
+X:672
+T:Ember Waltz 672
+M:6/8
+L:1/8
+K:D
+| ^F3 G3 | B6 | A2 G2 B2 | ^c B G B3 |
+| ^F3 G3 | B6 | A2 G2 B2 | A G2 ^F3 |
+| G2 z ^F3 | A2 ^c2 ^c2 | ^c ^c2 ^c3 | B6 |]
+
+X:673
+T:Orchard Song 673
+M:3/4
+L:1/8
+K:D
+| z2 B4 | z3 A3 | A3 B3 | ^c2 B2 A2 |
+| A3 z3 | B B G2 z2 | A2 ^F4 | G3 B3 |]
+
+X:674
+T:Meadow Song 674
+M:3/4
+L:1/8
+K:Bb
+| c z _B2 d2 | _e2 c4 | _B z c2 d2 | c d c _B _B2 |
+| _B2 c4 | d6 | _B2 c2 _e2 | c2 _B4 |]
+
+X:675
+T:Harbour Air 675
+M:3/4
+L:1/8
+K:D
+| ^F2 z2 ^F2 | D4 E2 | z2 ^F2 E2 | ^F2 E4 |
+| ^F2 z2 ^F2 | D4 E2 | z2 ^F2 E2 | E2 D4 |
+| D D E2 G2 | ^F A G ^F E2 | D2 D2 D2 | E D ^F E ^F2 |]
+
+X:676
+T:Lantern Round 676
+M:4/4
+L:1/8
+K:G
+| e2 ^f2 z ^f e2 | d2 ^f e c2 c2 | c4 A4 | c c e ^f z2 d2 |
+| c2 c2 A2 c2 | B2 A2 c2 e2 | ^f4 ^f4 | ^f4 z4 |
+| c2 c2 A2 c2 | B2 A2 c2 e2 | ^f4 ^f4 | ^f4 z4 |]
+
+X:677
+T:Orchard Jig 677
+M:6/8
+L:1/8
+K:Am
+| e f2 g3 | f d2 B3 | c6 | B z2 c3 |
+| e f2 g3 | f d2 B3 | c6 | z3 g3 |]
+
+X:678
+T:Meadow Reel 678
+M:4/4
+L:1/8
+K:D
+| A4 B4 | A2 A2 ^F ^F E2 | E4 D4 | D E z2 z2 ^F2 |
+| A4 B4 | A2 A2 ^F ^F E2 | E4 D4 | ^F2 E2 ^F4 |]
+
+X:679
+T:River March 679
+M:2/4
+L:1/8
+K:Bb
+| d f f _e | f2 a2 | f4 | g g a2 |
+| d f f _e | f2 a2 | f4 | z4 |
+| a2 a f | z4 | _e z d z | _e d _e2 |]
+
+X:680
+T:Harbour Song 680
+M:2/4
+L:1/8
+K:Gm
+| A4 | G2 G G | G2 G A | c2 _B2 |
+| z d _B _B | d2 d _B | c _e _e2 | d4 |]
+
+X:681
+T:Meadow Jig 681
+M:6/8
+L:1/8
+K:Gm
+| z3 z3 | z c _e d3 | c6 | _B d _e f3 |
+| f f f f3 | f6 | f2 _e2 d2 | f2 d2 z2 |
+| f f f f3 | f6 | f2 _e2 d2 | f2 d2 z2 |]
+
+X:682
+T:Lowland Round 682
+M:2/4
+L:1/8
+K:G
+| G2 A B | B2 G2 | z G G G | G2 G2 |
+| G2 A B | B2 G2 | z G G G | B A G G |]
+
+X:683
+T:Cedar Air 683
+M:3/4
+L:1/8
+K:Dm
+| z c z2 c2 | _B _B c _B G2 | F2 A2 z2 | G _B A2 G2 |
+| z c z2 c2 | _B _B c _B G2 | F2 A2 z2 | A4 G2 |]
+
+X:684
+T:Lantern Reel 684
+M:6/8
+L:1/8
+K:D
+| ^c3 ^c2 z | A G2 A3 | B A ^F ^F3 | E D2 z3 |
+| ^c3 ^c2 z | A G2 A3 | B A ^F ^F3 | D3 z3 |]
+
+X:685
+T:Compass Song 685
+M:2/4
+L:1/8
+K:Em
+| z B d d | d2 d B | A2 c2 | B2 B2 |
+| z B d d | d2 d B | A2 c2 | A G z E |
+| c4 | B A A A | B B d c | d d z B |]
+
+X:686
+T:Morning Air 686
+M:2/4
+L:1/8
+K:D
+| G2 A2 | ^F z E2 | D4 | ^F2 E2 |
+| G2 A2 | ^F z E2 | D4 | B2 A A |]
+
+X:687
+T:Meadow Dance 687
+M:3/4
+L:1/8
+K:Em
+| d3 c3 | z2 c4 | d2 d4 | d2 d2 B2 |
+| A2 B2 G2 | ^F ^F A2 z2 | G4 A2 | G2 z2 z2 |
+| A2 B2 G2 | ^F ^F A2 z2 | G4 A2 | G2 z2 z2 |]
+
+X:688
+T:Compass Round 688
+M:2/4
+L:1/8
+K:Gm
+| f4 | d f f f | f d d2 | _e2 c2 |
+| d4 | _B A _B2 | c4 | d4 |]
+
+X:689
+T:Lantern Jig 689
+M:6/8
+L:1/8
+K:Bb
+| f6 | f z a z3 | g g f f3 | d6 |
+| f6 | f z a z3 | g g f f3 | c3 _B2 _B |]
+
+X:690
+T:Harbour Air 690
+M:4/4
+L:1/8
+K:C
+| G2 A2 A2 B2 | B2 B2 B B A2 | z2 G2 F A B2 | B2 A2 B A B2 |
+| B2 B2 B B B2 | B2 B G B2 B2 | B2 G2 A4 | G G F G F2 z2 |
+| B2 B2 B B B2 | B2 B G B2 B2 | B2 G2 A4 | G G F G F2 z2 |]
+
+X:691
+T:Lowland Waltz 691
+M:3/4
+L:1/8
+K:Em
+| ^F4 z2 | z2 A4 | z3 B3 | B3 A3 |
+| G B c2 d2 | d6 | B6 | c c B2 B2 |
+| G B c2 d2 | d6 | B6 | c c B2 B2 |]
+
+X:692
+T:River Round 692
+M:6/8
+L:1/8
+K:Gm
+| f3 f2 _e | c2 z z3 | _B c _B _B3 | z2 _B c3 |
+| f3 f2 _e | c2 z z3 | _B c _B _B3 | d2 c2 z2 |]
+
+X:693
+T:Compass Jig 693
+M:4/4
+L:1/8
+K:Am
+| A A c2 B2 c2 | e4 z2 f2 | f g g g f2 d2 | e2 d2 B2 d2 |
+| A A c2 B2 c2 | e4 z2 f2 | f g g g f2 d2 | g2 g2 z f e2 |]
+
+X:694
+T:Morning March 694
+M:6/8
+L:1/8
+K:Gm
+| G2 A _B3 | A3 _B3 | G2 G G3 | G3 z2 G |
+| G A2 G3 | A2 A2 c2 | d d2 c3 | _B A2 G3 |
+| G A2 G3 | A2 A2 c2 | d d2 c3 | _B A2 G3 |]
+
+X:695
+T:Meadow Reel 695
+M:2/4
+L:1/8
+K:F
+| e d e2 | z e e c | e e d2 | c4 |
+| e d e2 | z e e c | e e d2 | F4 |]
+
+X:696
+T:Ember Dance 696
+M:2/4
+L:1/8
+K:Gm
+| G2 z2 | A2 G z | z z _B2 | A c A2 |
+| G2 z2 | A2 G z | z z _B2 | A2 A2 |]
+
+X:697
+T:Cedar Song 697
+M:3/4
+L:1/8
+K:Bb
+| z3 f3 | a z g2 f2 | a f d2 _e2 | z4 g2 |
+| a4 a2 | a2 g4 | f4 a2 | f2 _e4 |
+| a4 a2 | a2 g4 | f4 a2 | f2 _e4 |]
+
+X:698
+T:Willow Song 698
+M:3/4
+L:1/8
+K:Em
+| G2 E2 E2 | E z E2 E2 | E2 z2 ^F2 | G3 E3 |
+| G2 E2 E2 | E z E2 E2 | E2 z2 ^F2 | d4 d2 |
+| E4 E2 | E4 E2 | G3 B3 | A2 c2 d2 |]
+
+X:699
+T:Meadow March 699
+M:6/8
+L:1/8
+K:Dm
+| _B3 A3 | F2 A _B3 | c3 c2 c | c c2 A3 |
+| _B3 A3 | F2 A _B3 | c3 c2 c | G6 |]
+
+X:700
+T:Ember Reel 700
+M:4/4
+L:1/8
+K:Em
+| E2 E2 E E z2 | E2 E2 G E E2 | G2 A G G2 z2 | G2 B2 A2 z2 |
+| B B A ^F E2 z2 | E2 ^F2 E E ^F2 | G2 A c B2 G2 | B4 z4 |
+| B B A ^F E2 z2 | E2 ^F2 E E ^F2 | G2 A c B2 G2 | B4 z4 |]
+
+X:701
+T:River Air 701
+M:4/4
+L:1/8
+K:C
+| G2 F2 D4 | C2 C2 C z C2 | C2 C2 C2 D2 | z E F2 F2 G2 |
+| B2 A2 B4 | z G F G E2 F2 | E2 D2 C2 E2 | C2 E2 D F A2 |]
+
+X:702
+T:River Song 702
+M:4/4
+L:1/8
+K:Em
+| A2 A2 B4 | A G A2 ^F2 E2 | G4 G4 | A c B z z2 d2 |
+| A2 A2 B4 | A G A2 ^F2 E2 | G4 G4 | A2 G2 ^F4 |
+| d2 B2 B4 | d2 d d d2 c2 | d2 d2 d4 | d2 z d d2 B2 |]
+
+X:703
+T:Harbour Air 703
+M:2/4
+L:1/8
+K:G
+| B2 d d | d2 z2 | d2 ^f2 | ^f d e2 |
+| z2 d B | A2 G A | G2 G A | G G A2 |]
+
+X:704
+T:Meadow Jig 704
+M:2/4
+L:1/8
+K:Bb
+| f2 f2 | _e4 | _e4 | z4 |
+| f2 f2 | _e4 | _e4 | f4 |
+| _e z c2 | _B d f a | a4 | g2 _e2 |]
+
+X:705
+T:Willow Air 705
+M:3/4
+L:1/8
+K:Dm
+| c _B c c _B2 | A G _B2 z2 | z3 _B3 | _B3 A3 |
+| c _B c c _B2 | A G _B2 z2 | z3 _B3 | A3 G3 |
+| c3 c3 | _B3 z3 | A2 F4 | A3 _B3 |]
+
+X:706
+T:Compass March 706
+M:4/4
+L:1/8
+K:Dm
+| c c _B2 c2 _B2 | G2 A2 A2 c2 | A4 c2 _B2 | c2 c2 z c _B2 |
+| c c _B2 c2 _B2 | G2 A2 A2 c2 | A4 c2 _B2 | A2 _B2 c2 z2 |]
+
+X:707
+T:Lowland Waltz 707
+M:4/4
+L:1/8
+K:F
+| z2 z2 A2 G2 | z2 _B2 A4 | G z A2 A2 G2 | F2 z G A2 G2 |
+| z2 z2 A2 G2 | z2 _B2 A4 | G z A2 A2 G2 | e2 z2 e4 |]
+
+X:708
+T:Meadow Waltz 708
+M:2/4
+L:1/8
+K:Dm
+| c2 _B A | F4 | E4 | D2 D2 |
+| c2 _B A | F4 | E4 | z2 c2 |
+| E2 F2 | G _B c2 | _B c _B c | z2 c2 |]
+
+X:709
+T:Willow Song 709
+M:3/4
+L:1/8
+K:Am
+| f3 d3 | c2 c2 B2 | c2 A4 | A4 B2 |
+| f3 d3 | c2 c2 B2 | c2 A4 | d6 |
+| A2 B2 d2 | c3 c3 | d3 c3 | A4 c2 |]
+
+X:710
+T:Orchard Round 710
+M:4/4
+L:1/8
+K:G
+| ^f4 ^f2 ^f2 | ^f2 ^f e ^f2 d2 | e d z e z2 d2 | B2 A B c2 e2 |
+| ^f4 ^f4 | e2 d2 e4 | e4 d2 z2 | d2 d2 d c c2 |]
+
+X:711
+T:Lantern Song 711
+M:2/4
+L:1/8
+K:F
+| c4 | z2 e2 | e c d2 | c _B d _B |
+| c4 | z2 e2 | e c d2 | A2 _B2 |
+| c4 | c2 e2 | e2 z d | c A A A |]
+
+X:712
+T:Morning Reel 712
+M:3/4
+L:1/8
+K:F
+| G2 F4 | F F F2 F2 | F3 z3 | G G F2 A2 |
+| G2 F4 | F F F2 F2 | F3 z3 | F2 G4 |
+| _B6 | c4 _B2 | c2 A2 F2 | F3 A3 |]
+
+X:713
+T:Harvest Waltz 713
+M:6/8
+L:1/8
+K:Em
+| E6 | G2 A G3 | A6 | B c B c3 |
+| E6 | G2 A G3 | A6 | B3 d3 |]
+
+X:714
+T:Harbour Round 714
+M:6/8
+L:1/8
+K:A
+| ^g ^g ^g z3 | z6 | z6 | ^g ^f2 e3 |
+| ^g ^g ^g z3 | z6 | z6 | ^f3 d2 ^c |
+| ^f6 | ^g6 | ^f6 | ^f2 ^g ^g3 |]
+
+X:715
+T:Compass March 715
+M:3/4
+L:1/8
+K:Gm
+| c d _B d _e2 | c3 d3 | _e6 | z d _e2 d2 |
+| c d _B d _e2 | c3 d3 | _e6 | z _e _e f f2 |]
+
+X:716
+T:Ember Waltz 716
+M:3/4
+L:1/8
+K:Bb
+| a4 a2 | f _e _e2 g2 | f6 | z3 _e3 |
+| a4 a2 | f _e _e2 g2 | f6 | z2 z4 |]
+
+X:717
+T:Harbour Song 717
+M:3/4
+L:1/8
+K:C
+| C6 | E4 F2 | A z G A F2 | G3 B3 |
+| C6 | E4 F2 | A z G A F2 | D2 E2 C2 |
+| B2 B4 | A B A2 F2 | G2 F2 E2 | G2 F4 |]
+
+X:718
+T:Orchard Jig 718
+M:4/4
+L:1/8
+K:Bb
+| a4 a2 g2 | a4 a4 | z2 a2 z4 | a4 a2 g2 |
+| a4 a2 g2 | a4 a4 | z2 a2 z4 | f2 d2 _B c c2 |]
+
+X:719
+T:River Reel 719
+M:6/8
+L:1/8
+K:A
+| ^f ^f2 ^g3 | ^g2 ^g ^f3 | z e ^c ^c3 | A3 A2 z |
+| A B d e3 | ^c3 z3 | B ^c2 d3 | e ^c B z3 |]
+
+X:720
+T:Cedar Round 720
+M:3/4
+L:1/8
+K:Gm
+| _B6 | G2 G2 z2 | _B2 c2 _B2 | z2 _B4 |
+| _B6 | G2 G2 z2 | _B2 c2 _B2 | c A _B z _B2 |
+| G2 _B4 | c6 | c4 _B2 | G A A G A2 |]
+
+X:721
+T:Lowland March 721
+M:6/8
+L:1/8
+K:Bb
+| _B3 _B2 z | _B2 c2 z2 | _e3 f2 g | _e g2 _e3 |
+| _B3 _B2 z | _B2 c2 z2 | _e3 f2 g | _B3 _B2 z |]
+
+X:722
+T:Morning March 722
+M:3/4
+L:1/8
+K:D
+| G4 ^F2 | D4 D2 | ^F6 | E2 z2 E2 |
+| G4 ^F2 | D4 D2 | ^F6 | ^c3 B3 |]
+
+X:723
+T:Harvest Jig 723
+M:3/4
+L:1/8
+K:Am
+| f4 e2 | d3 f3 | g3 f3 | e6 |
+| f4 e2 | d3 f3 | g3 f3 | f2 d4 |]
+
+X:724
+T:Willow Jig 724
+M:3/4
+L:1/8
+K:Gm
+| z2 _B4 | G2 A2 G2 | A2 G4 | z6 |
+| z2 _B4 | G2 A2 G2 | A2 G4 | _e d _e c _B2 |
+| A G G2 z2 | G2 G4 | z3 A3 | c _e f2 z2 |]
+
+X:725
+T:River Jig 725
+M:6/8
+L:1/8
+K:Bb
+| c2 _B2 c2 | d3 c3 | _e6 | z2 g a3 |
+| c2 _B2 c2 | d3 c3 | _e6 | a g a a3 |]
+
+X:726
+T:Orchard Reel 726
+M:2/4
+L:1/8
+K:C
+| C C C2 | z E G F | G E F2 | D4 |
+| C C C2 | z E G F | G E F2 | B2 z2 |]
+
+X:727
+T:Cedar Song 727
+M:3/4
+L:1/8
+K:Gm
+| f4 f2 | f3 f3 | _e f _e d d2 | _B2 d2 c2 |
+| f4 f2 | f3 f3 | _e f _e d d2 | d3 c3 |
+| _e f f d z2 | c d f2 f2 | f2 _e4 | d4 _e2 |]
+
+X:728
+T:Meadow Round 728
+M:4/4
+L:1/8
+K:Gm
+| G2 G2 A2 G2 | A2 G2 z z A2 | _B _B G G _B2 G2 | A2 c2 d _B z2 |
+| G2 G2 A2 G2 | A2 G2 z z A2 | _B _B G G _B2 G2 | _e4 z4 |
+| G2 z2 G4 | z4 A4 | c _B _B c _e2 d2 | _B z _B c _e2 _e2 |]
+
+X:729
+T:Harbour Dance 729
+M:6/8
+L:1/8
+K:Gm
+| z2 _B c3 | d3 _e3 | f3 f2 z | _e3 f2 f |
+| z2 _B c3 | d3 _e3 | f3 f2 z | z d c c3 |]
+
+X:730
+T:Willow Dance 730
+M:2/4
+L:1/8
+K:Dm
+| _B A _B z | z4 | z2 c _B | z G A G |
+| F E F2 | z z E E | E D D D | F G _B c |]
+
+X:731
+T:Lowland March 731
+M:3/4
+L:1/8
+K:Am
+| B c B2 c2 | d z f2 f2 | f f z2 f2 | g e g g g2 |
+| f2 f4 | g2 g4 | g4 e2 | e c A z c2 |
+| f2 f4 | g2 g4 | g4 e2 | e c A z c2 |]
+
+X:732
+T:Compass Reel 732
+M:3/4
+L:1/8
+K:D
+| A ^c ^c B ^c2 | ^c6 | ^c ^c ^c ^c z2 | ^c3 z3 |
+| A ^c ^c B ^c2 | ^c6 | ^c ^c ^c ^c z2 | E6 |]
+
+X:733
+T:Cedar Dance 733
+M:4/4
+L:1/8
+K:Gm
+| _B2 A2 A2 G2 | G2 G A z2 G2 | G4 G2 A2 | A4 A4 |
+| _B2 A2 A2 G2 | G2 G A z2 G2 | G4 G2 A2 | _B2 _B _B d2 c2 |]
+
+X:734
+T:Lantern Jig 734
+M:6/8
+L:1/8
+K:C
+| C2 C C3 | C2 C2 D2 | C z D D3 | C z2 C3 |
+| C2 C C3 | C2 C2 D2 | C z D D3 | E z E E3 |]
+
+X:735
+T:Cedar Jig 735
+M:2/4
+L:1/8
+K:G
+| c B d2 | d2 d2 | e4 | d B G2 |
+| A2 z2 | G4 | B2 c B | A G G2 |
+| A2 z2 | G4 | B2 c B | A G G2 |]
+
+X:736
+T:Harbour Waltz 736
+M:4/4
+L:1/8
+K:C
+| G2 z2 z z F2 | D z D D z2 C2 | C2 z2 C2 C2 | D E D2 C2 E2 |
+| G2 z2 z z F2 | D z D D z2 C2 | C2 z2 C2 C2 | B2 z2 A2 A2 |
+| z4 G4 | E D C2 D2 C2 | C2 E2 z4 | F2 A2 B2 A2 |]
+
+X:737
+T:Lantern Round 737
+M:3/4
+L:1/8
+K:D
+| D D D D D2 | ^F3 E3 | z2 D2 D2 | D D z E D2 |
+| D D D D D2 | ^F3 E3 | z2 D2 D2 | A z G A z2 |]
+
+X:738
+T:Harbour Reel 738
+M:6/8
+L:1/8
+K:G
+| B3 c3 | d c2 d3 | e ^f2 ^f3 | ^f3 ^f2 e |
+| B3 c3 | d c2 d3 | e ^f2 ^f3 | z6 |
+| ^f6 | z ^f2 z3 | ^f2 e d3 | e z d B3 |]
+
+X:739
+T:Compass Air 739
+M:6/8
+L:1/8
+K:F
+| _B A2 c3 | c3 e2 d | e3 e3 | d e c z3 |
+| d6 | z6 | z3 e2 c | e6 |]
+
+X:740
+T:Meadow Song 740
+M:2/4
+L:1/8
+K:Gm
+| z2 G2 | G2 A _B | _B2 c d | z2 _e2 |
+| f f d z | _e2 f f | _e2 c2 | _e2 _e2 |]
+
+X:741
+T:Willow Reel 741
+M:2/4
+L:1/8
+K:A
+| ^g4 | ^g2 e2 | ^c4 | B2 ^c A |
+| B2 ^c2 | z4 | A4 | B2 A2 |]
+
+X:742
+T:Cedar Song 742
+M:6/8
+L:1/8
+K:Am
+| f3 e2 c | B6 | c3 z3 | B2 A2 A2 |
+| f3 e2 c | B6 | c3 z3 | z3 g2 f |
+| B c d e3 | g2 g z3 | g3 z2 g | z3 g2 e |]
+
+X:743
+T:Cedar Air 743
+M:2/4
+L:1/8
+K:C
+| C C z2 | C E C C | C2 D2 | F E C2 |
+| C C z2 | C E C C | C2 D2 | C z C D |]
+
+X:744
+T:Ember Dance 744
+M:6/8
+L:1/8
+K:Bb
+| g f2 a3 | a3 a2 a | a a f g3 | a6 |
+| a z z f3 | _e2 f2 _e2 | f2 _e z3 | d c _B _B3 |]
+
+X:745
+T:Orchard Dance 745
+M:4/4
+L:1/8
+K:G
+| z4 A4 | B2 c2 c4 | A2 G2 A2 G2 | G2 G z A2 c2 |
+| z4 A4 | B2 c2 c4 | A2 G2 A2 G2 | z2 A2 G2 G2 |]
+
+X:746
+T:Willow Round 746
+M:2/4
+L:1/8
+K:Em
+| B2 c d | d2 d2 | d2 d2 | d2 B z |
+| B2 c d | d2 d2 | d2 d2 | B2 z d |]
+
+X:747
+T:River Round 747
+M:3/4
+L:1/8
+K:Dm
+| c6 | c2 z2 c2 | c2 z4 | c4 _B2 |
+| c6 | c2 z2 c2 | c2 z4 | _B3 _B3 |
+| z4 c2 | z6 | c6 | _B c A A G2 |]
+
+X:748
+T:Ember March 748
+M:3/4
+L:1/8
+K:C
+| C4 E2 | F G F2 E2 | C6 | C3 z3 |
+| C4 E2 | F G F2 E2 | C6 | C2 C4 |]
+
+X:749
+T:Compass Jig 749
+M:6/8
+L:1/8
+K:D
+| z2 G2 ^F2 | G3 G2 A | ^c3 A3 | A G G E3 |
+| ^F2 G G3 | A G2 A3 | A3 ^c2 ^c | ^c ^c B B3 |
+| ^F2 G G3 | A G2 A3 | A3 ^c2 ^c | ^c ^c B B3 |]
+
+X:750
+T:Cedar Dance 750
+M:6/8
+L:1/8
+K:A
+| e2 e d3 | d2 e2 ^f2 | ^g3 ^f2 z | ^g2 ^f e3 |
+| e2 e d3 | d2 e2 ^f2 | ^g3 ^f2 z | ^g ^f2 ^g3 |
+| ^g2 ^f z3 | ^g3 ^g3 | e3 ^g2 ^g | ^f3 ^g3 |]
+
+X:751
+T:Meadow Reel 751
+M:6/8
+L:1/8
+K:Dm
+| G A c z3 | c3 _B2 c | c6 | c z c _B3 |
+| A3 A3 | G G z E3 | E3 F3 | A2 A2 _B2 |]
+
+X:752
+T:Willow Air 752
+M:6/8
+L:1/8
+K:G
+| z3 c2 A | B3 c3 | B2 A A3 | B3 z3 |
+| G6 | G z G B3 | A G z G3 | G3 A3 |]
+
+X:753
+T:Ember Waltz 753
+M:4/4
+L:1/8
+K:Gm
+| c4 c4 | _B2 c _e f2 _e2 | f f d d _e2 f2 | _e4 d2 d2 |
+| c _e d2 f2 z2 | f4 z4 | z2 z f _e2 f2 | _e2 f2 z2 _e2 |
+| c _e d2 f2 z2 | f4 z4 | z2 z f _e2 f2 | _e2 f2 z2 _e2 |]
+
+X:754
+T:Willow Air 754
+M:4/4
+L:1/8
+K:Dm
+| E2 F2 G F E2 | D D D E E2 F2 | A4 F4 | A2 A2 _B z A2 |
+| _B2 A2 _B2 A2 | G2 A2 _B4 | c4 c4 | c4 _B2 _B2 |
+| _B2 A2 _B2 A2 | G2 A2 _B4 | c4 c4 | c4 _B2 _B2 |]
+
+X:755
+T:Ember Waltz 755
+M:4/4
+L:1/8
+K:Gm
+| _e2 f2 d _e z2 | f4 _e2 z2 | c2 d2 c4 | d4 z2 d2 |
+| _e2 f2 d _e z2 | f4 _e2 z2 | c2 d2 c4 | G2 G2 G4 |]
+
+X:756
+T:River Round 756
+M:2/4
+L:1/8
+K:Dm
+| E G A G | F G F D | D D D E | D4 |
+| E G A G | F G F D | D D D E | A _B _B2 |
+| D4 | E F E G | E2 E z | G4 |]
+
+X:757
+T:Cedar Song 757
+M:4/4
+L:1/8
+K:C
+| G4 F2 z2 | G4 F2 A2 | G2 G2 G A A2 | B4 G4 |
+| F2 D2 D2 F2 | D2 E2 z2 D2 | E2 F G A2 A2 | z B B2 B2 B2 |
+| F2 D2 D2 F2 | D2 E2 z2 D2 | E2 F G A2 A2 | z B B2 B2 B2 |]
+
+X:758
+T:Cedar March 758
+M:2/4
+L:1/8
+K:A
+| ^g4 | ^f ^g ^f2 | ^g4 | ^f ^g ^g ^g |
+| ^g4 | ^f ^g ^f2 | ^g4 | e ^g ^g2 |
+| ^g4 | ^g2 z2 | ^g2 e2 | ^f z ^f2 |]
+
+X:759
+T:Ember March 759
+M:3/4
+L:1/8
+K:Dm
+| D2 E2 F2 | G6 | A3 A3 | z F E z G2 |
+| D2 E2 F2 | G6 | A3 A3 | c6 |
+| _B3 z3 | G2 z4 | A4 A2 | G4 _B2 |]
+
+X:760
+T:Morning Jig 760
+M:4/4
+L:1/8
+K:D
+| ^c2 ^c2 ^c ^c A2 | B2 ^c2 B2 B2 | z2 A2 A4 | G B ^c2 ^c2 ^c2 |
+| ^c2 ^c2 ^c ^c A2 | B2 ^c2 B2 B2 | z2 A2 A4 | A2 ^F z z2 z2 |
+| z2 z2 ^c4 | ^c B ^c2 z2 ^c2 | z ^c B ^c B2 A2 | A2 ^c ^c B2 G2 |]
+
+X:761
+T:Harvest Dance 761
+M:2/4
+L:1/8
+K:A
+| B4 | ^c B A2 | B2 A A | z B B A |
+| B4 | ^c B A2 | B2 A A | A4 |]
+
+X:762
+T:Morning March 762
+M:2/4
+L:1/8
+K:D
+| ^F D D E | D4 | D2 E z | D z D E |
+| ^F D D E | D4 | D2 E z | E4 |
+| z2 D E | z2 ^F z | G G E2 | D D D2 |]
+
+X:763
+T:Lowland Reel 763
+M:6/8
+L:1/8
+K:C
+| A3 F3 | z F2 E3 | z2 E2 G2 | F2 G B3 |
+| A3 F3 | z F2 E3 | z2 E2 G2 | z2 z E3 |
+| z B B B3 | B A2 G3 | A3 G3 | E C2 C3 |]
+
+X:764
+T:River March 764
+M:4/4
+L:1/8
+K:Em
+| ^F2 E2 z E z2 | E2 E z E2 E2 | E4 z4 | E G A B d2 d2 |
+| c4 d2 c2 | B d c A ^F2 E2 | E2 z2 E4 | z2 ^F2 ^F G A2 |]
+
+X:765
+T:Morning Song 765
+M:2/4
+L:1/8
+K:Gm
+| z c A2 | c2 _e c | d4 | _B4 |
+| z c A2 | c2 _e c | d4 | G A _B2 |]
+
+X:766
+T:Meadow Reel 766
+M:4/4
+L:1/8
+K:A
+| B A A2 B2 ^c2 | A A A A A2 A2 | z2 A2 A ^c e2 | ^f2 d ^c ^c2 ^c2 |
+| B A A2 B2 ^c2 | A A A A A2 A2 | z2 A2 A ^c e2 | e2 d ^f z2 ^f2 |
+| e4 e2 ^f2 | z2 ^f2 ^f4 | ^f2 e2 ^g2 e2 | ^g2 ^g2 ^g4 |]
+
+X:767
+T:Morning Waltz 767
+M:4/4
+L:1/8
+K:Gm
+| z A G z A2 G2 | G4 G4 | A4 _B2 A2 | c2 _e2 f4 |
+| f4 _e2 f2 | f2 f2 z4 | _e4 z4 | f4 d4 |
+| f4 _e2 f2 | f2 f2 z4 | _e4 z4 | f4 d4 |]
+
+X:768
+T:Harvest Waltz 768
+M:4/4
+L:1/8
+K:A
+| z2 ^f2 ^g4 | ^g4 ^g2 ^f2 | z4 d2 ^c2 | d2 ^c2 B2 ^c2 |
+| z2 ^f2 ^g4 | ^g4 ^g2 ^f2 | z4 d2 ^c2 | ^g2 ^g2 ^g ^f z2 |]
+
+X:769
+T:Ember Dance 769
+M:6/8
+L:1/8
+K:Am
+| d2 f e3 | d6 | d3 e2 d | c2 B2 c2 |
+| d2 f e3 | d6 | d3 e2 d | c2 c c3 |]
+
+X:770
+T:Morning Song 770
+M:4/4
+L:1/8
+K:Gm
+| _B c z2 d2 _B2 | z2 G2 G2 A2 | _B4 A2 c2 | c z d _e f2 f2 |
+| _B c z2 d2 _B2 | z2 G2 G2 A2 | _B4 A2 c2 | d _e d2 _B2 z2 |
+| f f _e z f2 _e2 | _e2 f _e f2 f2 | f d f2 z2 f2 | f2 _e2 f4 |]
+
+X:771
+T:Cedar Dance 771
+M:6/8
+L:1/8
+K:C
+| z6 | z3 D3 | E F F A3 | B6 |
+| B6 | B2 B B3 | B3 G2 B | z3 z2 B |
+| B6 | B2 B B3 | B3 G2 B | z3 z2 B |]
+
+X:772
+T:Harbour Reel 772
+M:4/4
+L:1/8
+K:F
+| _B2 _B2 d2 _B2 | c4 z4 | A2 c2 z4 | _B z z2 c2 z2 |
+| d _B z2 A2 z2 | c2 _B _B A2 z2 | c2 d2 d4 | z4 d2 c2 |
+| d _B z2 A2 z2 | c2 _B _B A2 z2 | c2 d2 d4 | z4 d2 c2 |]
+
+X:773
+T:Cedar Dance 773
+M:3/4
+L:1/8
+K:Am
+| A3 B3 | d3 f3 | g f z g e2 | g2 e2 g2 |
+| f g g f f2 | z e d d d2 | f3 e3 | g3 g3 |]
+
+X:774
+T:Harvest Song 774
+M:2/4
+L:1/8
+K:Bb
+| z a f _e | _e d _e g | z f _e2 | d2 f g |
+| z a f _e | _e d _e g | z f _e2 | _B c d2 |
+| _e2 _e z | d4 | c d d c | _B _B c2 |]
+
+X:775
+T:Compass Air 775
+M:3/4
+L:1/8
+K:G
+| z2 e2 d2 | c2 B2 B2 | A3 c3 | d3 e3 |
+| z2 e2 d2 | c2 B2 B2 | A3 c3 | B2 B2 d2 |]
+
+X:776
+T:Harvest Round 776
+M:3/4
+L:1/8
+K:C
+| G6 | B2 G4 | F2 G2 A2 | A2 z4 |
+| B4 A2 | z B A B B2 | z B G A B2 | A4 A2 |
+| B4 A2 | z B A B B2 | z B G A B2 | A4 A2 |]
+
+X:777
+T:Willow Round 777
+M:4/4
+L:1/8
+K:A
+| A4 A4 | B A A2 ^c2 d2 | ^c z A2 A2 A2 | ^c4 e4 |
+| A4 A4 | B A A2 ^c2 d2 | ^c z A2 A2 A2 | d2 ^c2 d4 |]
+
+X:778
+T:Meadow March 778
+M:4/4
+L:1/8
+K:Gm
+| z z _B _B z2 A2 | _B2 z2 G _B c2 | _B4 d2 c2 | c2 d2 z f f2 |
+| _e2 z _e f2 f2 | _e4 _e2 f2 | d4 _e2 _e2 | _e2 d2 _B2 _B2 |
+| _e2 z _e f2 f2 | _e4 _e2 f2 | d4 _e2 _e2 | _e2 d2 _B2 _B2 |]
+
+X:779
+T:Meadow March 779
+M:3/4
+L:1/8
+K:A
+| z4 d2 | ^f4 ^g2 | ^g4 ^g2 | ^g ^g ^f d e2 |
+| z4 d2 | ^f4 ^g2 | ^g4 ^g2 | z3 ^c3 |
+| ^c z B A A2 | A4 A2 | A3 A3 | z3 A3 |]
+
+X:780
+T:River Reel 780
+M:4/4
+L:1/8
+K:Gm
+| _e2 _e2 f2 f2 | d c _B2 d2 c2 | d f d2 _e2 c2 | z _e z _e f2 _e2 |
+| _e2 _e2 f2 f2 | d c _B2 d2 c2 | d f d2 _e2 c2 | f2 _e f d2 _B2 |]
+
+X:781
+T:Meadow March 781
+M:2/4
+L:1/8
+K:Gm
+| z2 G2 | _B _B _B2 | _B z A A | z2 G2 |
+| G A G2 | G2 A _B | c z _e c | _e2 d _B |
+| G A G2 | G2 A _B | c z _e c | _e2 d _B |]
+
+X:782
+T:Morning March 782
+M:3/4
+L:1/8
+K:F
+| _B A _B _B _B2 | G4 A2 | A2 z2 _B2 | G6 |
+| _B A _B _B _B2 | G4 A2 | A2 z2 _B2 | _B6 |]
+
+X:783
+T:Cedar Song 783
+M:2/4
+L:1/8
+K:Dm
+| D2 D F | E D D F | G4 | z4 |
+| D2 D F | E D D F | G4 | G4 |]
+
+X:784
+T:Harbour Round 784
+M:6/8
+L:1/8
+K:Dm
+| _B2 c c3 | c2 c z3 | c6 | _B3 G2 z |
+| F6 | F3 E2 D | E6 | z2 F G3 |]
+
+X:785
+T:Lowland Dance 785
+M:3/4
+L:1/8
+K:Am
+| z4 g2 | g3 e3 | d4 B2 | c d d B A2 |
+| z4 g2 | g3 e3 | d4 B2 | d2 B4 |]
+
+X:786
+T:Harvest Dance 786
+M:2/4
+L:1/8
+K:Gm
+| z c A2 | G G A2 | A4 | _B4 |
+| z c A2 | G G A2 | A4 | _e f f2 |]
+
+X:787
+T:Harbour Reel 787
+M:3/4
+L:1/8
+K:Em
+| z6 | E E ^F2 E2 | G6 | A3 B3 |
+| z6 | E E ^F2 E2 | G6 | B2 A2 B2 |
+| c3 A3 | B A ^F2 E2 | G2 B4 | B A G2 z2 |]
+
+X:788
+T:Lowland Air 788
+M:6/8
+L:1/8
+K:C
+| F6 | G2 A2 G2 | G3 F3 | z2 A2 B2 |
+| F6 | G2 A2 G2 | G3 F3 | F G2 A3 |
+| B A B B3 | B3 B2 B | B2 A2 z2 | A6 |]
+
+X:789
+T:Lowland Dance 789
+M:4/4
+L:1/8
+K:G
+| ^f2 e2 d4 | z2 e2 c4 | B4 d4 | e z d z c2 A2 |
+| ^f2 e2 d4 | z2 e2 c4 | B4 d4 | ^f2 ^f2 ^f ^f e2 |]
+
+X:790
+T:Cedar Reel 790
+M:4/4
+L:1/8
+K:Am
+| g4 g4 | g4 z4 | g4 f4 | g e f2 e2 d2 |
+| d e e2 z2 z2 | z4 e2 g2 | f2 e e z2 f2 | d2 c2 B A A2 |]
+
+X:791
+T:Lowland Round 791
+M:6/8
+L:1/8
+K:Bb
+| f6 | d3 z3 | _e2 f g3 | a2 a f3 |
+| _e3 d2 z | f _e g a3 | g2 f z3 | g a2 a3 |
+| _e3 d2 z | f _e g a3 | g2 f z3 | g a2 a3 |]
+
+X:792
+T:Compass Waltz 792
+M:3/4
+L:1/8
+K:A
+| e4 e2 | e d ^c2 e2 | ^c4 e2 | ^f6 |
+| e4 e2 | e d ^c2 e2 | ^c4 e2 | ^c3 A3 |
+| d2 e4 | e6 | z6 | d6 |]
+
+X:793
+T:Cedar Waltz 793
+M:3/4
+L:1/8
+K:Dm
+| _B2 A4 | A2 z2 G2 | _B4 z2 | G z _B2 A2 |
+| _B2 A4 | A2 z2 G2 | _B4 z2 | D4 D2 |
+| _B A z2 _B2 | G3 E3 | E D z2 z2 | E4 F2 |]
+
+X:794
+T:Harvest March 794
+M:2/4
+L:1/8
+K:Bb
+| _e2 _e2 | d2 _e d | _e4 | z _e f d |
+| c4 | _B2 c2 | _B2 c2 | _B2 _B2 |
+| c4 | _B2 c2 | _B2 c2 | _B2 _B2 |]
+
+X:795
+T:Morning Song 795
+M:3/4
+L:1/8
+K:Bb
+| z2 c4 | _B2 _B4 | _B _B _B2 d2 | d2 z2 f2 |
+| z2 c4 | _B2 _B4 | _B _B _B2 d2 | a2 a4 |
+| a3 a3 | g2 a4 | a3 g3 | g g a2 a2 |]
+
+X:796
+T:Meadow Reel 796
+M:4/4
+L:1/8
+K:Dm
+| A2 c2 _B2 A2 | z2 c2 c4 | c4 c2 c2 | _B4 c4 |
+| A2 c2 _B2 A2 | z2 c2 c4 | c4 c2 c2 | c4 A4 |]
+
+X:797
+T:Lowland Dance 797
+M:3/4
+L:1/8
+K:G
+| B c d d ^f2 | ^f4 d2 | e4 ^f2 | d z d ^f ^f2 |
+| d ^f ^f2 ^f2 | ^f ^f z ^f ^f2 | d3 e3 | ^f6 |]
+
+X:798
+T:Cedar Round 798
+M:3/4
+L:1/8
+K:Dm
+| E6 | E E E D D2 | F6 | G3 A3 |
+| E6 | E E E D D2 | F6 | F6 |
+| G G A c _B2 | G4 F2 | A4 G2 | F3 G3 |]
+
+X:799
+T:Lowland Round 799
+M:2/4
+L:1/8
+K:A
+| ^f ^f ^g ^g | ^f2 ^g ^g | e4 | ^f d d2 |
+| ^c z A B | A B A2 | A4 | B2 ^c z |
+| ^c z A B | A B A2 | A4 | B2 ^c z |]
+
+X:800
+T:Harvest Air 800
+M:3/4
+L:1/8
+K:Em
+| B c B c A2 | G4 B2 | B3 z3 | c2 B4 |
+| c2 z2 B2 | G G E E E2 | ^F4 G2 | G ^F E2 E2 |
+| c2 z2 B2 | G G E E E2 | ^F4 G2 | G ^F E2 E2 |]
+
+X:801
+T:Compass Song 801
+M:2/4
+L:1/8
+K:F
+| e e z d | _B2 _B2 | c2 _B d | c A F A |
+| e e z d | _B2 _B2 | c2 _B d | c2 A G |]
+
+X:802
+T:River Song 802
+M:4/4
+L:1/8
+K:F
+| _B2 c2 z4 | e2 d2 z2 e2 | d2 e e e2 d2 | e2 d2 e4 |
+| d2 e2 d4 | _B2 d2 d4 | e2 d2 e4 | e2 e2 e2 c2 |]
+
+X:803
+T:Willow March 803
+M:6/8
+L:1/8
+K:G
+| d2 z z3 | c3 e3 | d e d d3 | c3 B2 c |
+| d2 z z3 | c3 e3 | d e d d3 | d3 e3 |]
+
+X:804
+T:Harbour Waltz 804
+M:6/8
+L:1/8
+K:Bb
+| d2 _e2 z2 | g2 f g3 | a z2 a3 | a a a z3 |
+| d2 _e2 z2 | g2 f g3 | a z2 a3 | a6 |
+| g3 a2 a | g a a a3 | f z _e c3 | d3 f3 |]
+
+X:805
+T:Harbour Round 805
+M:6/8
+L:1/8
+K:G
+| B2 G G3 | z2 G2 A2 | A6 | z3 B3 |
+| B2 G G3 | z2 G2 A2 | A6 | d B2 c3 |
+| c2 e ^f3 | e6 | e2 ^f2 z2 | e ^f d c3 |]
+
+X:806
+T:Cedar Round 806
+M:2/4
+L:1/8
+K:A
+| A2 B2 | ^c4 | d2 ^f ^g | ^f ^g ^f2 |
+| A2 B2 | ^c4 | d2 ^f ^g | ^g z ^g e |]
+
+X:807
+T:Lowland Waltz 807
+M:4/4
+L:1/8
+K:G
+| ^f e ^f ^f ^f2 e2 | e d c d z2 B2 | A2 A2 G4 | B G G G z2 G2 |
+| ^f e ^f ^f ^f2 e2 | e d c d z2 B2 | A2 A2 G4 | A2 G2 G4 |]
+
+X:808
+T:Harbour Round 808
+M:6/8
+L:1/8
+K:G
+| ^f2 ^f2 d2 | c6 | z2 d d3 | d e d z3 |
+| e3 c3 | e2 ^f ^f3 | ^f z ^f z3 | ^f e2 e3 |
+| e3 c3 | e2 ^f ^f3 | ^f z ^f z3 | ^f e2 e3 |]
+
+X:809
+T:Lantern Air 809
+M:3/4
+L:1/8
+K:D
+| B ^c ^c2 ^c2 | B4 ^c2 | A G ^F2 A2 | A4 G2 |
+| B ^c ^c2 ^c2 | B4 ^c2 | A G ^F2 A2 | ^c2 A2 ^F2 |
+| A3 A3 | G4 ^F2 | G6 | A2 ^c4 |]
+
+X:810
+T:Compass March 810
+M:3/4
+L:1/8
+K:Bb
+| _B2 c4 | _e4 d2 | _e2 d2 z2 | c3 d3 |
+| _B2 c4 | _e4 d2 | _e2 d2 z2 | _B2 c4 |]
+
+X:811
+T:Orchard Waltz 811
+M:4/4
+L:1/8
+K:F
+| e2 d2 e2 e2 | e e e2 d2 e2 | e2 c2 e2 e2 | z2 d2 e2 c2 |
+| e2 d2 e2 e2 | e e e2 d2 e2 | e2 c2 e2 e2 | c4 A2 G2 |]
+
+X:812
+T:Orchard Waltz 812
+M:6/8
+L:1/8
+K:D
+| G2 z2 ^F2 | z A2 A3 | G2 E2 z2 | ^F6 |
+| E3 D2 D | ^F3 D3 | D D2 E3 | E6 |
+| E3 D2 D | ^F3 D3 | D D2 E3 | E6 |]
+
+X:813
+T:Willow Song 813
+M:6/8
+L:1/8
+K:A
+| ^g6 | ^g ^g2 ^g3 | z ^g ^f ^g3 | ^f2 z2 ^g2 |
+| e z2 ^g3 | ^g2 ^g2 ^f2 | e2 ^c2 d2 | e2 ^g ^g3 |]
+
+X:814
+T:Morning Air 814
+M:4/4
+L:1/8
+K:Bb
+| _B2 _B2 _B _B _B2 | d _e d2 c2 _B2 | c2 c _B d2 d2 | _e2 f2 d f a2 |
+| a4 f2 z2 | _e2 f2 _e4 | g a z a a2 a2 | g4 _e4 |]
+
+X:815
+T:Compass Waltz 815
+M:4/4
+L:1/8
+K:F
+| e4 d2 e2 | d4 c2 d2 | e4 e2 c2 | c2 _B2 d4 |
+| e4 d2 e2 | d4 c2 d2 | e4 e2 c2 | F F F2 G2 z2 |]
+
+X:816
+T:Lowland Round 816
+M:3/4
+L:1/8
+K:Dm
+| A6 | z6 | F E D E F2 | E2 F2 G2 |
+| A6 | z6 | F E D E F2 | F2 G2 _B2 |
+| A4 _B2 | G A G E D2 | D4 E2 | G2 A2 G2 |]
+
+X:817
+T:Meadow Song 817
+M:4/4
+L:1/8
+K:F
+| c2 _B2 c4 | d4 e2 e2 | e2 e2 e d e2 | e2 e e e2 e2 |
+| c2 _B2 c4 | d4 e2 e2 | e2 e2 e d e2 | z F G F F2 F2 |
+| z4 d2 e2 | c2 e c z2 c2 | _B2 c2 _B4 | G4 A2 G2 |]
+
+X:818
+T:Orchard March 818
+M:2/4
+L:1/8
+K:F
+| e4 | e z e2 | z d z e | c A c2 |
+| e4 | e z e2 | z d z e | F2 F G |]
+
+X:819
+T:Cedar Air 819
+M:3/4
+L:1/8
+K:Gm
+| c d c2 A2 | c6 | z4 _B2 | d2 c2 c2 |
+| c d c2 A2 | c6 | z4 _B2 | f _e f2 d2 |]
+
+X:820
+T:Compass Reel 820
+M:2/4
+L:1/8
+K:Bb
+| a2 a2 | f2 z g | g2 g z | a2 a a |
+| a2 a2 | f2 z g | g2 g z | z2 f _e |]
+
+X:821
+T:Compass Waltz 821
+M:3/4
+L:1/8
+K:Bb
+| a z z2 f2 | f2 g2 f2 | d _e c2 d2 | f2 _e4 |
+| d6 | _e2 _e2 d2 | d2 c2 d2 | d4 f2 |
+| d6 | _e2 _e2 d2 | d2 c2 d2 | d4 f2 |]
+
+X:822
+T:Morning Air 822
+M:3/4
+L:1/8
+K:A
+| z3 d3 | z2 ^c2 A2 | ^c2 B4 | ^c4 e2 |
+| z3 d3 | z2 ^c2 A2 | ^c2 B4 | z2 B2 A2 |]
+
+X:823
+T:Harvest Song 823
+M:6/8
+L:1/8
+K:Bb
+| _B2 d c3 | _B3 c2 z | _B z d _e3 | c6 |
+| _B2 d c3 | _B3 c2 z | _B z d _e3 | _e3 g3 |
+| _B _B _B d3 | c d d z3 | _B2 c2 d2 | _e g a f3 |]
+
+X:824
+T:Meadow Air 824
+M:6/8
+L:1/8
+K:Bb
+| f3 _e2 f | g _e2 f3 | _e2 f2 f2 | z z2 _e3 |
+| f3 _e2 f | g _e2 f3 | _e2 f2 f2 | f3 _e3 |]
+
+X:825
+T:Lowland Dance 825
+M:4/4
+L:1/8
+K:C
+| z4 z2 G2 | F4 E2 G2 | F2 E2 F2 G2 | z2 A2 z G E2 |
+| z4 z2 G2 | F4 E2 G2 | F2 E2 F2 G2 | E C D z C2 D2 |
+| C2 D2 C4 | C4 C4 | E4 F2 F2 | D C E F E2 F2 |]
+
+X:826
+T:Ember Reel 826
+M:4/4
+L:1/8
+K:D
+| A2 B2 B4 | A2 z2 ^F D D2 | z D E2 ^F2 G2 | ^F2 E2 D E D2 |
+| A2 B2 B4 | A2 z2 ^F D D2 | z D E2 ^F2 G2 | ^c2 B2 ^c2 B2 |
+| D4 D2 E2 | G2 A2 ^F4 | G2 A2 ^F4 | E2 D2 ^F A ^c2 |]
+
+X:827
+T:Harbour March 827
+M:4/4
+L:1/8
+K:Gm
+| f2 _e2 d _B c2 | d f _e2 f2 f2 | f2 f2 z2 f2 | f2 z2 f f f2 |
+| f2 _e2 d _B c2 | d f _e2 f2 f2 | f2 f2 z2 f2 | z4 _B2 A2 |]
+
+X:828
+T:Harbour Jig 828
+M:4/4
+L:1/8
+K:C
+| F2 G2 F E z2 | G2 A2 z2 A2 | G4 F4 | A2 G2 E2 F2 |
+| D4 F4 | D4 C2 C2 | C2 C2 C2 C2 | D4 C4 |
+| D4 F4 | D4 C2 C2 | C2 C2 C2 C2 | D4 C4 |]
+
+X:829
+T:Willow Song 829
+M:3/4
+L:1/8
+K:Am
+| z4 f2 | f2 g4 | g2 g2 e2 | c B A B B2 |
+| z4 f2 | f2 g4 | g2 g2 e2 | d2 d2 e2 |]
+
+X:830
+T:Cedar Song 830
+M:4/4
+L:1/8
+K:Dm
+| E4 z4 | F2 F2 G4 | A z c2 A2 c2 | c4 c4 |
+| E4 z4 | F2 F2 G4 | A z c2 A2 c2 | _B G E F F2 F2 |
+| A2 F F G2 _B2 | c2 A2 F2 E2 | E2 G2 A2 z2 | F A A2 _B2 A2 |]
+
+X:831
+T:Morning Air 831
+M:6/8
+L:1/8
+K:Bb
+| c2 z2 _e2 | z6 | d _e2 f3 | d3 _B2 _B |
+| c2 z2 _e2 | z6 | d _e2 f3 | c3 d3 |
+| _B6 | c3 d2 c | _B3 c2 c | z c _e d3 |]
+
+X:832
+T:Compass Waltz 832
+M:3/4
+L:1/8
+K:Am
+| B B A2 c2 | B2 A2 B2 | d f g2 g2 | g6 |
+| g2 e4 | z4 e2 | c3 A3 | B z c2 A2 |]
+
+X:833
+T:Lowland Dance 833
+M:2/4
+L:1/8
+K:Gm
+| A4 | c2 _e2 | _e2 z f | _e2 d _B |
+| A4 | c2 _e2 | _e2 z f | z4 |]
+
+X:834
+T:Harbour March 834
+M:3/4
+L:1/8
+K:Am
+| A4 A2 | B c B d e2 | f g g2 f2 | g2 g2 f2 |
+| d4 c2 | B2 c2 z2 | d e f g f2 | f2 e2 g2 |
+| d4 c2 | B2 c2 z2 | d e f g f2 | f2 e2 g2 |]
+
+X:835
+T:Orchard Reel 835
+M:4/4
+L:1/8
+K:A
+| e2 d2 ^f2 e2 | d B z A A2 B2 | ^c4 ^c2 d2 | e d z ^c d2 d2 |
+| ^c2 B2 d2 e2 | ^c2 A B B2 ^c2 | ^c4 ^c2 A2 | B2 A2 z2 z2 |]
+
+X:836
+T:Compass Round 836
+M:3/4
+L:1/8
+K:C
+| F F E E z2 | F4 E2 | F6 | E4 F2 |
+| F F E E z2 | F4 E2 | F6 | G A B2 B2 |]
+
+X:837
+T:River Song 837
+M:3/4
+L:1/8
+K:Dm
+| F4 E2 | D2 E4 | E3 F3 | A3 A3 |
+| F4 E2 | D2 E4 | E3 F3 | F3 D3 |]
+
+X:838
+T:Harbour March 838
+M:6/8
+L:1/8
+K:Dm
+| _B _B c z3 | A2 A2 G2 | G3 G2 G | A A2 A3 |
+| A c c _B3 | c _B2 A3 | F2 D2 E2 | E6 |]
+
+X:839
+T:Orchard Jig 839
+M:4/4
+L:1/8
+K:F
+| A2 A _B c2 A2 | A G F F F2 F2 | z2 A z F2 F2 | G A G F G2 F2 |
+| A2 A _B c2 A2 | A G F F F2 F2 | z2 A z F2 F2 | G F G2 F2 G2 |]
+
+X:840
+T:Lantern March 840
+M:3/4
+L:1/8
+K:Bb
+| z d c _B c2 | _B _B d2 _e2 | d4 d2 | _e2 z4 |
+| z d c _B c2 | _B _B d2 _e2 | d4 d2 | _e3 f3 |
+| c3 _B3 | c6 | d _e d2 d2 | _e4 d2 |]
+
+X:841
+T:Ember Song 841
+M:6/8
+L:1/8
+K:Em
+| G6 | B2 B2 d2 | d c2 B3 | c6 |
+| G6 | B2 B2 d2 | d c2 B3 | E3 E3 |]
+
+X:842
+T:Ember Song 842
+M:2/4
+L:1/8
+K:F
+| _B z d2 | _B d d2 | _B4 | z2 A G |
+| A G A2 | c z d e | e z e2 | d _B A _B |]
+
+X:843
+T:Cedar Waltz 843
+M:4/4
+L:1/8
+K:Gm
+| z G A c d2 f2 | _e _e z _e f2 f2 | f z f2 f2 _e2 | f2 _e2 z4 |
+| z G A c d2 f2 | _e _e z _e f2 f2 | f z f2 f2 _e2 | _e _e c2 A2 _B2 |]
+
+X:844
+T:Morning Jig 844
+M:2/4
+L:1/8
+K:D
+| ^c ^c z A | ^F4 | G2 G2 | E4 |
+| ^c ^c z A | ^F4 | G2 G2 | A2 ^F D |]
+
+X:845
+T:Harbour Jig 845
+M:4/4
+L:1/8
+K:D
+| z B z B ^c2 ^c2 | z2 ^c2 ^c ^c A2 | G G B2 ^c2 ^c2 | B2 ^c ^c z2 ^c2 |
+| z B z B ^c2 ^c2 | z2 ^c2 ^c ^c A2 | G G B2 ^c2 ^c2 | D4 ^F2 z2 |]
+
+X:846
+T:Meadow Dance 846
+M:4/4
+L:1/8
+K:Gm
+| c c d2 d2 _e2 | _e2 d2 c c A2 | A4 G4 | A2 G2 G G A2 |
+| c c d2 d2 _e2 | _e2 d2 c c A2 | A4 G4 | d d _B G G2 z2 |]
+
+X:847
+T:Morning Air 847
+M:4/4
+L:1/8
+K:Em
+| A2 A2 ^F2 E2 | ^F4 G4 | ^F4 E2 G2 | ^F4 E4 |
+| A2 A2 ^F2 E2 | ^F4 G4 | ^F4 E2 G2 | B2 d2 d c A2 |]
+
+X:848
+T:Ember Round 848
+M:3/4
+L:1/8
+K:Dm
+| D E G2 z2 | F F F2 z2 | A c _B _B c2 | _B4 A2 |
+| D E G2 z2 | F F F2 z2 | A c _B _B c2 | D6 |]
+
+X:849
+T:Harbour Air 849
+M:2/4
+L:1/8
+K:C
+| B2 A2 | B2 B2 | B A A B | G4 |
+| A F F z | z4 | G2 B2 | B B A2 |
+| A F F z | z4 | G2 B2 | B B A2 |]
+
+X:850
+T:Lantern Reel 850
+M:3/4
+L:1/8
+K:Dm
+| c2 c2 A2 | G3 _B3 | A F A2 z2 | z2 G4 |
+| F E F2 F2 | D6 | E D F2 G2 | E3 F3 |
+| F E F2 F2 | D6 | E D F2 G2 | E3 F3 |]
+
+X:851
+T:Harvest Waltz 851
+M:4/4
+L:1/8
+K:Gm
+| f2 d2 c4 | z _B A2 G2 A2 | z _B A2 A2 c2 | z4 _B2 d2 |
+| f2 d2 c4 | z _B A2 G2 A2 | z _B A2 A2 c2 | A2 G2 G2 G2 |]
+
+X:852
+T:Harbour Song 852
+M:6/8
+L:1/8
+K:A
+| d3 B2 d | z3 ^c2 d | e6 | ^f3 e3 |
+| d3 B2 d | z3 ^c2 d | e6 | ^g2 z2 ^g2 |]
+
+X:853
+T:Lowland Waltz 853
+M:2/4
+L:1/8
+K:Em
+| B2 z A | z2 G2 | G2 A2 | z2 c2 |
+| d2 d d | B G G ^F | G E ^F E | E2 E ^F |]
+
+X:854
+T:Lowland Song 854
+M:2/4
+L:1/8
+K:Em
+| B d d2 | z d B2 | z c z2 | c2 B2 |
+| B d d2 | z d B2 | z c z2 | E ^F E2 |
+| c2 d B | B4 | B2 G ^F | E E E2 |]
+
+X:855
+T:Orchard Air 855
+M:2/4
+L:1/8
+K:F
+| _B A c2 | z2 d _B | G2 A2 | G F F2 |
+| _B A c2 | z2 d _B | G2 A2 | A G z F |]
+
+X:856
+T:Morning Reel 856
+M:2/4
+L:1/8
+K:Gm
+| G2 G2 | _B d d2 | c2 A2 | G A A _B |
+| G2 G2 | _B d d2 | c2 A2 | d _e d2 |
+| z A _B d | _e2 _e _e | f f z d | _B4 |]
+
+X:857
+T:Harbour Reel 857
+M:6/8
+L:1/8
+K:Gm
+| G3 G2 G | A2 _B A3 | G3 A2 A | G3 z3 |
+| G3 G2 G | A2 _B A3 | G3 A2 A | z2 _B2 A2 |
+| G2 G2 G2 | A2 G G3 | G3 G3 | G6 |]
+
+X:858
+T:Cedar Round 858
+M:6/8
+L:1/8
+K:G
+| B3 c2 d | e2 ^f ^f3 | e e2 d3 | e6 |
+| c6 | d2 ^f2 e2 | d3 d2 c | e2 d2 B2 |]
+
+X:859
+T:Lowland Song 859
+M:2/4
+L:1/8
+K:A
+| d z d z | ^f4 | d e d2 | ^f4 |
+| d z d z | ^f4 | d e d2 | d e ^f ^f |]
+
+X:860
+T:River Air 860
+M:4/4
+L:1/8
+K:Dm
+| _B4 c2 c2 | c4 z2 c2 | _B2 A2 c4 | c2 _B z c2 c2 |
+| _B4 c2 c2 | c4 z2 c2 | _B2 A2 c4 | A4 c2 A2 |]
+
+X:861
+T:Willow Air 861
+M:3/4
+L:1/8
+K:G
+| ^f z d e d2 | e6 | ^f ^f e e z2 | z2 d2 e2 |
+| ^f z d e d2 | e6 | ^f ^f e e z2 | d6 |
+| c B B A z2 | B4 A2 | z z B2 d2 | ^f2 ^f4 |]
+
+X:862
+T:Cedar Waltz 862
+M:2/4
+L:1/8
+K:Dm
+| E4 | G A _B A | G2 z2 | F A G G |
+| E4 | G A _B A | G2 z2 | E4 |]
+
+X:863
+T:Harbour March 863
+M:2/4
+L:1/8
+K:Em
+| A B d2 | d2 d c | d B c2 | A2 c d |
+| A B d2 | d2 d c | d B c2 | B B c2 |]
+
+X:864
+T:Lowland Waltz 864
+M:6/8
+L:1/8
+K:Gm
+| z3 d2 c | _B3 A2 c | _B3 A3 | G2 G G3 |
+| z3 d2 c | _B3 A2 c | _B3 A3 | d6 |]
+
+X:865
+T:Morning Reel 865
+M:4/4
+L:1/8
+K:F
+| _B4 d2 d2 | c2 d c _B2 c2 | e e e e d2 e2 | e e e e c2 d2 |
+| _B4 d2 d2 | c2 d c _B2 c2 | e e e e d2 e2 | F4 A2 _B2 |]
+
+X:866
+T:Morning Air 866
+M:2/4
+L:1/8
+K:F
+| e e d c | _B4 | A4 | F2 F2 |
+| z2 F2 | A2 A2 | F2 G2 | _B c e2 |]
+
+X:867
+T:Ember Dance 867
+M:4/4
+L:1/8
+K:C
+| z4 z4 | B2 G2 B4 | G F G G F2 G2 | E2 z2 E2 D2 |
+| z4 z4 | B2 G2 B4 | G F G G F2 G2 | C4 z4 |]
+
+X:868
+T:Harvest Round 868
+M:2/4
+L:1/8
+K:Am
+| e4 | d e f g | g4 | e2 c d |
+| e4 | d e f g | g4 | z B d2 |]
+
+X:869
+T:Meadow March 869
+M:4/4
+L:1/8
+K:G
+| G4 G4 | G G B2 A2 G2 | G2 B2 B2 G2 | G2 G G B2 c2 |
+| G4 G4 | G G B2 A2 G2 | G2 B2 B2 G2 | G G z A G2 z2 |]
+
+X:870
+T:Orchard Reel 870
+M:4/4
+L:1/8
+K:Am
+| A4 c2 B2 | d2 c d e2 d2 | f2 g2 g z g2 | g2 g2 g2 e2 |
+| A4 c2 B2 | d2 c d e2 d2 | f2 g2 g z g2 | c2 d2 c4 |]
+
+X:871
+T:Ember Round 871
+M:4/4
+L:1/8
+K:Bb
+| a2 a2 z g g2 | _e2 z2 g a g2 | a2 a2 z a g2 | f2 z2 _e2 z2 |
+| a2 a2 z g g2 | _e2 z2 g a g2 | a2 a2 z a g2 | f g a2 a2 g2 |]
+
+X:872
+T:River Round 872
+M:6/8
+L:1/8
+K:Dm
+| E3 G3 | F F2 G3 | A _B A A3 | G F2 E3 |
+| E2 D D3 | D D F F3 | z2 D E3 | D2 D2 z2 |
+| E2 D D3 | D D F F3 | z2 D E3 | D2 D2 z2 |]
+
+X:873
+T:Willow Reel 873
+M:3/4
+L:1/8
+K:A
+| d4 e2 | d ^f ^f ^g ^g2 | e d B A z2 | A6 |
+| B ^c ^c2 d2 | ^c4 B2 | ^c6 | A2 B4 |
+| B ^c ^c2 d2 | ^c4 B2 | ^c6 | A2 B4 |]
+
+X:874
+T:Morning Round 874
+M:6/8
+L:1/8
+K:Am
+| B2 d2 c2 | c2 e z3 | f g g g3 | g g2 g3 |
+| g3 g2 f | g2 g2 g2 | f3 z3 | z2 g2 g2 |
+| g3 g2 f | g2 g2 g2 | f3 z3 | z2 g2 g2 |]
+
+X:875
+T:Orchard Dance 875
+M:4/4
+L:1/8
+K:F
+| F F z2 F2 z2 | F2 F F G2 F2 | F2 F G F2 G2 | A4 F4 |
+| F F z2 F2 z2 | F2 F F G2 F2 | F2 F G F2 G2 | F4 G4 |]
+
+X:876
+T:Compass Song 876
+M:3/4
+L:1/8
+K:A
+| ^f d ^c2 A2 | B d e ^g e2 | d3 B3 | A3 z3 |
+| ^f d ^c2 A2 | B d e ^g e2 | d3 B3 | ^c3 e3 |
+| z3 z3 | ^c4 e2 | e2 d2 d2 | z e ^f2 d2 |]
+
+X:877
+T:Cedar Air 877
+M:3/4
+L:1/8
+K:Dm
+| D2 F2 A2 | A2 c4 | c3 _B3 | G2 z2 A2 |
+| D2 F2 A2 | A2 c4 | c3 _B3 | z2 c4 |]
+
+X:878
+T:Compass Song 878
+M:6/8
+L:1/8
+K:Gm
+| c2 _B2 A2 | _B3 c3 | z6 | _e3 d3 |
+| c2 _B2 A2 | _B3 c3 | z6 | z2 A A3 |]
+
+X:879
+T:Orchard Song 879
+M:2/4
+L:1/8
+K:C
+| F2 G G | G2 A2 | z2 F D | D2 F G |
+| F2 G G | G2 A2 | z2 F D | E D D2 |
+| z4 | B4 | A G E2 | D4 |]
+
+X:880
+T:Lowland March 880
+M:6/8
+L:1/8
+K:Am
+| f g g e3 | e3 g3 | g g2 f3 | f2 g2 g2 |
+| f g g e3 | e3 g3 | g g2 f3 | f g2 e3 |]
+
+X:881
+T:Lowland Jig 881
+M:4/4
+L:1/8
+K:D
+| G2 G2 A z B2 | A B ^c2 z2 B2 | B2 ^c2 ^c ^c ^c2 | ^c z B2 ^c2 ^c2 |
+| B2 A2 A2 G2 | z2 ^F2 E z ^F2 | A ^c ^c2 B2 z2 | ^c2 ^c2 ^c ^c ^c2 |]
+
+X:882
+T:River Air 882
+M:2/4
+L:1/8
+K:Em
+| d4 | z2 z c | z2 c2 | d B A2 |
+| d4 | z2 z c | z2 c2 | B A c2 |]
+
+X:883
+T:Meadow Waltz 883
+M:4/4
+L:1/8
+K:G
+| B2 c e e2 z2 | ^f ^f e z ^f2 ^f2 | d2 c d c2 z2 | z e d2 z2 c2 |
+| B2 c e e2 z2 | ^f ^f e z ^f2 ^f2 | d2 c d c2 z2 | ^f2 z2 ^f4 |]
+
+X:884
+T:Lantern Reel 884
+M:3/4
+L:1/8
+K:A
+| ^f6 | ^f6 | z2 e2 ^c2 | B6 |
+| d3 d3 | ^f ^g e2 z2 | ^f6 | e ^c A2 ^c2 |
+| d3 d3 | ^f ^g e2 z2 | ^f6 | e ^c A2 ^c2 |]
+
+X:885
+T:Lowland Air 885
+M:6/8
+L:1/8
+K:Gm
+| G2 G2 A2 | _B c _e f3 | f d c A3 | A2 G2 _B2 |
+| G2 G2 A2 | _B c _e f3 | f d c A3 | _e z2 d3 |]
+
+X:886
+T:Ember Jig 886
+M:2/4
+L:1/8
+K:D
+| z2 A G | ^F4 | D D E G | A A A ^c |
+| A z ^F A | z G ^F A | G2 B2 | ^c ^c ^c ^c |]
+
+X:887
+T:Meadow Waltz 887
+M:2/4
+L:1/8
+K:Gm
+| G2 A c | A2 G G | A z _B2 | d4 |
+| G2 A c | A2 G G | A z _B2 | f4 |
+| c2 z d | _e d c _e | z d _e2 | c d d2 |]
+
+X:888
+T:Harbour Dance 888
+M:6/8
+L:1/8
+K:F
+| c2 _B2 z2 | G G2 F3 | F3 G2 F | A3 _B3 |
+| d6 | c3 d2 e | e d2 e3 | d c _B G3 |]
+
+X:889
+T:Harbour Waltz 889
+M:6/8
+L:1/8
+K:G
+| c3 d2 e | ^f2 ^f e3 | d c2 B3 | A3 G3 |
+| A3 G2 G | B A2 B3 | G2 z A3 | G2 B A3 |
+| A3 G2 G | B A2 B3 | G2 z A3 | G2 B A3 |]
+
+X:890
+T:Lantern Air 890
+M:6/8
+L:1/8
+K:Am
+| g2 f2 e2 | f g g g3 | g2 g e3 | z3 z2 g |
+| g2 f2 e2 | f g g g3 | g2 g e3 | g2 z z3 |]
+
+X:891
+T:Cedar Dance 891
+M:4/4
+L:1/8
+K:Em
+| d4 d2 d2 | d2 d2 c4 | d d c2 c2 d2 | d2 d d c2 c2 |
+| d4 d2 d2 | d2 d2 c4 | d d c2 c2 d2 | c4 A2 G2 |
+| c4 d4 | c2 B2 G4 | ^F2 E2 E E ^F2 | G B c d z2 z2 |]
+
+X:892
+T:Orchard Air 892
+M:3/4
+L:1/8
+K:F
+| A6 | G A _B2 d2 | e3 e3 | e6 |
+| A6 | G A _B2 d2 | e3 e3 | A2 z2 _B2 |]
+
+X:893
+T:Willow Round 893
+M:3/4
+L:1/8
+K:Bb
+| a4 g2 | a g _e _e g2 | f3 d3 | _B2 c2 c2 |
+| a4 g2 | a g _e _e g2 | f3 d3 | _e c d f z2 |]
+
+X:894
+T:Lantern Air 894
+M:4/4
+L:1/8
+K:A
+| e2 ^c2 z4 | d e ^f ^g e2 ^g2 | ^g e ^c ^c B2 ^c2 | B z ^c2 d2 z2 |
+| e2 ^c2 z4 | d e ^f ^g e2 ^g2 | ^g e ^c ^c B2 ^c2 | A A A A A2 A2 |
+| z2 e2 ^f z d2 | ^f2 d2 d e ^c2 | z ^c d ^c A2 A2 | A A ^c2 A2 z2 |]
+
+X:895
+T:Meadow Dance 895
+M:3/4
+L:1/8
+K:Bb
+| _e3 _e3 | _e d z2 c2 | _B3 _B3 | _B2 _B2 _B2 |
+| _e3 _e3 | _e d z2 c2 | _B3 _B3 | a3 a3 |
+| _B4 _B2 | d d f2 a2 | a3 a3 | a2 a4 |]
+
+X:896
+T:Compass March 896
+M:4/4
+L:1/8
+K:Bb
+| z a g a f2 a2 | a g _e2 f2 z2 | z f _e2 d2 _e2 | d2 _e2 d4 |
+| c2 _B2 _B _B z2 | _B4 _B4 | _B z _B2 _B2 _B2 | _B4 _B2 c2 |]
+
+X:897
+T:Cedar Round 897
+M:4/4
+L:1/8
+K:C
+| D2 C2 C4 | C2 C C C2 C2 | D D C2 C2 C2 | D2 z2 z z C2 |
+| D2 C2 C4 | C2 C C C2 C2 | D D C2 C2 C2 | E2 G2 F4 |
+| C2 D2 E G F2 | F4 G4 | F G E2 C2 C2 | C C C2 D2 E2 |]
+
+X:898
+T:Orchard Round 898
+M:4/4
+L:1/8
+K:G
+| e2 c2 z2 e2 | z2 e2 ^f2 d2 | B2 c c e2 z2 | z d e2 ^f2 e2 |
+| e2 c2 z2 e2 | z2 e2 ^f2 d2 | B2 c c e2 z2 | G4 G2 G2 |
+| ^f2 ^f2 e4 | ^f2 d e ^f2 ^f2 | ^f4 ^f2 e2 | d2 c2 B2 A2 |]
+
+X:899
+T:Lantern Air 899
+M:4/4
+L:1/8
+K:Em
+| ^F2 z2 G z ^F2 | A4 G2 ^F2 | A c d c d2 z2 | B4 d4 |
+| c2 A c z2 d2 | d2 B d d2 c2 | z2 c d d2 c2 | B2 z2 c A B2 |]
+
+X:900
+T:Orchard Waltz 900
+M:2/4
+L:1/8
+K:Am
+| f2 g g | g f g g | z2 z g | f z g2 |
+| f2 g g | g f g g | z2 z g | e2 d2 |
+| f4 | f g f g | g e f d | B2 c2 |]
+

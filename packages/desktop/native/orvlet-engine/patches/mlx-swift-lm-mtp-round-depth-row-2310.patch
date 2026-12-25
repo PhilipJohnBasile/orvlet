@@ -1,0 +1,222 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -33,6 +33,126 @@
+ /// args; drafter holds no target-derived state — the target and optional
+ /// per-stream drafter cache are passed as parameters to `draftBlock(...)` so
+ /// drafter instances are safe to share across iterators).
++
++/// Orvlet row 2310: cost-aware speculative depth.
++///
++/// The round's target pass costs one pass over the weights whatever the depth; every extra
++/// candidate adds one verify row and one draft step. The policy keeps an acceptance EWMA per
++/// position and one measured round duration, then picks the depth that maximises expected
++/// accepted tokens per millisecond. It warms up and periodically re-explores the widest round so
++/// a low estimate cannot lock the depth down.
++public struct MTPRoundDepthPolicy: Sendable {
++    public var maxDepth: Int
++    public var minDepth: Int
++    /// `acceptance[i]` = P(candidate i + 1 accepted | candidates 1...i accepted).
++    public private(set) var acceptance: [Double]
++    public var ewmaAlpha: Double
++    /// Marginal verify cost of one extra candidate row (ms) on this class of Mac.
++    public var rowCostMilliseconds: Double
++    /// Marginal draft cost of one extra candidate (ms).
++    public var draftCostMilliseconds: Double
++    /// Plain single-token decode cost (ms) before any measurement; re-derived from the first
++    /// measured round.
++    public var baseMilliseconds: Double
++    public var warmupRounds: Int
++    public var explorationInterval: Int
++    public private(set) var rounds = 0
++    private var measuredDepth: Int?
++    private var measuredMilliseconds: Double = 0
++
++    public init(
++        maxDepth: Int, minDepth: Int = 1,
++        priors: [Double] = [0.92, 0.64, 0.32],
++        ewmaAlpha: Double = 0.12,
++        rowCostMilliseconds: Double = 5.5,
++        draftCostMilliseconds: Double = 1.5,
++        baseMilliseconds: Double = 30,
++        warmupRounds: Int = 4,
++        explorationInterval: Int = 32
++    ) {
++        self.maxDepth = Swift.max(1, maxDepth)
++        self.minDepth = Swift.min(Swift.max(1, minDepth), self.maxDepth)
++        var values = priors.map { Swift.min(Swift.max($0, 0), 1) }
++        while values.count < self.maxDepth {
++            values.append(values.last ?? 0.5)
++        }
++        self.acceptance = Array(values.prefix(self.maxDepth))
++        self.ewmaAlpha = Swift.min(Swift.max(ewmaAlpha, 0.01), 1)
++        self.rowCostMilliseconds = Swift.max(0, rowCostMilliseconds)
++        self.draftCostMilliseconds = Swift.max(0, draftCostMilliseconds)
++        self.baseMilliseconds = Swift.max(0.1, baseMilliseconds)
++        self.warmupRounds = Swift.max(0, warmupRounds)
++        self.explorationInterval = Swift.max(0, explorationInterval)
++    }
++
++    /// Expected accepted candidates for a round that drafts `depth` tokens.
++    public func expectedAcceptedTokens(_ depth: Int) -> Double {
++        var prefix = 1.0
++        var total = 0.0
++        for index in 0 ..< Swift.max(0, Swift.min(depth, acceptance.count)) {
++            prefix *= acceptance[index]
++            total += prefix
++        }
++        return total
++    }
++
++    /// Estimated round duration for `depth` candidates.
++    public func estimatedRoundMilliseconds(_ depth: Int) -> Double {
++        let extra = Double(depth + 1) * rowCostMilliseconds + Double(depth) * draftCostMilliseconds
++        guard let measuredDepth else {
++            return baseMilliseconds + extra
++        }
++        let measuredExtra =
++            Double(measuredDepth + 1) * rowCostMilliseconds
++            + Double(measuredDepth) * draftCostMilliseconds
++        let base = Swift.max(0.1, measuredMilliseconds - measuredExtra)
++        return base + extra
++    }
++
++    /// The depth for the next round, never wider than `limit` candidates.
++    public mutating func chooseDepth(limit: Int) -> Int {
++        rounds += 1
++        let cap = Swift.min(maxDepth, Swift.max(1, limit))
++        guard cap > minDepth else { return cap }
++        // Warmup and periodic exploration keep the widest round so the cost table cannot lock
++        // a shallow depth on priors alone.
++        if rounds <= warmupRounds
++            || (explorationInterval > 0 && rounds % explorationInterval == 0)
++        {
++            return cap
++        }
++        var best = minDepth
++        var bestScore = -Double.infinity
++        for depth in minDepth ... cap {
++            let tokens = 1 + expectedAcceptedTokens(depth)
++            let score = tokens / Swift.max(0.1, estimatedRoundMilliseconds(depth))
++            if score > bestScore {
++                bestScore = score
++                best = depth
++            }
++        }
++        return best
++    }
++
++    /// One completed round: update the per-position acceptance EWMAs and the round-cost estimate.
++    public mutating func observe(depth: Int, accepted: Int, roundMilliseconds milliseconds: Double) {
++        let width = Swift.min(Swift.max(0, depth), acceptance.count)
++        guard width > 0 else { return }
++        for index in 0 ..< width {
++            let hit = accepted > index ? 1.0 : 0.0
++            acceptance[index] = (1 - ewmaAlpha) * acceptance[index] + ewmaAlpha * hit
++        }
++        guard milliseconds.isFinite, milliseconds > 0 else { return }
++        if measuredDepth == depth {
++            measuredMilliseconds =
++                (1 - ewmaAlpha) * measuredMilliseconds + ewmaAlpha * milliseconds
++        } else {
++            measuredDepth = depth
++            measuredMilliseconds = milliseconds
++        }
++    }
++}
++
+ public struct MTPSpeculativeTokenIterator: TokenIteratorProtocol {
+ 
+     var y: LMInput.Text
+@@ -62,6 +182,10 @@
+     /// caller drains pending tokens. Scheduling only; no values or ordering change.
+     public static let orvletMTPAsyncEvalRevision = 1
+ 
++    /// Orvlet row 2310 marker: an optional per-round depth policy trims the round to the
++    /// widest draft whose expected accepted tokens still pay for the extra verify row.
++    public static let orvletMTPRoundDepthPolicyRevision = 1
++
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+     /// Total tokens proposed per round (`blockSize - 1` drafted, plus the
+@@ -69,6 +193,13 @@
+     /// `draft_block_size` parameter.
+     public let blockSize: Int
+ 
++    /// Orvlet row 2310: cost-aware round depth. `nil` keeps the configured block size every
++    /// round. The iterator still presents at most `blockSize` positions either way.
++    public var depthPolicy: MTPRoundDepthPolicy?
++    /// The number of candidates the last started round drafted (0 before the first round).
++    public private(set) var effectiveDepth: Int = 0
++    private var depthPolicyClock = ContinuousClock.now
++
+     private var pendingTokens = [Int]()
+     private var pendingIndex = 0
+     /// Number of pending tokens already represented by `mainCache`. The last
+@@ -123,6 +254,7 @@
+         mainCache: [KVCache]? = nil,
+         parameters: GenerateParameters,
+         blockSize: Int,
++        depthPolicy: MTPRoundDepthPolicy? = nil,
+         components: GenerationComponents = .init()
+     ) throws {
+         precondition(
+@@ -146,6 +278,7 @@
+         self.processor = components.logitProcessor(parameters: parameters)
+ 
+         self.maxTokens = parameters.maxTokens
++        self.depthPolicy = depthPolicy
+         // A round presents `blockSize` positions at once, and a sliding layer can only show a
+         // query the `maxSize` entries before it. Past that the extra drafts still decode
+         // correctly -- masks are position-relative and the staged view is clamped -- but the
+@@ -383,22 +516,30 @@
+         // A speculative round can emit up to `numDraft + 1` tokens: the
+         // accepted draft prefix plus the verifier's correction/bonus token.
+         // Keep the whole pending buffer within the remaining output budget.
+-        let numDraft: Int
++        let roundBudget: Int
+         if let maxTokens {
+             let remaining = maxTokens - tokenCount
+             guard remaining > 0 else { return }
+ 
+-            let draftBudget = Swift.min(remaining - 1, blockSize - 1)
+-            guard draftBudget > 0 else {
++            roundBudget = Swift.min(remaining - 1, blockSize - 1)
++            guard roundBudget > 0 else {
+                 if let token = passthroughStep() {
+                     pendingTokens.append(token)
+                 }
+                 return
+             }
+-            numDraft = draftBudget
+         } else {
+-            numDraft = blockSize - 1
++            roundBudget = blockSize - 1
++        }
++        // Orvlet row 2310: the policy trims the round to a narrower block than the configured
++        // one when the next candidate's expected acceptance no longer pays for its verify row.
++        var numDraft = roundBudget
++        if var policy = depthPolicy, roundBudget > 1 {
++            numDraft = policy.chooseDepth(limit: roundBudget)
++            depthPolicy = policy
+         }
++        effectiveDepth = numDraft
++        depthPolicyClock = ContinuousClock.now
+ 
+         guard let state = mainState,
+             let lastHidden = state[mtpLastHiddenStatesKey]
+@@ -573,6 +714,15 @@
+             targetVerified: numDraft + 1,
+             draftModelCalls: 1
+         )
++        if var policy = depthPolicy {
++            let elapsed = depthPolicyClock.duration(to: ContinuousClock.now)
++            let parts = elapsed.components
++            policy.observe(
++                depth: numDraft, accepted: accepted,
++                roundMilliseconds: Double(parts.seconds) * 1_000
++                    + Double(parts.attoseconds) / 1_000_000_000_000_000)
++            depthPolicy = policy
++        }
+ 
+         if let statefulDrafter = drafter as? any StatefulMTPDrafterModel,
+             var currentDrafterState = drafterState

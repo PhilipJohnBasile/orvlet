@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "outDir": "out/host",
+    "rootDir": "src/host",
+    "lib": ["es2025"]
+  },
+  "include": ["src/host"],
+  // host They depend directly services/shared, Also directly import and rpc; Added references To avoid it again rpc Source code to check.
+  "references": [{ "path": "../shared" }, { "path": "../services" }, { "path": "../rpc" }]
+}

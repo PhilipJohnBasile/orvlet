@@ -1,0 +1,7 @@
+{
+  "name": "orvlet-guide",
+  "version": "0.6.6",
+  "description": "Workflows, planning interviews, charts, Design mode, and document skills via /workflow, /teamwork, /research, /grill-me, and /motion.",
+  "author": { "name": "Orvlet", "url": "https://github.com/PhilipJohnBasile/Orvlet" },
+  "license": "Apache-2.0"
+}

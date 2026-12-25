@@ -1,0 +1,6 @@
+## OAuth 2.0 flow
+
+1. Redirect the user to the authorization endpoint.
+2. The user approves and is redirected back with a code.
+3. Exchange the code for an access token at the token endpoint.
+Store the access token securely and send it with each API call in the Authorization header.

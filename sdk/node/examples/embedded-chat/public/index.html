@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-token" content="__PAGE_TOKEN__">
+<title>Embedded agent sample</title>
+<link rel="stylesheet" href="/host.css">
+<script type="module" src="/host.js"></script>
+</head>
+<body>
+<header>
+  <h1>My project tracker</h1>
+  <p>A sample host application. The agent conversation below runs in a sandboxed frame; approvals are decided here, by the host.</p>
+</header>
+<main>
+  <section id="chat" aria-label="Agent conversation"></section>
+  <aside>
+    <h2>Host approvals</h2>
+    <div id="approvals"><p class="empty">No pending approvals.</p></div>
+  </aside>
+</main>
+</body>
+</html>

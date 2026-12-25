@@ -1,0 +1,1 @@
+<@BAR@begin@SP@of@SP@sentence@BAR@><@BAR@System@BAR@>You are a helpful assistant.<@BAR@User@BAR@>Hello<@BAR@Assistant@BAR@></think>Hi there! How can I help you?<@BAR@end@SP@of@SP@sentence@BAR@><@BAR@User@BAR@>What is the capital of France?<@BAR@Assistant@BAR@></think>The capital of France is Paris.<@BAR@end@SP@of@SP@sentence@BAR@>

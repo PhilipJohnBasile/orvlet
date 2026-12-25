@@ -1,0 +1,2 @@
+<@BAR@begin@SP@of@SP@sentence@BAR@><@BAR@System@BAR@>The assistant is DeepSeek.
+Today is Friday, October 17, 2025.<@BAR@latest_reminder@BAR@>2024-11-15,Shanghai,App,English<@BAR@User@BAR@>Is Atami Ogama a world-famous hot spring?<@BAR@Assistant@BAR@></think>It is an important geothermal feature, but its fame is mostly local.<@BAR@end@SP@of@SP@sentence@BAR@><@BAR@User@BAR@>Which hot springs are world famous?<@BAR@Assistant@BAR@></think><@BAR@action@BAR@>Search<@BAR@end@SP@of@SP@sentence@BAR@>

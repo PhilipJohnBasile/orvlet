@@ -1,0 +1,10 @@
+{
+  "extends": "../../packages/ui/tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "rootDir": "../..",
+    "types": ["node", "vite/client"]
+  },
+  "include": ["fixtures/reasoning-stream-fold.tsx", "../../packages/ui/src/**/*.d.ts"]
+}

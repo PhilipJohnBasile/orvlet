@@ -1,0 +1,30 @@
+/** English strings of the sound project view (specs/sound-timeline.md "Desktop preview"). */
+const soundTimelineMessages: Record<string, string> = {
+  "soundPreview.summary": "{rate} Hz mono, {seconds} s, {tracks} tracks, {clips} clips",
+  "soundPreview.timeline": "Sound timeline",
+  "soundPreview.noTracks": "No tracks yet. Place a clip with orvlet sound place.",
+  "soundPreview.muted": "(muted)",
+  "soundPreview.clipTitle": "{id}: asset {asset}, starts {start} s, lasts {duration} s, gain {gain} dB, fades {fadeIn}/{fadeOut} s",
+  "soundPreview.previewMix": "Preview mix",
+  "soundPreview.rendering": "Rendering...",
+  "soundPreview.mixLevels": "Mix {seconds} s - peak {peak} dBFS, RMS {rms} dBFS, {lufs}, clipped samples {clipped}",
+  "soundPreview.assets": "Assets",
+  "soundPreview.noAssets": "No assets yet.",
+  "soundPreview.levels": "peak {peak} dBFS, RMS {rms} dBFS, {lufs}",
+  "soundPreview.loopSeam": "loop seam ratio {ratio}",
+  "soundPreview.usedBy": "{count, plural, one {# clip} other {# clips}}",
+  "soundPreview.provenance": "{route} / {model}",
+  "soundPreview.noModel": "no learned model",
+  "soundPreview.loadPlayer": "Load player",
+  "soundPreview.jobs": "Jobs",
+  "soundPreview.noJobs": "No jobs.",
+  "soundPreview.billing": "billing scope {scope}, estimated {estimate} USD, charged {charged}",
+  "soundPreview.unknown": "unknown",
+  "soundPreview.show": "Sound timeline",
+  "soundPreview.hide": "Hide sound timeline",
+  "soundPreview.readOnly": "Read-only view of the draft. Edit with orvlet sound.",
+  "soundPreview.notAProject": "This text is not a valid sound project, so there is no timeline to show. Text editing remains available.",
+  "soundPreview.noReader": "This workspace cannot read audio files for playback.",
+};
+
+export default soundTimelineMessages;

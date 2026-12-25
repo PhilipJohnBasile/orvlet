@@ -1,0 +1,7 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/backend/metal/jit_kernels.cpp",
+  "beforeSha256": "ca1bb384d25625fb73e25e5e0782df13a3e5de7177f603b09843b8cdb502b9c9",
+  "afterSha256": "c8ad77ed63b48388cfc6dee5077349d9c108147378141252b5ab2fb65e600cb9",
+  "patch": "mlx-swift-dsplit-jit-instantiation-row-2311.patch"
+}

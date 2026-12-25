@@ -1,0 +1,29 @@
+{
+  "name": "text-tools",
+  "displayName": "Fixture Text Tools",
+  "description": "Original test fixture for Orvlet row 1611: a VS Code-format extension that uses only the sandboxed API subset.",
+  "publisher": "orvlet-fixture",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "main": "./src/extension.js",
+  "activationEvents": ["onCommand:textTools.reverseLines"],
+  "contributes": {
+    "commands": [
+      { "command": "textTools.reverseLines", "title": "Reverse lines", "category": "Text Tools" },
+      { "command": "textTools.wrapSelection", "title": "Wrap selection", "category": "Text Tools" },
+      { "command": "textTools.ask", "title": "Ask for a mode", "category": "Text Tools" },
+      { "command": "textTools.languages", "title": "Use an unsupported API", "category": "Text Tools" },
+      { "command": "textTools.otherFile", "title": "Edit another file", "category": "Text Tools" },
+      { "command": "textTools.overlap", "title": "Overlapping edits", "category": "Text Tools" },
+      { "command": "textTools.notRegistered", "title": "Declared but never registered", "category": "Text Tools" }
+    ],
+    "configuration": {
+      "title": "Text Tools",
+      "properties": {
+        "textTools.wrapWith": { "type": "string", "default": "**" }
+      }
+    },
+    "keybindings": [{ "command": "textTools.reverseLines", "key": "ctrl+alt+r" }]
+  }
+}

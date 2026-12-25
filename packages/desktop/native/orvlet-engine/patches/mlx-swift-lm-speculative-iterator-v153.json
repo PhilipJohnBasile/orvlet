@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/Evaluate.swift",
+  "beforeSha256": "96a7ba17c8ca4e08488d9fbd17ffd0fd6ed84d1e55df74d58b5f465c6135331d",
+  "afterSha256": "cca4e030000b3e97db2f2f93c04bd486c7da896caa0730660633e766ed2f3d9c",
+  "patch": "mlx-swift-lm-speculative-iterator-v153.patch"
+}

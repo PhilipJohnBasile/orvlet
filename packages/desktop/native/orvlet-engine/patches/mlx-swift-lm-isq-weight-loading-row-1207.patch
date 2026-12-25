@@ -1,0 +1,64 @@
+--- a/Libraries/MLXLLM/LLMModelFactory.swift
++++ b/Libraries/MLXLLM/LLMModelFactory.swift
+@@ -738,10 +738,19 @@
+         async let tokenizerTask = tokenizerLoader.load(
+             from: configuration.tokenizerDirectory)
+ 
+-        try await loadWeights(
+-            modelDirectory: modelDirectory, model: model,
+-            perLayerQuantization: baseConfig.perLayerQuantization,
+-            weightFileSelection: configuration.weightFileSelection)
++        if let weightLoading = Self.orvletWeightLoading {
++            // Orvlet: the same selected files, handed to a task-scoped loader that reads them
++            // itself (in-situ quantization reads and quantizes one layer at a time).
++            let weightURLs = try safetensorWeightURLs(
++                in: modelDirectory, selection: configuration.weightFileSelection,
++                additionalFiles: (model as? any AdditionalWeightFilesProviding)?.additionalWeightFiles ?? [])
++            try await weightLoading.load(model, weightURLs, baseConfig.perLayerQuantization)
++        } else {
++            try await loadWeights(
++                modelDirectory: modelDirectory, model: model,
++                perLayerQuantization: baseConfig.perLayerQuantization,
++                weightFileSelection: configuration.weightFileSelection)
++        }
+ 
+         let tokenizer = try await tokenizerTask
+ 
+@@ -776,8 +785,37 @@
+         return .init(
+             configuration: modelConfig, model: model, processor: processor,
+             tokenizer: tokenizer)
++    }
++
++}
++
++/// Marks a checkout that carries Orvlet's task-scoped weight loading hook.
++public let orvletWeightLoadingRevision = 1
++
++/// Orvlet: replaces `loadWeights` inside `LLMModelFactory._load` for loads run with
++/// ``LLMModelFactory/orvletWeightLoading`` bound. It receives the constructed model, the safetensors
++/// files the factory selected, and the checkpoint's per-layer quantization; it must leave the model
++/// fully loaded, prepared and evaluated, as `loadWeights` does. Model construction, sanitization,
++/// tokenizer, conventions and the input processor stay the factory's own.
++public struct OrvletWeightLoading: Sendable {
++    public let load: @Sendable (
++        _ model: LanguageModel, _ weightURLs: [URL],
++        _ perLayerQuantization: BaseConfiguration.PerLayerQuantization?
++    ) async throws -> Void
++
++    public init(
++        load: @escaping @Sendable (
++            _ model: LanguageModel, _ weightURLs: [URL],
++            _ perLayerQuantization: BaseConfiguration.PerLayerQuantization?
++        ) async throws -> Void
++    ) {
++        self.load = load
+     }
++}
+ 
++extension LLMModelFactory {
++    /// The weight loader for loads in the current task; nil uses the stock `loadWeights`.
++    @TaskLocal public static var orvletWeightLoading: OrvletWeightLoading?
+ }
+ 
+ public class TrampolineModelFactory: NSObject, ModelFactoryTrampoline {

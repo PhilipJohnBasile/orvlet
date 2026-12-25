@@ -1,0 +1,202 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -546,62 +546,179 @@
+     mapped_tensors += 1;
+   }
+   if (!pending_copies.empty()) {
+-    // Row 1116 parallel copy: copying from the fresh clone's mapping faulted
+-    // its pages in one at a time on one thread (about 2 GB/s); concurrent
+-    // pread of bounded chunks from the same clone reads the same bytes at the
+-    // storage or page-cache ceiling. Chunks never cross a tensor boundary.
+-    constexpr size_t kCopyChunkBytes = size_t(16) << 20;
+-    struct CopyChunk {
++    // Row 1116 coalesced page-aligned parallel copy: issuing one unaligned
++    // pread per tensor under F_NOCACHE hits APFS bounce-buffer serialization on
++    // checkpoints with misaligned data_start. Sort pending copies by file
++    // offset, split tensors larger than 16 MiB at page boundaries, and coalesce
++    // nearby copies (gaps <= 256 KiB) into bounded <= 16 MiB page-aligned read
++    // spans read concurrently from the private clone.
++    if ((page_size & (page_size - 1)) != 0 || page_size < sizeof(void*)) {
++      throw MMapUnavailable{};
++    }
++    constexpr size_t kTargetSpanBytes = size_t(16) << 20;
++    constexpr size_t kMaxCoalesceGapBytes = size_t(256) << 10;
++    const size_t max_span_bytes = page_size <= kTargetSpanBytes
++        ? (kTargetSpanBytes / page_size) * page_size
++        : page_size;
++    std::sort(
++        pending_copies.begin(),
++        pending_copies.end(),
++        [](const PendingCopy& a, const PendingCopy& b) {
++          return a.file_offset < b.file_offset;
++        });
++    struct CopySlice {
+       char* destination;
+       size_t file_offset;
+       size_t length;
+     };
++    struct ReadSpan {
++      size_t start;
++      size_t end;
++      size_t raw_end;
++      size_t slice_begin;
++      size_t slice_count;
++    };
+     struct CopyWork {
+       int fd;
+-      std::vector<CopyChunk> chunks;
++      size_t page_size;
++      size_t file_size;
++      std::vector<CopySlice> slices;
++      std::vector<ReadSpan> spans;
+       std::atomic<bool> failed{false};
+     } work;
+     work.fd = mapped_fd.value;
++    work.page_size = page_size;
++    work.file_size = file_size;
++    work.slices.reserve(pending_copies.size());
++    bool slices_sorted = true;
++    size_t last_slice_offset = 0;
++    for (const auto& copy : pending_copies) {
++      size_t done = 0;
++      while (done < copy.length) {
++        const size_t slice_offset = copy.file_offset + done;
++        const size_t max_slice_bytes =
++            max_span_bytes - (slice_offset % page_size);
++        const size_t slice_length =
++            std::min(max_slice_bytes, copy.length - done);
++        if (!work.slices.empty() && slice_offset < last_slice_offset) {
++          slices_sorted = false;
++        }
++        last_slice_offset = slice_offset;
++        work.slices.push_back(
++            {copy.destination + done, slice_offset, slice_length});
++        done += slice_length;
++      }
++    }
++    if (!slices_sorted) {
++      std::sort(
++          work.slices.begin(),
++          work.slices.end(),
++          [](const CopySlice& a, const CopySlice& b) {
++            return a.file_offset < b.file_offset;
++          });
++    }
++    work.spans.reserve(work.slices.size());
++    for (size_t i = 0; i < work.slices.size(); ++i) {
++      const auto& slice = work.slices[i];
++      const size_t aligned_start =
++          slice.file_offset - (slice.file_offset % page_size);
++      const size_t raw_end = slice.file_offset + slice.length;
++      const size_t aligned_end = std::min(
++          file_size, ((raw_end + page_size - 1) / page_size) * page_size);
++      if (!work.spans.empty()) {
++        auto& current = work.spans.back();
++        const size_t gap = slice.file_offset > current.raw_end
++            ? slice.file_offset - current.raw_end
++            : 0;
++        const size_t merged_end = std::max(current.end, aligned_end);
++        if (gap <= kMaxCoalesceGapBytes &&
++            merged_end - current.start <= max_span_bytes) {
++          current.end = merged_end;
++          current.raw_end = std::max(current.raw_end, raw_end);
++          current.slice_count += 1;
++          continue;
++        }
++      }
++      work.spans.push_back({aligned_start, aligned_end, raw_end, i, 1});
++    }
+     // The bytes land in the tensors' own allocations; caching the clone's
+     // pages as well would hold a second copy of every misaligned tensor in
+     // the page cache for as long as the mapping lives. Best effort: without
+     // it the reads are the same, only cached.
+     fcntl(work.fd, F_NOCACHE, 1);
+-    for (const auto& copy : pending_copies) {
+-      for (size_t done = 0; done < copy.length; done += kCopyChunkBytes) {
+-        work.chunks.push_back(
+-            {copy.destination + done,
+-             copy.file_offset + done,
+-             std::min(kCopyChunkBytes, copy.length - done)});
+-      }
+-    }
+     dispatch_apply_f(
+-        work.chunks.size(),
++        work.spans.size(),
+         dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0),
+         &work,
+         [](void* context, size_t index) {
+           auto& work = *static_cast<CopyWork*>(context);
+           if (work.failed.load(std::memory_order_relaxed)) {
+             return;
+           }
+-          const auto& chunk = work.chunks[index];
++          const auto& span = work.spans[index];
++          const size_t span_length = span.end - span.start;
++          if (span_length == 0) {
++            return;
++          }
++          struct ScopedPageBuffer {
++            void* ptr = nullptr;
++            ~ScopedPageBuffer() {
++              std::free(ptr);
++            }
++          } scratch;
++          const auto& first_slice = work.slices[span.slice_begin];
++          const bool read_direct = span.slice_count == 1 &&
++              reinterpret_cast<uintptr_t>(first_slice.destination) %
++                      work.page_size == 0 &&
++              first_slice.file_offset % work.page_size == 0 &&
++              first_slice.file_offset == span.start &&
++              first_slice.length == span_length &&
++              (first_slice.length % work.page_size == 0 ||
++               first_slice.file_offset + first_slice.length == work.file_size);
++          char* read_target = nullptr;
++          if (read_direct) {
++            read_target = first_slice.destination;
++          } else {
++            if (posix_memalign(&scratch.ptr, work.page_size, span_length) !=
++                    0 ||
++                scratch.ptr == nullptr) {
++              work.failed.store(true, std::memory_order_relaxed);
++              return;
++            }
++            read_target = static_cast<char*>(scratch.ptr);
++          }
+           size_t done = 0;
+-          while (done < chunk.length) {
++          bool cleared_nocache = false;
++          while (done < span_length) {
+             const ssize_t count = pread(
+                 work.fd,
+-                chunk.destination + done,
+-                chunk.length - done,
+-                static_cast<off_t>(chunk.file_offset + done));
++                read_target + done,
++                span_length - done,
++                static_cast<off_t>(span.start + done));
+             if (count < 0 && errno == EINTR) {
+               continue;
+             }
++            if (count < 0 && errno == EINVAL && !cleared_nocache) {
++              fcntl(work.fd, F_NOCACHE, 0);
++              cleared_nocache = true;
++              continue;
++            }
+             if (count <= 0) {
+               work.failed.store(true, std::memory_order_relaxed);
+               return;
+             }
+             done += static_cast<size_t>(count);
+           }
++          if (!read_direct) {
++            for (size_t i = 0; i < span.slice_count; ++i) {
++              const auto& slice = work.slices[span.slice_begin + i];
++              std::memcpy(
++                  slice.destination,
++                  read_target + (slice.file_offset - span.start),
++                  slice.length);
++            }
++          }
+         });
+     if (work.failed.load()) {
+       // The clone was readable when it was opened and its size checked; a

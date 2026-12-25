@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/Models/Idefics3.swift",
+  "beforeSha256": "119b5d553342feec18bf9fe5eca55e02a37400649ce577edba58aacb57218137",
+  "afterSha256": "3ac067e530990b14e3aaff885864061cddabd1513b9fa544776f5104ca2281c3",
+  "patch": "mlx-swift-lm-vlm-feature-cache-v153-row-1041.patch"
+}

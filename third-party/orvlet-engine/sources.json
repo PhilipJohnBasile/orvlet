@@ -1,0 +1,726 @@
+{
+  "schemaVersion": 1,
+  "scope": "Components compiled into the Orvlet Engine helper (resources/orvlet-engine/orvlet-engine and its resource bundles), from the pinned packages in packages/desktop/native/orvlet-engine/Package.resolved and llama.cpp e50c254a22c590c9d2a60db86690d48d42497e2b, whose Python GGUF converter (convert_hf_to_gguf.py, conversion/, gguf-py/; MIT, same notice) is also shipped as source in resources/orvlet-engine/gguf-converter for Train and export. Conservative: every resolved Swift package is listed, including build-time-only packages (swift-syntax, swift-argument-parser).",
+  "engineOrigin": "The engine sources originating from an earlier project by the same author (Copyright 2026 Philip John Basile) are contributed directly to Orvlet under the Apache License, Version 2.0 by their sole copyright holder; each file keeps its SPDX header and copyright line.",
+  "attributionNotes": [
+    {
+      "id": "mtplx",
+      "component": "MTPLX",
+      "source": "https://github.com/youssofal/mtplx",
+      "license": "Apache-2.0",
+      "term": "MTPLX's NOTICE asks for the visible credit \"Powered by MTPLX by Youssof Altoukhi\" in public projects, products, benchmarks and writing that use or build on it. That is a preferred attribution request, not an added licence condition; the enforceable duties are Apache-2.0's LICENSE/NOTICE retention and modified-file marking.",
+      "status": "No MTPLX code is imported, copied, vendored or linked anywhere in Orvlet. Any future reuse of MTPLX code requires the visible credit, MTPLX's LICENSE and NOTICE, and a copied-components entry for each file."
+    }
+  ],
+  "components": [
+    {
+      "id": "argmax-oss-swift",
+      "version": "1.1.0",
+      "source": "https://github.com/argmaxinc/argmax-oss-swift @ 1e2a163736dfa5a198e637ae44c114e1c6d5cc2d",
+      "license": "MIT; Sources/ArgmaxCore/External derived from swift-transformers under Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/b8673adf319f1d6905c5c38cf69513f8857930fb3445566fa9839c6948bb85c4.txt",
+          "sha256": "b8673adf319f1d6905c5c38cf69513f8857930fb3445566fa9839c6948bb85c4"
+        },
+        {
+          "file": "third-party/orvlet-engine/licenses/8af554e910833382a04c73b2d9eaef669e031335c867de14b5cf631bd2239913.txt",
+          "sha256": "8af554e910833382a04c73b2d9eaef669e031335c867de14b5cf631bd2239913"
+        }
+      ]
+    },
+    {
+      "id": "eventsource",
+      "version": "1.5.1",
+      "source": "https://github.com/mattt/EventSource.git @ 86b5096ac59ab46e66bd1f6377c604bc1dab0bc2",
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/2f9b695627d569a3ce452b2c03fdd34310df78c8ea94edfafd9ce38381e5b502.txt",
+          "sha256": "2f9b695627d569a3ce452b2c03fdd34310df78c8ea94edfafd9ce38381e5b502"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift",
+      "version": "0.32.4",
+      "source": "https://github.com/ml-explore/mlx-swift @ dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+      "localPatches": [
+        {
+          "file": "patches/mlx-swift-memory-mapped-loading.patch",
+          "manifest": "patches/mlx-swift-memory-mapped-loading.json",
+          "reason": "Load validated local safetensors tensors from writable private mappings of a copy-on-write file snapshot through MLX’s no-copy allocator hook; fall back to buffered loading when snapshot or no-copy mapping is unavailable. A GPU-targeted buffered fallback reads on the CPU stream because Load has no GPU implementation."
+        },
+        {
+          "file": "patches/mlx-swift-metal-binary-archive-device-h-v153-row-1208.patch",
+          "manifest": "patches/mlx-swift-metal-binary-archive-device-h-v153-row-1208.json",
+          "reason": "Persist GPU-specific Metal pipeline archives through the exact pinned dependency patcher, with ordinary compilation fallback. Its upgrade chain then applies mlx-swift-device-h-hold-buffer-pr4048.patch: declare CommandEncoder::hold_buffer and per-buffer retained array::Data tracking so gpu::eval avoids per-op addCompletedHandler allocations (PR #4048; specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-metal-binary-archive-device-cpp-v153-row-1208.patch",
+          "manifest": "patches/mlx-swift-metal-binary-archive-device-cpp-v153-row-1208.json",
+          "reason": "Persist GPU-specific Metal pipeline archives through the exact pinned dependency patcher, with ordinary compilation fallback. Its upgrade chain then applies mlx-swift-device-cpp-hold-buffer-pr4048.patch: release CommandEncoder's deduplicated retained buffers once on CommandEncoder::commit completion instead of registering a completion closure per op (PR #4048; specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-quantized-kernel-parity-rows-1120-1280.patch",
+          "manifest": "patches/mlx-swift-quantized-kernel-parity-rows-1120-1280.json",
+          "reason": "MLX 0.32 added two quantized-matmul kernel routes whose rounding differs from the pre-0.32 kernels: qmv_wide for M>=2 (breaks exact batched-vs-serial greedy parity, specs/orvlet-engine-mlx-continuous-batching-v153-row-1120.md) and qmm_splitk for prefill M (makes a row's result depend on its prefill chunk length, breaking prefix-cache reuse parity, row 1280). Disable both routes so decode rows use the M=1 qmv kernel and prefill uses plain qmm, exactly as in MLX 0.31.6. Its upgrade chain then applies mlx-swift-quantized-cpp-gather-fp-tail-pr3922.patch: route group-size-32 non-affine FP gather_qmm_rhs (mxfp4/mxfp8) with unaligned N or K tails to the bounded non-NAX kernel (PR #3922; specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-module-update-recursion-row-510.patch",
+          "manifest": "patches/mlx-swift-module-update-recursion-row-510.json",
+          "reason": "Carries upstream mlx-swift 392aa34 (#510, MIT, Apple Inc.): #418 inside the 2026-10-29 pin range changed the update(parameters:) recursion so subclass overrides did not run, and Orvlet modules that override update (the JANGTQ runtime module) then failed with unhandledKeys. The restored recursion changes which override receives the walk; values, shapes and every other module behaviour are unchanged."
+        },
+        {
+          "file": "patches/mlx-swift-dsplit-jit-instantiation-row-2311.patch",
+          "manifest": "patches/mlx-swift-dsplit-jit-instantiation-row-2311.json",
+          "reason": "Emit the head-dim-split NAX attention kernel's own template arguments when that library is built at runtime; the shared instantiation helper passed a separate BV the template does not take, so the pinned MLX 0.32.4 library failed to build for head dim 256 and any multi-row verify/prefill through it aborted the engine (row 2311)."
+        },
+        {
+          "file": "patches/mlx-swift-eval-no-per-op-handler-pr4048.patch",
+          "manifest": "patches/mlx-swift-eval-no-per-op-handler-pr4048.json",
+          "reason": "Eliminate per-op unordered_set allocation and MTL::CommandBuffer::addCompletedHandler registration in gpu::eval by holding retained input/sibling array::Data buffers on CommandEncoder until commit completion while preserving donated-output reuse (PR #4048; specs/m5-neural-accelerators.md). Scheduling/lifetime only; bitwise identical output."
+        },
+        {
+          "file": "patches/mlx-swift-sdpa-d512-nax-threshold.patch",
+          "manifest": "patches/mlx-swift-sdpa-d512-nax-threshold.json",
+          "reason": "Lower the D=512 causal NAX head-dim-split attention admission threshold in ScaledDotProductAttention::use_fallback from 1024 to 256 query blocks (configurable via MLX_SDPA_D512_MIN_QBLOCKS). On Apple M5 Max, 16-head D=512 prefill (Gemma 4 global attention) at qL=1024..2000 previously fell back to unfused matmul+softmax+matmul (1.8x-2.2x slower and up to 244 MiB extra score memory per layer); lowering to 256 unlocks NAX attention across H=8..32 from qL>=1024 with max|err|<0.0006 vs float32 (specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-gather-qmm-nax-boundaries-pr3922.patch",
+          "manifest": "patches/mlx-swift-gather-qmm-nax-boundaries-pr3922.json",
+          "reason": "Fix remaining sorted gather_qmm_rhs_nax boundary bugs in mlx-generated/quantized_nax.cpp: keep sgp_sn in int before min to avoid signed-16-bit wrap when unaligned N > 32,767, and guard both QuantizedBlockLoader::load_safe specializations with bj * pack_factor >= src_tile_dim.x for unaligned K tails (PR #3922; specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-compile-detach-orphans-pr3932.patch",
+          "manifest": "patches/mlx-swift-compile-detach-orphans-pr3932.json",
+          "reason": "Detach replaced multi-output sibling nodes in compile_dfs before moving new_tape into tape, breaking the ArrayDesc::siblings reference cycle that permanently leaked captured constants across compiled re-traces (PR #3932; specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-randint-integer-domain-pr3955.patch",
+          "manifest": "patches/mlx-swift-randint-integer-domain-pr3955.json",
+          "reason": "Sample random::randint directly from 64-bit unsigned integer bits with sign-aware exact interval arithmetic instead of routing through float32 uniform(), eliminating precision loss and missing integers above 2^24 (PR #3955; specs/m5-neural-accelerators.md)."
+        },
+        {
+          "file": "patches/mlx-swift-steel-attention-d192-table.patch",
+          "manifest": "patches/mlx-swift-steel-attention-d192-table.json",
+          "reason": "Select the register-Q tile for float32 D=192 in the table kernel declarations (#3399)."
+        },
+        {
+          "file": "patches/mlx-swift-steel-attention-d192-generated-table.patch",
+          "manifest": "patches/mlx-swift-steel-attention-d192-generated-table.json",
+          "reason": "Select the register-Q tile for float32 D=192 in the generated-table kernel declarations (#3399)."
+        }
+      ],
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057.txt",
+          "sha256": "44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift/mlx",
+      "version": "0.32.4",
+      "source": "https://github.com/ml-explore/mlx-swift @ dbce77f5973f9ac9a4039b18e437e9b6c35f8873 (Source/Cmlx/mlx/LICENSE)",
+      "license": "MIT (MLX core)",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01.txt",
+          "sha256": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift/mlx-c",
+      "version": "0.32.4",
+      "source": "https://github.com/ml-explore/mlx-swift @ dbce77f5973f9ac9a4039b18e437e9b6c35f8873 (Source/Cmlx/mlx-c/LICENSE)",
+      "license": "MIT (MLX C)",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057.txt",
+          "sha256": "44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift/metal-cpp",
+      "version": "0.32.4",
+      "source": "https://github.com/ml-explore/mlx-swift @ dbce77f5973f9ac9a4039b18e437e9b6c35f8873 (Source/Cmlx/metal-cpp/LICENSE.txt)",
+      "license": "Apache-2.0 (metal-cpp)",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/f4e92c7fe2aa066e294c0da9d08683dc9fb741ee6e6debbfad99a0c96e07c1f2.txt",
+          "sha256": "f4e92c7fe2aa066e294c0da9d08683dc9fb741ee6e6debbfad99a0c96e07c1f2"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift/fmt",
+      "version": "0.32.4",
+      "source": "https://github.com/ml-explore/mlx-swift @ dbce77f5973f9ac9a4039b18e437e9b6c35f8873 (Source/Cmlx/fmt/LICENSE)",
+      "license": "MIT (fmt)",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8.txt",
+          "sha256": "07580f2a3b35709ce703d523f447b242f6dfec7582a8c0df102c7fa2849375f8"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift/json",
+      "version": "0.32.4",
+      "source": "https://github.com/ml-explore/mlx-swift @ dbce77f5973f9ac9a4039b18e437e9b6c35f8873 (Source/Cmlx/json/LICENSE.MIT)",
+      "license": "MIT (nlohmann/json)",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14.txt",
+          "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14"
+        }
+      ]
+    },
+    {
+      "id": "mlx-swift-lm",
+      "version": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+      "source": "https://github.com/ml-explore/mlx-swift-lm @ 3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+      "localPatches": [
+        {
+          "file": "patches/mlx-swift-lm-speculative-iterator-v153.patch",
+          "manifest": "patches/mlx-swift-lm-speculative-iterator-v153.json",
+          "reason": "Preserve prepared-logits sampler ordering and expose the generic raw-token iterator API needed by local speculative decoding; exact pinned before/after hashes."
+        },
+        {
+          "file": "patches/mlx-swift-lm-gpu-weight-stream-v153-row-1116.patch",
+          "manifest": "patches/mlx-swift-lm-gpu-weight-stream-v153-row-1116.json",
+          "reason": "Request the GPU stream for model safetensors so the pinned factory reaches the memory-mapped loader (row 1116); its buffered fallback still reads on the CPU stream; exact pinned before/after hashes. Its upgrade chain then applies mlx-swift-lm-load-each-file-once-row-1550.patch: each safetensors file is opened once and, when that load is materialized by the memory-mapped reader, its concurrent work items share it, so the mapped reader clones and copies a file once instead of once per work item (row 1550 load fix); lazy buffered loads are still reopened per work item. It then applies mlx-swift-lm-skip-streamed-banks-row-1547.patch: when the engine registers a skip predicate for a model directory (a streaming-routed-experts load), the matching routed-bank tensors are dropped as each file is opened and replaced by copy-free broadcast placeholders of the same shape and type, so the mapped banks are never held together (row 1547)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-prompt-cache-data-row-1218.patch",
+          "manifest": "patches/mlx-swift-lm-prompt-cache-data-row-1218.json",
+          "reason": "Serialize and load prompt-cache snapshots as in-memory safetensors bytes (savePromptCacheData, loadPromptCacheSnapshot(data:)) with the unchanged file layout, so sealed cold-tier snapshots are encrypted before any byte reaches the disk (row 1218); exact pinned before/after hashes. Its upgrade chain then applies mlx-swift-lm-mtp-checkpoints-kvcache-row-504.patch: MambaCache keeps one recurrent checkpoint per verified MTP candidate prefix and a hybrid cache rewinds by any checkpointed count (row 504); rows 2020/2126/2133/2298 add read/install access to those checkpoints so a shared batched verify can split them back per stream."
+        },
+        {
+          "file": "patches/mlx-swift-lm-jangh-owned-quantization.patch",
+          "manifest": "patches/mlx-swift-lm-jangh-owned-quantization.json",
+          "reason": "Admit jangtq2 codebook quantization entries as adapter-owned skips in BaseConfiguration so JANGH2 packs reach their architecture adapter instead of failing affine quantization decode; all other unknown modes stay strict; exact pinned before/after hashes (specs/naive-n05-flash-architecture.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-v153-row-1041.json",
+          "reason": "Declare the VLMImageFeatureStore contract (single and multi-array entries) and route the Idefics3/SmolVLM2 vision encoder plus connector through an attached store, so the engine-owned projected image-feature cache can skip a repeated image; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-qwen2vl-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-qwen2vl-v153-row-1041.json",
+          "reason": "Route the qwen2_vl vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-qwen25vl-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-qwen25vl-v153-row-1041.json",
+          "reason": "Route the qwen2_5_vl vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-qwen3vl-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-qwen3vl-v153-row-1041.json",
+          "reason": "Route the qwen3_vl (hidden states plus DeepStack layers as one entry) vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-qwen3vlmoe-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-qwen3vlmoe-v153-row-1041.json",
+          "reason": "Route the qwen3_vl_moe (hidden states plus DeepStack layers as one entry) vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-qwen35-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-qwen35-v153-row-1041.json",
+          "reason": "Route the qwen3_5 and its qwen3_5_moe subclass vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md). Its upgrade chain then applies mlx-swift-lm-mtp-rewind-vlm-qwen35-row-504.patch: the Qwen3.5 VLM GatedDeltaNet checkpoints after each verified MTP candidate with a three-token native rewind (row 504), and an MLX-labelled shard whose vision patch embedding is still channel-first is reoriented (row 1114). The chain ends with mlx-swift-lm-vlm-qwen35-mtp-chunked-prefill-row-2311.patch: with the MTP emit flag set, the windowed prefill runs the same windows and returns the hidden rows of every window (row 2311); without the flag the prefill is unchanged."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-feature-cache-gemma3-v153-row-1041.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-feature-cache-gemma3-v153-row-1041.json",
+          "reason": "Route the gemma3 vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache; without a store the computation is unchanged; exact pinned before/after hashes (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-gemma4-v153-row-1041-586-1205.patch",
+          "manifest": "patches/mlx-swift-lm-gemma4-v153-row-1041-586-1205.json",
+          "reason": "Route the gemma4 images (one entry per image) and video frames vision encoder call site through an attached VLMImageFeatureStore for the engine-owned projected image-feature cache, without a store the computation is unchanged (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md); load the Gemma 4 conformer audio tower and scatter its encodings onto the audio tokens (row 586); apply the vision bidirectional overlay to sliding-window layers only, with or without audio, as the reference does (row 1205; specs/orvlet-engine-audio-input.md); its upgrade chain then applies mlx-swift-lm-gemma4-vlm-compiled-decode.patch to use compiledGeluApproximateProduct, callAndWeightedReduce, _addRMSNorm, and single-token CompiledTrace decode on Gemma4TextDecoderLayer (guarded against streaming-expert subclasses); exact pinned before/after hashes."
+        },
+        {
+          "file": "patches/mlx-swift-lm-layer-devices-llama-row-1194.patch",
+          "manifest": "patches/mlx-swift-lm-layer-devices-llama-row-1194.json",
+          "reason": "Optional per-decoder-layer CPU/GPU stream placement for the Llama family (OrvletLayerDevicePlacing); CPU layers compute in float32 with an uncompiled SiLU; unified memory, no weight copies; nil keeps upstream behavior; exact pinned before/after hashes (specs/orvlet-engine-safetensors-loading-v153-row-1194.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-layer-devices-qwen3-row-1194.patch",
+          "manifest": "patches/mlx-swift-lm-layer-devices-qwen3-row-1194.json",
+          "reason": "Optional per-decoder-layer CPU/GPU stream placement for the Qwen3 family (OrvletLayerDevicePlacing); CPU layers use the shared float32 runner and an uncompiled SiLU; unified memory, no weight copies; nil keeps upstream behavior; then (row 1591) the measured forward-stage probe OrvletForwardStageProbe and its Qwen3 stage marks, which evaluate after each stage only while the engine has armed a probe for that model object; disarmed the graph is unchanged; exact pinned before/after hashes with an upgrade chain (specs/orvlet-engine-safetensors-loading-v153-row-1194.md, specs/orvlet-engine-request-flow-row-1591.md). Its upgrade chain then applies mlx-swift-lm-eagle3-features-qwen3-row-603.patch: an attached EAGLE-3 draft head reads the residual streams entering three decoder layers, emitted only on calls the MTP verifier opts into (row 603); then mlx-swift-lm-tree-positions-qwen3-draft-trees.patch: a cache view may give each token of a forward its own rotary position, which the dynamic draft-tree verifier uses; without one the forward is unchanged (specs/orvlet-engine-dynamic-draft-trees.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-forward-stage-probe-olmoe-row-1591.patch",
+          "manifest": "patches/mlx-swift-lm-forward-stage-probe-olmoe-row-1591.json",
+          "reason": "OLMoE stage marks (embedding, normalization and residual adds, attention, router, expert compute, output head) for the measured forward-stage probe of row 1591; they evaluate after each stage only while the engine has armed a probe for that model object; disarmed the graph is unchanged; exact pinned before/after hashes (specs/orvlet-engine-request-flow-row-1591.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-isq-weight-loading-row-1207.patch",
+          "manifest": "patches/mlx-swift-lm-isq-weight-loading-row-1207.json",
+          "reason": "Add a task-scoped weight loading hook to LLMModelFactory._load so in-situ quantization reads the factory-selected safetensors one layer at a time while model construction, sanitization, tokenizer, conventions and processor stay the factory's own (row 1207); exact pinned before/after hashes (specs/orvlet-engine-in-situ-quantization-row-1207.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-mtp-iterator-depth-row-504.patch",
+          "manifest": "patches/mlx-swift-lm-mtp-iterator-depth-row-504.json",
+          "reason": "Request one hybrid-cache recurrent checkpoint per proposed MTP candidate, so a native in-place verification round of depth 1-3 rewinds exactly to any accepted prefix (row 504); exact pinned before/after hashes (specs/orvlet-engine-mtp-speculation.md). Its upgrade chain then applies mlx-swift-lm-mtp-iterator-sharedkv-row-603.patch: the stale-shared-K/V assertion is vacuous when a private-cache drafter (EAGLE-3, row 603) receives no shared K/V snapshot (specs/orvlet-engine-eagle3-speculation-row-603.md). The chain then applies mlx-swift-lm-mtp-seeded-sequential-row-504.patch: a request carrying an explicit seed verifies its candidates with single-token target forwards on the main cache, stopping at the first mismatch, so seeded MTP output reproduces plain decoding of the same seed token for token; unseeded requests keep the batched verify pass (row 504, specs/orvlet-engine-mtp-speculation.md). The chain ends with mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch: a target that declares OrvletMTPPromptHiddenOnAnySchedule keeps the request's own prefill parameters, so its MTP prompt forward runs on plain decoding's schedule (row 2311, specs/orvlet-engine-mtp-speculation.md, \"Plain-schedule prompt forwards\"); every other target keeps the single unchunked forward."
+        },
+        {
+          "file": "patches/mlx-swift-lm-speculative-telemetry-calls-row-504.patch",
+          "manifest": "patches/mlx-swift-lm-speculative-telemetry-calls-row-504.json",
+          "reason": "Let a speculative round record the number of target forwards it actually ran (default one), so a seeded-sequential MTP round reports accepted + 1 target calls (row 504); exact pinned before/after hashes (specs/orvlet-engine-mtp-speculation.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-qwen35-hybrid-rewind-row-504.patch",
+          "manifest": "patches/mlx-swift-lm-qwen35-hybrid-rewind-row-504.json",
+          "reason": "Checkpoint the Qwen3.5 text GatedDeltaNet conv and recurrent state after each verified MTP candidate and advertise a three-token native rewind (row 504); exact pinned before/after hashes (specs/orvlet-engine-mtp-speculation.md). The chain ends with mlx-swift-lm-qwen35-mtp-plain-forward-row-2311.patch: an emitting forward that takes no recurrent checkpoint calls the same function as a non-emitting forward (the compiled decode step for one token) and returns its normalized hidden rows (row 2311); a forward that takes checkpoints is unchanged."
+        },
+        {
+          "file": "patches/mlx-swift-lm-qwen35-tree-gdn-row-2225.patch",
+          "manifest": "patches/mlx-swift-lm-qwen35-tree-gdn-row-2225.json",
+          "reason": "Row 2225: when the task-local OrvletGatedDeltaKernel.treeParents is bound for a forward of that many slots, a Qwen3.5-class Gated-DeltaNet layer runs every slot from its parent slot's conv window and recurrent state and records one state per slot instead of advancing its cache; the caller installs the accepted path's state. Unbound, the layer is unchanged. No embedding numerics. Its manifest shares the Qwen35.swift chain, which ends with mlx-swift-lm-qwen35-mtp-plain-forward-row-2311.patch (row 2311)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-qwen35-mtp-depth-row-504.patch",
+          "manifest": "patches/mlx-swift-lm-qwen35-mtp-depth-row-504.json",
+          "reason": "Let the Qwen3.5 text MTP head chain its own output for up to three greedy candidates per round, re-run its private cache over verified tokens, and admit sampled requests because the verifier emits target samples (row 504); rows 2020/2126/2133/2298 let a row-batched target view answer that embedding/output-head lookup. Exact pinned before/after hashes (specs/orvlet-engine-mtp-speculation.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-vlm-qwen35-mtp-depth-row-504.patch",
+          "manifest": "patches/mlx-swift-lm-vlm-qwen35-mtp-depth-row-504.json",
+          "reason": "Let the Qwen3.5 VLM MTP head chain its own output for up to three greedy candidates per round, re-run its private cache over verified tokens, and admit sampled requests because the verifier emits target samples (row 504); rows 2020/2126/2133/2298 let a row-batched target view answer that embedding/output-head lookup. Exact pinned before/after hashes (specs/orvlet-engine-mtp-speculation.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-phimoe-sparsemixer-row-2913.patch",
+          "manifest": "patches/mlx-swift-lm-phimoe-sparsemixer-row-2913.json",
+          "reason": "Phi-3.5-MoE routing (row 2913): Hugging Face and mlx-lm route with sparsemixer (band-restricted softmax per round); the pinned PhiMoE.swift used a plain top-k softmax, so the model diverged from its reference from the first token. Exact pinned before/after hashes (specs/model-family-phi-row2913.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-su-scaled-rope-short-factor-row-2913.patch",
+          "manifest": "patches/mlx-swift-lm-su-scaled-rope-short-factor-row-2913.json",
+          "reason": "LongRoPE short factors (row 2913): Phi-3/3.5/4-mini and Phi-3.5-MoE rotate a sequence within original_max_position_embeddings with short_factor and a longer one with long_factor (Hugging Face reference); the pinned SuScaledRoPE used only long_factor. Exact pinned before/after hashes (specs/model-family-phi-row2913.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-compiled-trace-sendable.patch",
+          "manifest": "patches/mlx-swift-lm-compiled-trace-sendable.json",
+          "reason": "MLX v0.32.4 (2026-10-29 owner-approved pin bump) fallout, mirroring upstream mlx-swift-lm 3d066d3: the stateful compile takes and returns plain closures, so the trace's stored compiled function drops its @Sendable annotation (CompiledFunction stays internally synchronized), and the package's shadow compile(shapeless:_:) overloads are removed because MLX now ships identical @Sendable stateless overloads (the duplicates made every call ambiguous). The traced body, its values, the trace lock and the single-owner precondition are unchanged."
+        },
+        {
+          "file": "patches/mlx-swift-lm-nemotron-h-layers-block-type-row-2010.patch",
+          "manifest": "patches/mlx-swift-lm-nemotron-h-layers-block-type-row-2010.json",
+          "reason": "Nemotron 3.5 checkpoints ship layers_block_type instead of hybrid_override_pattern, plus embedded MTP head support (row 2010) and mlx-swift-lm-nemotron-h-bf16-compiled-decode.patch (preserve BF16 dtype in NemotronHRMSNormGated and compiledRelu2 and add single-token CompiledTrace decode on NemotronHBlock; specs/orvlet-engine-nemotron-lightning-rows-2009-2010.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-mistral-legacy-tool-list-row-2911.patch",
+          "manifest": "patches/mlx-swift-lm-mistral-legacy-tool-list-row-2911.json",
+          "reason": "Mistral v1-v3 tokenizer checkpoints (Mistral 7B v0.3, Ministral 8B 2410, Devstral 2505/2507, Magistral 2506) call tools with one JSON array, [TOOL_CALLS][{\"name\": ..., \"arguments\": {...}}], which the pinned processor rejected as malformed (it read only name[ARGS]{...}). The EOS path now reads the array, including the Python-literal dialect a template that prints tools with str() teaches. Text-tool-call parsing only; no model, encoder or embedding numerics (row 2911, specs/model-family-mistral-row2911.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-mistral3-config-compat-row-2911.patch",
+          "manifest": "patches/mlx-swift-lm-mistral3-config-compat-row-2911.json",
+          "reason": "Mistral Small 3.1/3.2 configs carry a flat text_config.rope_theta and no rope_parameters, and Devstral Small 2 / Mistral Small 3 carry eos_token_id as one number. The pinned MLXVLM Mistral3 attention called fatalError for the first (ending the whole engine process) and the configuration decoder rejected the second; the attention now falls back to the flat rope_theta as the text loader does and eos_token_id decodes as a number or a list; text-only system and assistant turns are passed to the chat template as plain strings, because the Mistral Small 3.1/3.2 template concatenates their content and printed a list of part dictionaries into the prompt (row 2911). No embedding numerics."
+        },
+        {
+          "file": "patches/mlx-swift-lm-pixtral-split-processor-row-2911.patch",
+          "manifest": "patches/mlx-swift-lm-pixtral-split-processor-row-2911.json",
+          "reason": "Mistral Small 3.1/3.2 and Magistral Small 2509 conversions keep the older Pixtral layout: processor_config.json holds the image tokens and patch size, preprocessor_config.json the flat image processor. The pinned loader preferred the flat file and failed with a missing image_processor key; it now pairs the two files into the nested document the Mistral 3 processor reads, as transformers does, only for PixtralProcessor folders that lack a nested image_processor (row 2911). Image preprocessing configuration only; no embedding numerics."
+        },
+        {
+          "file": "patches/mlx-swift-lm-gdn-verify-snapshots-row-2311.patch",
+          "manifest": "patches/mlx-swift-lm-gdn-verify-snapshots-row-2311.json"
+        },
+        {
+          "manifest": "patches/mlx-swift-lm-fast-gated-delta-row-2448.json",
+          "file": "patches/mlx-swift-lm-fast-gated-delta-row-2448.patch"
+        },
+        {
+          "file": "patches/mlx-swift-lm-gdn-exact-speculation-row-2166.patch",
+          "manifest": "patches/mlx-swift-lm-gdn-exact-speculation-row-2166.json",
+          "reason": "Rows 2166/2225: on the head layouts where one-token decoding runs mlx core's fused gated-delta primitive, a speculative verify (prefix states, a block past the primitive's sequential limit, a tree of slots) runs the same one-step arithmetic, so a verify row is bit-identical to the decode step it stands for. A core-order variant of the Orvlet kernel does it in one launch after a one-time bit-equality self-check against the primitive; the split primitive is the fallback. Plain forwards and prefill are unchanged. No embedding numerics."
+        },
+        {
+          "file": "patches/mlx-swift-lm-qwen3next-gdn-snapshots-row-2311.patch",
+          "manifest": "patches/mlx-swift-lm-qwen3next-gdn-snapshots-row-2311.json"
+        },
+        {
+          "manifest": "patches/mlx-swift-lm-mtp-draft-vocabulary-state-row-2240.json",
+          "file": "patches/mlx-swift-lm-mtp-draft-vocabulary-state-row-2240.patch"
+        },
+        {
+          "manifest": "patches/mlx-swift-lm-mtp-reduced-vocab-qwenmtp-row-2240.json",
+          "file": "patches/mlx-swift-lm-mtp-reduced-vocab-qwenmtp-row-2240.patch"
+        },
+        {
+          "file": "patches/mlx-swift-lm-lfm2-moe-fusion-row-2465.patch",
+          "manifest": "patches/mlx-swift-lm-lfm2-moe-fusion-row-2465.json",
+          "reason": "Row 2465: single-row LFM2 MoE decode routes through two fused Metal kernels (sigmoid/top-k/normalize and weighted expert combine) while the selected experts still run through SwitchGLU; ORVLET_LFM2_MOE_FUSION=0 keeps the stock path. Exact pinned before/after hashes."
+        },
+        {
+          "file": "patches/mlx-swift-lm-registry-listing-row-1721.patch",
+          "manifest": "patches/mlx-swift-lm-registry-listing-row-1721.json",
+          "reason": "Row 1721: expose registeredTypes() on the model-type registry so the engine can list the architectures it really admits (trending coverage); read-only listing, no numerics change; exact pinned before/after hashes."
+        },
+        {
+          "file": "patches/mlx-swift-lm-gptoss-stage-probe-row-2912.patch",
+          "manifest": "patches/mlx-swift-lm-gptoss-stage-probe-row-2912.json",
+          "reason": "Row 2912: forward-stage probe marks in GPTOSS.swift (embedding, normalization, attention, router, expert compute, mlp, output head; same arithmetic, marks evaluate only when a probe is armed), followed by mlx-swift-lm-gptoss-bf16-compiled-decode.patch to preserve BF16/FP16 dtype in swiglu, reduce experts via weightedExpertSum, and compile single-token unprobed decode in GPTOSSTransformerBlock (specs/model-families-gpt-oss-falcon-hunyuan-rows-2912-2917.md)."
+        },
+        {
+          "file": "patches/mlx-swift-lm-switch-glu-gelu-product.patch",
+          "manifest": "patches/mlx-swift-lm-switch-glu-gelu-product.json",
+          "reason": "Export compiledGeluApproximateProduct, accept an optional activationProduct on SwitchGLU/FusedGateUpSwitchGLU custom-activation initializers, and expose supportsCompiledDecode so in-memory Gemma 4 MoE experts use compiled GeGLU without touching streaming-expert subclasses; exact pinned before/after hashes (specs/orvlet-engine-runtime-parity.md)."
+        }
+      ],
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/7b1d86acac816ce8192209d7e01141c129b4d48d474c15cc5fb4af62f497c323.txt",
+          "sha256": "7b1d86acac816ce8192209d7e01141c129b4d48d474c15cc5fb4af62f497c323"
+        }
+      ],
+      "paths": [
+        "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/VLMFeatureCacheFamiliesV153Row1041Tests.swift",
+        "packages/desktop/native/orvlet-engine/patches/mlx-swift-memory-mapped-loading-parallel-copy-row-1116.patch",
+        "packages/desktop/native/orvlet-engine/patches/mlx-swift-memory-mapped-loading-v153-cow.patch",
+        "packages/desktop/native/orvlet-engine/patches/mlx-swift-lm-load-each-file-once-row-1550.patch"
+      ]
+    },
+    {
+      "id": "swift-argument-parser",
+      "version": "1.8.2",
+      "source": "https://github.com/apple/swift-argument-parser @ 6a52f3251125d74daf04fcbd5e6f08a75d074382",
+      "license": "Apache-2.0 WITH Swift-exception",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55.txt",
+          "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55"
+        }
+      ]
+    },
+    {
+      "id": "swift-asn1",
+      "version": "1.7.3",
+      "source": "https://github.com/apple/swift-asn1.git @ 3b6410f7dee09eb33cdd26260c5fd47fda19b0e2",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac.txt",
+          "sha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac"
+        },
+        {
+          "file": "third-party/orvlet-engine/licenses/11dd3b3b783e6ec26098dd38ebc962986ea109b85447e28e62867b83bd0f8c5b.txt",
+          "sha256": "11dd3b3b783e6ec26098dd38ebc962986ea109b85447e28e62867b83bd0f8c5b"
+        }
+      ]
+    },
+    {
+      "id": "swift-collections",
+      "version": "1.7.0",
+      "source": "https://github.com/apple/swift-collections.git @ a66de878e87ef5a3d5d390e0f6d9002aa5541a43",
+      "license": "Apache-2.0 WITH Swift-exception",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55.txt",
+          "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55"
+        }
+      ]
+    },
+    {
+      "id": "swift-crypto",
+      "version": "4.5.2",
+      "source": "https://github.com/apple/swift-crypto.git @ da9d28d69ebe3894b18376c8f2395c2f37b8448f",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "file": "third-party/orvlet-engine/licenses/b3ddc2ae068e76b3beb71be03c0400f90090f9469aa491bf7b1ac42320af37b8.txt",
+          "sha256": "b3ddc2ae068e76b3beb71be03c0400f90090f9469aa491bf7b1ac42320af37b8"
+        }
+      ]
+    },
+    {
+      "id": "swift-huggingface",
+      "version": "0.11.0",
+      "source": "https://github.com/huggingface/swift-huggingface.git @ f2f99991f2d7d8fdb3187e4fd539cd2facf5c13d",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/4d6ad72952a8329063a71de28329b493de96cf57459e2ac217110d1a6a5f84ae.txt",
+          "sha256": "4d6ad72952a8329063a71de28329b493de96cf57459e2ac217110d1a6a5f84ae"
+        }
+      ]
+    },
+    {
+      "id": "swift-jinja",
+      "version": "2.5.1",
+      "source": "https://github.com/huggingface/swift-jinja.git @ 4588064a20f3fc093c95f2f7d3359999bf30cae5",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495.txt",
+          "sha256": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495"
+        }
+      ]
+    },
+    {
+      "id": "swift-numerics",
+      "version": "1.1.1",
+      "source": "https://github.com/apple/swift-numerics @ 0c0290ff6b24942dadb83a929ffaaa1481df04a2",
+      "license": "Apache-2.0 WITH Swift-exception",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55.txt",
+          "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55"
+        }
+      ]
+    },
+    {
+      "id": "swift-syntax",
+      "version": "603.0.2",
+      "source": "https://github.com/swiftlang/swift-syntax.git @ 79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1",
+      "license": "Apache-2.0 WITH Swift-exception",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55.txt",
+          "sha256": "770af8291f708538d8ff885a0bbc4e045cd700531741c4f99528d435c14d7f55"
+        }
+      ]
+    },
+    {
+      "id": "swift-transformers",
+      "version": "1.3.4",
+      "source": "https://github.com/huggingface/swift-transformers @ c21fdcde390313a6d98d8e33a346f2c3486c3ab0",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495.txt",
+          "sha256": "648b81e6c6f9975c3b6cf6d630229b6c8d6f1ddaef55f5770f576adda19f3495"
+        }
+      ]
+    },
+    {
+      "id": "yyjson",
+      "version": "0.12.0",
+      "source": "https://github.com/ibireme/yyjson.git @ 8b4a38dc994a110abaec8a400615567bd996105f",
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947.txt",
+          "sha256": "45e384d3d52c73cba3a64d6e6c25d47cd738cd8a55c30629e3201046eda62947"
+        }
+      ]
+    },
+    {
+      "id": "llama.cpp (llama, ggml, mtmd, common)",
+      "version": "v1.0.0",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b",
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d.txt",
+          "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+        }
+      ],
+      "nativeBuildPatches": [
+        {
+          "file": "patches/llama-cpp-bounded-validation-row2760.patch",
+          "manifest": "patches/llama-cpp-bounded-validation-row2760.json",
+          "reason": "Defer mapped/host tensor validation and drain in queue order; skip whole-file speculative prefetch in explicit lazy mode for SSD streaming. Preserve every tensor check and default-mode prefetch. Built by build-orvlet-engine.mjs, not the SwiftPM patch preparer."
+        }
+      ]
+    },
+    {
+      "id": "cpp-httplib (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/cpp-httplib)",
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b.txt",
+          "sha256": "4b45cbe16d7b71b89ae6127e26e0d90a029198ca5e958ad8e3d0b8bbed364d8b"
+        }
+      ]
+    },
+    {
+      "id": "nlohmann/json (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/nlohmann)",
+      "license": "MIT",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86.txt",
+          "sha256": "c0d068392ea65358b798b8c165103560f06e9e3b38c4ab4e2d8810a7b931af86"
+        }
+      ]
+    },
+    {
+      "id": "xxHash (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/hash/xxhash)",
+      "license": "BSD-2-Clause",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a.txt",
+          "sha256": "6ffedbc0f7878612d2b23589f1ff2ab15633e1df7963a5d9fc750ec5500c7e7a"
+        }
+      ]
+    },
+    {
+      "id": "SHA-256 by Igor Pavlov and rotate-bits (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/hash)",
+      "license": "Public domain / see text",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/b81d0022ca6367918c67b57e9647d3513ee58809fd4b0ef0b3492f1356bced25.txt",
+          "sha256": "b81d0022ca6367918c67b57e9647d3513ee58809fd4b0ef0b3492f1356bced25"
+        },
+        {
+          "file": "third-party/orvlet-engine/licenses/ca0b44aec101afb6b46f4c39b23369fa06a64fb9c0add37c2689d702156fee55.txt",
+          "sha256": "ca0b44aec101afb6b46f4c39b23369fa06a64fb9c0add37c2689d702156fee55"
+        }
+      ]
+    },
+    {
+      "id": "SHA-1 by Steve Reid (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/hash/sha1)",
+      "license": "Public domain",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/77bc62a94fcec83aed989da4ab0970816a8dd748a5500f2fb069cd109a73f42d.txt",
+          "sha256": "77bc62a94fcec83aed989da4ab0970816a8dd748a5500f2fb069cd109a73f42d"
+        }
+      ]
+    },
+    {
+      "id": "stb_image (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/stb)",
+      "license": "MIT OR Unlicense",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/0459bce8ce9b9b045d20d9c48192226d302f0cce81b151ba71189b2a10c8a8fc.txt",
+          "sha256": "0459bce8ce9b9b045d20d9c48192226d302f0cce81b151ba71189b2a10c8a8fc"
+        }
+      ]
+    },
+    {
+      "id": "diffusers (reference for the image pipelines)",
+      "version": "0.40.0",
+      "source": "https://github.com/huggingface/diffusers (v0.40.0). No source file is copied; the engine's image pipelines (Sources/OrvletEngine/Images) follow its FluxTransformer2DModel, UNet2DConditionModel, AutoencoderKL, pipelines and schedulers (layer structure, parameter names, order of operations). Copyright The HuggingFace Team.",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/f9e2070c247517b1ddf65f7b11b393484a18da91a958fd18a97bd0f241c3125c.txt",
+          "sha256": "f9e2070c247517b1ddf65f7b11b393484a18da91a958fd18a97bd0f241c3125c"
+        }
+      ],
+      "paths": [
+        "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/Images/HF2000PNDMScheduler.swift"
+      ]
+    },
+    {
+      "id": "transformers (reference for the image text encoders)",
+      "version": "5.17.0",
+      "source": "https://github.com/huggingface/transformers (v5.17.0). No source file is copied; the engine's CLIP text encoder and tokenizer and T5 encoder (Sources/OrvletEngine/Images) follow its CLIPTextModel, CLIPTokenizer and T5EncoderModel. Copyright The HuggingFace Team.",
+      "license": "Apache-2.0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049.txt",
+          "sha256": "77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049"
+        }
+      ]
+    },
+    {
+      "id": "miniaudio (vendored in llama.cpp)",
+      "version": "vendored",
+      "source": "https://github.com/ggml-org/llama.cpp @ e50c254a22c590c9d2a60db86690d48d42497e2b (vendor/miniaudio)",
+      "license": "Unlicense OR MIT-0",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/bde09ed161fef45da2194cba70601aab33ca6fdfe6eed2e3d95efd15b48561f9.txt",
+          "sha256": "bde09ed161fef45da2194cba70601aab33ca6fdfe6eed2e3d95efd15b48561f9"
+        }
+      ]
+    },
+    {
+      "id": "mlx-lm-qwen2-moe-swift-adaptation",
+      "version": "Orvlet 2026.10.6.2",
+      "source": "https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/qwen2_moe.py (reference implementation; adapted using the pinned public MLX Swift APIs, not a new linked Python runtime)",
+      "license": "MIT",
+      "adaptedSource": "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeQwen2MoEModel.swift",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01.txt",
+          "sha256": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01"
+        }
+      ]
+    },
+    {
+      "id": "transformers-mpnet-swift-adaptation",
+      "version": "5.17.0",
+      "source": "https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/mpnet/modeling_mpnet.py (graph and relative-position algorithm adapted to public MLX Swift operations; no Python runtime is linked or bundled)",
+      "license": "Apache-2.0",
+      "adaptedSource": "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeMPNetEmbedding.swift",
+      "notices": [
+        {
+          "file": "third-party/upstream/f7311eea2e0d659429370a8296f9a33df70feebfb6883d207e0841ebfd383065.txt",
+          "sha256": "f7311eea2e0d659429370a8296f9a33df70feebfb6883d207e0841ebfd383065"
+        }
+      ]
+    },
+    {
+      "id": "Pillow bicubic resampling (Swift adaptation)",
+      "version": "12.3.0",
+      "source": "https://files.pythonhosted.org/packages/1c/3d/bb7fca845737cf9d7dbde16ed1843984665ff2e0a518f5db43e77ec540b9/pillow-12.3.0.tar.gz (SHA256 3b8182a766685eaa002637e28b4ec8d6b18819a0c71f579bf0dbaa5830297cce). Adapted src/libImaging/Resample.c coefficient and UInt8 rounding arithmetic; original source SHA256 808c212d03289b9ab70fad67168da1b14ed8dd74f1607c7a7278c50cbc1ae0ab. The linked engine uses the native Swift implementation; no Pillow or Python runtime is bundled by this adaptation. Exact notice from pillow-12.3.0/LICENSE.",
+      "license": "MIT-CMU",
+      "adaptedSource": "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeCLIPImagePreprocessor.swift",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b.txt",
+          "sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b"
+        }
+      ]
+    },
+    {
+      "id": "libjpeg-turbo",
+      "version": "3.1.4.1",
+      "source": "https://github.com/libjpeg-turbo/libjpeg-turbo/releases/download/3.1.4.1/libjpeg-turbo-3.1.4.1.tar.gz (SHA256 ecae8008e2cc9ade2f2c1bb9d5e6d4fb73e7c433866a056bd82980741571a022). Original CLIP JPEG decoder, built as a static arm64 library from public source. This software is based in part on the work of the Independent JPEG Group.",
+      "license": "IJG AND BSD-3-Clause AND Zlib",
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/e10114e6e40f3d0311c401ca25245ac5ef459a43c20f976fd63f03e816f5741f.txt",
+          "sha256": "e10114e6e40f3d0311c401ca25245ac5ef459a43c20f976fd63f03e816f5741f"
+        },
+        {
+          "file": "third-party/orvlet-engine/licenses/75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6.txt",
+          "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6"
+        }
+      ]
+    },
+    {
+      "id": "mlx-lm (Spark 2.5 reference)",
+      "version": "0.32.2",
+      "source": "https://github.com/ml-explore/mlx-lm (0.32.2), spark2_5.py (MIT, Copyright © 2026 Apple Inc.)",
+      "license": "MIT",
+      "paths": [
+        "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeSpark25Model.swift"
+      ],
+      "notices": [
+        {
+          "file": "third-party/orvlet-engine/licenses/ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01.txt",
+          "sha256": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01"
+        }
+      ]
+    }
+  ]
+}

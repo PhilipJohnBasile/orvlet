@@ -1,0 +1,41 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
+@@ -7,6 +7,7 @@
+ #include <sstream>
+ #include <signal.h>
+ #include <sys/stat.h>
++#include <sys/statvfs.h>
+ #include <sys/sysctl.h>
+ #include <unistd.h>
+ 
+@@ -25,7 +26,12 @@
+ namespace {
+ 
+ constexpr const char* default_mtllib_path = METAL_PATH;
+-constexpr std::uintmax_t max_binary_archive_bytes = 512ULL * 1024 * 1024;
++// Large mixture-of-experts packs with custom kernels serialize to more than 512 MiB of
++// pipeline binaries; 2 GiB leaves headroom while the free-space floor below protects the disk.
++constexpr std::uintmax_t max_binary_archive_bytes = 2048ULL * 1024 * 1024;
++// A save is skipped (and retried at the next save point) unless the volume keeps at least this
++// much free space after writing a temporary as large as the cap.
++constexpr std::uintmax_t min_free_bytes_after_archive_save = 8ULL * 1024 * 1024 * 1024;
+ 
+ // Keeps only path-safe characters from a cache key component.
+ std::string binary_archive_key_component(const std::string& raw) {
+@@ -519,6 +525,16 @@
+ void Device::save_binary_archive_() {
+   if (pipeline_archive_ == nullptr || pipeline_archive_path_.empty() ||
+       pipeline_archive_storage_full_ || !pipeline_archive_dirty_) {
++    return;
++  }
++  struct statvfs volume {};
++  if (::statvfs(pipeline_archive_path_.c_str(), &volume) != 0 &&
++      ::statvfs(std::filesystem::path(pipeline_archive_path_).parent_path().c_str(), &volume) != 0) {
++    return;
++  }
++  const auto free_bytes =
++      static_cast<std::uintmax_t>(volume.f_bavail) * static_cast<std::uintmax_t>(volume.f_frsize);
++  if (free_bytes < max_binary_archive_bytes + min_free_bytes_after_archive_save) {
+     return;
+   }
+   const auto temporary_path = pipeline_archive_path_ + ".tmp-" +

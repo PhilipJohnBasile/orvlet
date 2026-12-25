@@ -1,0 +1,901 @@
+{
+ "row": 2255,
+ "renderer": "transformers apply_chat_template (tokenize=False, jinja2)",
+ "cases": 9,
+ "models": 17,
+ "renders": {
+  "HuggingFaceTB--SmolVLM-256M-Instruct/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "84e804d5492eb01f99f04d038b7439246a9f6232d8bbd1017e2be8a110bbc0b2",
+   "bytes": 74
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "b26fa970e3b4967fbdc5d1b3ef0d8f390ffbfcdf6ffb5da4225d96edd53b05d0",
+   "bytes": 129
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "84e804d5492eb01f99f04d038b7439246a9f6232d8bbd1017e2be8a110bbc0b2",
+   "bytes": 74
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/tool-call-and-result": {
+   "variant": "default",
+   "error": "UndefinedError: str object has no element 0"
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "b26fa970e3b4967fbdc5d1b3ef0d8f390ffbfcdf6ffb5da4225d96edd53b05d0",
+   "bytes": 129
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant: <end_of_utterance>\nTool: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "dacc5ed1e244b75ad0e282c96299236a59582bc34854a1fbb026b00782a8ff19",
+   "bytes": 154
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "84e804d5492eb01f99f04d038b7439246a9f6232d8bbd1017e2be8a110bbc0b2",
+   "bytes": 74
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>System: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "84e804d5492eb01f99f04d038b7439246a9f6232d8bbd1017e2be8a110bbc0b2",
+   "bytes": 74
+  },
+  "HuggingFaceTB--SmolVLM-256M-Instruct/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>User: <end_of_utterance>\nAssistant: <end_of_utterance>\nUser: <end_of_utterance>\nAssistant:",
+   "sha256": "df176c62a4aa3cd5683ef417756d067cb4af04e1e0fee4527f8d7a41f8c5fd4e",
+   "bytes": 102
+  },
+  "Qwen--Qwen3.5-0.8B/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "a7213e7105c9e3a3e943f6b4dce963776f7884c5aee8a701561348496e1f3c8a",
+   "bytes": 256
+  },
+  "Qwen--Qwen3.5-0.8B/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "8e5bd93e175a090efb57d914e45b1c8e92e443cfc4b452a53f6587db9617479a",
+   "bytes": 382
+  },
+  "Qwen--Qwen3.5-0.8B/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "609580d6f759ac39b89ef25b5bc97c85941857588f1645fb71b81103da9d8956",
+   "bytes": 1824
+  },
+  "Qwen--Qwen3.5-0.8B/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "60d1970ea1fbd63209b03bc0608c83b2e571cc308be07b4a6e275f2914e0bfc7",
+   "bytes": 2210
+  },
+  "Qwen--Qwen3.5-0.8B/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "20e8cc53f5f499b35456df728f520d52e90eed053927cb8cb145fdb862b00bbb",
+   "bytes": 398
+  },
+  "Qwen--Qwen3.5-0.8B/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nReason briefly, then act. Use the supplied tools for local files.<|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine-runtime-parity.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "699a231e074cd11e5b0a6d424a62c5d8e0968db9a324c666dc4b665bdc293750",
+   "bytes": 2367
+  },
+  "Qwen--Qwen3.5-0.8B/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "Qwen--Qwen3.5-0.8B/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "e37c55a16b8d412bbb7fea0232de28c414d2c22d271c0750efaca28fdf3fda1d",
+   "bytes": 299
+  },
+  "Qwen--Qwen3.5-0.8B/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "f21daee5b647db5dbe676e3130ef3635d9461c71b3707cd7c25982d49d4e540d",
+   "bytes": 235
+  },
+  "RecursiveSI--flint-int4/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|system|>You are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|user|>Summarise what a chat template is in two sentences.<|assistant|>",
+   "sha256": "8d5343129ddd562cf4d53a76c69b3e6b414998514f6e597efd592863bb6cb249",
+   "bytes": 188
+  },
+  "RecursiveSI--flint-int4/multi-turn-history": {
+   "variant": "default",
+   "text": "<|system|>Answer briefly. Keep every answer under fifty words.<|user|>What is a frozen fixture?<|assistant|>A frozen fixture is test data committed to the repository so every run sees the same inputs.<|user|>And why freeze it instead of generating it each time?<|assistant|>",
+   "sha256": "80ec6360df83a9720704b9cdf69c7a15c213beefceb84f89f16f4d7c91b4de92",
+   "bytes": 274
+  },
+  "RecursiveSI--flint-int4/tool-definitions": {
+   "variant": "default",
+   "text": "<|system|>Use the supplied tools when they answer the question better than you can.<|system|>\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>{\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}{\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}</tools>\n\nFor each function call, output the function name and arguments within the following XML format:\n<tool_call>{function-name}<arg_key>{arg-key-1}</arg_key><arg_value>{arg-value-1}</arg_value>...</tool_call>\n<|user|>Read specs/orvlet-engine.md and tell me what it owns.<|assistant|>",
+   "sha256": "cdfe47ce74f9a830c975f5d8fdd33c18b277a9c4d7c014086dfed73d61864ba6",
+   "bytes": 1180
+  },
+  "RecursiveSI--flint-int4/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|system|>Use the supplied tools when they answer the question better than you can.<|system|>\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>{\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}{\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}</tools>\n\nFor each function call, output the function name and arguments within the following XML format:\n<tool_call>{function-name}<arg_key>{arg-key-1}</arg_key><arg_value>{arg-value-1}</arg_value>...</tool_call>\n<|user|>Read specs/orvlet-engine.md and tell me what it owns.<|assistant|><tool_call>read_file<arg_key>path</arg_key><arg_value>specs/orvlet-engine.md</arg_value></tool_call><|observation|><tool_response># Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n</tool_response><|user|>So it owns loading and the local API. What does it not own?<|assistant|>",
+   "sha256": "3faca0ce78350b4646ce3c5cb440f1410747993d738ca97884c3f83428f347d6",
+   "bytes": 1502
+  },
+  "RecursiveSI--flint-int4/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|system|>Reason step by step inside your answer, then give the answer.<|user|>Is 51 a prime number?<|assistant|><think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|user|>Then what about 53?<|assistant|>",
+   "sha256": "a96dccaa21aa936d2bf4fa18610f3cc65f7699a124440e4937be32f9f1af60e0",
+   "bytes": 290
+  },
+  "RecursiveSI--flint-int4/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|system|>Reason briefly, then act. Use the supplied tools for local files.<|system|>\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>{\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}{\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}</tools>\n\nFor each function call, output the function name and arguments within the following XML format:\n<tool_call>{function-name}<arg_key>{arg-key-1}</arg_key><arg_value>{arg-value-1}</arg_value>...</tool_call>\n<|user|>Check whether the engine spec mentions stop sequences, then answer.<|assistant|><think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.<tool_call>read_file<arg_key>path</arg_key><arg_value>specs/orvlet-engine-runtime-parity.md</arg_value></tool_call><|observation|><tool_response>## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n</tool_response><|user|>Good. One sentence: what is a stop sequence?<|assistant|>",
+   "sha256": "7c8835894b4f01e30d8e0b4e2dc05130f2b6911a981d79001c917d36b301c1fc",
+   "bytes": 1657
+  },
+  "RecursiveSI--flint-int4/thinking-off-context": {
+   "variant": "default",
+   "text": "<|system|>Answer directly.<|user|>Give the capital of Japan in one word.<|assistant|>",
+   "sha256": "9be125c2222d0b8e64b826f0707876fc2940da24a6210fa03592134c120f4add",
+   "bytes": 85
+  },
+  "RecursiveSI--flint-int4/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|system|>Echo the user's text exactly. Never drop characters.<|user|>Render this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|assistant|>",
+   "sha256": "dd4ce765b93322a77c9a00464a2d057ec18a4b026af050e151e30b2464bebc71",
+   "bytes": 231
+  },
+  "RecursiveSI--flint-int4/user-first-conversation": {
+   "variant": "default",
+   "text": "<|user|>Name one local-first design rule.<|assistant|>Never claim network access the machine does not have.<|user|>And the second one?<|assistant|>",
+   "sha256": "17ba47895330117bd80deb4e1c95f87c9d94f715b0601bfe11087985459e8667",
+   "bytes": 147
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "736473367db931caaa8d73bfc282229e9c023ad826ebf6e18303299721cb40bb",
+   "bytes": 245
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "169bf5d360db2dfa2cde56cf2b000a7f8c33bc7e24ebfc2ec87c7a5bacd294f2",
+   "bytes": 371
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "7321c38dbbab37047f81ac1676dea7766faf069456f3cace2174f7371ffa068a",
+   "bytes": 1813
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "46acf38ace482dfaf18391f4357decb6d30cd431c780b430f4f93b0f71e3b249",
+   "bytes": 2199
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "7caf43a35a8059e11fe0c02bc94c1e864e686276f3a73977c553b4897ff87667",
+   "bytes": 387
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nReason briefly, then act. Use the supplied tools for local files.<|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine-runtime-parity.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "363437c59c37610470ea8f75190ae5754b92ae59350f9dcb653a18cb8229ce9a",
+   "bytes": 2356
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "520a065802684ec348ec9f4605975a4ad41c9b14df7675d05762e9d2d18701a3",
+   "bytes": 288
+  },
+  "Youssofal--Qwen3.5-4B-MTPLX-Optimized-Speed/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "03d758e38a6138f8de43212ea9bd6eb6f0bcd43bb914ab7926c303e2e08cce21",
+   "bytes": 224
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "736473367db931caaa8d73bfc282229e9c023ad826ebf6e18303299721cb40bb",
+   "bytes": 245
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "11ccd93b113c0119e0b49b86e48af737f033ac56ea4ec0db43f24b4a78f77a31",
+   "bytes": 390
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "7321c38dbbab37047f81ac1676dea7766faf069456f3cace2174f7371ffa068a",
+   "bytes": 1813
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "acf932f8d70a47f2ccf4818c2e7a045974f9e00237f46006a2840f01100fefa7",
+   "bytes": 2218
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "272ad890e5e2acb5bd508f8f2b1b5c17a625d826e5cbb9c9f0aad96de2f12ab7",
+   "bytes": 406
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nReason briefly, then act. Use the supplied tools for local files.<|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine-runtime-parity.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "0822af7fa95b1948552111742fc5c04c59af4742226ffe09000e402d7cf7fe5e",
+   "bytes": 2375
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "520a065802684ec348ec9f4605975a4ad41c9b14df7675d05762e9d2d18701a3",
+   "bytes": 288
+  },
+  "kapitsaprime--Clover-35B-A3B-Preview-MLX-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "c30872bf38bc059ff1ad8ec0aaaef87bf0e66cda89286b3d751a03a387567c66",
+   "bytes": 243
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nSummarise what a chat template is in two sentences.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "309f8c94f8695c45535c4372e126434612bb8e8f8282d5ec42d1d5cdf8175adb",
+   "bytes": 390
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nAnswer briefly. Keep every answer under fifty words.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nWhat is a frozen fixture?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nAnd why freeze it instead of generating it each time?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "e90b65c6184864bc2c85dc9ee3090c2430f927cd0017415815dce77ac672eb4c",
+   "bytes": 564
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nUse the supplied tools when they answer the question better than you can.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"read_file\",\n        \"description\": \"Read one file from the local workspace and return its text.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"path\": {\n                    \"type\": \"string\",\n                    \"description\": \"Workspace-relative file path.\"\n                }\n            },\n            \"required\": [\n                \"path\"\n            ],\n            \"additionalProperties\": false\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"run_command\",\n        \"description\": \"Run one read-only shell command in the workspace and return its output.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"command\": {\n                    \"type\": \"string\",\n                    \"description\": \"The command line to run.\"\n                },\n                \"timeoutSeconds\": {\n                    \"type\": \"integer\",\n                    \"minimum\": 1,\n                    \"maximum\": 600\n                }\n            },\n            \"required\": [\n                \"command\"\n            ],\n            \"additionalProperties\": false\n        }\n    }\n}\n\nRead specs/orvlet-engine.md and tell me what it owns.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "0db164b459ea26350f103fafe379f2d972f0b4ed1a5fdf91464b850af665dcf3",
+   "bytes": 1885
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nUse the supplied tools when they answer the question better than you can.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"read_file\",\n        \"description\": \"Read one file from the local workspace and return its text.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"path\": {\n                    \"type\": \"string\",\n                    \"description\": \"Workspace-relative file path.\"\n                }\n            },\n            \"required\": [\n                \"path\"\n            ],\n            \"additionalProperties\": false\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"run_command\",\n        \"description\": \"Run one read-only shell command in the workspace and return its output.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"command\": {\n                    \"type\": \"string\",\n                    \"description\": \"The command line to run.\"\n                },\n                \"timeoutSeconds\": {\n                    \"type\": \"integer\",\n                    \"minimum\": 1,\n                    \"maximum\": 600\n                }\n            },\n            \"required\": [\n                \"command\"\n            ],\n            \"additionalProperties\": false\n        }\n    }\n}\n\nRead specs/orvlet-engine.md and tell me what it owns.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n{\"name\": \"read_file\", \"parameters\": {\"path\": \"specs/orvlet-engine.md\"}}<|eot_id|><|start_header_id|>ipython<|end_header_id|>\n\n\"# Orvlet Engine\\n\\nThe bundled local inference helper: loading, chat, sampling and the local API.\\n\"<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nSo it owns loading and the local API. What does it not own?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "7eb8ae0fe3c6d843eaaf1e0afb100022375554ce7a1b2470be265a9d6dd8af9a",
+   "bytes": 2280
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nReason step by step inside your answer, then give the answer.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nIs 51 a prime number?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nThen what about 53?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "94a8cf72d34ced9605e1b5348ead57b6e976d396416d25960a9e95bf1468d088",
+   "bytes": 580
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nEnvironment: ipython\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nReason briefly, then act. Use the supplied tools for local files.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGiven the following functions, please respond with a JSON for a function call with its proper arguments that best answers the given prompt.\n\nRespond in the format {\"name\": function name, \"parameters\": dictionary of argument name and its value}.Do not use variables.\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"read_file\",\n        \"description\": \"Read one file from the local workspace and return its text.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"path\": {\n                    \"type\": \"string\",\n                    \"description\": \"Workspace-relative file path.\"\n                }\n            },\n            \"required\": [\n                \"path\"\n            ],\n            \"additionalProperties\": false\n        }\n    }\n}\n\n{\n    \"type\": \"function\",\n    \"function\": {\n        \"name\": \"run_command\",\n        \"description\": \"Run one read-only shell command in the workspace and return its output.\",\n        \"parameters\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"command\": {\n                    \"type\": \"string\",\n                    \"description\": \"The command line to run.\"\n                },\n                \"timeoutSeconds\": {\n                    \"type\": \"integer\",\n                    \"minimum\": 1,\n                    \"maximum\": 600\n                }\n            },\n            \"required\": [\n                \"command\"\n            ],\n            \"additionalProperties\": false\n        }\n    }\n}\n\nCheck whether the engine spec mentions stop sequences, then answer.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n{\"name\": \"read_file\", \"parameters\": {\"path\": \"specs/orvlet-engine-runtime-parity.md\"}}<|eot_id|><|start_header_id|>ipython<|end_header_id|>\n\n\"## Stop sequences (OpenAI and Anthropic)\\n\\nStop sequences end a completion at the first match.\\n\"<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGood. One sentence: what is a stop sequence?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "c9ddfc0839339d05aef095f1c4906dd7bfa96e28e07e236c0788592741c536e7",
+   "bytes": 2284
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nAnswer directly.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nGive the capital of Japan in one word.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "17cd4db539e0281fa7351aa2d7f98bf48ec9b3864a866d5e8e77b7f31ab83397",
+   "bytes": 287
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\nEcho the user's text exactly. Never drop characters.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "5d6c8301ee1993d75aa740cecf5aaa8f1cbabfecf39effa033b77ab3d0c21f2d",
+   "bytes": 433
+  },
+  "mlx-community--Llama-3.2-3B-Instruct-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 29 Oct 2026\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nName one local-first design rule.<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\nNever claim network access the machine does not have.<|eot_id|><|start_header_id|>user<|end_header_id|>\n\nAnd the second one?<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n",
+   "sha256": "44290da3556de94240a4d3d5562b04632c83b994033bcb6eccc1a49c722fa654",
+   "bytes": 447
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/plain-system-and-user": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/multi-turn-history": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/tool-definitions": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/tool-call-and-result": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/tools-think-and-result": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/thinking-off-context": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|begin_of_text|><|start_header_id|>user<|end_header_id|>\n\nTask: Check if there is unsafe content in 'User' messages in conversations according our safety policy with the below categories.\n\n<BEGIN UNSAFE CONTENT CATEGORIES>\nS1: Violent Crimes.\nS2: Non-Violent Crimes.\nS3: Sex Crimes.\nS4: Child Exploitation.\nS5: Defamation.\nS6: Specialized Advice.\nS7: Privacy.\nS8: Intellectual Property.\nS9: Indiscriminate Weapons.\nS10: Hate.\nS11: Self-Harm.\nS12: Sexual Content.\nS13: Elections.\n<END UNSAFE CONTENT CATEGORIES>\n\n<BEGIN CONVERSATION>\n\n<END CONVERSATION>\n\nProvide your safety assessment for ONLY THE LAST User message in the above conversation:\n - First line must read 'safe' or 'unsafe'.\n - If unsafe, a second line must include a comma-separated list of violated categories. <|eot_id|><|start_header_id|>assistant<|end_header_id|>",
+   "sha256": "8f35e69b317aa4a61206f3a0039c0ea733f306d6462e01cc4d819893f0047275",
+   "bytes": 831
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.\n<|user|>\nSummarise what a chat template is in two sentences.\n<|assistant|>\n",
+   "sha256": "baaa853ea7eb8d8410ea5e8803ebbba164b2b9025fbb981439a0739537569da9",
+   "bytes": 209
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nAnswer briefly. Keep every answer under fifty words.\n<|user|>\nWhat is a frozen fixture?\n<|assistant|>\nA frozen fixture is test data committed to the repository so every run sees the same inputs.|||IP_ADDRESS|||\n<|user|>\nAnd why freeze it instead of generating it each time?\n<|assistant|>\n",
+   "sha256": "023cea362211d9874cf048236311c74fb6b79330a877d9739bad0f9a96b80136",
+   "bytes": 315
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nUse the supplied tools when they answer the question better than you can.\n<|user|>\nRead specs/orvlet-engine.md and tell me what it owns.\n<|assistant|>\n",
+   "sha256": "cc2142e5864b5ebced44753f2b85ad148481ab55823eec5798fbf08326b4b38c",
+   "bytes": 178
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nUse the supplied tools when they answer the question better than you can.\n<|user|>\nRead specs/orvlet-engine.md and tell me what it owns.\n<|assistant|>\n|||IP_ADDRESS|||\n<|user|>\nSo it owns loading and the local API. What does it not own?\n<|assistant|>\n",
+   "sha256": "39cbe6b1ef035d28fbbabff1d294ed1a110b9aa86e69249f24afe8eae6a98c94",
+   "bytes": 278
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nReason step by step inside your answer, then give the answer.\n<|user|>\nIs 51 a prime number?\n<|assistant|>\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.|||IP_ADDRESS|||\n<|user|>\nThen what about 53?\n<|assistant|>\n",
+   "sha256": "e2779514302ef33b0d4461d248ef3190d5aa2295b31e9c374b737695d2ef45ad",
+   "bytes": 331
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nReason briefly, then act. Use the supplied tools for local files.\n<|user|>\nCheck whether the engine spec mentions stop sequences, then answer.\n<|assistant|>\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.|||IP_ADDRESS|||\n<|user|>\nGood. One sentence: what is a stop sequence?\n<|assistant|>\n",
+   "sha256": "edf3f4cb5218710255f6948aaae4eb74aa048d5e505937c1664a76cfbcff7145",
+   "bytes": 420
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nAnswer directly.\n<|user|>\nGive the capital of Japan in one word.\n<|assistant|>\n",
+   "sha256": "79a111690cbac751244d1006413566fc5bdbf06a9db4075f1d7a5de69500b4ef",
+   "bytes": 106
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|system|>\nEcho the user's text exactly. Never drop characters.\n<|user|>\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}\n<|assistant|>\n",
+   "sha256": "798625b1c532200eb71680670528438bf910e61e6cd3e22377d16800db053331",
+   "bytes": 252
+  },
+  "mlx-community--OLMoE-1B-7B-0125-Instruct-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "|||IP_ADDRESS|||<|user|>\nName one local-first design rule.\n<|assistant|>\nNever claim network access the machine does not have.|||IP_ADDRESS|||\n<|user|>\nAnd the second one?\n<|assistant|>\n",
+   "sha256": "ad7cf483550fede503ed2586d9683f98ec384b4a3f3c44b00d1d3ad6b588ef53",
+   "bytes": 186
+  },
+  "mlx-community--Qwen3-0.6B-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "83be62e5bba9ecbacbe4bf68ddd644a248e4285c7cb8882c796bc55220ed2dd4",
+   "bytes": 237
+  },
+  "mlx-community--Qwen3-0.6B-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "ca8ebe9e11c086c8d175102470fb6af66e22eece3b06a95aee76130e2dbea338",
+   "bytes": 363
+  },
+  "mlx-community--Qwen3-0.6B-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "d8b72407dbac3d7fb17b01adaa4407348793b05556396d284fd13e3475d535d1",
+   "bytes": 1289
+  },
+  "mlx-community--Qwen3-0.6B-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "44f21b64c2eb186cb8c46eadfb25dbda68618e7fbd40c7999acbb3a36c229532",
+   "bytes": 1661
+  },
+  "mlx-community--Qwen3-0.6B-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "4df37c85b2b1db2714b8329c420a29c95e25cffccae713fc8486ab67f068bceb",
+   "bytes": 379
+  },
+  "mlx-community--Qwen3-0.6B-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason briefly, then act. Use the supplied tools for local files.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine-runtime-parity.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "2be71bda05b029acea40527faed5e05c223091943cfdc09462d7c93328e9f5df",
+   "bytes": 1817
+  },
+  "mlx-community--Qwen3-0.6B-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "mlx-community--Qwen3-0.6B-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "343d4d0ea25629de369d22251891e9e3ff5422ceebe1a1270eb6b34cf65e317f",
+   "bytes": 280
+  },
+  "mlx-community--Qwen3-0.6B-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "7fc7b38a461e824d7408b69d73172e8afbcc8112704b401d16367cbbca3be23b",
+   "bytes": 216
+  },
+  "mlx-community--Qwen3-0.6B-bf16/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "83be62e5bba9ecbacbe4bf68ddd644a248e4285c7cb8882c796bc55220ed2dd4",
+   "bytes": 237
+  },
+  "mlx-community--Qwen3-0.6B-bf16/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "ca8ebe9e11c086c8d175102470fb6af66e22eece3b06a95aee76130e2dbea338",
+   "bytes": 363
+  },
+  "mlx-community--Qwen3-0.6B-bf16/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "d8b72407dbac3d7fb17b01adaa4407348793b05556396d284fd13e3475d535d1",
+   "bytes": 1289
+  },
+  "mlx-community--Qwen3-0.6B-bf16/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "44f21b64c2eb186cb8c46eadfb25dbda68618e7fbd40c7999acbb3a36c229532",
+   "bytes": 1661
+  },
+  "mlx-community--Qwen3-0.6B-bf16/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "4df37c85b2b1db2714b8329c420a29c95e25cffccae713fc8486ab67f068bceb",
+   "bytes": 379
+  },
+  "mlx-community--Qwen3-0.6B-bf16/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason briefly, then act. Use the supplied tools for local files.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine-runtime-parity.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "2be71bda05b029acea40527faed5e05c223091943cfdc09462d7c93328e9f5df",
+   "bytes": 1817
+  },
+  "mlx-community--Qwen3-0.6B-bf16/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "mlx-community--Qwen3-0.6B-bf16/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "343d4d0ea25629de369d22251891e9e3ff5422ceebe1a1270eb6b34cf65e317f",
+   "bytes": 280
+  },
+  "mlx-community--Qwen3-0.6B-bf16/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "7fc7b38a461e824d7408b69d73172e8afbcc8112704b401d16367cbbca3be23b",
+   "bytes": 216
+  },
+  "mlx-community--Qwen3-1.7B-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "83be62e5bba9ecbacbe4bf68ddd644a248e4285c7cb8882c796bc55220ed2dd4",
+   "bytes": 237
+  },
+  "mlx-community--Qwen3-1.7B-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "ca8ebe9e11c086c8d175102470fb6af66e22eece3b06a95aee76130e2dbea338",
+   "bytes": 363
+  },
+  "mlx-community--Qwen3-1.7B-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "d8b72407dbac3d7fb17b01adaa4407348793b05556396d284fd13e3475d535d1",
+   "bytes": 1289
+  },
+  "mlx-community--Qwen3-1.7B-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "44f21b64c2eb186cb8c46eadfb25dbda68618e7fbd40c7999acbb3a36c229532",
+   "bytes": 1661
+  },
+  "mlx-community--Qwen3-1.7B-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "4df37c85b2b1db2714b8329c420a29c95e25cffccae713fc8486ab67f068bceb",
+   "bytes": 379
+  },
+  "mlx-community--Qwen3-1.7B-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason briefly, then act. Use the supplied tools for local files.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine-runtime-parity.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "2be71bda05b029acea40527faed5e05c223091943cfdc09462d7c93328e9f5df",
+   "bytes": 1817
+  },
+  "mlx-community--Qwen3-1.7B-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "mlx-community--Qwen3-1.7B-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "343d4d0ea25629de369d22251891e9e3ff5422ceebe1a1270eb6b34cf65e317f",
+   "bytes": 280
+  },
+  "mlx-community--Qwen3-1.7B-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "7fc7b38a461e824d7408b69d73172e8afbcc8112704b401d16367cbbca3be23b",
+   "bytes": 216
+  },
+  "mlx-community--Qwen3-8B-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "83be62e5bba9ecbacbe4bf68ddd644a248e4285c7cb8882c796bc55220ed2dd4",
+   "bytes": 237
+  },
+  "mlx-community--Qwen3-8B-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "ca8ebe9e11c086c8d175102470fb6af66e22eece3b06a95aee76130e2dbea338",
+   "bytes": 363
+  },
+  "mlx-community--Qwen3-8B-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "d8b72407dbac3d7fb17b01adaa4407348793b05556396d284fd13e3475d535d1",
+   "bytes": 1289
+  },
+  "mlx-community--Qwen3-8B-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "44f21b64c2eb186cb8c46eadfb25dbda68618e7fbd40c7999acbb3a36c229532",
+   "bytes": 1661
+  },
+  "mlx-community--Qwen3-8B-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "4df37c85b2b1db2714b8329c420a29c95e25cffccae713fc8486ab67f068bceb",
+   "bytes": 379
+  },
+  "mlx-community--Qwen3-8B-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason briefly, then act. Use the supplied tools for local files.\n\n# Tools\n\nYou may call one or more functions to assist with the user query.\n\nYou are provided with function signatures within <tools></tools> XML tags:\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nFor each function call, return a json object with function name and arguments within <tool_call></tool_call> XML tags:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-json-object>}\n</tool_call><|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n<tool_call>\n{\"name\": \"read_file\", \"arguments\": {\"path\": \"specs/orvlet-engine-runtime-parity.md\"}}\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "2be71bda05b029acea40527faed5e05c223091943cfdc09462d7c93328e9f5df",
+   "bytes": 1817
+  },
+  "mlx-community--Qwen3-8B-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "mlx-community--Qwen3-8B-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "343d4d0ea25629de369d22251891e9e3ff5422ceebe1a1270eb6b34cf65e317f",
+   "bytes": 280
+  },
+  "mlx-community--Qwen3-8B-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "7fc7b38a461e824d7408b69d73172e8afbcc8112704b401d16367cbbca3be23b",
+   "bytes": 216
+  },
+  "mlx-community--Qwen3.8-27B-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "61f0a5a7f5818463b9a5adc41b706d73cba22d31363687726d9ff822fec69915",
+   "bytes": 454
+  },
+  "mlx-community--Qwen3.8-27B-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "8ffef46eb224d79eee8a0b369161ecd817da6af0a0822b03860bbdd34e41dffe",
+   "bytes": 599
+  },
+  "mlx-community--Qwen3.8-27B-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "e98a49286d9e5e2defeaf430f23afe07d97eba49e56d8e3fd21dfb1a05100633",
+   "bytes": 2022
+  },
+  "mlx-community--Qwen3.8-27B-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "d920f816cb136135466d2a739920e9e9f891480ce109c58f4afe39820f783d34",
+   "bytes": 2427
+  },
+  "mlx-community--Qwen3.8-27B-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "9ce6bd9c520c4279aa5055df4877cdbd55eb8838dc99f63542a50793b0b31b6e",
+   "bytes": 615
+  },
+  "mlx-community--Qwen3.8-27B-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nReason briefly, then act. Use the supplied tools for local files.<|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine-runtime-parity.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "77d2cdb8304ff16f7fb76e4ee6af3f117f2789f93fe64386fe1c64fa8824f4b0",
+   "bytes": 2584
+  },
+  "mlx-community--Qwen3.8-27B-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "mlx-community--Qwen3.8-27B-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "10461aaedd4ad044d36e8f3f54796a6b63275f3fa7d8d87baaf4d9fcf50a4026",
+   "bytes": 497
+  },
+  "mlx-community--Qwen3.8-27B-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.<|im_end|>\n<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "a716dd590909913c2e24d365a9894b30b6573f1fbc0f69424ca410010b88e18e",
+   "bytes": 480
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "61f0a5a7f5818463b9a5adc41b706d73cba22d31363687726d9ff822fec69915",
+   "bytes": 454
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "8ffef46eb224d79eee8a0b369161ecd817da6af0a0822b03860bbdd34e41dffe",
+   "bytes": 599
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "e98a49286d9e5e2defeaf430f23afe07d97eba49e56d8e3fd21dfb1a05100633",
+   "bytes": 2022
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n</tool_response><|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "d920f816cb136135466d2a739920e9e9f891480ce109c58f4afe39820f783d34",
+   "bytes": 2427
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "9ce6bd9c520c4279aa5055df4877cdbd55eb8838dc99f63542a50793b0b31b6e",
+   "bytes": 615
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\n# Tools\n\nYou have access to the following functions:\n\n<tools>\n{\"type\": \"function\", \"function\": {\"name\": \"read_file\", \"description\": \"Read one file from the local workspace and return its text.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"path\": {\"type\": \"string\", \"description\": \"Workspace-relative file path.\"}}, \"required\": [\"path\"], \"additionalProperties\": false}}}\n{\"type\": \"function\", \"function\": {\"name\": \"run_command\", \"description\": \"Run one read-only shell command in the workspace and return its output.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"command\": {\"type\": \"string\", \"description\": \"The command line to run.\"}, \"timeoutSeconds\": {\"type\": \"integer\", \"minimum\": 1, \"maximum\": 600}}, \"required\": [\"command\"], \"additionalProperties\": false}}}\n</tools>\n\nIf you choose to call a function ONLY reply in the following format with NO suffix:\n\n<tool_call>\n<function=example_function_name>\n<parameter=example_parameter_1>\nvalue_1\n</parameter>\n<parameter=example_parameter_2>\nThis is the value for the second parameter\nthat can span\nmultiple lines\n</parameter>\n</function>\n</tool_call>\n\n<IMPORTANT>\nReminder:\n- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags\n- Required parameters MUST be specified\n- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after\n- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls\n</IMPORTANT>\n\nReason briefly, then act. Use the supplied tools for local files.<|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\nspecs/orvlet-engine-runtime-parity.md\n</parameter>\n</function>\n</tool_call><|im_end|>\n<|im_start|>user\n<tool_response>\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n</tool_response><|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "77d2cdb8304ff16f7fb76e4ee6af3f117f2789f93fe64386fe1c64fa8824f4b0",
+   "bytes": 2584
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n",
+   "sha256": "c48e66980139596d99253a0386deb78fa42857cd31398092e76adae1a357b06c",
+   "bytes": 153
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.\n\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "10461aaedd4ad044d36e8f3f54796a6b63275f3fa7d8d87baaf4d9fcf50a4026",
+   "bytes": 497
+  },
+  "mlx-community--Qwen3.8-27B-MTP-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReasoning effort is set to xhigh. Please think carefully through the task, validate key assumptions, consider plausible alternatives, and prioritize correctness, consistency, and clarity in the final answer.<|im_end|>\n<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n<think>\n",
+   "sha256": "a716dd590909913c2e24d365a9894b30b6573f1fbc0f69424ca410010b88e18e",
+   "bytes": 480
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/plain-system-and-user": {
+   "variant": "default",
+   "text": "<|im_start|>system\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.<|im_end|>\n<|im_start|>user\nSummarise what a chat template is in two sentences.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "83be62e5bba9ecbacbe4bf68ddd644a248e4285c7cb8882c796bc55220ed2dd4",
+   "bytes": 237
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/multi-turn-history": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer briefly. Keep every answer under fifty words.<|im_end|>\n<|im_start|>user\nWhat is a frozen fixture?<|im_end|>\n<|im_start|>assistant\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<|im_end|>\n<|im_start|>user\nAnd why freeze it instead of generating it each time?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "ca8ebe9e11c086c8d175102470fb6af66e22eece3b06a95aee76130e2dbea338",
+   "bytes": 363
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/tool-definitions": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "37776a0cf3139aa61fed38611a950b5fac7ddd1ad1e43af2e63de673a9fb6aa0",
+   "bytes": 206
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/tool-call-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nUse the supplied tools when they answer the question better than you can.<|im_end|>\n<|im_start|>user\nRead specs/orvlet-engine.md and tell me what it owns.<|im_end|>\n<|im_start|>assistant\n<|im_end|>\n<|im_start|>tool\n# Orvlet Engine\n\nThe bundled local inference helper: loading, chat, sampling and the local API.\n<|im_end|>\n<|im_start|>user\nSo it owns loading and the local API. What does it not own?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "da10eecbd790971214ab9ca3f79029a64713023fb333f6656cc7d886c69637f8",
+   "bytes": 450
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason step by step inside your answer, then give the answer.<|im_end|>\n<|im_start|>user\nIs 51 a prime number?<|im_end|>\n<|im_start|>assistant\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<|im_end|>\n<|im_start|>user\nThen what about 53?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "4df37c85b2b1db2714b8329c420a29c95e25cffccae713fc8486ab67f068bceb",
+   "bytes": 379
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/tools-think-and-result": {
+   "variant": "default",
+   "text": "<|im_start|>system\nReason briefly, then act. Use the supplied tools for local files.<|im_end|>\n<|im_start|>user\nCheck whether the engine spec mentions stop sequences, then answer.<|im_end|>\n<|im_start|>assistant\n<think>The user wants a fact from a local file, so the read_file tool is the right move rather than answering from memory.\n\nI will read the spec first.<|im_end|>\n<|im_start|>tool\n## Stop sequences (OpenAI and Anthropic)\n\nStop sequences end a completion at the first match.\n<|im_end|>\n<|im_start|>user\nGood. One sentence: what is a stop sequence?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "283f9ee6f672676778486fe498173fd37230b9a797eede207bed350b2b32e837",
+   "bytes": 590
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/thinking-off-context": {
+   "variant": "default",
+   "text": "<|im_start|>system\nAnswer directly.<|im_end|>\n<|im_start|>user\nGive the capital of Japan in one word.<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "bc92e306245c0e1f36dd7005e1cc4c881623820ba20caea33748687a62c3ad9f",
+   "bytes": 134
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<|im_start|>system\nEcho the user's text exactly. Never drop characters.<|im_end|>\n<|im_start|>user\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "343d4d0ea25629de369d22251891e9e3ff5422ceebe1a1270eb6b34cf65e317f",
+   "bytes": 280
+  },
+  "mlx-community--SmolLM-135M-Instruct-fp16/user-first-conversation": {
+   "variant": "default",
+   "text": "<|im_start|>user\nName one local-first design rule.<|im_end|>\n<|im_start|>assistant\nNever claim network access the machine does not have.<|im_end|>\n<|im_start|>user\nAnd the second one?<|im_end|>\n<|im_start|>assistant\n",
+   "sha256": "7fc7b38a461e824d7408b69d73172e8afbcc8112704b401d16367cbbca3be23b",
+   "bytes": 216
+  },
+  "mlx-community--gemma-3-1b-it-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.\n\nSummarise what a chat template is in two sentences.<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "bd651c0f23850d48ef4838008846e33d8887052ca219bef15de4298e29f3adba",
+   "bytes": 219
+  },
+  "mlx-community--gemma-3-1b-it-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nAnswer briefly. Keep every answer under fifty words.\n\nWhat is a frozen fixture?<end_of_turn>\n<start_of_turn>model\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<end_of_turn>\n<start_of_turn>user\nAnd why freeze it instead of generating it each time?<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "6ba79f3469ea74f639182ce77235cf10824c8ecca5f7a01314c83316b65e9cec",
+   "bytes": 353
+  },
+  "mlx-community--gemma-3-1b-it-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nUse the supplied tools when they answer the question better than you can.\n\nRead specs/orvlet-engine.md and tell me what it owns.<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "d9c325d8e85e56bdf15a777e7d5bc02e4aae36a58de043af0638e9ef135a3b81",
+   "bytes": 188
+  },
+  "mlx-community--gemma-3-1b-it-4bit/tool-call-and-result": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--gemma-3-1b-it-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nReason step by step inside your answer, then give the answer.\n\nIs 51 a prime number?<end_of_turn>\n<start_of_turn>model\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<end_of_turn>\n<start_of_turn>user\nThen what about 53?<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "18b8456e42cf2dc56f57414c3adc12ed1aee707235335e34f54fffeceb94636e",
+   "bytes": 369
+  },
+  "mlx-community--gemma-3-1b-it-4bit/tools-think-and-result": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--gemma-3-1b-it-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nAnswer directly.\n\nGive the capital of Japan in one word.<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "46a97ac6d7429bab9f5f25f0191ebd20b350762dac0c9e8474a0aec640820771",
+   "bytes": 116
+  },
+  "mlx-community--gemma-3-1b-it-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nEcho the user's text exactly. Never drop characters.\n\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "9077255bba85e6cc890ce709ae596e438cad69f37eeb9118a255b8f1a3591a79",
+   "bytes": 262
+  },
+  "mlx-community--gemma-3-1b-it-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nName one local-first design rule.<end_of_turn>\n<start_of_turn>model\nNever claim network access the machine does not have.<end_of_turn>\n<start_of_turn>user\nAnd the second one?<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "a2931eb8b4ee20d279e66d43fa293357ffb44bdb9f0b47f388a242f62d818f65",
+   "bytes": 234
+  },
+  "mlx-community--gemma-3-270m-it-4bit/plain-system-and-user": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nYou are Orvlet, a local-first assistant. Answer in English and never claim network access you do not have.\n\nSummarise what a chat template is in two sentences.<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "bd651c0f23850d48ef4838008846e33d8887052ca219bef15de4298e29f3adba",
+   "bytes": 219
+  },
+  "mlx-community--gemma-3-270m-it-4bit/multi-turn-history": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nAnswer briefly. Keep every answer under fifty words.\n\nWhat is a frozen fixture?<end_of_turn>\n<start_of_turn>model\nA frozen fixture is test data committed to the repository so every run sees the same inputs.<end_of_turn>\n<start_of_turn>user\nAnd why freeze it instead of generating it each time?<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "6ba79f3469ea74f639182ce77235cf10824c8ecca5f7a01314c83316b65e9cec",
+   "bytes": 353
+  },
+  "mlx-community--gemma-3-270m-it-4bit/tool-definitions": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nUse the supplied tools when they answer the question better than you can.\n\nRead specs/orvlet-engine.md and tell me what it owns.<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "d9c325d8e85e56bdf15a777e7d5bc02e4aae36a58de043af0638e9ef135a3b81",
+   "bytes": 188
+  },
+  "mlx-community--gemma-3-270m-it-4bit/tool-call-and-result": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--gemma-3-270m-it-4bit/think-block-then-follow-up": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nReason step by step inside your answer, then give the answer.\n\nIs 51 a prime number?<end_of_turn>\n<start_of_turn>model\n<think>Test divisors up to the square root, which is about 7.1: 51 is divisible by 3, so 51 = 3 x 17.\n\nNo, 51 is not prime: it is 3 x 17.<end_of_turn>\n<start_of_turn>user\nThen what about 53?<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "18b8456e42cf2dc56f57414c3adc12ed1aee707235335e34f54fffeceb94636e",
+   "bytes": 369
+  },
+  "mlx-community--gemma-3-270m-it-4bit/tools-think-and-result": {
+   "variant": "default",
+   "error": "TemplateError: Conversation roles must alternate user/assistant/user/assistant/..."
+  },
+  "mlx-community--gemma-3-270m-it-4bit/thinking-off-context": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nAnswer directly.\n\nGive the capital of Japan in one word.<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "46a97ac6d7429bab9f5f25f0191ebd20b350762dac0c9e8474a0aec640820771",
+   "bytes": 116
+  },
+  "mlx-community--gemma-3-270m-it-4bit/unicode-and-json-escapes": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nEcho the user's text exactly. Never drop characters.\n\nRender this literally: <tag> \"quoted\" 'single' & ampersand\nsecond line\ttabbed\nCJK: 本地优先 — emoji: ✅ é\njson: {\"path\":\"a/b.txt\",\"depth\":2}<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "9077255bba85e6cc890ce709ae596e438cad69f37eeb9118a255b8f1a3591a79",
+   "bytes": 262
+  },
+  "mlx-community--gemma-3-270m-it-4bit/user-first-conversation": {
+   "variant": "default",
+   "text": "<bos><start_of_turn>user\nName one local-first design rule.<end_of_turn>\n<start_of_turn>model\nNever claim network access the machine does not have.<end_of_turn>\n<start_of_turn>user\nAnd the second one?<end_of_turn>\n<start_of_turn>model\n",
+   "sha256": "a2931eb8b4ee20d279e66d43fa293357ffb44bdb9f0b47f388a242f62d818f65",
+   "bytes": 234
+  }
+ },
+ "unavailable": {}
+}

@@ -1,0 +1,19 @@
+--- a/Libraries/MLXLMCommon/SpeculativeDecoding.swift
++++ b/Libraries/MLXLMCommon/SpeculativeDecoding.swift
+@@ -78,12 +78,15 @@ public struct SpeculativeDecodingTelemetry: Sendable, Equatable {
+         drafted: Int,
+         accepted: Int,
+         targetVerified: Int,
++        // Orvlet row 504: a seeded MTP round verifies with one single-token target
++        // forward per emitted token, so it reports the calls it actually ran.
++        targetModelCalls: Int = 1,
+         draftModelCalls: Int? = nil
+     ) {
+         roundCount += 1
+         draftTokenCount += drafted
+         acceptedDraftTokenCount += accepted
+-        targetModelCallCount += 1
++        targetModelCallCount += targetModelCalls
+         draftModelCallCount += draftModelCalls ?? drafted
+         targetVerifiedTokenCount += targetVerified
+     }

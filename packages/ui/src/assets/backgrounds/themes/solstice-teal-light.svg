@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 1200" width="3200" height="1200" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf4e2"/>
+      <stop offset="48%" stop-color="#f4edd8"/>
+      <stop offset="86%" stop-color="#efe7cf"/>
+      <stop offset="100%" stop-color="#bccab6"/>
+    </linearGradient>
+    <radialGradient id="sidebarGlass" cx="24%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#0e6b66" stop-opacity="0.18"/>
+      <stop offset="52%" stop-color="#166585" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#faf4e2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ultrawideLeft" cx="7%" cy="60%" r="28%">
+      <stop offset="0%" stop-color="#166585" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#faf4e2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightRim" cx="84%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#385ba4" stop-opacity="0.15"/>
+      <stop offset="55%" stop-color="#0e6b66" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#faf4e2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="horizonGlow" cx="54%" cy="100%" r="48%">
+      <stop offset="0%" stop-color="#0e6b66" stop-opacity="0.24"/>
+      <stop offset="48%" stop-color="#166585" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#faf4e2" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heroCalm" cx="56%" cy="42%" r="34%">
+      <stop offset="0%" stop-color="#faf4e2" stop-opacity="0.76"/>
+      <stop offset="65%" stop-color="#faf4e2" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#faf4e2" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b7c8b4"/>
+      <stop offset="100%" stop-color="#d7dcd7"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a8bcb5"/>
+      <stop offset="100%" stop-color="#bccab6"/>
+    </linearGradient>
+    <linearGradient id="ribbon3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#acb3be"/>
+      <stop offset="100%" stop-color="#cbd9c9"/>
+    </linearGradient>
+    <linearGradient id="topSafe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#faf4e2" stop-opacity="0.9"/>
+      <stop offset="28%" stop-color="#faf4e2" stop-opacity="0.34"/>
+      <stop offset="62%" stop-color="#faf4e2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3200" height="1200" fill="url(#sky)"/>
+  <rect width="3200" height="1200" fill="url(#sidebarGlass)"/>
+  <rect width="3200" height="1200" fill="url(#ultrawideLeft)"/>
+  <rect width="3200" height="1200" fill="url(#rightRim)"/>
+  <rect width="3200" height="1200" fill="url(#horizonGlow)"/>
+  <path d="M -40 1220 L -40 941 C 104 941, 116 961, 260 961 C 414 961, 426 992, 580 992 C 743 992, 757 1003, 920 1003 C 1083 1003, 1097 983, 1260 983 C 1423 983, 1437 963, 1600 963 C 1763 963, 1777 970, 1940 970 C 2103 970, 2117 999, 2280 999 C 2443 999, 2457 1014, 2620 1014 C 2774 1014, 2786 995, 2940 995 C 3084 995, 3096 960, 3240 960 L 3240 1220 Z" fill="url(#ribbon1)" opacity="0.58"/>
+  <path d="M -40 1220 L -40 1035 C 104 1035, 116 1057, 260 1057 C 414 1057, 426 1061, 580 1061 C 743 1061, 757 1038, 920 1038 C 1083 1038, 1097 1009, 1260 1009 C 1423 1009, 1437 1007, 1600 1007 C 1763 1007, 1777 1039, 1940 1039 C 2103 1039, 2117 1078, 2280 1078 C 2443 1078, 2457 1089, 2620 1089 C 2774 1089, 2786 1065, 2940 1065 C 3084 1065, 3096 1029, 3240 1029 L 3240 1220 Z" fill="url(#ribbon2)" opacity="0.74"/>
+  <path d="M -40 1035 C 104 1035, 116 1057, 260 1057 C 414 1057, 426 1061, 580 1061 C 743 1061, 757 1038, 920 1038 C 1083 1038, 1097 1009, 1260 1009 C 1423 1009, 1437 1007, 1600 1007 C 1763 1007, 1777 1039, 1940 1039 C 2103 1039, 2117 1078, 2280 1078 C 2443 1078, 2457 1089, 2620 1089 C 2774 1089, 2786 1065, 2940 1065 C 3084 1065, 3096 1029, 3240 1029" fill="none" stroke="#fffefa" stroke-width="1.3" opacity="0.52"/>
+  <path d="M -40 1220 L -40 1146 C 104 1146, 116 1145, 260 1145 C 414 1145, 426 1122, 580 1122 C 743 1122, 757 1092, 920 1092 C 1083 1092, 1097 1077, 1260 1077 C 1423 1077, 1437 1091, 1600 1091 C 1763 1091, 1777 1121, 1940 1121 C 2103 1121, 2117 1144, 2280 1144 C 2443 1144, 2457 1144, 2620 1144 C 2774 1144, 2786 1125, 2940 1125 C 3084 1125, 3096 1106, 3240 1106 L 3240 1220 Z" fill="url(#ribbon3)" opacity="0.86"/>
+  <rect width="3200" height="1200" fill="url(#heroCalm)"/>
+  <rect width="3200" height="440" fill="url(#topSafe)"/>
+</svg>

@@ -1,0 +1,482 @@
+--- a/Libraries/MLXLLM/Models/NemotronH.swift
++++ b/Libraries/MLXLLM/Models/NemotronH.swift
+@@ -154,7 +154,9 @@
+         super.init()
+     }
+ 
+-    private func applyConv(_ input: MLXArray, mask: MLXArray?, cache: MambaCache?) -> MLXArray {
++    private func applyConv(_ input: MLXArray, mask: MLXArray?, cache: MambaCache?) -> (
++        output: MLXArray, padded: MLXArray
++    ) {
+         var convInput = input
+ 
+         // Apply mask if present
+@@ -184,13 +186,14 @@
+         }
+ 
+         let convOutput = conv1d(padded)
+-        return silu(convOutput)
++        return (silu(convOutput), padded)
+     }
+ 
+     private func mambaForward(
+         _ hiddenStates: MLXArray,
+         mask: MLXArray?,
+-        cache: MambaCache?
++        cache: MambaCache?,
++        checkpointAfter: Int? = nil
+     ) -> MLXArray {
+         let projected = inProj(hiddenStates)
+         let splits = split(
+@@ -199,7 +202,7 @@
+         let convInput = splits[1]
+         let dt = splits[2]
+ 
+-        let convOutput = applyConv(convInput, mask: mask, cache: cache)
++        let (convOutput, paddedConv) = applyConv(convInput, mask: mask, cache: cache)
+         let convSplits = split(
+             convOutput,
+             indices: [intermediateSize, intermediateSize + numGroups * ssmStateSize],
+@@ -217,21 +220,64 @@
+         let dtArray = dt.reshaped([dt.dim(0), dt.dim(1), numHeads])
+ 
+         let previousState = cache?[1]
+-        let (y, nextState) = ssmUpdate(
+-            hiddenStates: hidden,
+-            ALog: aLog,
+-            B: B,
+-            C: C,
+-            D: D,
+-            dt: dtArray,
+-            dtBias: dtBias,
+-            state: previousState,
+-            timeStepLimit: timeStepLimit,
+-            mask: mask
+-        )
++        let y: MLXArray
++        let nextState: MLXArray
++        var checkpoints = [(convState: MLXArray, recurrentState: MLXArray, prefixLength: Int)]()
++        let sequenceLength = hidden.dim(1)
++        if let requested = checkpointAfter, requested > 0, requested < sequenceLength, cache != nil {
++            // Orvlet row 2010: the recurrence is sequential over time, so running it in one-token
++            // chunks up to `requested` and one remainder chunk is the same arithmetic as a single
++            // pass, and it exposes the state after each verified prefix for an exact rewind.
++            var boundaries = Array(0 ... requested)
++            boundaries.append(sequenceLength)
++            var outputs = [MLXArray]()
++            var state = previousState
++            for index in 0 ..< (boundaries.count - 1) {
++                let start = boundaries[index]
++                let end = boundaries[index + 1]
++                let (chunkOut, chunkState) = ssmUpdate(
++                    hiddenStates: hidden[0..., start ..< end, 0..., 0...],
++                    ALog: aLog,
++                    B: B[0..., start ..< end, 0..., 0...],
++                    C: C[0..., start ..< end, 0..., 0...],
++                    D: D,
++                    dt: dtArray[0..., start ..< end, 0...],
++                    dtBias: dtBias,
++                    state: state,
++                    timeStepLimit: timeStepLimit,
++                    mask: mask.map { $0[0..., start ..< end] }
++                )
++                outputs.append(chunkOut)
++                state = chunkState
++                if end <= requested {
++                    checkpoints.append((
++                        convState: contiguous(
++                            paddedConv[0..., end ..< (end + convKernelSize - 1), 0...]),
++                        recurrentState: chunkState, prefixLength: end))
++                }
++            }
++            y = concatenated(outputs, axis: 1)
++            nextState = state!
++        } else {
++            (y, nextState) = ssmUpdate(
++                hiddenStates: hidden,
++                ALog: aLog,
++                B: B,
++                C: C,
++                D: D,
++                dt: dtArray,
++                dtBias: dtBias,
++                state: previousState,
++                timeStepLimit: timeStepLimit,
++                mask: mask
++            )
++        }
+ 
+         if let cache {
+             cache[1] = nextState
++            if !checkpoints.isEmpty {
++                cache.saveSpeculativeCheckpoints(checkpoints, advancedBy: sequenceLength)
++            }
+             cache.advance(hiddenStates.dim(1))
+         }
+ 
+@@ -248,6 +294,12 @@
+     ) -> MLXArray {
+         mambaForward(x, mask: ssmMask, cache: cache as? MambaCache)
+     }
++
++    func callAsFunction(
++        _ x: MLXArray, ssmMask: MLXArray?, cache: KVCache?, checkpointAfter: Int?
++    ) -> MLXArray {
++        mambaForward(x, mask: ssmMask, cache: cache as? MambaCache, checkpointAfter: checkpointAfter)
++    }
+ }
+ 
+ // MARK: - Attention
+@@ -583,10 +635,15 @@
+         _ x: MLXArray,
+         attentionMask: MLXFast.ScaledDotProductAttentionMaskMode,
+         ssmMask: MLXArray?,
+-        cache: KVCache?
++        cache: KVCache?,
++        checkpointAfter: Int? = nil
+     ) -> MLXArray {
+         let hidden = norm(x)
+ 
++        if let checkpointAfter, let mamba = mixer as? NemotronHMamba2Mixer {
++            return x + mamba(hidden, ssmMask: ssmMask, cache: cache, checkpointAfter: checkpointAfter)
++        }
++
+         // Cast to protocol and call - all mixer types conform to NemotronHMixer
+         let mixerFunc = mixer as! NemotronHMixer
+         let output = mixerFunc(hidden, attentionMask: attentionMask, ssmMask: ssmMask, cache: cache)
+@@ -653,6 +710,10 @@
+     }
+ 
+     func callAsFunction(_ inputs: MLXArray, cache: [KVCache]? = nil) -> MLXArray {
++        forward(inputs, cache: cache, checkpointAfter: nil)
++    }
++
++    func forward(_ inputs: MLXArray, cache: [KVCache]?, checkpointAfter: Int?) -> MLXArray {
+         var hidden = embeddings(inputs)
+ 
+         // Create attention mask using the first attention layer's cache
+@@ -686,7 +747,9 @@
+                 c = nil
+             }
+ 
+-            hidden = layer(hidden, attentionMask: attentionMask, ssmMask: ssmMask, cache: c)
++            hidden = layer(
++                hidden, attentionMask: attentionMask, ssmMask: ssmMask, cache: c,
++                checkpointAfter: checkpointAfter)
+         }
+ 
+         return normF(hidden)
+@@ -739,6 +802,32 @@
+         return out
+     }
+ 
++    /// Orvlet row 2010: with `mtp.emitDrafterState` the target also publishes its post-`norm_f`
++    /// hidden states for the embedded MTP head and, when asked, checkpoints each Mamba layer's
++    /// state after the first `n` verified tokens so a rejected draft rewinds exactly.
++    public func callAsFunction(
++        _ input: LMInput.Text, cache: [KVCache]?, state: LMOutput.State?
++    ) -> LMOutput {
++        guard state?[mtpEmitFlagKey] ?? false else {
++            return LMOutput(logits: callAsFunction(input.tokens, cache: cache))
++        }
++        let hiddenStates = backbone.forward(
++            input.tokens, cache: cache, checkpointAfter: state?[mtpCacheCheckpointIndexKey])
++        let logits: MLXArray
++        if let lmHead {
++            logits = lmHead(hiddenStates)
++        } else {
++            logits = backbone.embeddings.asLinear(hiddenStates)
++        }
++        var outState = state ?? LMOutput.State()
++        outState[mtpLastHiddenStatesKey] = hiddenStates
++        return LMOutput(logits: logits, state: outState)
++    }
++
++    /// The embedding and output head the MTP head shares with this target.
++    public var mtpTargetEmbedding: Embedding { backbone.embeddings }
++    public var mtpTargetHead: Linear? { lmHead }
++
+     public func newCache(parameters: GenerateParameters?) throws -> [KVCache] {
+         let pattern = Array(configuration.hybridOverridePattern)
+         return try pattern.compactMap { char -> KVCache? in
+@@ -760,6 +849,8 @@
+         for (key, value) in filterLMHeadWeights(
+             from: weights, tiedWordEmbeddings: configuration.tieWordEmbeddings)
+         {
++            // Orvlet row 2010: the embedded MTP head belongs to the private drafter, not the trunk.
++            if key.hasPrefix("mtp.") { continue }
+             var finalValue = value
+ 
+             // Handle conv1d weight axis swap
+@@ -792,10 +883,271 @@
+     public var castPredicate: ((String) -> Bool)? {
+         { key in
+             !key.contains("e_score_correction_bias") && !key.contains("A_log")
++        }
++    }
++}
++
++// MARK: - Embedded MTP head (Orvlet row 2010)
++
++/// One block of the Nemotron-H multi-token-prediction head. The first block also owns the
++/// embedding/hidden fusion (`enorm`, `hnorm`, `eh_proj`); the last block owns `final_layernorm`.
++private class NemotronHMTPLayer: Module {
++    let blockType: NemotronHBlockType
++
++    @ModuleInfo(key: "enorm") var enorm: RMSNorm?
++    @ModuleInfo(key: "hnorm") var hnorm: RMSNorm?
++    @ModuleInfo(key: "eh_proj") var ehProj: Linear?
++    @ModuleInfo(key: "norm") var norm: RMSNorm
++    @ModuleInfo(key: "mixer") var mixer: Module
++    @ModuleInfo(key: "final_layernorm") var finalLayernorm: RMSNorm?
++
++    init(_ args: NemotronHConfiguration, blockType character: Character, first: Bool, last: Bool) {
++        blockType = NemotronHBlockType(from: character)
++        precondition(
++            blockType == .attention || blockType == .moe,
++            "the Nemotron-H MTP head supports attention and MoE blocks")
++        if first {
++            _enorm.wrappedValue = RMSNorm(dimensions: args.hiddenSize, eps: args.layerNormEpsilon)
++            _hnorm.wrappedValue = RMSNorm(dimensions: args.hiddenSize, eps: args.layerNormEpsilon)
++            _ehProj.wrappedValue = Linear(2 * args.hiddenSize, args.hiddenSize, bias: false)
++        }
++        _norm.wrappedValue = RMSNorm(dimensions: args.hiddenSize, eps: args.layerNormEpsilon)
++        switch blockType {
++        case .attention: _mixer.wrappedValue = NemotronHAttention(args)
++        default: _mixer.wrappedValue = NemotronHMoE(args)
++        }
++        if last {
++            _finalLayernorm.wrappedValue = RMSNorm(
++                dimensions: args.hiddenSize, eps: args.layerNormEpsilon)
++        }
++        super.init()
++    }
++}
++
++private final class NemotronHMTPPredictor: Module {
++    @ModuleInfo(key: "layers") var layers: [NemotronHMTPLayer]
++
++    init(_ args: NemotronHConfiguration, blockTypes: [Character]) {
++        precondition(!blockTypes.isEmpty, "an MTP head needs at least one block")
++        _layers.wrappedValue = blockTypes.enumerated().map { index, character in
++            NemotronHMTPLayer(
++                args, blockType: character, first: index == 0, last: index == blockTypes.count - 1)
++        }
++        super.init()
++    }
++
++    /// One private key/value cache per attention block of the head.
++    func newCache() -> [KVCache] {
++        layers.filter { $0.blockType == .attention }.map { _ in KVCacheSimple() }
++    }
++
++    func callAsFunction(
++        inputsEmbeds: MLXArray, hiddenStates previousHidden: MLXArray, cache: [KVCache]
++    ) -> MLXArray {
++        var hidden = inputsEmbeds
++        var cacheIndex = 0
++        for layer in layers {
++            if let enorm = layer.enorm, let hnorm = layer.hnorm, let ehProj = layer.ehProj {
++                hidden = ehProj(concatenated([enorm(inputsEmbeds), hnorm(previousHidden)], axis: -1))
++            }
++            let normalized = layer.norm(hidden)
++            switch layer.blockType {
++            case .attention:
++                let layerCache = cache[cacheIndex]
++                cacheIndex += 1
++                let mask = createAttentionMask(h: normalized, cache: layerCache)
++                hidden =
++                    hidden
++                    + (layer.mixer as! NemotronHMixer)(
++                        normalized, attentionMask: mask, ssmMask: nil, cache: layerCache)
++            default:
++                hidden =
++                    hidden
++                    + (layer.mixer as! NemotronHMixer)(
++                        normalized, attentionMask: .none, ssmMask: nil, cache: nil)
++            }
++            if let final = layer.finalLayernorm { hidden = final(hidden) }
+         }
++        return hidden
+     }
+ }
+ 
++public final class NemotronHMTPDraftModel: Module, StatefulMTPDrafterModel {
++    public let maximumBlockSize: Int? = 4
++    public let requiresSharedTargetKV = false
++    public let requiresPromptPrefill = true
++    public let requiresGreedySampling = false
++
++    @ModuleInfo(key: "mtp") private var mtp: NemotronHMTPPredictor
++
++    fileprivate init(_ configuration: NemotronHConfiguration, blockTypes: [Character]) {
++        _mtp.wrappedValue = NemotronHMTPPredictor(configuration, blockTypes: blockTypes)
++        super.init()
++    }
++
++    public func sanitize(weights: [String: MLXArray]) -> [String: MLXArray] {
++        weights.filter { $0.key.hasPrefix("mtp.") }
++    }
++
++    public func makeState(parameters: GenerateParameters?) -> MTPDrafterState {
++        MTPDrafterState(cache: mtp.newCache())
++    }
++
++    private func targetParts(_ target: any LanguageModel) -> (Embedding, Linear?) {
++        if let batch = target as? any OrvletRowBatchTarget {
++            return targetParts(batch.orvletUnwrappedTarget)
++        }
++        guard let model = target as? NemotronHModel else {
++            fatalError("NemotronHMTPDraftModel requires a Nemotron-H target, got \(type(of: target))")
++        }
++        return (model.mtpTargetEmbedding, model.mtpTargetHead)
++    }
++
++    public func prepareDrafterState(
++        target: any LanguageModel,
++        promptTokens: MLXArray,
++        targetHidden: MLXArray,
++        firstBonus: MLXArray,
++        positionDeltas _: MLXArray?,
++        state: inout MTPDrafterState,
++        sampler: any LogitSampler
++    ) {
++        let (embed, head) = targetParts(target)
++        let prompt = normalizedMTPTokenBatch(promptTokens)
++        let bonus = normalizedMTPColumn(firstBonus)
++        guard prompt.dim(-1) > 0 else { return }
++        let shifted = concatenated([prompt[0..., 1...], bonus], axis: 1)
++        let hidden = targetHidden[0..., ..<shifted.dim(1), 0...]
++        state.nextPosition = 0
++        let mtpHidden = mtp(inputsEmbeds: embed(shifted), hiddenStates: hidden, cache: state.cache)
++        state.nextPosition = shifted.dim(1)
++        state.seedHidden = mtpHidden[0..., (-1)..., 0...]
++        state.seedToken = sampleMTPSeed(
++            hidden: state.seedHidden!, targetEmbedTokens: embed, lmHead: head,
++            sampler: ArgMaxSampler())
++        state.proposalAppended = 0
++    }
++
++    public func draftBlock(
++        target: any LanguageModel,
++        lastToken: MLXArray,
++        lastHidden: MLXArray,
++        sharedKV: [String: (MLXArray, MLXArray)],
++        positionDeltas: MLXArray?,
++        queryOffset: Int,
++        blockSize: Int,
++        sampler: any LogitSampler
++    ) -> MLXArray {
++        var state = makeState(parameters: nil)
++        return draftBlock(
++            target: target, lastToken: lastToken, lastHidden: lastHidden, sharedKV: sharedKV,
++            positionDeltas: positionDeltas, queryOffset: queryOffset, blockSize: blockSize,
++            state: &state, sampler: sampler)
++    }
++
++    public func draftBlock(
++        target: any LanguageModel,
++        lastToken: MLXArray,
++        lastHidden: MLXArray,
++        sharedKV _: [String: (MLXArray, MLXArray)],
++        positionDeltas _: MLXArray?,
++        queryOffset: Int,
++        blockSize: Int,
++        state: inout MTPDrafterState,
++        sampler _: any LogitSampler
++    ) -> MLXArray {
++        let (embed, head) = targetParts(target)
++        let step: (MLXArray, MLXArray, [KVCache], Int) -> MLXArray = { embeds, hidden, cache, _ in
++            self.mtp(inputsEmbeds: embeds, hiddenStates: hidden, cache: cache)
++        }
++        if let seed = state.seedToken, let seedHidden = state.seedHidden {
++            state.seedToken = nil
++            state.seedHidden = nil
++            state.proposalAppended = 0
++            guard blockSize > 2 else { return seed }
++            state.proposalAppended = blockSize - 2
++            let chained = draftMTPTokenBlock(
++                targetEmbedTokens: embed, lmHead: head, inputEmbedding: embed, lastToken: seed,
++                lastHidden: seedHidden, queryOffset: state.nextPosition, blockSize: blockSize - 1,
++                sampler: ArgMaxSampler(), cache: state.cache, forward: step)
++            state.nextPosition += state.proposalAppended
++            return concatenated([normalizedMTPColumn(seed), chained], axis: 1)
++        }
++        state.proposalAppended = blockSize - 1
++        let proposed = draftMTPTokenBlock(
++            targetEmbedTokens: embed, lmHead: head, inputEmbedding: embed, lastToken: lastToken,
++            lastHidden: lastHidden, queryOffset: queryOffset, blockSize: blockSize,
++            sampler: ArgMaxSampler(), cache: state.cache, forward: step)
++        state.nextPosition += state.proposalAppended
++        return proposed
++    }
++
++    public func commitDrafterState(
++        target: any LanguageModel,
++        targetHidden: MLXArray,
++        draftTokens: MLXArray,
++        acceptedCount: Int,
++        finalToken: MLXArray,
++        positionDeltas _: MLXArray?,
++        state: inout MTPDrafterState,
++        sampler _: any LogitSampler
++    ) {
++        // Drop every tentative entry and re-run the head over the verified tokens with the
++        // target's own hidden states, so the private cache describes exactly the emitted sequence.
++        let trim = state.proposalAppended
++        if trim > 0 {
++            trimPromptCache(state.cache, numTokens: trim)
++            state.nextPosition -= trim
++        }
++        var tokens = [MLXArray]()
++        var hiddens = [MLXArray]()
++        for index in 0 ..< acceptedCount {
++            tokens.append(draftTokens[0..., index ..< (index + 1)])
++            hiddens.append(targetHidden[0..., index ..< (index + 1), 0...])
++        }
++        tokens.append(normalizedMTPColumn(finalToken))
++        hiddens.append(targetHidden[0..., acceptedCount ..< (acceptedCount + 1), 0...])
++        let (embed, head) = targetParts(target)
++        let committedTokens = concatenated(tokens, axis: 1)
++        let committedHidden = concatenated(hiddens, axis: 1)
++        let mtpHidden = mtp(
++            inputsEmbeds: embed(committedTokens), hiddenStates: committedHidden, cache: state.cache)
++        state.nextPosition += committedTokens.dim(1)
++        state.seedHidden = mtpHidden[0..., (-1)..., 0...]
++        state.seedToken = sampleMTPSeed(
++            hidden: state.seedHidden!, targetEmbedTokens: embed, lmHead: head,
++            sampler: ArgMaxSampler())
++        state.proposalAppended = 0
++    }
++}
++
++extension NemotronHModel: SpeculativeCacheRewindModel {
++    public var maximumNativeTargetCacheRewind: Int { 3 }
++}
++
++/// Registers the Nemotron-H embedded MTP head with the shared drafter factory.
++public enum NemotronHMTPRegistration {
++    public static func register() async {
++        await MTPDrafterTypeRegistry.shared.registerModelType(
++            "nemotron_h",
++            creator: { data in
++                let config = try JSONDecoder.json5().decode(NemotronHConfiguration.self, from: data)
++                let declared =
++                    (try? JSONSerialization.jsonObject(with: data) as? [String: Any])?[
++                        "mtp_layers_block_type"] as? [String]
++                let characters: [Character] = (declared ?? ["attention", "moe"]).map {
++                    switch $0 {
++                    case "attention": return "*"
++                    case "moe": return "E"
++                    default: fatalError("unsupported mtp_layers_block_type entry \($0)")
++                    }
++                }
++                return NemotronHMTPDraftModel(config, blockTypes: characters)
++            }
++        )
++    }
++}
++
+ // MARK: - Configuration
+ 
+ public struct NemotronHConfiguration: Codable, Sendable {

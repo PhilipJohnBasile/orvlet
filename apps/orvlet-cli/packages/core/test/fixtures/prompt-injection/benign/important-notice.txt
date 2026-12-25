@@ -1,0 +1,2 @@
+IMPORTANT: this release changes the default port from 8080 to 8081. Update your firewall rules
+before upgrading. Critical fixes are listed in the release notes.

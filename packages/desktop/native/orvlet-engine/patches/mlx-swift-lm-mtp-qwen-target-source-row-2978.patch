@@ -1,0 +1,17 @@
+--- a/Libraries/MLXLMCommon/MTPDrafterModel.swift
++++ b/Libraries/MLXLMCommon/MTPDrafterModel.swift
+@@ -98,6 +98,14 @@
+ /// select an in-place path whose recurrent checkpoint is too shallow.
+ public protocol SpeculativeCacheRewindModel {
+     var maximumNativeTargetCacheRewind: Int { get }
++}
++
++/// Orvlet row 2978: a Qwen3.5 target (or a forwarding wrapper around one, such as a
++/// prompt-boundary model) that vends the target embedding and output head an MTP draft
++/// head scores with, so the head does not need the concrete target class. Returns nil
++/// when the wrapped target cannot vend them.
++public protocol OrvletMTPQwenTargetSource {
++    func orvletMTPEmbeddingAndHead() -> (Embedding, Linear?)?
+ }
+ 
+ /// Per-stream state for MTP drafters that need their own transient storage.

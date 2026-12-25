@@ -1,0 +1,163 @@
+--- a/Libraries/MLXLLM/Models/Qwen35.swift
++++ b/Libraries/MLXLLM/Models/Qwen35.swift
+@@ -334,17 +334,18 @@
+     ) -> MLXArray {
+         let convState =
+             cache?[0] ?? zeroStates(batch: inputs.dim(0), dtype: inputs.dtype).conv
+-        let (out, newConvState, newRecState, checkpoint) = forward(
++        let (out, newConvState, newRecState, checkpoints) = forward(
+             inputs, convState: convState, recState: cache?[1], mask: mask,
+             checkpointAfter: checkpointAfter)
+         if let cache {
+             cache[0] = newConvState
+             cache[1] = newRecState
+-            if let checkpoint, let checkpointAfter {
+-                cache.saveSpeculativeCheckpoint(
+-                    convState: checkpoint.conv,
+-                    recurrentState: checkpoint.recurrent,
+-                    advancedBy: checkpointAfter)
++            if !checkpoints.isEmpty {
++                cache.saveSpeculativeCheckpoints(
++                    checkpoints.map {
++                        (convState: $0.conv, recurrentState: $0.recurrent, prefixLength: $0.prefix)
++                    },
++                    advancedBy: inputs.dim(1))
+             }
+             cache.advance(inputs.dim(1))
+         }
+@@ -363,6 +364,11 @@
+ 
+     /// The GDN body with state passed explicitly in and out so it can be
+     /// traced.
++    ///
++    /// `checkpointAfter: n` (Orvlet row 504) captures the recurrent and conv
++    /// state after each of the first `n` input tokens, so a speculative pass
++    /// verifying `n` candidates can rewind to any accepted prefix. `n == 1`
++    /// is the original single-checkpoint behaviour.
+     func forward(
+         _ x: MLXArray,
+         convState: MLXArray,
+@@ -373,7 +379,7 @@
+         output: MLXArray,
+         convState: MLXArray,
+         recurrentState: MLXArray,
+-        checkpoint: (conv: MLXArray, recurrent: MLXArray)?
++        checkpoints: [(prefix: Int, conv: MLXArray, recurrent: MLXArray)]
+     ) {
+         let B = x.dim(0)
+         let S = x.dim(1)
+@@ -408,45 +414,45 @@
+ 
+         let out: MLXArray
+         let newRecState: MLXArray
+-        let checkpoint: (conv: MLXArray, recurrent: MLXArray)?
+-        if let split = checkpointAfter, split > 0, split < S {
+-            let prefixMask = mask.map { $0[0..., ..<split] }
+-            let suffixMask = mask.map { $0[0..., split...] }
+-            let (prefixOut, prefixState) = gatedDeltaUpdate(
+-                q: qNormed[0..., ..<split, 0..., 0...],
+-                k: kNormed[0..., ..<split, 0..., 0...],
+-                v: v[0..., ..<split, 0..., 0...],
+-                a: a[0..., ..<split, 0...],
+-                b: b[0..., ..<split, 0...],
+-                aLog: aLog,
+-                dtBias: dtBias,
+-                state: recState,
+-                mask: prefixMask,
+-                useKernel: !training)
+-            let (suffixOut, suffixState) = gatedDeltaUpdate(
+-                q: qNormed[0..., split..., 0..., 0...],
+-                k: kNormed[0..., split..., 0..., 0...],
+-                v: v[0..., split..., 0..., 0...],
+-                a: a[0..., split..., 0...],
+-                b: b[0..., split..., 0...],
+-                aLog: aLog,
+-                dtBias: dtBias,
+-                state: prefixState,
+-                mask: suffixMask,
+-                useKernel: !training)
+-            out = concatenated([prefixOut, suffixOut], axis: 1)
+-            newRecState = suffixState
+-
+-            let checkpointConv: MLXArray
+-            if convKernelSize > 1 {
+-                let convInput = concatenated([convState, qkv], axis: 1)
+-                checkpointConv = contiguous(
+-                    convInput[
+-                        0..., split ..< (split + convKernelSize - 1), 0...])
+-            } else {
+-                checkpointConv = MLXArray.zeros([B, 0, convDim], dtype: qkv.dtype)
++        var checkpoints = [(prefix: Int, conv: MLXArray, recurrent: MLXArray)]()
++        if let requested = checkpointAfter, requested > 0, requested < S {
++            // One recurrent update per checkpointed position, then the remaining suffix. The
++            // update is sequential over time, so splitting it changes no arithmetic.
++            var boundaries = Array(0 ... requested)
++            boundaries.append(S)
++            var outputs = [MLXArray]()
++            var state = recState
++            let convInput =
++                convKernelSize > 1 ? concatenated([convState, qkv], axis: 1) : nil
++            for index in 0 ..< (boundaries.count - 1) {
++                let start = boundaries[index]
++                let end = boundaries[index + 1]
++                let (chunkOut, chunkState) = gatedDeltaUpdate(
++                    q: qNormed[0..., start ..< end, 0..., 0...],
++                    k: kNormed[0..., start ..< end, 0..., 0...],
++                    v: v[0..., start ..< end, 0..., 0...],
++                    a: a[0..., start ..< end, 0...],
++                    b: b[0..., start ..< end, 0...],
++                    aLog: aLog,
++                    dtBias: dtBias,
++                    state: state,
++                    mask: mask.map { $0[0..., start ..< end] },
++                    useKernel: !training)
++                outputs.append(chunkOut)
++                state = chunkState
++                if end <= requested {
++                    let checkpointConv: MLXArray
++                    if let convInput {
++                        checkpointConv = contiguous(
++                            convInput[0..., end ..< (end + convKernelSize - 1), 0...])
++                    } else {
++                        checkpointConv = MLXArray.zeros([B, 0, convDim], dtype: qkv.dtype)
++                    }
++                    checkpoints.append((prefix: end, conv: checkpointConv, recurrent: chunkState))
++                }
+             }
+-            checkpoint = (checkpointConv, prefixState)
++            out = concatenated(outputs, axis: 1)
++            newRecState = state!
+         } else {
+             (out, newRecState) = gatedDeltaUpdate(
+                 q: qNormed,
+@@ -459,11 +465,10 @@
+                 state: recState,
+                 mask: mask,
+                 useKernel: !training)
+-            checkpoint = nil
+         }
+ 
+         let gated = norm(out, gate: z)
+-        return (outProj(gated.reshaped(B, S, -1)), newConvState, newRecState, checkpoint)
++        return (outProj(gated.reshaped(B, S, -1)), newConvState, newRecState, checkpoints)
+     }
+ 
+     /// The S == 1 depthwise conv as elementwise multiply-adds, so `compile`
+@@ -1217,7 +1222,7 @@
+ }
+ 
+ extension Qwen35TextModel: SpeculativeCacheRewindModel {
+-    public var maximumNativeTargetCacheRewind: Int { 1 }
++    public var maximumNativeTargetCacheRewind: Int { 3 }
+ }
+ 
+ // MARK: - Top-level Model
+@@ -1281,7 +1286,7 @@
+ }
+ 
+ extension Qwen35Model: SpeculativeCacheRewindModel {
+-    public var maximumNativeTargetCacheRewind: Int { 1 }
++    public var maximumNativeTargetCacheRewind: Int { 3 }
+ }
+ 
+ // MARK: - Chat conventions

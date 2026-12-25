@@ -1,0 +1,46 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -280,6 +280,11 @@
+     /// verify instead of in front of the next round. Values, proposals and verify order are
+     /// unchanged; only the moment the draft graph is built and scheduled moves.
+     public static let orvletMTPPreparedRoundRevision = 1
++
++    /// Orvlet row 2311 marker: a target that returns one hidden row per prompt token on any
++    /// prefill schedule keeps the request's own prefill parameters, so its prompt is forwarded in
++    /// the same pieces as plain decoding.
++    public static let orvletMTPPlainSchedulePrefillRevision = 1
+ 
+     /// Measurement-only switch: `ORVLET_MTP_PREPARE=0` plans each round on demand (the pre-row
+     /// schedule) in the same binary, for a same-build A/B. Never a product switch.
+@@ -424,11 +429,14 @@
+ 
+         let prefillStart = Date.timeIntervalSinceReferenceDate
+         var mtpPrefill = parameters.prefill
+-        if drafter.requiresPromptPrefill {
++        if drafter.requiresPromptPrefill,
++            (mainModel as? any OrvletMTPPromptHiddenOnAnySchedule)?
++                .orvletEmitsPromptHiddenOnAnySchedule != true
++        {
+             // The target must expose one hidden row per prompt token so a
+             // private Qwen MTP cache can be filled with the shifted prompt.
+-            // Until model-specific chunk aggregation is available, use the
+-            // reference single-forward computation for this architecture.
++            // A target without chunk aggregation uses the reference
++            // single-forward computation.
+             mtpPrefill.stepSize = Int.max
+             mtpPrefill.chunking = .unchunked
+         }
+@@ -1231,7 +1239,13 @@
+         telemetry.recordGeneratedToken()
+         return token
+     }
++
++}
+ 
++/// Orvlet row 2311: a target whose `prepare` returns one hidden row per prompt token whatever
++/// the prefill schedule. Its MTP prompt forward then runs on plain decoding's schedule.
++public protocol OrvletMTPPromptHiddenOnAnySchedule {
++    var orvletEmitsPromptHiddenOnAnySchedule: Bool { get }
+ }
+ 
+ extension MTPSpeculativeTokenIterator: GenerationFinalizingTokenIterator {

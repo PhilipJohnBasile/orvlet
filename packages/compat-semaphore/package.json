@@ -1,0 +1,13 @@
+{
+  "name": "semaphore",
+  "version": "1.1.0-orvlet.1",
+  "private": true,
+  "description": "Orvlet's in-repo replacement for the semaphore npm package (take/leave counting semaphore), used by http-mitm-proxy in the workspace debug proxy through a pnpm override. See specs/release-provenance-sbom.md.",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ]
+}

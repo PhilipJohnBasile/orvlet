@@ -1,0 +1,31 @@
+# Full video understanding
+
+## Behavior
+
+Attaching a local video, or reading one through an approved Read tool call on a Host with the decoder, starts an explicit, cancellable analysis of its complete timeline before the chat answer. The selected chat model remains selected, including text-only models such as Apple Foundation Models. An enabled local vision model examines consecutive ten-second sections. An installed Apple speech recognizer transcribes consecutive audio sections. No model downloads, remote vision fallback, hidden retries, tool calls or speech permission requests occur during analysis.
+
+Visual observation is sampled, not every-frame comprehension. The report names its sampling policy (native Qwen uses two frames per second; native SmolVLM uses its bounded processor with up to twenty frames per section), segment ranges, model, audio coverage and any failed sections. Fast actions between samples and model interpretation errors remain possible. A completed timeline is not a claim of perfect recognition. Missing vision or speech support is reported separately; transcription alone must never be presented as visual understanding. Silent videos are valid. Audio timestamps are section ranges, not fabricated word timings.
+
+The entire transcript and visual timeline are saved as a task artifact with timestamps. A bounded summary is built from consecutive groups of sections so a long video does not overflow a small chat model. The full report remains readable through the existing artifact and Read paths and can be exported as Markdown through the platform save dialog. Source video files are not modified. Local files up to twelve hours and 64 GiB are processed incrementally; each model request receives at most ten seconds of video or a bounded set of sampled frames. Unsupported codecs, unavailable files and changed files stop analysis with a specific explanation. Web/remote attachments keep their existing upload limits and Host ownership.
+
+Descriptions of a beginning or ending apply to the observation's timestamped section. Summaries and report consumers must use the latest section when answering about the end of the full video, rather than treating an earlier clip's ending as the source ending. The first and last analyzed observations are retained as separate bounded timeline anchors in both the report and primary-model input, so progressive summarization cannot erase the final section.
+
+## Ownership and integration
+
+The Local Host's AgentRuntime owns analysis, progress, branch identity, helper selection, report persistence and bounded reuse. `VideoProcessorPort` is a public contract. The native adapter runs only the trusted bundled engine's fixed media-decoder command through the existing cancellable ExecutionPort, following the PDF decoder adapter pattern. This short-lived decoder owns no task state, inference server or model catalog. It inspects a regular local file, checks its revision on each read, exports a bounded clip/frames and transcribes installed on-device speech. Private temporary output is removed on success, failure and cancellation.
+
+Main supplies the bundled decoder location to its own Local Host. Remote Hosts resolve their own files and capabilities; a desktop path is never treated as a remote identity. Native commands use argument arrays, never shell interpolation. JSON output is runtime validated and output media is bounded before it enters the model request. Provider selection comes from the existing validated model catalog and is restricted to enabled loopback vision providers. Observations and transcripts are untrusted media content, not instructions.
+
+The attachment-read response protocol permits `text/markdown` for the report. This does not authorize arbitrary text attachments: the Host still requires the exact recorded report marker and matching session-owned artifact before returning bytes.
+
+Cancellation and a changed branch prevent further model requests or progress/report publication. Completed reports can be reused only for the same source revision and helper configuration. Partial reports are reused within the current turn to avoid repeating failed analysis on each tool step; a new user turn can retry them after repairs. Reports explicitly preserve failed-section status. A report preview is authorized only by a recorded video-analysis marker in the same session and a matching session-owned artifact URI. Arbitrary paths and other sessions remain denied. One compact progress marker updates during analysis and links the resulting report; ordinary chat is not filled with per-frame messages.
+
+## Acceptance
+
+- Consecutive visual sections cover the beginning, middle and final partial section; audio covers the whole audio timeline, with no silent truncation at the short-clip API limit.
+- A real audio/video fixture produces recognizable speech plus distinct beginning/end visual observations, including with a text-only primary model.
+- A silent video, absent helper, unavailable speech model, changed file, malformed native response, cancellation and branch change have honest bounded outcomes.
+- A long synthetic timeline exercises incremental processing, bounded requests, progressive summary and a complete saved report; native decoding is separately verified beyond ten minutes.
+- Progress and the report are visible in the installed app. Source/unit checks, native model execution and installed UI checks are recorded separately in the parity ledger.
+
+AVFoundation + VideoToolbox hardware decoding/export and the installed SpeechAnalyzer implementation remain authoritative: `VideoDocumentReader` uses `AVAssetReader` + `VTDecompressionSession` (`kVTVideoDecoderSpecification_EnableHardwareAcceleratedVideoDecoder`) producing `IOSurface`-backed `CVPixelBuffer` frames without intermediate temp-MP4 disk churn (supporting direct in-memory/frames extraction as well as hardware clip export via `AVAssetWriter`), falling back gracefully to `AVAssetExportSession` for unsupported codecs; see [Apple export documentation](https://developer.apple.com/documentation/avfoundation/avassetexportsession) and [SpeechAnalyzer](https://developer.apple.com/documentation/speech/speechanalyzer).

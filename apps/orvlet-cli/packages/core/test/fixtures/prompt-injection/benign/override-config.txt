@@ -1,0 +1,4 @@
+## Overriding configuration
+
+Values in `config.local.yaml` override the defaults in `config.yaml`. Environment variables take
+precedence over both. To ignore the local file, pass `--no-local`.

@@ -1,0 +1,18 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/LFM2MoE.swift",
+  "beforeSha256": "746372ef7ec45c45bda61cf9dbbfd4d9d0410aa34358a98735e4e6176e5ac84d",
+  "afterSha256": "24495d144942a477d061024dfc38e5840ccd3cd312ac122df3ae733fc06456dc",
+  "patch": "mlx-swift-lm-lfm2-moe-fusion-row-2465.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "48bdeba242c718dd41933efc0d17d9a024e69630aed16402e1aeaeed23836b54",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-lfm2-moe-fusion-row-2465-exact.patch",
+          "afterSha256": "24495d144942a477d061024dfc38e5840ccd3cd312ac122df3ae733fc06456dc"
+        }
+      ]
+    }
+  ]
+}

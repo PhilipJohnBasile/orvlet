@@ -1,0 +1,391 @@
+--- a/Libraries/MLXLMCommon/GatedDelta.swift
++++ b/Libraries/MLXLMCommon/GatedDelta.swift
+@@ -23,8 +23,70 @@
+ 
+ // MARK: - Metal Kernel
+ 
+-private func makeGatedDeltaKernel(hasMask: Bool, snapshots: Int) -> MLXFast.MLXFastKernel? {
++/// One generated variant of the Orvlet recurrence kernel.
++private struct GatedDeltaKernelVariant: Hashable {
++    var hasMask = false
++    /// Number of prefix states the kernel writes (0 for none).
++    var snapshots = 0
++    /// Orvlet row 2166: mlx core's sequential step arithmetic instead of the compensated sum.
++    var coreOrder = false
++    /// Orvlet row 2225: every step continues from the state after its parent step.
++    var tree = false
++}
++
++private func makeGatedDeltaKernel(_ variant: GatedDeltaKernelVariant) -> MLXFast.MLXFastKernel? {
++    let hasMask = variant.hasMask
++    let snapshots = variant.snapshots
+     let maskSource = hasMask ? "mask[b_idx * T + t]" : "true"
++    // Orvlet row 2225: a tree step reloads the state its parent step wrote; -1 is the input state.
++    let parentLoad =
++        variant.tree
++        ? """
++              {
++                int p_ = parents[t];
++                if (p_ >= 0) {
++                  auto src_ = snapshots + (((p_ * B + b_idx) * Hv + hv_idx) * Dv + dv_idx) * Dk;
++                  for (int i = 0; i < n_per_t; ++i) {
++                    state[i] = static_cast<float>(src_[n_per_t * dk_idx + i]);
++                  }
++                } else if (t > 0) {
++                  for (int i = 0; i < n_per_t; ++i) {
++                    state[i] = static_cast<float>(i_state[n_per_t * dk_idx + i]);
++                  }
++                }
++              }
++        """
++        : ""
++    // Orvlet row 2166: the same statements as mlx core's `gated_delta_seq`, so a verify step
++    // rounds exactly as the fused one-token decode step does.
++    let memorySum =
++        variant.coreOrder
++        ? """
++                float kv_mem = 0.0f;
++                for (int i = 0; i < n_per_t; ++i) {
++                  auto s_idx = n_per_t * dk_idx + i;
++                  state[i] = state[i] * g_[hv_idx];
++                  kv_mem += state[i] * k_[s_idx];
++                }
++        """
++        : """
++                float kv_mem = 0.0f;
++                {
++                  // Preserve Kahan summation under Metal's default fast math.
++                  #pragma clang fp reassociate(off)
++                  #pragma clang fp contract(off)
++                  float kv_compensation = 0.0f;
++                  for (int i = 0; i < n_per_t; ++i) {
++                    auto s_idx = n_per_t * dk_idx + i;
++                    state[i] = state[i] * g_[hv_idx];
++                    auto product = state[i] * k_[s_idx];
++                    auto corrected = product - kv_compensation;
++                    auto next_sum = kv_mem + corrected;
++                    kv_compensation = (next_sum - kv_mem) - corrected;
++                    kv_mem = next_sum;
++                  }
++                }
++        """
+     // Orvlet row 2311: a speculative verify pass needs the recurrent state after each of its
+     // first `NSnap` input tokens. Writing them from inside the one recurrence kernel is the same
+     // arithmetic as splitting the recurrence into one call per token, with one launch and one
+@@ -74,23 +136,9 @@
+             }
+ 
+             for (int t = 0; t < T; ++t) {
++              \(parentLoad)
+               if (\(maskSource)) {
+-                float kv_mem = 0.0f;
+-                {
+-                  // Preserve Kahan summation under Metal's default fast math.
+-                  #pragma clang fp reassociate(off)
+-                  #pragma clang fp contract(off)
+-                  float kv_compensation = 0.0f;
+-                  for (int i = 0; i < n_per_t; ++i) {
+-                    auto s_idx = n_per_t * dk_idx + i;
+-                    state[i] = state[i] * g_[hv_idx];
+-                    auto product = state[i] * k_[s_idx];
+-                    auto corrected = product - kv_compensation;
+-                    auto next_sum = kv_mem + corrected;
+-                    kv_compensation = (next_sum - kv_mem) - corrected;
+-                    kv_mem = next_sum;
+-                  }
+-                }
++                \(memorySum)
+                 kv_mem = simd_sum(kv_mem);
+ 
+                 auto delta = (v_[dv_idx] - kv_mem) * beta_[hv_idx];
+@@ -127,8 +175,12 @@
+     if hasMask {
+         inputNames.append("mask")
+     }
++    if variant.tree {
++        inputNames.append("parents")
++    }
+ 
+-    let suffix = hasMask ? "_mask" : ""
++    let suffix =
++        (hasMask ? "_mask" : "") + (variant.coreOrder ? "_core" : "") + (variant.tree ? "_tree" : "")
+ 
+     var outputNames = ["y", "state_out"]
+     if snapshots > 0 {
+@@ -148,26 +200,24 @@
+ 
+     private let lock = NSLock()
+     // Guarded by `lock`; the class is Sendable for its shared instance only.
+-    nonisolated(unsafe) private var kernels: [Int: MLXFast.MLXFastKernel?] = [:]
+-    nonisolated(unsafe) private var maskedKernels: [Int: MLXFast.MLXFastKernel?] = [:]
++    nonisolated(unsafe) private var kernels: [GatedDeltaKernelVariant: MLXFast.MLXFastKernel?] = [:]
+ 
+-    /// `snapshots` is the number of prefix states the kernel writes (0 for none).
+-    func kernel(snapshots: Int) -> MLXFast.MLXFastKernel? {
++    func kernel(_ variant: GatedDeltaKernelVariant) -> MLXFast.MLXFastKernel? {
+         lock.withLock {
+-            if let existing = kernels[snapshots] { return existing }
+-            let made = makeGatedDeltaKernel(hasMask: false, snapshots: snapshots)
+-            kernels[snapshots] = made
++            if let existing = kernels[variant] { return existing }
++            let made = makeGatedDeltaKernel(variant)
++            kernels[variant] = made
+             return made
+         }
+     }
+ 
++    /// `snapshots` is the number of prefix states the kernel writes (0 for none).
++    func kernel(snapshots: Int) -> MLXFast.MLXFastKernel? {
++        kernel(GatedDeltaKernelVariant(snapshots: snapshots))
++    }
++
+     func maskedKernel(snapshots: Int) -> MLXFast.MLXFastKernel? {
+-        lock.withLock {
+-            if let existing = maskedKernels[snapshots] { return existing }
+-            let made = makeGatedDeltaKernel(hasMask: true, snapshots: snapshots)
+-            maskedKernels[snapshots] = made
+-            return made
+-        }
++        kernel(GatedDeltaKernelVariant(hasMask: true, snapshots: snapshots))
+     }
+ }
+ 
+@@ -181,7 +231,9 @@
+     beta: MLXArray,
+     state: MLXArray,
+     mask: MLXArray? = nil,
+-    snapshots: Int = 0
++    snapshots: Int = 0,
++    coreOrder: Bool = false,
++    parents: MLXArray? = nil
+ ) -> (MLXArray, MLXArray, MLXArray?) {
+     let B = k.dim(0)
+     let T = k.dim(1)
+@@ -198,8 +250,13 @@
+         selectedKernel = GatedDeltaKernelManager.shared.maskedKernel(snapshots: snapshots)
+         inputs.append(mask)
+     } else {
+-        selectedKernel = GatedDeltaKernelManager.shared.kernel(snapshots: snapshots)
++        selectedKernel = GatedDeltaKernelManager.shared.kernel(
++            GatedDeltaKernelVariant(
++                snapshots: snapshots, coreOrder: coreOrder, tree: parents != nil))
+     }
++    if let parents {
++        inputs.append(parents)
++    }
+ 
+     guard let kernel = selectedKernel else {
+         fatalError("Gated delta kernel not available")
+@@ -414,8 +471,81 @@
+ /// timing test sets it around one decode, so both routes see the same weights and prompt.
+ public enum OrvletGatedDeltaKernel {
+     @TaskLocal public static var useOrvletKernel: Bool? = nil
++    /// Orvlet row 2166: a verify block longer than the fused primitive's sequential limit still
++    /// runs one step at a time, as plain decoding does.
++    @TaskLocal public static var sequentialSteps: Bool? = nil
++    /// Orvlet row 2225: the parent step of every step of a tree verify forward (-1: the input state).
++    @TaskLocal public static var treeParents: [Int32]? = nil
++}
++
++/// mlx core runs its sequential kernel up to this many steps and a chunked one past it
++/// (`gated_delta_chunk_size`).
++private let fusedSequentialLimit = 8
++
++/// Orvlet row 2166: whether the core-order Orvlet kernel reproduces the fused primitive's
++/// one-token steps bit for bit on this Mac, measured once per head layout. A mismatch keeps the
++/// split recurrence, which is exact by construction.
++private final class GatedDeltaCoreOrderCheck: Sendable {
++    static let shared = GatedDeltaCoreOrderCheck()
++
++    private let lock = NSLock()
++    // Guarded by `lock`.
++    nonisolated(unsafe) private var results: [Int: Bool] = [:]
++
++    func matches(Hk: Int, Hv: Int) -> Bool {
++        lock.withLock {
++            let key = Hk << 16 | Hv
++            if let known = results[key] { return known }
++            let value = Self.measure(Hk: Hk, Hv: Hv)
++            results[key] = value
++            return value
++        }
++    }
++
++    private static func measure(Hk: Int, Hv: Int) -> Bool {
++        if getenv("ORVLET_GDN_EXACT_SPLIT").map({ String(cString: $0) == "1" }) == true {
++            return false
++        }
++        let T = 3
++        let D = 128
++        let keys = MLXRandom.split(key: MLXRandom.key(2166), into: 6)
++        let q = MLXRandom.normal([1, T, Hk, D], key: keys[0]) * 0.09
++        let k = MLXRandom.normal([1, T, Hk, D], key: keys[1]) * 0.09
++        let v = MLXRandom.normal([1, T, Hv, D], key: keys[2])
++        let g = MLXRandom.uniform(low: Float(0.5), high: Float(1), [1, T, Hv], key: keys[3])
++        let beta = MLXRandom.uniform(low: Float(0), high: Float(1), [1, T, Hv], key: keys[4])
++        let state = MLXRandom.normal([1, Hv, D, D], key: keys[5])
++
++        var outputs = [MLXArray]()
++        var states = [MLXArray]()
++        var current = state
++        for t in 0 ..< T {
++            let step = t ..< (t + 1)
++            let (y, next) = MLXFast.gatedDeltaUpdate(
++                queries: q[0..., step], keys: k[0..., step], values: v[0..., step],
++                gamma: g[0..., step], beta: beta[0..., step], initialState: current)
++            outputs.append(y)
++            states.append(next)
++            current = next
++        }
++        let (y, next, snapshotStates) = gatedDeltaKernel(
++            q: q, k: k, v: v, g: g, beta: beta, state: state, snapshots: T - 1, coreOrder: true)
++        guard let snapshotStates else { return false }
++        let equal =
++            arrayEqual(y, concatenated(outputs, axis: 1)) .&& arrayEqual(next, current)
++            .&& arrayEqual(snapshotStates, stacked(Array(states.dropLast()), axis: 0))
++        return equal.item(Bool.self)
++    }
+ }
+ 
++/// Orvlet row 2166: the self-check result, for tests and receipts.
++public func orvletGatedDeltaCoreOrderKernelIsExact(Hk: Int, Hv: Int) -> Bool {
++    GatedDeltaCoreOrderCheck.shared.matches(Hk: Hk, Hv: Hv)
++}
++
++/// Orvlet rows 2166/2225: makes an unpatched mlx-swift-lm checkout fail to compile.
++public let orvletExactSpeculativeGatedDeltaRevision = 1
++
+ /// Orvlet row 2448: the admission decision, exposed for the parity test and diagnostics. Callers do
+ /// not need it; `gatedDeltaUpdate` applies the same rule.
+ public func orvletGatedDeltaUsesFastKernel(
+@@ -441,7 +571,8 @@
+     state: MLXArray? = nil,
+     mask: MLXArray? = nil,
+     useKernel: Bool = true,
+-    snapshots: Int = 0
++    snapshots: Int = 0,
++    treeParents: [Int32]? = nil
+ ) -> (MLXArray, MLXArray, MLXArray?) {
+     let beta = sigmoid(b).asType(.float32)
+     let g = computeGatedDeltaG(aLog, a, dtBias)
+@@ -469,14 +600,44 @@
+     // `useKernel: false` is for training: the kernel is a custom Metal
+     // kernel and has no gradient, so a model in training mode passes
+     // `!training` here, as the Python model does with `use_kernel`.
++    // Orvlet rows 2166/2225: a speculative verify must round every step exactly as the one-token
++    // decode step does. On the fused layouts that step is mlx core's sequential kernel, so prefix
++    // states, long verify blocks and tree steps take the same arithmetic one step at a time.
++    let fused = hasFastGatedDelta(q: q, v: v, mask: mask, snapshots: 0)
++    let T = q.dim(1)
++    if let treeParents {
++        precondition(treeParents.count == T && mask == nil, "one parent per tree step")
++        return treeGatedDelta(
++            q: q, k: k, v: v, g: g, beta: beta, state: state, parents: treeParents,
++            fused: fused, useKernel: useKernel)
++    }
++    if fused,
++        snapshots > 0
++            || (OrvletGatedDeltaKernel.sequentialSteps == true && T > fusedSequentialLimit)
++    {
++        return exactFusedSteps(
++            q: q, k: k, v: v, g: g, beta: beta, state: state, snapshots: snapshots)
++    }
++    return plainGatedDelta(
++        q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask, useKernel: useKernel,
++        snapshots: snapshots)
++}
++
++/// The route a plain forward takes.
++private func plainGatedDelta(
++    q: MLXArray, k: MLXArray, v: MLXArray, g: MLXArray, beta: MLXArray, state: MLXArray,
++    mask: MLXArray? = nil, useKernel: Bool, snapshots: Int = 0
++) -> (MLXArray, MLXArray, MLXArray?) {
+     // Row 2448: the MLX core fused kernel covers the Gated DeltaNet head layouts of the shipped
+-    // Qwen3.5/Qwen3.6 and Qwen3-Next checkpoints and runs chunked over prefill. Every other shape,
+-    // a masked step and a speculative snapshot request keep the Orvlet kernel below.
++    // Qwen3.5/Qwen3.6 and Qwen3-Next checkpoints and runs chunked over prefill. Every other shape
++    // and a masked step keep the Orvlet kernel below.
+     if hasFastGatedDelta(q: q, v: v, mask: mask, snapshots: snapshots) {
+         let (y, next) = fastGatedDelta(q: q, k: k, v: v, g: g, beta: beta, state: state)
+         return (y, next, nil)
+     }
+-    if useKernel, GatedDeltaKernelManager.shared.kernel(snapshots: snapshots) != nil, Dk % 32 == 0 {
++    if useKernel, GatedDeltaKernelManager.shared.kernel(snapshots: snapshots) != nil,
++        q.dim(3) % 32 == 0
++    {
+         return gatedDeltaKernel(
+             q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask,
+             snapshots: snapshots)
+@@ -488,3 +649,72 @@
+         q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask)
+     return (y, nextState, nil)
+ }
++
++/// Orvlet row 2166: a fused-layout recurrence one step at a time, with the state after each of
++/// the first `snapshots` steps.
++private func exactFusedSteps(
++    q: MLXArray, k: MLXArray, v: MLXArray, g: MLXArray, beta: MLXArray, state: MLXArray,
++    snapshots: Int
++) -> (MLXArray, MLXArray, MLXArray?) {
++    let T = q.dim(1)
++    if q.dim(3) % 32 == 0, GatedDeltaCoreOrderCheck.shared.matches(Hk: q.dim(2), Hv: v.dim(2)) {
++        let (y, next, snapshotStates) = gatedDeltaKernel(
++            q: q.asType(.float32), k: k.asType(.float32), v: v.asType(.float32),
++            g: g, beta: beta, state: state, snapshots: snapshots, coreOrder: true)
++        return (y.asType(q.dtype), next, snapshotStates)
++    }
++    // The fused primitive itself, cut where it stays sequential.
++    var boundaries = Array(0 ... min(snapshots, T))
++    while boundaries.last! < T {
++        boundaries.append(min(T, boundaries.last! + fusedSequentialLimit))
++    }
++    var outputs = [MLXArray]()
++    var states = [MLXArray]()
++    var current = state
++    for index in 0 ..< (boundaries.count - 1) {
++        let steps = boundaries[index] ..< boundaries[index + 1]
++        let (y, next) = fastGatedDelta(
++            q: q[0..., steps], k: k[0..., steps], v: v[0..., steps],
++            g: g[0..., steps], beta: beta[0..., steps], state: current)
++        outputs.append(y)
++        current = next
++        if steps.upperBound <= snapshots {
++            states.append(next)
++        }
++    }
++    return (
++        concatenated(outputs, axis: 1), current,
++        states.isEmpty ? nil : stacked(states, axis: 0)
++    )
++}
++
++/// Orvlet row 2225: every step continues from its parent step's state. Returns the state after
++/// each step as `[T, B, Hv, Dv, Dk]`.
++private func treeGatedDelta(
++    q: MLXArray, k: MLXArray, v: MLXArray, g: MLXArray, beta: MLXArray, state: MLXArray,
++    parents: [Int32], fused: Bool, useKernel: Bool
++) -> (MLXArray, MLXArray, MLXArray?) {
++    let T = q.dim(1)
++    if T > 1, useKernel, q.dim(3) % 32 == 0,
++        !fused || GatedDeltaCoreOrderCheck.shared.matches(Hk: q.dim(2), Hv: v.dim(2))
++    {
++        let (y, next, slotStates) = gatedDeltaKernel(
++            q: fused ? q.asType(.float32) : q, k: fused ? k.asType(.float32) : k,
++            v: fused ? v.asType(.float32) : v, g: g, beta: beta, state: state,
++            snapshots: T, coreOrder: fused, parents: MLXArray(parents))
++        return (y.asType(q.dtype), next, slotStates)
++    }
++    // One plain step per slot from its parent's state.
++    var outputs = [MLXArray]()
++    var states = [MLXArray]()
++    for t in 0 ..< T {
++        let step = t ..< (t + 1)
++        let parent = parents[t] < 0 ? state : states[Int(parents[t])]
++        let (y, next, _) = plainGatedDelta(
++            q: q[0..., step], k: k[0..., step], v: v[0..., step], g: g[0..., step],
++            beta: beta[0..., step], state: parent, useKernel: useKernel)
++        outputs.append(y)
++        states.append(next)
++    }
++    return (concatenated(outputs, axis: 1), states[T - 1], stacked(states, axis: 0))
++}

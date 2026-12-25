@@ -1,0 +1,9 @@
+;; macOS sandbox profile for blocked-network acceptance runs (sandbox-exec -f <this file> <command>):
+;; every outbound connection is refused (EPERM) except to loopback and Unix domain sockets, so a
+;; process under it and all of its children can reach a scripted model on 127.0.0.1 and nothing else.
+;; Used by tests/fixtures/diagnostic-recording-cli-row-546.mjs.
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote unix-socket))

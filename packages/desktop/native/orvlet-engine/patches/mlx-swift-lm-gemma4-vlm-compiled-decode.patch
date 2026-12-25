@@ -1,0 +1,280 @@
+--- a/Libraries/MLXVLM/Models/Gemma4.swift
++++ b/Libraries/MLXVLM/Models/Gemma4.swift
+@@ -660,6 +660,22 @@
+     }
+ }
+ 
++private let gemma4RMSEps: Float = 1e-6
++
++private let compiledGemma4AddRMSNorm: @Sendable (MLXArray, MLXArray, MLXArray) -> MLXArray =
++    compile(shapeless: true) { residual, x, weight in
++        residual + MLXFast.rmsNorm(x, weight: weight, eps: gemma4RMSEps)
++    }
++
++private func gemma4AddRMSNorm(
++    _ residual: MLXArray, _ x: MLXArray, norm: Gemma4RMSNormZeroShift
++) -> MLXArray {
++    if norm.eps == gemma4RMSEps {
++        return compiledGemma4AddRMSNorm(residual, x, norm.weight)
++    }
++    return residual + norm(x)
++}
++
+ final class Gemma4TextMLP: Module, UnaryLayer {
+     @ModuleInfo(key: "gate_proj") var gateProj: Linear
+     @ModuleInfo(key: "down_proj") var downProj: Linear
+@@ -678,7 +694,7 @@
+     }
+ 
+     func callAsFunction(_ x: MLXArray) -> MLXArray {
+-        downProj(geluApproximate(gateProj(x)) * upProj(x))
++        downProj(compiledGeluApproximateProduct(gateProj(x), upProj(x)))
+     }
+ }
+ 
+@@ -737,6 +753,7 @@
+             hiddenDims: moeIntermediateSize,
+             numExperts: numExperts,
+             activation: geluApproximate,
++            activationProduct: compiledGeluApproximateProduct,
+             bias: false
+         )
+         super.init()
+@@ -750,12 +767,12 @@
+         let hidden = x.dim(2)
+         let topK = topKIndices.dim(-1)
+ 
+-        let expertOutput = switchGLU(
+-            x.reshaped(batch * length, hidden),
+-            topKIndices.reshaped(batch * length, topK)
+-        )
+-        let weights = topKWeights.reshaped(batch * length, topK).asType(expertOutput.dtype)
+-        return weightedExpertSum(expertOutput, weights).reshaped(batch, length, hidden)
++        let flatX = x.reshaped(batch * length, hidden)
++        let flatIndices = topKIndices.reshaped(batch * length, topK)
++        let flatWeights = topKWeights.reshaped(batch * length, topK).asType(x.dtype)
++        return switchGLU.callAndWeightedReduce(
++            flatX, flatIndices, weights: flatWeights, fuseSortedReduction: true
++        ).reshaped(batch, length, hidden)
+     }
+ }
+ 
+@@ -849,8 +866,79 @@
+         )
+ 
+         super.init()
++    }
++
++    func projectPreRope(_ x: MLXArray) -> (MLXArray, MLXArray, MLXArray) {
++        let (batch, length) = (x.dim(0), x.dim(1))
++        let queries = qNorm(qProj(x).reshaped(batch, length, numHeads, headDim))
++            .transposed(0, 2, 1, 3)
++        let rawKeys = kProj!(x).reshaped(batch, length, numKVHeads, headDim)
++        let rawValues = useKEqV ? rawKeys : vProj!(x).reshaped(batch, length, numKVHeads, headDim)
++        let keys = kNorm!(rawKeys).transposed(0, 2, 1, 3)
++        let values = vNorm!(rawValues).transposed(0, 2, 1, 3)
++        return (queries, keys, values)
++    }
++
++    func cacheAndAttend(
++        queries: MLXArray,
++        keys: MLXArray,
++        values: MLXArray,
++        mask: MLXFast.ScaledDotProductAttentionMaskMode,
++        cache: KVCache?
++    ) -> (MLXArray, Gemma4SharedKVState, Int) {
++        let currentOffset = cache?.offset ?? 0
++        var keys = rope(keys, offset: currentOffset)
++        var values = values
++        let kvState: Gemma4SharedKVState
++        if let quantizedCache = cache as? QuantizedKVCacheProtocol {
++            let (quantizedKeys, quantizedValues) = quantizedCache.updateQuantized(
++                keys: keys, values: values)
++            kvState = .quantized(
++                keys: quantizedKeys,
++                values: quantizedValues,
++                groupSize: quantizedCache.groupSize,
++                bits: quantizedCache.bits,
++                mode: quantizedCache.mode
++            )
++        } else {
++            if let cache {
++                (keys, values) = cache.update(keys: keys, values: values)
++            }
++            kvState = .regular(keys: keys, values: values)
++        }
++        let rotQueries = rope(queries, offset: currentOffset)
++        let localMask = gemma4AdjustAttentionMask(mask, keyLength: kvState.sequenceLength)
++        let output: MLXArray =
++            switch kvState {
++            case .regular(let keys, let values):
++                MLXFast.scaledDotProductAttention(
++                    queries: rotQueries,
++                    keys: keys,
++                    values: values,
++                    scale: scale,
++                    mask: localMask
++                )
++            case .quantized(let keys, let values, let groupSize, let bits, let mode):
++                quantizedScaledDotProductAttention(
++                    queries: rotQueries,
++                    quantizedKeys: keys,
++                    quantizedValues: values,
++                    scale: scale,
++                    mask: localMask,
++                    groupSize: groupSize,
++                    bits: bits,
++                    mode: mode
++                )
++            }
++        return (output, kvState, currentOffset)
+     }
+ 
++    func mergeAndProject(_ output: MLXArray) -> MLXArray {
++        let batch = output.dim(0)
++        let length = output.dim(2)
++        return oProj(output.transposed(0, 2, 1, 3).reshaped(batch, length, -1))
++    }
++
+     func callAsFunction(
+         _ x: MLXArray, mask: MLXFast.ScaledDotProductAttentionMaskMode = .none,
+         cache: KVCache? = nil,
+@@ -1007,23 +1095,41 @@
+         super.init()
+     }
+ 
+-    func callAsFunction(
+-        _ x: MLXArray,
+-        mask: MLXFast.ScaledDotProductAttentionMaskMode = .none,
+-        cache: KVCache? = nil,
+-        perLayerInput: MLXArray? = nil,
+-        sharedKV: Gemma4SharedKVState? = nil,
+-        offset: Int? = nil
+-    ) -> (MLXArray, Gemma4SharedKVState?, Int) {
+-        var residual = x
+-        var h = inputLayerNorm(x)
+-        let (attentionOutput, kvState, attentionOffset) = selfAttention(
+-            h, mask: mask, cache: cache, sharedKV: sharedKV, offset: offset)
+-        h = attentionOutput
+-        h = postAttentionLayerNorm(h)
+-        h = residual + h
++    private let compiledPreAttention = CompiledTrace<Gemma4TextDecoderLayer> { layer, arguments in
++        let (q, k, v) = layer.selfAttention.projectPreRope(layer.inputLayerNorm(arguments[0]))
++        return [q, k, v]
++    }
+ 
+-        residual = h
++    private let compiledPostRawAttention = CompiledTrace<Gemma4TextDecoderLayer> { layer, arguments in
++        let projected = layer.selfAttention.mergeAndProject(arguments[1])
++        return [layer.postAttentionBody(residual: arguments[0], attentionOutput: projected, perLayerInput: nil)]
++    }
++
++    private let compiledPostRawAttentionPLE = CompiledTrace<Gemma4TextDecoderLayer> { layer, arguments in
++        let projected = layer.selfAttention.mergeAndProject(arguments[1])
++        return [layer.postAttentionBody(residual: arguments[0], attentionOutput: projected, perLayerInput: arguments[2])]
++    }
++
++    private let compiledPostProjectedAttention = CompiledTrace<Gemma4TextDecoderLayer> { layer, arguments in
++        [layer.postAttentionBody(residual: arguments[0], attentionOutput: arguments[1], perLayerInput: nil)]
++    }
++
++    private let compiledPostProjectedAttentionPLE = CompiledTrace<Gemma4TextDecoderLayer> { layer, arguments in
++        [layer.postAttentionBody(residual: arguments[0], attentionOutput: arguments[1], perLayerInput: arguments[2])]
++    }
++
++    private var canUseCompiledPostAttention: Bool {
++        !enableMoE || (experts?.switchGLU.supportsCompiledDecode ?? false)
++    }
++
++    private func postAttentionBody(
++        residual initialResidual: MLXArray,
++        attentionOutput: MLXArray,
++        perLayerInput: MLXArray?
++    ) -> MLXArray {
++        var h = gemma4AddRMSNorm(initialResidual, attentionOutput, norm: postAttentionLayerNorm)
++
++        let residual = h
+         if enableMoE,
+             let router,
+             let experts,
+@@ -1045,23 +1151,70 @@
+             h = preFeedforwardLayerNorm(h)
+             h = mlp(h)
+         }
+-        h = postFeedforwardLayerNorm(h)
+-        h = residual + h
++        h = gemma4AddRMSNorm(residual, h, norm: postFeedforwardLayerNorm)
+ 
+         if let perLayerInputGate, let perLayerProjection, let postPerLayerInputNorm,
+             let perLayerInput
+         {
+-            residual = h
+-            var gated = perLayerInputGate(h)
+-            gated = geluApproximate(gated)
+-            gated = gated * perLayerInput
+-            gated = perLayerProjection(gated)
+-            gated = postPerLayerInputNorm(gated)
+-            h = residual + gated
++            let pleResidual = h
++            let gated = perLayerProjection(
++                compiledGeluApproximateProduct(perLayerInputGate(h), perLayerInput))
++            h = gemma4AddRMSNorm(pleResidual, gated, norm: postPerLayerInputNorm)
+         }
+ 
+-        return (h * layerScalar, kvState, attentionOffset)
++        return h * layerScalar
+     }
++
++    func callAsFunction(
++        _ x: MLXArray,
++        mask: MLXFast.ScaledDotProductAttentionMaskMode = .none,
++        cache: KVCache? = nil,
++        perLayerInput: MLXArray? = nil,
++        sharedKV: Gemma4SharedKVState? = nil,
++        offset: Int? = nil
++    ) -> (MLXArray, Gemma4SharedKVState?, Int) {
++        if x.dim(1) == 1, canUseCompiledPostAttention {
++            if sharedKV == nil, !selfAttention.isKVSharedLayer,
++                selfAttention.kProj != nil, selfAttention.kNorm != nil, selfAttention.vNorm != nil
++            {
++                let qkv = compiledPreAttention(self, [x])
++                let (rawOut, kvState, attentionOffset) = selfAttention.cacheAndAttend(
++                    queries: qkv[0], keys: qkv[1], values: qkv[2], mask: mask, cache: cache)
++                let out =
++                    if let perLayerInput, perLayerInputGate != nil, perLayerProjection != nil,
++                        postPerLayerInputNorm != nil
++                    {
++                        compiledPostRawAttentionPLE(self, [x, rawOut, perLayerInput])[0]
++                    } else {
++                        compiledPostRawAttention(self, [x, rawOut])[0]
++                    }
++                return (out, kvState, attentionOffset)
++            }
++
++            let h = inputLayerNorm(x)
++            let (attentionOutput, kvState, attentionOffset) = selfAttention(
++                h, mask: mask, cache: cache, sharedKV: sharedKV, offset: offset)
++            let out =
++                if let perLayerInput, perLayerInputGate != nil, perLayerProjection != nil,
++                    postPerLayerInputNorm != nil
++                {
++                    compiledPostProjectedAttentionPLE(self, [x, attentionOutput, perLayerInput])[0]
++                } else {
++                    compiledPostProjectedAttention(self, [x, attentionOutput])[0]
++                }
++            return (out, kvState, attentionOffset)
++        }
++
++        let h = inputLayerNorm(x)
++        let (attentionOutput, kvState, attentionOffset) = selfAttention(
++            h, mask: mask, cache: cache, sharedKV: sharedKV, offset: offset)
++        return (
++            postAttentionBody(
++                residual: x, attentionOutput: attentionOutput, perLayerInput: perLayerInput),
++            kvState,
++            attentionOffset
++        )
++    }
+ }
+ 
+ /// Module-internal — also consumed by `Gemma4Assistant.swift` (for target-side

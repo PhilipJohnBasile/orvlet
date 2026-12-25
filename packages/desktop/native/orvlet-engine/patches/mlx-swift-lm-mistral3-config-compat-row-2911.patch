@@ -1,0 +1,53 @@
+--- a/Libraries/MLXVLM/Models/Mistral3.swift
++++ b/Libraries/MLXVLM/Models/Mistral3.swift
+@@ -83,7 +83,8 @@
+     public var vocabSize: Int { _vocabSize ?? 32000 }
+     public var spatialMergeSize: Int { _spatialMergeSize ?? 2 }
+     public var multimodalProjectorBias: Bool { _multimodalProjectorBias ?? false }
+-    public var eosTokenId: [Int]? { _eosTokenId }
++    // eos_token_id is one number in Devstral Small 2 and Mistral Small 3 configs and a list in others (row 2911).
++    public var eosTokenId: [Int]? { _eosTokenId?.values }
+ 
+     private let _ignoreIndex: Int?
+     private let _imageTokenIndex: Int?
+@@ -93,7 +94,7 @@
+     private let _vocabSize: Int?
+     private let _spatialMergeSize: Int?
+     private let _multimodalProjectorBias: Bool?
+-    private let _eosTokenId: [Int]?
++    private let _eosTokenId: IntOrIntArray?
+ 
+     enum CodingKeys: String, CodingKey {
+         case textConfig = "text_config"
+@@ -321,12 +322,10 @@
+             self._wv.wrappedValue = Linear(dim, nKVHeads * headDim, bias: false)
+             self._wo.wrappedValue = Linear(nHeads * headDim, dim, bias: false)
+ 
+-            // Initialize RoPE using rope_parameters - rope_theta is required like in Python
+-            guard let ropeParams = config.ropeParameters,
+-                let ropeTheta = ropeParams["rope_theta"]?.asFloat()
+-            else {
+-                fatalError("rope_parameters['rope_theta'] is required")
+-            }
++            // Initialize RoPE from rope_parameters, falling back to the flat rope_theta that Mistral Small 3.1 and 3.2
++            // configs carry (they have no rope_parameters; the text loader does the same). Orvlet row 2911: the
++            // required-parameters fatalError ended the whole engine process on those checkpoints.
++            let ropeTheta = config.ropeParameters?["rope_theta"]?.asFloat() ?? config.ropeTheta
+             self.rope = initializeRope(
+                 dims: headDim,
+                 base: ropeTheta,
+@@ -904,9 +903,13 @@
+ 
+     public func generate(message: Chat.Message) -> Message {
+         // For Mistral3 VLM, images come before text in the content
++        // Orvlet row 2911: text-only system and assistant turns are plain strings. The Mistral Small 3.1/3.2 template
++        // concatenates message['content'] for those roles, which printed a list of part dictionaries into the prompt;
++        // the Ministral, Devstral and Magistral templates accept either form, and transformers passes strings.
++        let plainText = message.role != .user && message.images.isEmpty && message.videos.isEmpty
+         var dictionary: Message = [
+             "role": message.role.rawValue,
+-            "content": contentParts(for: message, layout: .imagesThenText),
++            "content": plainText ? message.content : contentParts(for: message, layout: .imagesThenText),
+         ]
+         addToolMetadata(to: &dictionary, for: message)
+         return dictionary

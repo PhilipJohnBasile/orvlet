@@ -1,0 +1,6 @@
+# Local asset export and standard 3D output items (row 2690)
+
+- `GET /v1/assets` (owner token only; API keys are refused because the route is not in the key gateway table) lists the PNG images (`{state}/images/image-*.png`) and GLB scenes (`{state}/scenes3d/scene-*.glb`) the engine generated, newest first, at most 400: `{id, object:"asset", kind, name, type:"image"|"model-3d", format, mime, bytes, created, url}`.
+- `GET /v1/assets/{images|scenes3d}/{name}` returns the file (`image/png` or `model/gltf-binary`). The name must match the engine's own file-name pattern (`image-…png` / `scene-…glb`, letters, digits, `-` and `.`), so path traversal is a 400; the folders and file are opened with `O_NOFOLLOW`, only regular files are served (up to 64 MiB), and a missing file is a 404. Other methods are 405.
+- Every 3D-producing step reports its mesh as the standard output item `{type:"model-3d", format:"glb", mime:"model/gltf-binary", bytes, asset?, url?}`: `POST /v1/3d/generations` adds it as `output` (with `asset` and `url` when the scene was saved), and the Local models → 3D scenes tab previews scenes in its single viewer.
+- No new network exposure: the route is loopback-only like the rest of the engine API and is not offered through LAN sharing.

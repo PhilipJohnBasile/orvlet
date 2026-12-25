@@ -1,0 +1,399 @@
+{
+  "id": 1537834,
+  "name": "Leslie A. KELLY, an individual, dba Les Kelly Publications, dba Les Kelly Enterprises, dba Show Me The Gold, Plaintiff-Appellant, v. ARRIBA SOFT CORPORATION, an Illinois Corporation, Defendant-Appellee",
+  "name_abbreviation": "Kelly v. Arriba Soft Corp.",
+  "decision_date": "2002-02-06",
+  "docket_number": "No. 00-55521",
+  "first_page": "811",
+  "last_page": "822",
+  "citations": [
+    {
+      "type": "official",
+      "cite": "336 F.3d 811"
+    }
+  ],
+  "court": {
+    "name_abbreviation": "9th Cir.",
+    "id": 8826,
+    "name": "United States Court of Appeals for the Ninth Circuit"
+  },
+  "jurisdiction": {
+    "id": 39,
+    "name_long": "United States",
+    "name": "U.S."
+  },
+  "cites_to": [
+    {
+      "cite": "879 F.2d 620",
+      "category": "reporters:federal",
+      "reporter": "F.2d",
+      "case_ids": [
+        10535233
+      ],
+      "pin_cites": [
+        {
+          "page": "625"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f2d/879/0620-01"
+      ]
+    },
+    {
+      "cite": "738 F.2d 1448",
+      "category": "reporters:federal",
+      "reporter": "F.2d",
+      "case_ids": [
+        661824
+      ],
+      "pin_cites": [
+        {
+          "page": "1452"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f2d/738/1448-01"
+      ]
+    },
+    {
+      "cite": "471 U.S. 539",
+      "category": "reporters:federal",
+      "reporter": "U.S.",
+      "case_ids": [
+        6206269
+      ],
+      "weight": 4,
+      "year": 1985,
+      "pin_cites": [
+        {
+          "page": "564",
+          "parenthetical": "noting that the scope of fair use is narrower with respect to unpublished works because the author's right to control the first public appearance of his work weighs against the use of his work before its release"
+        },
+        {
+          "parenthetical": "noting that the scope of fair use is narrower with respect to unpublished works because the author's right to control the first public appearance of his work weighs against the use of his work before its release"
+        },
+        {
+          "parenthetical": "noting that the scope of fair use is narrower with respect to unpublished works because the author's right to control the first public appearance of his work weighs against the use of his work before its release"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/us/471/0539-01"
+      ]
+    },
+    {
+      "cite": "214 F.3d 1022",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        9972638
+      ],
+      "weight": 3,
+      "pin_cites": [
+        {
+          "page": "1029"
+        },
+        {
+          "page": "1027"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/214/1022-01"
+      ]
+    },
+    {
+      "cite": "235 F.3d 18",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        11165867
+      ],
+      "weight": 2,
+      "pin_cites": [
+        {
+          "page": "22-23"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/235/0018-01"
+      ]
+    },
+    {
+      "cite": "227 F.3d 1110",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        11196040
+      ],
+      "weight": 4,
+      "pin_cites": [
+        {
+          "page": "1117"
+        },
+        {
+          "parenthetical": "internal quotation marks omitted"
+        },
+        {
+          "page": "1118",
+          "parenthetical": "internal quotation marks omitted"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/227/1110-01"
+      ]
+    },
+    {
+      "cite": "92 F.Supp.2d 349",
+      "category": "reporters:federal",
+      "reporter": "F. Supp. 2d",
+      "case_ids": [
+        11529755
+      ],
+      "pin_cites": [
+        {
+          "page": "351"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f-supp-2d/92/0349-01"
+      ]
+    },
+    {
+      "cite": "150 F.3d 104",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        1540697
+      ],
+      "weight": 2,
+      "pin_cites": [
+        {
+          "page": "108"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/150/0104-01"
+      ]
+    },
+    {
+      "cite": "239 F.3d 1004",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        11077046
+      ],
+      "weight": 2,
+      "pin_cites": [
+        {
+          "page": "1015"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/239/1004-01"
+      ]
+    },
+    {
+      "cite": "510 U.S. 569",
+      "category": "reporters:federal",
+      "reporter": "U.S.",
+      "case_ids": [
+        234489
+      ],
+      "weight": 17,
+      "year": 1994,
+      "pin_cites": [
+        {
+          "page": "579"
+        },
+        {
+          "parenthetical": "internal quotation marks and citation omitted"
+        },
+        {
+          "page": "579"
+        },
+        {
+          "page": "576-77"
+        },
+        {
+          "page": "586"
+        },
+        {
+          "page": "586-87"
+        },
+        {
+          "page": "590"
+        },
+        {
+          "page": "591"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/us/510/0569-01"
+      ]
+    },
+    {
+      "cite": "109 F.3d 1394",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        834104
+      ],
+      "weight": 2,
+      "pin_cites": [
+        {
+          "page": "1399"
+        },
+        {
+          "page": "1399"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/109/1394-01"
+      ]
+    },
+    {
+      "cite": "796 F.2d 1148",
+      "category": "reporters:federal",
+      "reporter": "F.2d",
+      "case_ids": [
+        1620046
+      ],
+      "pin_cites": [
+        {
+          "page": "1151"
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f2d/796/1148-01"
+      ]
+    },
+    {
+      "cite": "17 U.S.C. \u00a7 106",
+      "category": "laws:leg_statute",
+      "reporter": "U.S.C.",
+      "weight": 2,
+      "opinion_index": 0
+    },
+    {
+      "cite": "149 F.3d 987",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        1362732
+      ],
+      "weight": 4,
+      "pin_cites": [
+        {
+          "page": "993"
+        },
+        {
+          "page": "993",
+          "parenthetical": "finding that reproducing news footage without editing the footage \"was not very transformative\""
+        }
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/149/0987-01"
+      ]
+    },
+    {
+      "cite": "87 Iowa L. Rev. 829",
+      "category": "journals:journal",
+      "reporter": "Iowa L. Rev.",
+      "opinion_index": 0
+    },
+    {
+      "cite": "16 Berkeley Tech. L.J. 1273",
+      "category": "journals:journal",
+      "reporter": "Berkeley Tech. L.J.",
+      "year": 2001,
+      "pin_cites": [
+        {
+          "page": "1297"
+        }
+      ],
+      "opinion_index": 0
+    },
+    {
+      "cite": "17 U.S.C. \u00a7 107",
+      "category": "laws:leg_statute",
+      "reporter": "U.S.C.",
+      "weight": 3,
+      "pin_cites": [
+        {
+          "parenthetical": "''[T]he fair use of a copyrighted work ... for purposes such as criticism, comment, news reporting, teaching (including multiple copies for classroom use), scholarship, or research, is not an infringement of copyright.\""
+        }
+      ],
+      "opinion_index": 0
+    },
+    {
+      "cite": "280 F.3d 934",
+      "category": "reporters:federal",
+      "reporter": "F.3d",
+      "case_ids": [
+        9396676
+      ],
+      "opinion_index": 0,
+      "case_paths": [
+        "/f3d/280/0934-01"
+      ]
+    }
+  ],
+  "analysis": {
+    "cardinality": 1100,
+    "char_count": 26957,
+    "ocr_confidence": 0.666,
+    "pagerank": {
+      "raw": 5.124815736345075e-07,
+      "percentile": 0.938817475458994
+    },
+    "sha256": "14905f5e4d0488444127b70ad8cfcf9e975fefd27850c1da583e0e272cc5a122",
+    "simhash": "1:986bac8fcb891a7b",
+    "word_count": 4387
+  },
+  "last_updated": "2024-02-27T19:55:54.867147+00:00",
+  "provenance": {
+    "date_added": "2019-08-29",
+    "source": "Harvard",
+    "batch": "2018"
+  },
+  "casebody": {
+    "judges": [
+      "Before B. FLETCHER, T.G. NELSON, and BERZON, Circuit Judges."
+    ],
+    "parties": [
+      "Leslie A. KELLY, an individual, dba Les Kelly Publications, dba Les Kelly Enterprises, dba Show Me The Gold, Plaintiff-Appellant, v. ARRIBA SOFT CORPORATION, an Illinois Corporation, Defendant-Appellee."
+    ],
+    "opinions": [
+      {
+        "text": "ORDER\nT.G. NELSON, Circuit Judge.\nThe Opinion filed February 6, 2002, and appearing at 280 F.3d 934 (9th Cir.2002), is withdrawn. It may not be cited as precedent by or to this court or any district court of the Ninth Circuit.\nTherefore, Appellee\u2019s petition for rehearing and the petition for rehearing en banc are DENIED as moot.\nOPINION\nThis case involves the application of copyright law to the vast world of the internet and internet search engines. The plaintiff, Leslie Kelly, is a professional photographer who has copyrighted many of his images of the American West. Some of these images are located on Kelly\u2019s web site or other web sites with which Kelly has a license agreement; The defendant, Arriba Soft Corp., operates an internet search engine that displays its results in the form of small pictures rather than the more usual form of text. Arriba obtained its database of pictures by copying images from other web sites. By clicking on one of these small pictures, called \u201cthumbnails,\u201d the user can then view a large version of that same picture within the context of the Arriba web page.\nWhen Kelly discovered that his photographs were part of Arriba\u2019s search engine database, he brought a claim against Arri-ba for copyright infringement. The district court found that Kelly had established a prima facie case of copyright infringement based on Arriba\u2019s unauthorized reproduction and display of Kelly\u2019s works, but that this reproduction and display constituted a non-infringing \u201cfair use\u201d under Section 107 of the Copyright Act. Kelly appeals that decision, and we affirm. in part and reverse in part. The creation and use of the thumbnails in the search engine is a fair use. However, the district court should not have decided whether the display of the larger image is a violation of Kelly\u2019s exclusive right to publicly display his works. Thus, we remand for further proceedings consistent with this opinion.\nI.\nThe search engine at issue in this case is unconventional in that it displays the results of a user\u2019s query as \u201cthumbnail\u201d images. . When a user wants to search the internet for information on a certain topic, he or she types a search term into a search engine, which then produces a list of web sites that contain information relating to the search term. Normally, the list of results is in text format. The Arriba search engine, however, produces its list of results as small pictures.\nTo provide this service, Arriba developed a computer program that \u201ccrawls\u201d the web looking for images to index. This crawler downloads full-sized copies of the images onto Arriba\u2019s server. The program then uses these copies to generate smaller, lower-resolution thumbnails of the images. Once the thumbnails are created, the program deletes the full-sized originals from the server. Although a user could copy these thumbnails to his computer or disk, he cannot increase the resolution of the thumbnail; any enlargement would result in a loss of clarity of the image.\nThe second component of the Arriba program occurs when the user double-clicks on the thumbnail. From January 1999 to June 1999, clicking on the thumbnail produced the \u201cImages Attributes\u201d page. This page used in-line linking to display the original full-sized image, surrounded by text describing the size of the image, a link to the original web site, the Arriba banner, and'Arriba advertising.\nIn-line linking allows one to import a graphic from a source website and incorporate it in one\u2019s own website, creating the appearance that the in-lined graphic is a seamless part of the second web page. The in-line link instructs the user\u2019s browser to retrieve the linked-to image from the source website and' display it on the user\u2019s screen, but does so without leaving the linking document. Thus, the linking party can incorporate the linked image into its own content. As a result, although the image in Arriba\u2019s Images Attributes page came directly from the originating web site and was not copied onto Arriba\u2019s server, the user would not realize that the image actually resided on another web site.\nFrom July 1999 until sometime after August 2000, the results page contained thumbnails accompanied by two links: \u201cSource\u201d and \u201cDetails.\u201d The \u201cDetails\u201d link produced a screen similar to the Images Attributes page but with a thumbnail rather than the full-sized image. Alternatively, by clicking on the \u201cSource\u201d link or the thumbnail from the results page, the site produced two new windows on top of the Arriba page. The window in the forefront contained solely the full-sized image. This window partially obscured another window, which displayed a reduced-size version of the image\u2019s originating web page. Part of the Arriba web page was visible underneath both of these new windows.\nIn January 1999, Arriba\u2019s crawler visited web sites that contained Kelly\u2019s photographs. The crawler copied thirty-five of Kelly\u2019s images to the Arriba database. Kelly had never given permission to Arri-ba to copy his images and objected when he found out that Arriba was using them. Arriba deleted the thumbnails of images that came from Kelly\u2019s own web sites and placed those sites on a list of sites that it would not crawl in the future. Several months later, Arriba received Kelly\u2019s complaint of copyright infringement, which identified other images of his that came from third-party web sites. Arriba subsequently deleted those thumbnails and placed those third-party sites on a list of sites that it would not crawl in the future.\nThe district court granted summary judgment in favor of Arriba. Kelly\u2019s motion for partial summary judgment asserted that Arriba\u2019s use of the thumbnail images violated his display, reproduction, and distribution rights. Arriba cross-moved for summary judgment. For the purposes of the motion, Arriba conceded that Kelly established a prima facie case of infringement. However, it limited its concession to the violation of the display and reproduction rights as to the thumbnail images. Arriba then argued that its use of the thumbnail images was a fair use.\nThe district court did not limit its decision to the thumbnail images alone. The court granted summary judgment to Arri-ba, finding that its use of both the thumbnail images and the full-size images was fair. In doing so, the court broadened the scope of Kelly\u2019s original motion to include a claim for infringement of the full-size images. The court also broadened the scope of Arriba\u2019s concession to cover the prima facie case for both the thumbnail images and the full-size images. The court determined that two of the fair use factors weighed heavily in Arriba\u2019s favor. Specifically, the court found that the character and purpose of Arriba\u2019s use was significantly transformative and the use did not harm the market for or value of Kelly\u2019s works. Kelly now appeals this decision.\nII.\nWe review a grant of summary judgment de novo, We also review the court\u2019s finding of fair use, which is a mixed question of law and fact, by this same standard. \u201cIn doing so, we must balance the nonexclusive factors set out in 17 U.S.C. \u00a7 107.\u201d\nThe district court\u2019s decision in this case involves two distinct actions by Arriba that warrant analysis. The first action consists of the reproduction of Kelly\u2019s images to create the thumbnails and the use of those thumbnails in Arriba\u2019s search engine. The second action involves the display of Kelly\u2019s larger images when the user clicks on the thumbnails. We conclude that, as to the first action, the district court correctly found that Arriba\u2019s use was fair. However, as to the second action, we conclude that the district court should not have reached the issue because neither party moved for summary judgment as to the full-size images and Arriba\u2019s response to Kelly\u2019s summary judgment motion did not concede the prima facie case for infringement as to those images.\nA.\nAn owner of a copyright has the exclusive right to reproduce, distribute, and publicly display copies of the work. To establish a claim of copyright infringement by reproduction, the plaintiff must show ownership of the copyright and copying by the defendant. As to the thumbnails, Arriba conceded that Kelly established a prima facie case of infringement of Kelly\u2019s reproduction rights.\nA claim of copyright infringement is subject to certain statutory exceptions, including the fair use exception. This exception \u201cpermits courts to avoid rigid application of the copyright statute when, on occasion, it would stifle the very creativity which that law is designed to foster.\u201d The statute sets out four factors to consider in determining whether the use in a particular case is a fair use. We must balance these factors in light of the objectives of copyright law, rather than view them as definitive or determinative tests. We now turn to the four fair use factors.\n1. Purpose and character of the use.\nThe Supreme Court has rejected the proposition that a commercial use of the copyrighted material ends the inquiry under this factor. Instead,\n[t]he central purpose of this investigation is to see ... whether the new work merely supersede^] the objects of the original creation, or instead adds something new, with a further purpose or different character, altering the first with new expression, meaning, or message; it asks, in other words, whether and to what extent the new work is transformative.\nThe more transformative the new work, the less important the other factors, including commercialism, become.\nThere is no dispute that Arriba operates its web site for commercial purposes and that Kelly\u2019s images were part of Arriba\u2019s search engine database. As the district court found, while such use of Kelly\u2019s images was commercial, it was more incidental and less exploitative in nature than more traditional types of commercial use. Arriba was neither using Kelly\u2019s images to directly promote its web site nor trying to profit by selling Kelly\u2019s images. Instead, Kelly\u2019s images were among thousands of images in Arriba\u2019s search engine database. Because the use of Kelly\u2019s images was not highly exploitative, the commercial nature of the use weighs only slightly against a finding of fair use.\nThe second part of the inquiry as to this factor involves the transformative nature of the use. We must determine if Arriba\u2019s use of the images' merely superseded the object of the originals or instead added a further purpose or different character. We find that Arriba\u2019s use of Kelly\u2019s images for its thumbnails was transformative.\nAlthough Arriba made exact replications of Kelly\u2019s images, the thumbnails were much smaller, lower-resolution images that served an entirely different function than Kelly\u2019s original images. Kelly\u2019s images are artistic works intended to inform and to engage the viewer in an aesthetic experience. His images are used to portray scenes from the American West in an aesthetic manner. Arriba\u2019s use of Kelly\u2019s images in the thumbnails is unrelated to any aesthetic purpose. Arriba\u2019s search engine functions as a tool to help index and improve access to images on the internet and their related web sites. In fact, users are unlikely to enlarge the thumbnails and use them for artistic purposes because the thumbnails are of much lower-resolution than the originals; any enlargement results in a significant loss of clarity of the image, making them inappropriate as display material.\nKelly asserts that because Arriba reproduced his exact images and added nothing to them, Arriba\u2019s use cannot be transfor-mative. Courts have been reluctant to find fair use when an original work is merely retransmitted in a different medium. Those cases are inapposite, however, because the resulting use of the copyrighted work in those cases was the same as the original use. For instance, reproducing music CDs in computer MP3 format does not change the fact that both formats are used for entertainment purposes. Likewise, reproducing news footage into a different format does not change the ultimate purpose of informing the public about current affairs.\nEven in Infinity Broadcast Corp. v. Kirkwood, where the retransmission of radio broadcasts over telephone lines was for the purpose of allowing advertisers and radio stations to check on the broadcast of commercials or on-air talent, there was nothing preventing listeners from subscribing to the service for entertainment purposes. Even though the intended purpose of the retransmission may have been different from the purpose of the original transmission, the result was that people could use both types of transmissions for the same purpose.\nThis case involves more than merely a retransmission of Kelly\u2019s images in a different medium. Arriba\u2019s use of the images serves a different function than Kelly\u2019s use \u2014 improving access to information on the internet versus artistic expression. Furthermore, it would be unlikely that anyone would use Arriba\u2019s thumbnails for illustrative or aesthetic purposes because enlarging them sacrifices their clarity. Because Arriba\u2019s use is not superseding Kelly\u2019s use but, rather, has created a different purpose for the images, Arriba\u2019s use is transformative.\nComparing this case to two recent cases in the Ninth and First Circuits reemphasizes the functionality distinction. In Worldwide Church of God v. Philadelphia Church of God, Inc., we held that copying a religious book to create a new book for use by a different church was not transfor-mative. The second church\u2019s use of the book was merely to make use of the same book for another church- audience. The court noted that \u201cwhere the use is for the same intrinsic purpose as [the copyright holder\u2019s] ... such use seriously weakens a claimed fair use.\u201d\nOn the other hand, in N\u00fa\u00f1ezez v. Caribbean International News Corp., the First Circuit found that copying a photograph that was intended to be used in a modeling portfolio and using it instead in a news article was a transformative use. By putting a copy of the photograph in the newspaper, the work was transformed into news, creating a new meaning or purpose for the work. The .use of Kelly\u2019s images in Arriba\u2019s search engine is more analogous to the situation in N\u00fa\u00f1ezez because Arriba has created a new purpose for the images and is not simply superseding Kelly\u2019s purpose.\nThe Copyright Act was intended to promote creativity, thereby benefitting the artist and the public alike. To preserve the potential future use of artistic works for purposes of teaching, research, criticism, and news reporting, Congress created the fair use exception. Arriba\u2019s use of Kelly\u2019s images promotes the goals of the Copyright Act and the fair use exception. The thumbnails do not stifle artistic creativity because they are not used for illustrative or artistic purposes and therefore do not supplant the need for the originals. In addition, they benefit the public by enhancing information-gathering techniques on the internet.\nIn Sony Computer Entertainment America, Inc. v. Bleem, we held that when Bleem copied \u201cscreen shots\u201d from Sony computer games and used them in its own advertising, it was a fair use. In finding that the first factor weighed in favor of Bleem, we noted that \u201ccomparative advertising redounds greatly to the purchasing public\u2019s benefit with very little corresponding loss to the integrity of Sony\u2019s copyrighted material.\u201d Similarly, this first factor weighs in favor of Arriba due to the public benefit of the search engine and the minimal loss of integrity to Kelly\u2019s images.\n2. Nature of the copyrighted work.\n\u201cWorks that are creative in nature are closer to the core of intended copyright protection than are more fact-based works.\u201d Photographs that are meant to be viewed by the public for informative and aesthetic purposes, such as Kelly\u2019s, are generally creative in nature. The fact that a work is published or unpublished also is a critical element of its nature. Published works are more likely to qualify as fair use because the first appearance of the artist\u2019s expression has already occurred. Kelly\u2019s images appeared on the internet before Arriba used them in its search image. When considering both of these elements, we find that this factor weighs only slightly in favor of Kelly.\n3. Amount and substantiality of portion used.\n\u201cWhile wholesale copying does not preclude fair use per se, copying an entire work militates against a finding of fair use.\u201d However, the extent of permissible copying varies with the purpose and character of the use. If the secondary user only copies as much as is necessary for his or her intended use, then this factor will not weigh against him or her.\nThis factor neither weighs for nor against either party because, although Arriba did copy each of Kelly\u2019s images as a whole, it was reasonable to do so in light of Arriba\u2019s use of the images. It was necessary for Arriba to copy the entire image to allow users to recognize the image and decide whether to pursue more information about the image or the originating web site. If Arriba only copied part of the image, it would be more difficult to identify it, thereby reducing the usefulness of the visual search engine.\n4. Effect of the use upon the potential market for or value of the copyrighted work.\nThis last factor requires courts to consider \u201cnot only the extent of market harm caused by the particular actions of the alleged infringer, but also \u2018whether unrestricted and widespread conduct of the sort engaged in by the defendant ... would result in a substantially adverse impact on the potential market for the original.\u2019 \u201d A transformative work is less likely to have an adverse impact on the market of the original than a work that merely supersedes the copyrighted work.\nKelly\u2019s images are related to several potential markets. One purpose of the photographs is to attract internet users to his web site, where he sells advertising space as well as books and travel packages. In addition, Kelly could sell or license his photographs to other web sites or to a stock photo database, which then could offer the images to its customers.\nArriba\u2019s use of Kelly\u2019s images in its thumbnails does not harm the market for Kelly\u2019s images or the value of his images. By showing the thumbnails on its results page when users entered terms related to Kelly\u2019s images, the search engine would guide users to Kelly\u2019s web site rather than away from it. Even if users were more interested in the image itself rather than the information on the web page, they would still have to go to Kelly\u2019s site to see the full-sized image. The thumbnails would not be a substitute for the full-sized images because the thumbnails lose their clarity when enlarged. If a user wanted to view or download a quality image, he or she would have to visit Kelly\u2019s web site. This would hold true whether the thumbnails are solely in Arriba\u2019s database or are more widespread and found in other search engine databases.\nArriba\u2019s use of Kelly\u2019s images also would not harm Kelly\u2019s ability to sell or license his full-sized images. Arriba does not sell or license its thumbnails to other parties. Anyone who downloaded the thumbnails would not be successful selling full-sized images enlarged from the thumbnails because of the low resolution of the thumbnails. There would be no way to view, create, or sell a clear, full-sized image without going to Kelly\u2019s web sites. Therefore, Arriba\u2019s creation and use of the thumbnails does not harm the market for or value of Kelly\u2019s images. This factor weighs in favor of Arriba.\nHaving considered the four fair use factors and found that two weigh in favor of Arriba, one is neutral, and one weighs slightly in favor of Kelly, we conclude that Arriba\u2019s use of Kelly\u2019s images as thumbnails in its search engine is a fan-use.\nB.\nAs mentioned above, the district court granted summary judgment to Arriba as to the full-size images as well. However, because the court broadened the scope of both the parties\u2019 motions for partial summary judgment and Arriba\u2019s concession on the prima facie case, we must reverse this portion of the court\u2019s opinion.\nWith limited exceptions that do not apply here, a district court may not grant summary judgment on a claim when the party has not requested it. The parties did not move for summary judgment as to copyright infringement of the full-size images. Further, Arriba had no opportunity to contest the prima facie case for infringement as to the full-size images. Accordingly, we reverse this portion of the district court\u2019s opinion and remand for further proceedings.\nCONCLUSION\nWe hold that Arriba\u2019s reproduction of Kelly\u2019s images for use as thumbnails in Arriba\u2019s search engine is a fair use under the Copyright Act. However, we hold that the district court should not have reached whether Arriba\u2019s display of Kelly\u2019s full-sized images is a fair use because the parties never moved for summary judgment on this claim and Arriba never conceded the prima facie case as to the full-size images. The district court\u2019s opinion is affirmed as to the thumbnails and reversed as to the display of the full-sized images. We remand for further proceedings consistent with this opinion. Each party shall bear its own costs and fees on appeal.\nAFFIRMED in part, REVERSED in part, and REMANDED.\n. Arriba Soft has changed its name since the start of this litigation. It is now known as \"Ditto.com.\u201d\n. Mark Sableman, Link Law Revisited.: Internet Linking Law at Five Years, 16 Berkeley Tech. L.J. 1273, 1297 (2001). \u2019\n. Stacey L. Dogan, Infringement Once Removed: The Perils of Hyperlinking to Infringing Content, 87 Iowa L. Rev. 829, 839 n. 32 (2002).\n.Currently, when a user clicks on the thumbnail, a window of the home page of the image appears on top of the Arriba page. There is no window just containing the image.\n. Los Angeles News Serv. v. Reuters Television Int\u2019l. Ltd., 149 F.3d 987, 993 (9th Cir.1998).\n. Id.\n. Id.\n. 17 U.S.C. \u00a7 106.\n. Hustler Magazine, Inc. v. Moral Majority, Inc., 796 F.2d 1148, 1151 (9th Cir.1986) (quoting 3 M. Nimmer & D. Nimmer, Nimmer on Copyright \u00a7 13.01 (1985)).\n. 17 U.S.C. \u00a7\u00a7 106, 107.\n. Dr. Seuss Enters., L.P. v. Penguin Books USA, Inc., 109 F.3d 1394, 1399 (9th Cir.1997) (internal quotation marks omitted).\n. The four factors are: (1) the purpose and character of the use, including whether such use is of a commercial nature or is for nonprofit educational purposes; (2) the nature of the copyrighted work; (3) the amount and substantiality of the portion used in relation to the copyrighted work as a whole; and (4) the effect of the use upon the potential market for or value of the copyrighted work. 17 U.S.C. \u00a7 107.\n. Dr. Seuss, 109 F.3d at 1399.\n. Campbell v. Acuff-Rose Music, Inc., 510 U.S. 569, 579, 114 S.Ct. 1164, 127 L.Ed.2d 500 (1994).\n. Id. (internal quotation marks and citation omitted) (alteration in original).\n. Id.\n. See, e.g., A & M Records, Inc. v. Napster, Inc., 239 F.3d 1004, 1015 (9th Cir.2001) (\"[C]ommercial use is demonstrated by a showing that repeated and exploitative unauthorized copies of copyrighted works were made to save the expense of purchasing authorized copies.\u201d).\n. Campbell, 510 U.S. at 579, 114 S.Ct. 1164.\n. See Infinity Broad. Corp. v. Kirkwood, 150 F.3d 104, 108 (2d Cir.1998) (concluding that retransmission of radio broadcast over telephone lines is not transformative); UMG Recordings, Inc. v. MP3.com, Inc., 92 F.Supp.2d 349, 351 (S.D.N.Y.2000) (finding that reproduction of audio CD into computer MP3 format does not transform the work); Los Angeles News Serv., 149 F.3d at 993 (finding that reproducing news footage without editing the footage \u201cwas not very transformative\u201d).\n. 150 F.3d 104.\n. 227 F.3d 1110 (9th Cir.2000).\n. Id. at 1117.\n. Id. (internal quotation marks omitted) (alteration and ellipses in original).\n. 235 F.3d 18 (1st Cir.2000).\n. Id. at 22-23.\n. 17 U.S.C. \u00a7 107 (''[T]he fair use of a copyrighted work ... for purposes such as criticism, comment, news reporting, teaching (including multiple copies for classroom use), scholarship, or research, is not an infringement of copyright.\u201d); see also Campbell, 510 U.S. at 576-77, 114 S.Ct. 1164.\n. 214 F.3d 1022 (9th Cir.2000).\n. Id. at 1029.\n. Id. at 1027.\n. A & M Records, 239 F.3d at 1016 (citing Campbell, 510 U.S. at 586, 114 S.Ct. 1164) (internal quotation marks omitted).\n. Harper & Row Publishers, Inc. v. Nation Enters., 471 U.S. 539, 564, 105 S.Ct. 2218, 85 L.Ed.2d 588 (1985) (noting that the scope of fair use is narrower with respect to unpublished works because the author\u2019s right to control the first public appearance of his work weighs against the use of his work before its release).\n. Id.\n. Worldwide Church of God, 227 F.3d at 1118 (internal quotation marks omitted).\n. Campbell, 510 U.S. at 586-87, 114 S.Ct. 1164.\n. Id. at 590, 114 S.Ct. 1164 (quoting 3 M. Nimmer & D. Nimmer, Nimmer on Copyright \u00a7 13.05[A][4] (1993)) (ellipses in original).\n. See id. at 591, 114 S.Ct. 1164 (stating that a work that supersedes the object of the original serves as a market replacement for it, making it likely that market harm will occur, but when the second use is transformative, market substitution is less certain).\n. We do not suggest that the inferior display quality of a reproduction is in any way dispos-itive or will always assist an alleged infringer in demonstrating fair use. In this case, however, it is extremely unlikely that users would download thumbnails for display purposes, as the quality full-size versions are easily accessible from Kelly\u2019s web sites.\nIn addition, we note that in the unique context of photographic images, the quality of the reproduction may matter more than in other fields of creative endeavor. The appearance of photographic images accounts for virtually their entire aesthetic value. '\n. See Kilroy v. Ruckelshaus, 738 F.2d 1448, 1452 (9th Cir.1984).\n. See United States v. Grayson, 879 F.2d 620, 625 (9th Cir.1989).",
+        "type": "majority",
+        "author": "T.G. NELSON, Circuit Judge."
+      }
+    ],
+    "attorneys": [
+      "Charles D. Ossola, Arnold & Porter, Washington, DC, for the plaintiff-appellant.",
+      "Steven Krongold, Arter and Hadden, Irvine, CA, for the plaintiff-appellant.",
+      "Judith B. Jennison, Perkins Coie LLP, San Francisco, CA, for the defendant-ap-pellee.",
+      "Victor S. Perlman, American Society of Media Phographers, Inc., Philadelphia, PA, for amici curiae National Music Publishers\u2019 Association.",
+      "Laura W. Brill and Elliot Brown, Irell & Manella, L.L.P., Los Angeles, CA, for ami-ci curiae AltaVista Co., Google, Inc., and Yahoo! Inc.",
+      "Fred von Lohmann, Electronic Frontier Foundation, San Francisco, CA, for amici curiae Electronic Frontier Foundation."
+    ],
+    "corrections": "",
+    "head_matter": "Leslie A. KELLY, an individual, dba Les Kelly Publications, dba Les Kelly Enterprises, dba Show Me The Gold, Plaintiff-Appellant, v. ARRIBA SOFT CORPORATION, an Illinois Corporation, Defendant-Appellee.\nNo. 00-55521.\nUnited States Court of Appeals, Ninth Circuit.\nArgued and Submitted Sept. 10, 2001.\nOpinion Filed Feb. 6, 2002.\nWithdrawn July 7, 2003.\nRe-filed July 7, 2003.\nCharles D. Ossola, Arnold & Porter, Washington, DC, for the plaintiff-appellant.\nSteven Krongold, Arter and Hadden, Irvine, CA, for the plaintiff-appellant.\nJudith B. Jennison, Perkins Coie LLP, San Francisco, CA, for the defendant-ap-pellee.\nVictor S. Perlman, American Society of Media Phographers, Inc., Philadelphia, PA, for amici curiae National Music Publishers\u2019 Association.\nLaura W. Brill and Elliot Brown, Irell & Manella, L.L.P., Los Angeles, CA, for ami-ci curiae AltaVista Co., Google, Inc., and Yahoo! Inc.\nFred von Lohmann, Electronic Frontier Foundation, San Francisco, CA, for amici curiae Electronic Frontier Foundation.\nBefore B. FLETCHER, T.G. NELSON, and BERZON, Circuit Judges."
+  },
+  "file_name": "0811-01",
+  "first_page_order": 841,
+  "last_page_order": 852
+}

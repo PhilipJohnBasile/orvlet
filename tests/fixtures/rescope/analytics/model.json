@@ -1,0 +1,29 @@
+{
+  "tables": [
+    { "name": "orders", "source": "orders", "description": "One row per order" },
+    { "name": "customers", "source": "crm", "table": "customers", "primaryKey": ["id"] },
+    { "name": "regions", "source": "crm", "table": "regions", "primaryKey": ["id"] },
+    { "name": "products", "source": "products", "primaryKey": ["sku"] }
+  ],
+  "dimensions": [
+    { "name": "region", "table": "regions", "column": "region", "description": "Sales region of the customer" },
+    { "name": "category", "table": "products", "column": "category", "description": "Product category" },
+    { "name": "order_month", "table": "orders", "column": "order_date", "grain": "month", "description": "Month of the order, YYYY-MM" },
+    { "name": "order_date", "table": "orders", "column": "order_date", "description": "Day of the order" },
+    { "name": "customer", "table": "customers", "column": "name" },
+    { "name": "signup_date", "table": "customers", "column": "signup_date" }
+  ],
+  "metrics": [
+    { "name": "revenue", "table": "orders", "agg": "sum", "column": "amount", "description": "Total order amount in USD" },
+    { "name": "order_count", "table": "orders", "agg": "count", "description": "Number of orders" },
+    { "name": "units", "table": "orders", "agg": "sum", "column": "quantity", "description": "Units sold" },
+    { "name": "bulk_revenue", "table": "orders", "agg": "sum", "column": "amount", "filter": { "column": "quantity", "op": ">=", "value": 3 }, "description": "Revenue of orders with at least 3 units" },
+    { "name": "bulk_share", "ratio": ["bulk_revenue", "revenue"], "description": "Share of revenue from bulk orders" },
+    { "name": "customer_count", "table": "customers", "agg": "count_distinct", "column": "id", "description": "Number of customers" }
+  ],
+  "joins": [
+    { "from": "orders.customer_id", "to": "customers.id", "relationship": "many_to_one" },
+    { "from": "customers.region_id", "to": "regions.id", "relationship": "many_to_one" },
+    { "from": "orders.sku", "to": "products.sku", "relationship": "many_to_one" }
+  ]
+}

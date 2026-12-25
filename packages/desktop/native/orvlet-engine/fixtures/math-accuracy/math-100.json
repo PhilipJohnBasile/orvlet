@@ -1,0 +1,613 @@
+{
+ "name": "orvlet-math-accuracy-100",
+ "row": 2269,
+ "frozen": "2026-10-29",
+ "seed": 20261029,
+ "standInFor": {
+  "dataset": "HuggingFaceH4/MATH-500",
+  "reason": "not present in this machine's Hugging Face cache (ls ~/.cache/huggingface/hub | grep -i math finds nothing) and no download was made; this frozen clean-room subset grades the same way until that dataset is downloaded"
+ },
+ "instruction": "Solve the problem. Give your reasoning in a sentence or two, then end with a final line of the form: Answer: <value>",
+ "problems": [
+  {
+   "id": "math-001",
+   "category": "algebra",
+   "problem": "Solve 7x + 1 = 43 for x.",
+   "answer": "6"
+  },
+  {
+   "id": "math-002",
+   "category": "fractions",
+   "problem": "What is 6/9 × 6/8?",
+   "answer": "1/2"
+  },
+  {
+   "id": "math-003",
+   "category": "algebra",
+   "problem": "Solve 8x + 25 = 41 for x.",
+   "answer": "2"
+  },
+  {
+   "id": "math-004",
+   "category": "ratio",
+   "problem": "A total of 70 is split in the ratio 2:3. What is the larger share?",
+   "answer": "42"
+  },
+  {
+   "id": "math-005",
+   "category": "arithmetic",
+   "problem": "What is 22 × 16 − 2?",
+   "answer": "350"
+  },
+  {
+   "id": "math-006",
+   "category": "arithmetic",
+   "problem": "What is 14 × 18 − 4?",
+   "answer": "248"
+  },
+  {
+   "id": "math-007",
+   "category": "number-theory",
+   "problem": "What is the sum of the first 5 positive even integers starting from 6?",
+   "answer": "50"
+  },
+  {
+   "id": "math-008",
+   "category": "geometry",
+   "problem": "A rectangle is 6 units wide and 17 units tall. What is its area, in square units?",
+   "answer": "102"
+  },
+  {
+   "id": "math-009",
+   "category": "percent",
+   "problem": "What is 80% of 560?",
+   "answer": "448"
+  },
+  {
+   "id": "math-010",
+   "category": "word-problem",
+   "problem": "A traveller moves at 37 km/h for 3 hours. How many kilometres are covered?",
+   "answer": "111"
+  },
+  {
+   "id": "math-011",
+   "category": "number-theory",
+   "problem": "What is the greatest common divisor of 26 and 52?",
+   "answer": "26"
+  },
+  {
+   "id": "math-012",
+   "category": "word-problem",
+   "problem": "A reading starts at page 70 and drops by 9 pages. What page is it now?",
+   "answer": "61"
+  },
+  {
+   "id": "math-013",
+   "category": "number-theory",
+   "problem": "What is the sum of the first 9 positive even integers starting from 18?",
+   "answer": "234"
+  },
+  {
+   "id": "math-014",
+   "category": "arithmetic",
+   "problem": "Compute (33 + 9) × 5.",
+   "answer": "210"
+  },
+  {
+   "id": "math-015",
+   "category": "number-theory",
+   "problem": "What is the least common multiple of 17 and 20?",
+   "answer": "340"
+  },
+  {
+   "id": "math-016",
+   "category": "number-theory",
+   "problem": "What is the sum of the first 11 positive even integers starting from 10?",
+   "answer": "220"
+  },
+  {
+   "id": "math-017",
+   "category": "fractions",
+   "problem": "What is 3/6 + 1/7?",
+   "answer": "9/14"
+  },
+  {
+   "id": "math-018",
+   "category": "arithmetic",
+   "problem": "What is 32 × (18 + 3)?",
+   "answer": "672"
+  },
+  {
+   "id": "math-019",
+   "category": "word-problem",
+   "problem": "9 items are packed 4 to a box. How many boxes are needed?",
+   "answer": "3"
+  },
+  {
+   "id": "math-020",
+   "category": "algebra",
+   "problem": "Solve 8x + 12 = 52 for x.",
+   "answer": "5"
+  },
+  {
+   "id": "math-021",
+   "category": "fractions",
+   "problem": "What is 6/2 + 6/9?",
+   "answer": "11/3"
+  },
+  {
+   "id": "math-022",
+   "category": "arithmetic",
+   "problem": "What is 37 × 17 − 2?",
+   "answer": "627"
+  },
+  {
+   "id": "math-023",
+   "category": "algebra",
+   "problem": "Solve 8x + 7 = -1 for x.",
+   "answer": "-1"
+  },
+  {
+   "id": "math-024",
+   "category": "number-theory",
+   "problem": "What is the least common multiple of 15 and 14?",
+   "answer": "210"
+  },
+  {
+   "id": "math-025",
+   "category": "geometry",
+   "problem": "A square has side length 9 units. What is its area, in square units?",
+   "answer": "81"
+  },
+  {
+   "id": "math-026",
+   "category": "algebra",
+   "problem": "Solve 4x + 14 = -2 for x.",
+   "answer": "-4"
+  },
+  {
+   "id": "math-027",
+   "category": "fractions",
+   "problem": "What is 2/6 − 1/6?",
+   "answer": "1/6"
+  },
+  {
+   "id": "math-028",
+   "category": "fractions",
+   "problem": "What is 6/8 + 7/8?",
+   "answer": "13/8"
+  },
+  {
+   "id": "math-029",
+   "category": "geometry",
+   "problem": "A rectangle is 9 units wide and 8 units tall. What is its perimeter, in units?",
+   "answer": "34"
+  },
+  {
+   "id": "math-030",
+   "category": "arithmetic",
+   "problem": "What is 28 × (12 + 5)?",
+   "answer": "476"
+  },
+  {
+   "id": "math-031",
+   "category": "percent",
+   "problem": "What is 20% of 280?",
+   "answer": "56"
+  },
+  {
+   "id": "math-032",
+   "category": "fractions",
+   "problem": "What is 2/7 + 5/7?",
+   "answer": "1"
+  },
+  {
+   "id": "math-033",
+   "category": "fractions",
+   "problem": "What is 10/7 − 1/7?",
+   "answer": "9/7"
+  },
+  {
+   "id": "math-034",
+   "category": "geometry",
+   "problem": "A rectangle is 24 units wide and 5 units tall. What is its perimeter, in units?",
+   "answer": "58"
+  },
+  {
+   "id": "math-035",
+   "category": "percent",
+   "problem": "What is 10% of 800?",
+   "answer": "80"
+  },
+  {
+   "id": "math-036",
+   "category": "number-theory",
+   "problem": "What is the least common multiple of 10 and 5?",
+   "answer": "10"
+  },
+  {
+   "id": "math-037",
+   "category": "fractions",
+   "problem": "What is 3/5 + 2/3?",
+   "answer": "19/15"
+  },
+  {
+   "id": "math-038",
+   "category": "percent",
+   "problem": "What is 10% of 140?",
+   "answer": "14"
+  },
+  {
+   "id": "math-039",
+   "category": "number-theory",
+   "problem": "What is the remainder when 84 is divided by 4?",
+   "answer": "0"
+  },
+  {
+   "id": "math-040",
+   "category": "percent",
+   "problem": "What is 15% of 540?",
+   "answer": "81"
+  },
+  {
+   "id": "math-041",
+   "category": "percent",
+   "problem": "What is 30% of 440?",
+   "answer": "132"
+  },
+  {
+   "id": "math-042",
+   "category": "arithmetic",
+   "problem": "What is 43 × 18 + 10?",
+   "answer": "784"
+  },
+  {
+   "id": "math-043",
+   "category": "ratio",
+   "problem": "A total of 99 is split in the ratio 3:6. What is the larger share?",
+   "answer": "66"
+  },
+  {
+   "id": "math-044",
+   "category": "arithmetic",
+   "problem": "What is 36 × 7 + 12?",
+   "answer": "264"
+  },
+  {
+   "id": "math-045",
+   "category": "algebra",
+   "problem": "Solve 5x + 10 = -5 for x.",
+   "answer": "-3"
+  },
+  {
+   "id": "math-046",
+   "category": "number-theory",
+   "problem": "What is the sum of the first 10 positive even integers starting from 10?",
+   "answer": "190"
+  },
+  {
+   "id": "math-047",
+   "category": "ratio",
+   "problem": "A total of 60 is split in the ratio 3:3. What is the larger share?",
+   "answer": "30"
+  },
+  {
+   "id": "math-048",
+   "category": "geometry",
+   "problem": "A triangle has base 13 units and height 5 units. What is its area, in square units?",
+   "answer": "32.5"
+  },
+  {
+   "id": "math-049",
+   "category": "algebra",
+   "problem": "Solve 6x + 8 = 56 for x.",
+   "answer": "8"
+  },
+  {
+   "id": "math-050",
+   "category": "algebra",
+   "problem": "Solve 3x + 6 = 30 for x.",
+   "answer": "8"
+  },
+  {
+   "id": "math-051",
+   "category": "word-problem",
+   "problem": "14 items are packed 4 to a box. How many boxes are needed?",
+   "answer": "4"
+  },
+  {
+   "id": "math-052",
+   "category": "ratio",
+   "problem": "A total of 112 is split in the ratio 3:5. What is the smaller share?",
+   "answer": "42"
+  },
+  {
+   "id": "math-053",
+   "category": "algebra",
+   "problem": "Solve 5x + 8 = 3 for x.",
+   "answer": "-1"
+  },
+  {
+   "id": "math-054",
+   "category": "ratio",
+   "problem": "A total of 91 is split in the ratio 5:2. What is the smaller share?",
+   "answer": "26"
+  },
+  {
+   "id": "math-055",
+   "category": "algebra",
+   "problem": "Solve 6x + 3 = 15 for x.",
+   "answer": "2"
+  },
+  {
+   "id": "math-056",
+   "category": "ratio",
+   "problem": "A total of 64 is split in the ratio 6:2. What is the larger share?",
+   "answer": "48"
+  },
+  {
+   "id": "math-057",
+   "category": "geometry",
+   "problem": "A square has side length 20 units. What is its area, in square units?",
+   "answer": "400"
+  },
+  {
+   "id": "math-058",
+   "category": "geometry",
+   "problem": "A rectangle is 11 units wide and 26 units tall. What is its perimeter, in units?",
+   "answer": "74"
+  },
+  {
+   "id": "math-059",
+   "category": "percent",
+   "problem": "What is 50% of 220?",
+   "answer": "110"
+  },
+  {
+   "id": "math-060",
+   "category": "geometry",
+   "problem": "A square has side length 16 units. What is its area, in square units?",
+   "answer": "256"
+  },
+  {
+   "id": "math-061",
+   "category": "arithmetic",
+   "problem": "Compute (41 + 10) × 3.",
+   "answer": "153"
+  },
+  {
+   "id": "math-062",
+   "category": "geometry",
+   "problem": "A rectangle is 4 units wide and 12 units tall. What is its area, in square units?",
+   "answer": "48"
+  },
+  {
+   "id": "math-063",
+   "category": "percent",
+   "problem": "What is 60% of 760?",
+   "answer": "456"
+  },
+  {
+   "id": "math-064",
+   "category": "word-problem",
+   "problem": "A traveller moves at 40 km/h for 4 hours. How many kilometres are covered?",
+   "answer": "160"
+  },
+  {
+   "id": "math-065",
+   "category": "ratio",
+   "problem": "A total of 36 is split in the ratio 4:2. What is the larger share?",
+   "answer": "24"
+  },
+  {
+   "id": "math-066",
+   "category": "algebra",
+   "problem": "Solve 7x + 16 = 16 for x.",
+   "answer": "0"
+  },
+  {
+   "id": "math-067",
+   "category": "algebra",
+   "problem": "Solve 5x + 9 = 54 for x.",
+   "answer": "9"
+  },
+  {
+   "id": "math-068",
+   "category": "algebra",
+   "problem": "Solve 9x + 10 = 1 for x.",
+   "answer": "-1"
+  },
+  {
+   "id": "math-069",
+   "category": "geometry",
+   "problem": "A square has side length 18 units. What is its area, in square units?",
+   "answer": "324"
+  },
+  {
+   "id": "math-070",
+   "category": "arithmetic",
+   "problem": "What is 31 × 17 − 11?",
+   "answer": "516"
+  },
+  {
+   "id": "math-071",
+   "category": "geometry",
+   "problem": "A rectangle is 6 units wide and 10 units tall. What is its perimeter, in units?",
+   "answer": "32"
+  },
+  {
+   "id": "math-072",
+   "category": "algebra",
+   "problem": "Solve 6x + 21 = 33 for x.",
+   "answer": "2"
+  },
+  {
+   "id": "math-073",
+   "category": "ratio",
+   "problem": "A total of 140 is split in the ratio 4:6. What is the larger share?",
+   "answer": "84"
+  },
+  {
+   "id": "math-074",
+   "category": "percent",
+   "problem": "What is 60% of 600?",
+   "answer": "360"
+  },
+  {
+   "id": "math-075",
+   "category": "word-problem",
+   "problem": "Something costs 23 dollars each and 9 are bought. What is the total cost, in dollars?",
+   "answer": "207"
+  },
+  {
+   "id": "math-076",
+   "category": "arithmetic",
+   "problem": "What is 32 × (14 + 11)?",
+   "answer": "800"
+  },
+  {
+   "id": "math-077",
+   "category": "fractions",
+   "problem": "What is 5/3 × 2/4?",
+   "answer": "5/6"
+  },
+  {
+   "id": "math-078",
+   "category": "arithmetic",
+   "problem": "What is 17 × 15 − 9?",
+   "answer": "246"
+  },
+  {
+   "id": "math-079",
+   "category": "word-problem",
+   "problem": "A traveller moves at 57 km/h for 3 hours. How many kilometres are covered?",
+   "answer": "171"
+  },
+  {
+   "id": "math-080",
+   "category": "percent",
+   "problem": "What is 20% of 440?",
+   "answer": "88"
+  },
+  {
+   "id": "math-081",
+   "category": "percent",
+   "problem": "What is 40% of 280?",
+   "answer": "112"
+  },
+  {
+   "id": "math-082",
+   "category": "percent",
+   "problem": "What is 30% of 180?",
+   "answer": "54"
+  },
+  {
+   "id": "math-083",
+   "category": "word-problem",
+   "problem": "A reading starts at page 120 and drops by 25 pages. What page is it now?",
+   "answer": "95"
+  },
+  {
+   "id": "math-084",
+   "category": "arithmetic",
+   "problem": "What is 19 × 11 + 3?",
+   "answer": "212"
+  },
+  {
+   "id": "math-085",
+   "category": "word-problem",
+   "problem": "Something costs 30 dollars each and 9 are bought. What is the total cost, in dollars?",
+   "answer": "270"
+  },
+  {
+   "id": "math-086",
+   "category": "ratio",
+   "problem": "A total of 60 is split in the ratio 1:3. What is the larger share?",
+   "answer": "45"
+  },
+  {
+   "id": "math-087",
+   "category": "number-theory",
+   "problem": "What is the remainder when 9 is divided by 3?",
+   "answer": "0"
+  },
+  {
+   "id": "math-088",
+   "category": "arithmetic",
+   "problem": "What is 8 × 8 − 5?",
+   "answer": "59"
+  },
+  {
+   "id": "math-089",
+   "category": "fractions",
+   "problem": "What is 3/4 + 7/8?",
+   "answer": "13/8"
+  },
+  {
+   "id": "math-090",
+   "category": "fractions",
+   "problem": "What is 3/2 × 8/4?",
+   "answer": "3"
+  },
+  {
+   "id": "math-091",
+   "category": "geometry",
+   "problem": "A triangle has base 9 units and height 9 units. What is its area, in square units?",
+   "answer": "40.5"
+  },
+  {
+   "id": "math-092",
+   "category": "ratio",
+   "problem": "A total of 121 is split in the ratio 7:4. What is the smaller share?",
+   "answer": "44"
+  },
+  {
+   "id": "math-093",
+   "category": "word-problem",
+   "problem": "A reading starts at page 90 and drops by 17 pages. What page is it now?",
+   "answer": "73"
+  },
+  {
+   "id": "math-094",
+   "category": "ratio",
+   "problem": "A total of 44 is split in the ratio 5:6. What is the larger share?",
+   "answer": "24"
+  },
+  {
+   "id": "math-095",
+   "category": "algebra",
+   "problem": "Solve 4x + 8 = 36 for x.",
+   "answer": "7"
+  },
+  {
+   "id": "math-096",
+   "category": "fractions",
+   "problem": "What is 10/10 − 5/10?",
+   "answer": "1/2"
+  },
+  {
+   "id": "math-097",
+   "category": "fractions",
+   "problem": "What is 7/2 + 7/3?",
+   "answer": "35/6"
+  },
+  {
+   "id": "math-098",
+   "category": "ratio",
+   "problem": "A total of 30 is split in the ratio 1:4. What is the smaller share?",
+   "answer": "6"
+  },
+  {
+   "id": "math-099",
+   "category": "geometry",
+   "problem": "A rectangle is 18 units wide and 21 units tall. What is its area, in square units?",
+   "answer": "378"
+  },
+  {
+   "id": "math-100",
+   "category": "arithmetic",
+   "problem": "Compute (21 + 3) × 12.",
+   "answer": "288"
+  }
+ ]
+}

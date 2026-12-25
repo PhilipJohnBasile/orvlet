@@ -1,0 +1,7 @@
+# Synthetic literal metadata fixture; no executable script or upstream implementation.
+APP_NAME="llmster"
+APP_VERSION="0.1.0-2"
+APP_VARIANT="full"
+ZIP_EXT=".tar.gz"
+CHECKSUM_EXT=".sha512"
+ARTIFACT_DOWNLOAD_URL="llmster.lmstudio.ai/download"

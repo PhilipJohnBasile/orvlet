@@ -1,0 +1,13 @@
+{
+  "name": "boolbase",
+  "version": "1.0.0-orvlet.1",
+  "private": true,
+  "description": "Orvlet's in-repo replacement for the boolbase npm package (trueFunc/falseFunc), used by css-select, nth-check and cheerio-select through a pnpm override. See specs/release-provenance-sbom.md.",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts"
+  ]
+}

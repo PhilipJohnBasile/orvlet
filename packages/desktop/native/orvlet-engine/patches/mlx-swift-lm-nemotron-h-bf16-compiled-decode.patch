@@ -1,0 +1,186 @@
+--- a/Libraries/MLXLLM/Models/NemotronH.swift
++++ b/Libraries/MLXLLM/Models/NemotronH.swift
+@@ -42,12 +42,16 @@
+ 
+ // MARK: - Activations
+ 
+-/// Squared ReLU activation: relu(x)^2
+-private func relu2(_ x: MLXArray) -> MLXArray {
+-    let y = MLX.maximum(x, MLXArray(0))
++/// Squared ReLU activation: relu(x)^2, preserving input dtype on BF16/FP16 checkpoints.
++private let compiledRelu2: @Sendable (MLXArray) -> MLXArray = compile(shapeless: true) { x in
++    let y = MLX.maximum(x, MLXArray(0, dtype: x.dtype))
+     return y * y
+ }
+ 
++private func relu2(_ x: MLXArray) -> MLXArray {
++    compiledRelu2(x)
++}
++
+ // MARK: - MambaRMSNormGated
+ 
+ private class NemotronHRMSNormGated: Module {
+@@ -77,10 +81,8 @@
+         let unflattened = states.reshaped(newShape)
+ 
+         // Python: x = mx.fast.rms_norm(x, weight=None, eps=self.eps)
+-        // Apply RMS norm per group WITHOUT scaling (pass ones as weight)
+-        // Swift rmsNorm doesn't accept nil, so we use identity weight
+-        let identityWeight = MLXArray.ones([groupSize])
+-        let normed = MLXFast.rmsNorm(unflattened, weight: identityWeight, eps: eps)
++        // Use MLXArray.mlxNone to preserve BF16/FP16 dtype (untyped ones promotes to Float32).
++        let normed = MLXFast.rmsNorm(unflattened, weight: MLXArray.mlxNone, eps: eps)
+ 
+         // Python: return self.weight * x.flatten(-2)
+         // Flatten back to [..., hidden] and apply learned weight
+@@ -284,7 +286,52 @@
+         let flattenedY = y.flattened(start: 2)
+         return outProj(norm(flattenedY, gate: gate))
+     }
++
++    /// Single-token unmasked decode with explicit conv/recurrent state boundaries for `CompiledTrace`.
++    func decodeStep(
++        _ hiddenStates: MLXArray,
++        convState: MLXArray,
++        recState: MLXArray
++    ) -> (output: MLXArray, newConvState: MLXArray, newRecState: MLXArray) {
++        let projected = inProj(hiddenStates)
++        let splits = split(
++            projected, indices: [intermediateSize, intermediateSize + convDim], axis: -1)
++        let gate = splits[0]
++        let convInput = splits[1]
++        let dt = splits[2]
+ 
++        let padded = concatenated([convState, convInput], axis: 1)
++        let newConvState = contiguous(padded[0..., 1..., 0...])
++        let convOutput = silu(conv1d(padded))
++        let convSplits = split(
++            convOutput,
++            indices: [intermediateSize, intermediateSize + numGroups * ssmStateSize],
++            axis: -1
++        )
++
++        let B0 = hiddenStates.dim(0)
++        let hidden = convSplits[0].reshaped([B0, 1, numHeads, headDim])
++        let B = convSplits[1].reshaped([B0, 1, numGroups, ssmStateSize])
++        let C = convSplits[2].reshaped([B0, 1, numGroups, ssmStateSize])
++        let dtArray = dt.reshaped([B0, 1, numHeads])
++
++        let (y, nextState) = ssmUpdate(
++            hiddenStates: hidden,
++            ALog: aLog,
++            B: B,
++            C: C,
++            D: D,
++            dt: dtArray,
++            dtBias: dtBias,
++            state: recState,
++            timeStepLimit: timeStepLimit,
++            mask: nil
++        )
++
++        let flattenedY = y.flattened(start: 2)
++        return (outProj(norm(flattenedY, gate: gate)), newConvState, nextState)
++    }
++
+     // Protocol conformance
+     func callAsFunction(
+         _ x: MLXArray,
+@@ -336,6 +383,22 @@
+         self._wo.wrappedValue = Linear(numHeads * headDim, dim, bias: attentionBias)
+ 
+         super.init()
++    }
++
++    func projectQKV(_ x: MLXArray) -> (MLXArray, MLXArray, MLXArray) {
++        let B = x.dim(0)
++        let L = x.dim(1)
++
++        let queries = wq(x).reshaped(B, L, numHeads, headDim).transposed(0, 2, 1, 3)
++        let keys = wk(x).reshaped(B, L, numKeyValueHeads, headDim).transposed(0, 2, 1, 3)
++        let values = wv(x).reshaped(B, L, numKeyValueHeads, headDim).transposed(0, 2, 1, 3)
++        return (queries, keys, values)
++    }
++
++    func mergeAndProject(_ output: MLXArray) -> MLXArray {
++        let B = output.dim(0)
++        let L = output.dim(2)
++        return wo(output.transposed(0, 2, 1, 3).reshaped(B, L, -1))
+     }
+ 
+     private func attentionForward(
+@@ -629,6 +692,33 @@
+         }
+ 
+         super.init()
++    }
++
++    private let compiledStateless = CompiledTrace<NemotronHBlock> { block, arguments in
++        let x = arguments[0]
++        let hidden = block.norm(x)
++        let mixerFunc = block.mixer as! NemotronHMixer
++        let output = mixerFunc(hidden, attentionMask: .none, ssmMask: nil, cache: nil)
++        return [x + output]
++    }
++
++    private let compiledMamba = CompiledTrace<NemotronHBlock> { block, arguments in
++        let x = arguments[0]
++        let mamba = block.mixer as! NemotronHMamba2Mixer
++        let (output, newConv, newRec) = mamba.decodeStep(
++            block.norm(x), convState: arguments[1], recState: arguments[2])
++        return [x + output, newConv, newRec]
++    }
++
++    private let compiledAttentionPre = CompiledTrace<NemotronHBlock> { block, arguments in
++        let attn = block.mixer as! NemotronHAttention
++        let (q, k, v) = attn.projectQKV(block.norm(arguments[0]))
++        return [q, k, v]
++    }
++
++    private let compiledAttentionPost = CompiledTrace<NemotronHBlock> { block, arguments in
++        let attn = block.mixer as! NemotronHAttention
++        return [arguments[0] + attn.mergeAndProject(arguments[1])]
+     }
+ 
+     func callAsFunction(
+@@ -638,6 +728,40 @@
+         cache: KVCache?,
+         checkpointAfter: Int? = nil
+     ) -> MLXArray {
++        if x.dim(1) == 1, checkpointAfter == nil {
++            switch blockType {
++            case .moe, .mlp:
++                return compiledStateless(self, x)
++            case .mamba:
++                if ssmMask == nil,
++                    let mamba = mixer as? NemotronHMamba2Mixer,
++                    mamba.convKernelSize > 1,
++                    let mambaCache = cache as? MambaCache,
++                    let convState = mambaCache[0],
++                    let recState = mambaCache[1]
++                {
++                    let out = compiledMamba(self, [x, convState, recState])
++                    mambaCache[0] = out[1]
++                    mambaCache[1] = out[2]
++                    mambaCache.advance(1)
++                    return out[0]
++                }
++            case .attention:
++                if let attn = mixer as? NemotronHAttention, let cache {
++                    let qkv = compiledAttentionPre(self, [x])
++                    let attended = attentionWithCacheUpdate(
++                        queries: qkv[0],
++                        keys: qkv[1],
++                        values: qkv[2],
++                        cache: cache,
++                        scale: attn.scale,
++                        mask: attentionMask
++                    )
++                    return compiledAttentionPost(self, [x, attended])[0]
++                }
++            }
++        }
++
+         let hidden = norm(x)
+ 
+         if let checkpointAfter, let mamba = mixer as? NemotronHMamba2Mixer {

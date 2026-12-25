@@ -1,0 +1,127 @@
+--- a/Libraries/MLXLLM/Models/Qwen35MTP.swift
++++ b/Libraries/MLXLLM/Models/Qwen35MTP.swift
+@@ -67,10 +67,16 @@
+ 
+ public final class Qwen35MTPDraftModel: Module, StatefulMTPDrafterModel {
+     public let configuration: Qwen35TextConfiguration
+-    public let maximumBlockSize: Int? = 2
++    /// Orvlet row 504: the head chains its own output for up to three candidates per round. The
++    /// hybrid target checkpoints its recurrent state after every candidate it verifies
++    /// (`Qwen35TextModel.maximumNativeTargetCacheRewind`), so any accepted prefix rewinds exactly.
++    public let maximumBlockSize: Int? = 4
+     public let requiresSharedTargetKV = false
+     public let requiresPromptPrefill = true
+-    public let requiresGreedySampling = true
++    /// Candidates are the head's greedy choices and the verifier emits the target's own sample at
++    /// every position, so a sampled request keeps the target's distribution (and draws the
++    /// sampler once per emitted token, as ordinary decoding does).
++    public let requiresGreedySampling = false
+     private let preconvertedNorms: Bool
+ 
+     @ModuleInfo(key: "mtp") var mtp: Qwen35MTPPredictor
+@@ -123,7 +129,7 @@
+         state.seedHidden = mtpHidden[0..., (-1)..., 0...]
+         state.seedToken = sampleMTPSeed(
+             hidden: state.seedHidden!, targetEmbedTokens: targetEmbedTokens,
+-            lmHead: lmHead, sampler: sampler)
++            lmHead: lmHead, sampler: ArgMaxSampler())
+         state.proposalAppended = 0
+     }
+ 
+@@ -164,11 +170,34 @@
+         let (targetEmbedTokens, lmHead) = targetEmbeddingAndHead(target)
+         let inputEmbedding = mtp.embedTokens ?? targetEmbedTokens
+ 
+-        if let seed = state.seedToken {
++        if let seed = state.seedToken, let seedHidden = state.seedHidden {
+             state.seedToken = nil
+             state.seedHidden = nil
+             state.proposalAppended = 0
+-            return seed
++            guard blockSize > 2 else { return seed }
++            // Chain the head on its own output for the remaining candidates. Each step appends
++            // one tentative entry to the private cache; commit trims all of them and re-runs the
++            // head over the verified tokens with the target's hidden states.
++            state.proposalAppended = blockSize - 2
++            let chained = draftMTPTokenBlock(
++                targetEmbedTokens: targetEmbedTokens,
++                lmHead: lmHead,
++                inputEmbedding: inputEmbedding,
++                lastToken: seed,
++                lastHidden: seedHidden,
++                queryOffset: state.nextPosition,
++                blockSize: blockSize - 1,
++                sampler: ArgMaxSampler(),
++                cache: state.cache
++            ) { inputsEmbeds, hiddenStates, cache, positionOffset in
++                mtp(
++                    inputsEmbeds: inputsEmbeds,
++                    hiddenStates: hiddenStates,
++                    cache: cache,
++                    positionOffset: positionOffset)
++            }
++            state.nextPosition += state.proposalAppended
++            return concatenated([normalizedMTPColumn(seed), chained], axis: 1)
+         }
+ 
+         state.proposalAppended = blockSize - 1
+@@ -180,7 +209,7 @@
+             lastHidden: lastHidden,
+             queryOffset: queryOffset,
+             blockSize: blockSize,
+-            sampler: sampler,
++            sampler: ArgMaxSampler(),
+             cache: state.cache
+         ) { inputsEmbeds, hiddenStates, cache, positionOffset in
+             mtp(
+@@ -203,8 +232,10 @@
+         state: inout MTPDrafterState,
+         sampler: any LogitSampler
+     ) {
+-        let keepAppended = Swift.min(acceptedCount, state.proposalAppended)
+-        let trim = state.proposalAppended - keepAppended
++        // Tentative entries were conditioned on the head's own hidden states. Drop every one and
++        // re-run the head over the verified tokens with the target's hidden states, so the private
++        // cache always describes exactly the emitted sequence.
++        let trim = state.proposalAppended
+         if trim > 0 {
+             trimPromptCache(state.cache, numTokens: trim)
+             state.nextPosition -= trim
+@@ -212,7 +243,7 @@
+ 
+         var tokens = [MLXArray]()
+         var hiddens = [MLXArray]()
+-        for index in keepAppended ..< acceptedCount {
++        for index in 0 ..< acceptedCount {
+             tokens.append(draftTokens[0..., index ..< (index + 1)])
+             hiddens.append(targetHidden[0..., index ..< (index + 1), 0...])
+         }
+@@ -232,7 +263,7 @@
+         state.seedHidden = mtpHidden[0..., (-1)..., 0...]
+         state.seedToken = sampleMTPSeed(
+             hidden: state.seedHidden!, targetEmbedTokens: targetEmbedTokens,
+-            lmHead: lmHead, sampler: sampler)
++            lmHead: lmHead, sampler: ArgMaxSampler())
+         state.proposalAppended = 0
+     }
+ 
+@@ -248,6 +248,9 @@
+     private func targetEmbeddingAndHead(_ target: any LanguageModel) -> (Embedding, Linear?) {
++        if let batch = target as? any OrvletRowBatchTarget {
++            return targetEmbeddingAndHead(batch.orvletUnwrappedTarget)
++        }
+         if let model = target as? Qwen35Model {
+             return (model.languageModel.model.embedTokens, model.languageModel.lmHead)
+         }
+@@ -255,4 +258,12 @@
+         fatalError(
+             "Qwen35MTPDraftModel requires a Qwen35 target, got \(type(of: target))")
+     }
+ }
++
++/// Orvlet concurrent MTP verification (rows 2020/2126/2133/2298): a target view that forwards a
++/// shared batched forward keeps the real target reachable here, so the draft head still reads the
++/// trained target's embedding and output head. The view forwards model calls; this is read-only.
++public protocol OrvletRowBatchTarget {
++    var orvletUnwrappedTarget: any LanguageModel { get }
++}

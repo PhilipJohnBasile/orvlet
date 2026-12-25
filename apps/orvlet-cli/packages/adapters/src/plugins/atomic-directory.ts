@@ -1,0 +1,432 @@
+import { randomUUID } from "node:crypto";
+import { existsSync, readFileSync, renameSync, rmSync } from "node:fs";
+import {
+  access,
+  mkdir,
+  mkdtemp,
+  rename,
+  rm,
+  writeFile,
+} from "node:fs/promises";
+import { basename, dirname, join, resolve } from "node:path";
+import { appendPluginSourceCleanupError, cleanupPluginSourceBestEffort } from "./helpers.js";
+import { copyDirectoryContained } from "./contained-copy.js";
+import { getAtomicRecoveryPaths, type DroppedSymlink } from "./atomic-directory-support.js";
+export { copyDirectoryContained } from "./contained-copy.js";
+export type { DroppedSymlink } from "./atomic-directory-support.js";
+
+interface ActivateDirectoryAtomicallyInput {
+  authorityPath?: string;
+  prepare?: (stagedPath: string) => Promise<void>;
+  signal?: AbortSignal;
+  sourcePath?: string;
+  targetPath: string;
+}
+
+export interface AtomicDirectoryActivation {
+  /**
+   * Symbolic links in `sourcePath` that were not copied because they point outside it or dangle
+   * (paths relative to the copied root, `/`-separated).
+   */
+  droppedSymlinks: DroppedSymlink[];
+  finalize: () => Promise<void>;
+  rollback: () => Promise<void>;
+  transactionId: string;
+}
+
+interface AtomicTransactionRecordV1 {
+  stageName: string;
+  version: 1;
+}
+
+interface AtomicTransactionRecordV2 {
+  authorityPath?: string;
+  hadTarget: boolean;
+  mode: "coordinated" | "standalone";
+  ownerId: string;
+  ownerPid: number;
+  stageName: string;
+  transactionId: string;
+  version: 2;
+}
+
+type AtomicTransactionRecord = AtomicTransactionRecordV1 | AtomicTransactionRecordV2;
+
+const atomicProcessOwnerId = randomUUID();
+const activeAtomicReservations = new Set<string>();
+const activeAtomicTargets = new Map<
+  string,
+  Pick<AtomicTransactionRecordV2, "authorityPath" | "hadTarget" | "mode" | "transactionId">
+>();
+
+export function recoverAtomicTargetSync(targetPath: string): string {
+  const parent = dirname(targetPath);
+  const name = basename(targetPath);
+  const { backupPath, transactionPath } = getAtomicRecoveryPaths(targetPath);
+  const targetKey = resolve(targetPath);
+  const activeTransaction = activeAtomicTargets.get(targetKey);
+
+  let transaction: AtomicTransactionRecord | undefined;
+  try {
+    const parsed = JSON.parse(
+      readFileSync(transactionPath, "utf8"),
+    ) as Partial<AtomicTransactionRecord>;
+    if (parsed.version === 1 && typeof parsed.stageName === "string") {
+      transaction = { stageName: parsed.stageName, version: 1 };
+    } else if (
+      parsed.version === 2 &&
+      typeof parsed.stageName === "string" &&
+      typeof parsed.transactionId === "string" &&
+      typeof parsed.ownerId === "string" &&
+      Number.isSafeInteger(parsed.ownerPid) &&
+      (parsed.ownerPid ?? 0) > 0 &&
+      typeof parsed.hadTarget === "boolean" &&
+      (parsed.mode === "coordinated" || parsed.mode === "standalone") &&
+      (parsed.authorityPath === undefined || typeof parsed.authorityPath === "string")
+    ) {
+      transaction = parsed as AtomicTransactionRecordV2;
+    }
+  } catch {
+    transaction = undefined;
+  }
+
+  // marker The deal has begun and cannot be proven writer It is out. normal overview/discovery
+  // If the work is still active, it will be taken away rollback backup, Even removed writer of staging.
+  // When active, read from backup if authority state does not yet include transactionId; read target once committed.
+  if (activeTransaction) {
+    return resolveLiveAtomicReadPath(targetPath, backupPath, activeTransaction);
+  }
+  if (transaction?.version === 2 && isAtomicTransactionOwnerAlive(transaction)) {
+    return resolveLiveAtomicReadPath(targetPath, backupPath, transaction);
+  }
+
+  if (transaction?.version === 2 && transaction.mode === "coordinated") {
+    const authorityCommitted =
+      typeof transaction.authorityPath === "string" &&
+      authorityContainsTransactionSync(transaction.authorityPath, transaction.transactionId);
+    if (authorityCommitted) {
+      if (existsSync(targetPath) && existsSync(backupPath)) {
+        rmSync(backupPath, { force: true, recursive: true });
+      } else if (!existsSync(targetPath) && existsSync(backupPath)) {
+        // Theoretically, the authority is only target Write after activation; Priority to restore a full version in an unusual disk state.
+        renameSync(backupPath, targetPath);
+      }
+    } else if (existsSync(backupPath)) {
+      rmSync(targetPath, { force: true, recursive: true });
+      renameSync(backupPath, targetPath);
+    } else if (!transaction.hadTarget) {
+      rmSync(targetPath, { force: true, recursive: true });
+    }
+  } else if (!existsSync(targetPath) && existsSync(backupPath)) {
+    renameSync(backupPath, targetPath);
+  } else if (existsSync(targetPath) && existsSync(backupPath)) {
+    rmSync(backupPath, { force: true, recursive: true });
+  }
+
+  if (transaction?.stageName.startsWith(`.${name}.stage-`)) {
+    rmSync(join(parent, transaction.stageName), { force: true, recursive: true });
+  }
+  rmSync(transactionPath, { force: true });
+  return targetPath;
+}
+
+function resolveLiveAtomicReadPath(
+  targetPath: string,
+  backupPath: string,
+  transaction: Pick<
+    AtomicTransactionRecordV2,
+    "authorityPath" | "hadTarget" | "mode" | "transactionId"
+  >,
+): string {
+  if (
+    transaction.mode === "coordinated" &&
+    transaction.authorityPath &&
+    authorityContainsTransactionSync(transaction.authorityPath, transaction.transactionId)
+  ) {
+    return targetPath;
+  }
+  if (existsSync(backupPath)) return backupPath;
+  if (transaction.hadTarget && existsSync(targetPath)) return targetPath;
+  return backupPath;
+}
+
+function isAtomicTransactionOwnerAlive(transaction: AtomicTransactionRecordV2): boolean {
+  if (transaction.ownerPid === process.pid) {
+    return transaction.ownerId === atomicProcessOwnerId;
+  }
+  try {
+    process.kill(transaction.ownerPid, 0);
+    return true;
+  } catch (error) {
+    return (error as NodeJS.ErrnoException).code === "EPERM";
+  }
+}
+
+function authorityContainsTransactionSync(authorityPath: string, transactionId: string): boolean {
+  const readableAuthorityPath = recoverAtomicTargetSync(authorityPath);
+  let value: unknown;
+  try {
+    value = JSON.parse(readFileSync(readableAuthorityPath, "utf8")) as unknown;
+  } catch {
+    return false;
+  }
+  const pending: unknown[] = [value];
+  while (pending.length > 0) {
+    const current = pending.pop();
+    if (!current || typeof current !== "object") continue;
+    if (!Array.isArray(current) && "cacheTransactionId" in current) {
+      const record = current as { cacheTransactionId?: unknown };
+      if (record.cacheTransactionId === transactionId) return true;
+    }
+    pending.push(...(Array.isArray(current) ? current : Object.values(current)));
+  }
+  return false;
+}
+
+async function writeAtomicTransaction(
+  targetPath: string,
+  stagePath: string,
+  input: Pick<AtomicTransactionRecordV2, "authorityPath" | "hadTarget" | "mode" | "transactionId">,
+): Promise<void> {
+  const { transactionPath } = getAtomicRecoveryPaths(targetPath);
+  const record: AtomicTransactionRecordV2 = {
+    ...(input.authorityPath ? { authorityPath: resolve(input.authorityPath) } : {}),
+    hadTarget: input.hadTarget,
+    mode: input.mode,
+    ownerId: atomicProcessOwnerId,
+    ownerPid: process.pid,
+    stageName: basename(stagePath),
+    transactionId: input.transactionId,
+    version: 2,
+  };
+  try {
+    // in-process reservation cannot be covered CLI/Desktop Wait for more processes writer.
+    // marker It must be created exclusively, to avoid the second process covering still living affairs owner and rollback The Photo.
+    await writeFile(transactionPath, `${JSON.stringify(record)}\n`, {
+      encoding: "utf8",
+      flag: "wx",
+    });
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "EEXIST") {
+      throw new Error(`Atomic directory activation is already active: ${targetPath}`, {
+        cause: error,
+      });
+    }
+    throw error;
+  }
+}
+
+export async function activateDirectoryAtomically(
+  input: ActivateDirectoryAtomicallyInput,
+): Promise<AtomicDirectoryActivation> {
+  throwIfAborted(input.signal);
+  const parent = dirname(input.targetPath);
+  const name = basename(input.targetPath);
+  await mkdir(parent, { recursive: true });
+  recoverAtomicTargetSync(input.targetPath);
+  const stagingContainer = await mkdtemp(join(parent, `.${name}.stage-`));
+  const stagedPath = join(stagingContainer, "content");
+  const { backupPath, transactionPath } = getAtomicRecoveryPaths(input.targetPath);
+  const targetKey = resolve(input.targetPath);
+  const transactionId = randomUUID();
+  let targetMoved = false;
+  let committed = false;
+  let transactionWritten = false;
+  let ownershipActive = false;
+  let reservationActive = false;
+  let droppedSymlinks: DroppedSymlink[] = [];
+
+  try {
+    // fixed backup/marker Only support single writer. Permit the second activation
+    // covered memory owner, and remove the first transaction when cleaning fails marker, In the end, the rollback Lost a picture.
+    if (activeAtomicReservations.has(targetKey) || activeAtomicTargets.has(targetKey)) {
+      throw new Error(`Atomic directory activation is already active: ${input.targetPath}`);
+    }
+    activeAtomicReservations.add(targetKey);
+    reservationActive = true;
+    // URL/settings marketplace Only normalization manifest, No copying source tree;
+    // It needs to be used the same set authority generation and rollback, Can’t return to the cover active The document.
+    if (input.sourcePath) {
+      droppedSymlinks = await copyDirectoryContained(input.sourcePath, stagedPath);
+    } else {
+      await mkdir(stagedPath, { recursive: true });
+    }
+    await input.prepare?.(stagedPath);
+    throwIfAborted(input.signal);
+
+    // The old process first rm target again cp, Copy failure or cancellation after downloading will remove the last available cache.
+    // staging It is ready to enter the point of submission; it is finished after submission rename/The state is over and no more response cancelled.
+    const hadTarget = await pathExists(input.targetPath);
+    activeAtomicTargets.set(targetKey, {
+      ...(input.authorityPath ? { authorityPath: resolve(input.authorityPath) } : {}),
+      hadTarget,
+      mode: input.authorityPath ? "coordinated" : "standalone",
+      transactionId,
+    });
+    ownershipActive = true;
+    await writeAtomicTransaction(input.targetPath, stagingContainer, {
+      ...(input.authorityPath ? { authorityPath: input.authorityPath } : {}),
+      hadTarget,
+      mode: input.authorityPath ? "coordinated" : "standalone",
+      transactionId,
+    });
+    transactionWritten = true;
+    if (hadTarget) {
+      await rename(input.targetPath, backupPath);
+      targetMoved = true;
+    }
+    try {
+      await rename(stagedPath, input.targetPath);
+      committed = true;
+    } catch (error) {
+      if (targetMoved && !(await pathExists(input.targetPath))) {
+        try {
+          await rename(backupPath, input.targetPath);
+          targetMoved = false;
+        } catch (rollbackError) {
+          throw appendPluginSourceCleanupError(error, rollbackError);
+        }
+      }
+      await cleanupPluginSourceBestEffort(async () => {
+        await rm(transactionPath, { force: true });
+      });
+      transactionWritten = false;
+      activeAtomicTargets.delete(targetKey);
+      ownershipActive = false;
+      throw error;
+    }
+    await cleanupPluginSourceBestEffort(async () => {
+      await rm(stagingContainer, { force: true, recursive: true });
+    });
+    let settled = false;
+    return {
+      droppedSymlinks,
+      finalize: async () => {
+        if (settled) return;
+        settled = true;
+        try {
+          if (targetMoved) {
+            // Authority is the same transactionId Removed after discharge backup.
+            await cleanupPluginSourceBestEffort(async () => {
+              await rm(backupPath, { force: true, recursive: true });
+            });
+          }
+          await cleanupPluginSourceBestEffort(async () => {
+            await rm(transactionPath, { force: true });
+          });
+        } finally {
+          activeAtomicTargets.delete(targetKey);
+          activeAtomicReservations.delete(targetKey);
+          ownershipActive = false;
+          reservationActive = false;
+        }
+      },
+      rollback: async () => {
+        if (settled) return;
+        try {
+          // Dependency closure The following plugins or installed state When writing fails, the cancellation has activated the directory.
+          await rm(input.targetPath, { force: true, recursive: true });
+          if (targetMoved) await rename(backupPath, input.targetPath);
+          await cleanupPluginSourceBestEffort(async () => {
+            await rm(transactionPath, { force: true });
+          });
+          settled = true;
+        } finally {
+          activeAtomicTargets.delete(targetKey);
+          activeAtomicReservations.delete(targetKey);
+          ownershipActive = false;
+          reservationActive = false;
+        }
+      },
+      transactionId,
+    };
+  } finally {
+    if (!committed) {
+      await cleanupPluginSourceBestEffort(async () => {
+        await rm(stagingContainer, { force: true, recursive: true });
+      });
+      if (transactionWritten && !targetMoved) {
+        await cleanupPluginSourceBestEffort(async () => {
+          await rm(transactionPath, { force: true });
+        });
+      }
+      if (ownershipActive) activeAtomicTargets.delete(targetKey);
+      if (reservationActive) activeAtomicReservations.delete(targetKey);
+    }
+  }
+}
+
+export async function writeFileAtomically(path: string, data: string | Uint8Array): Promise<void> {
+  const parent = dirname(path);
+  const name = basename(path);
+  await mkdir(parent, { recursive: true });
+  recoverAtomicTargetSync(path);
+  const temporaryPath = join(parent, `.${name}.stage-${randomUUID()}`);
+  const { backupPath, transactionPath } = getAtomicRecoveryPaths(path);
+  const transactionId = randomUUID();
+  let targetMoved = false;
+  let committed = false;
+  try {
+    await writeFile(temporaryPath, data);
+    try {
+      // POSIX Can directly replace the atoms with the directory files, not making target Lack of window.
+      // Windows If you refuse to cover the already target, go back to the certainty belt backup The recovery path.
+      await rename(temporaryPath, path);
+      committed = true;
+      return;
+    } catch (replaceError) {
+      if (!(await pathExists(path))) throw replaceError;
+    }
+    await writeAtomicTransaction(path, temporaryPath, {
+      hadTarget: true,
+      mode: "standalone",
+      transactionId,
+    });
+    await rename(path, backupPath);
+    targetMoved = true;
+    try {
+      await rename(temporaryPath, path);
+      committed = true;
+    } catch (error) {
+      if (targetMoved && !(await pathExists(path))) {
+        try {
+          await rename(backupPath, path);
+          targetMoved = false;
+        } catch (rollbackError) {
+          throw appendPluginSourceCleanupError(error, rollbackError);
+        }
+      }
+      throw error;
+    }
+  } finally {
+    await cleanupPluginSourceBestEffort(async () => {
+      await rm(temporaryPath, { force: true });
+    });
+    if (committed && targetMoved) {
+      await cleanupPluginSourceBestEffort(async () => {
+        await rm(backupPath, { force: true });
+      });
+    }
+    if (committed || !targetMoved) {
+      await cleanupPluginSourceBestEffort(async () => {
+        await rm(transactionPath, { force: true });
+      });
+    }
+  }
+}
+
+async function pathExists(path: string): Promise<boolean> {
+  try {
+    await access(path);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function throwIfAborted(signal: AbortSignal | undefined): void {
+  if (!signal?.aborted) return;
+  const error = new Error("Plugin operation cancelled");
+  error.name = "AbortError";
+  throw error;
+}

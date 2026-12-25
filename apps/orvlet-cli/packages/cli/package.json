@@ -1,0 +1,50 @@
+{
+  "name": "@orvlet/cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Orvlet command-line AI coding workspace",
+  "bin": {
+    "orvlet": "./dist/orvlet-bin.cjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "main": "./dist/orvlet.cjs",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:desktop-agent": "node scripts/build.mjs --desktop-agent",
+    "build:sea": "pnpm --dir ../../../.. exec turbo --skip-infer --cwd apps/orvlet-cli run build --filter=!@orvlet/cli --force && pnpm build && node scripts/build-sea.mjs --all",
+    "sea": "node scripts/build-sea.mjs",
+    "clean": "node ../../scripts/clean-dist.mjs",
+    "dev": "tsx src/main.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src --no-ignore",
+    "lint:fix": "oxlint --write src --no-ignore"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@orvlet/adapters": "workspace:*",
+    "@orvlet/bootstrap": "workspace:*",
+    "@orvlet/contracts": "workspace:*",
+    "@orvlet/core": "workspace:*",
+    "@orvlet/dynamic-workflow-runtime": "workspace:*",
+    "@orvlet/i18n": "workspace:*",
+    "@orvlet/provider-node": "workspace:*",
+    "@orvlet/shared": "workspace:*",
+    "@orvlet/shared-types": "workspace:*",
+    "@orvlet/tui": "workspace:*",
+    "dotenv": "^17.4.2",
+    "hyparquet": "1.31.2",
+    "hyparquet-compressors": "1.1.2",
+    "playwright-core": "1.59.1",
+    "pngjs": "7.0.0",
+    "saxes": "6.0.0",
+    "zod": "4.6.5",
+    "@orvlet/client": "workspace:*",
+    "@orvlet/services": "workspace:*"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

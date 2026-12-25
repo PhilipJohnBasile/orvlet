@@ -1,0 +1,32 @@
+[
+  {
+    "surfaceUpdate": {
+      "surfaceId": "order",
+      "components": [
+        { "id": "root", "component": { "Column": { "children": { "explicitList": ["title", "name", "go"] } } } },
+        { "id": "title", "component": { "Text": { "usageHint": "h2", "text": { "literalString": "Order" } } } },
+        { "id": "name", "component": { "TextField": { "label": { "literalString": "Name" }, "text": { "path": "/name", "literalString": "Ada" }, "textFieldType": "shortText" } } },
+        { "id": "go", "component": { "Button": { "child": "title", "primary": true, "action": { "name": "submit", "context": [{ "key": "who", "value": { "path": "/name" } }] } } } }
+      ]
+    }
+  },
+  {
+    "dataModelUpdate": {
+      "surfaceId": "order",
+      "contents": [
+        { "key": "name", "valueString": "Ada" },
+        { "key": "paid", "valueBoolean": true }
+      ]
+    }
+  },
+  { "beginRendering": { "surfaceId": "order", "root": "root" } },
+  {
+    "surfaceUpdate": {
+      "surfaceId": "temporary",
+      "components": [
+        { "id": "root", "component": { "Text": { "text": { "literalString": "Temporary" } } } }
+      ]
+    }
+  },
+  { "deleteSurface": { "surfaceId": "temporary" } }
+]

@@ -1,0 +1,140 @@
+import { execSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createRequire } from "node:module";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { resolveReleaseIdentity } from "../../../scripts/release-version.mjs";
+
+const require = createRequire(import.meta.url);
+const moduleDir = import.meta.dirname;
+
+function findPackageDir(packageName, startDirs) {
+  for (const startDir of startDirs) {
+    let currentDir = resolve(startDir);
+
+    while (true) {
+      const packageJsonPath = resolve(currentDir, "package.json");
+      if (existsSync(packageJsonPath)) {
+        try {
+          const packageJson = readJson(packageJsonPath);
+          if (packageJson.name === packageName) {
+            return currentDir;
+          }
+        } catch {
+          // ignore invalid package.json and continue walking up
+        }
+      }
+
+      const parentDir = resolve(currentDir, "..");
+      if (parentDir === currentDir) {
+        break;
+      }
+      currentDir = parentDir;
+    }
+  }
+
+  throw new Error(`Unable to find package directory for ${packageName}`);
+}
+
+const desktopDir = findPackageDir("@orvlet/desktop", [
+  moduleDir,
+  resolve(moduleDir, ".."),
+  process.cwd(),
+]);
+const workspaceDir = resolve(desktopDir, "../..");
+const metadataDir = resolve(desktopDir, "out/metadata");
+const metadataPath = resolve(metadataDir, "build-meta.json");
+
+function readJson(filePath) {
+  return JSON.parse(readFileSync(filePath, "utf-8"));
+}
+
+function normalizeVersion(version) {
+  if (typeof version !== "string" || version.length === 0) {
+    return "unknown";
+  }
+
+  const normalized = version.replace(/^[^\d]*/, "");
+  return normalized || version;
+}
+
+function resolveInstalledPackageVersion(packageName, fallbackVersion) {
+  try {
+    const packageJsonPath = require.resolve(`${packageName}/package.json`, { paths: [desktopDir] });
+    return normalizeVersion(readJson(packageJsonPath).version);
+  } catch {
+    return normalizeVersion(fallbackVersion);
+  }
+}
+
+function resolveCommitId() {
+  try {
+    return execSync("git --git-dir=.git rev-parse --short=8 HEAD", {
+      cwd: workspaceDir,
+      stdio: ["ignore", "pipe", "ignore"],
+    })
+      .toString()
+      .trim();
+  } catch {
+    return process.env.ORVLET_COMMIT ?? "unknown";
+  }
+}
+
+export function collectBuildMetadata() {
+  const rootPackageJson = readJson(resolve(workspaceDir, "package.json"));
+  const desktopPackageJson = readJson(resolve(desktopDir, "package.json"));
+
+  return {
+    ...resolveReleaseIdentity(rootPackageJson),
+    buildCommitId: resolveCommitId(),
+    buildTime: new Date().toISOString(),
+    electronBuilderVersion: resolveInstalledPackageVersion(
+      "electron-builder",
+      desktopPackageJson.devDependencies?.["electron-builder"],
+    ),
+  };
+}
+
+export function readBuildMetadata() {
+  if (!existsSync(metadataPath)) {
+    return null;
+  }
+
+  try {
+    return readJson(metadataPath);
+  } catch {
+    return null;
+  }
+}
+
+export function getBuildMetadata() {
+  const current = collectBuildMetadata();
+  const cached = readBuildMetadata();
+  return cached && ["appVersion", "packageVersion", "bundleShortVersion", "buildVersion", "buildCommitId"]
+    .every((key) => cached[key] === current[key]) ? cached : current;
+}
+
+export function writeBuildMetadata() {
+  // About previously separately tsup, vite I count one part commit and time.
+  // The cause of the problem: Two buildings are independent processes, time points are naturally unconform; when backpacking again, the information displayed in the installation pack is not necessarily matching the same product.
+  // First, it is united build-meta.json, The same data should be reused and reused during the construction and operation about can be traced.
+  const metadata = collectBuildMetadata();
+  mkdirSync(metadataDir, { recursive: true });
+  writeFileSync(metadataPath, `${JSON.stringify(metadata, null, 2)}\n`, "utf-8");
+  return metadata;
+}
+
+export function getBuildMetadataPath() {
+  return metadataPath;
+}
+
+const entryFilePath = process.argv[1] ? resolve(process.argv[1]) : null;
+const currentFilePath = fileURLToPath(import.meta.url);
+
+if (entryFilePath === currentFilePath) {
+  const metadata = writeBuildMetadata();
+  process.stdout.write(`[build-meta] wrote ${metadataPath}\n`);
+  process.stdout.write(
+    `[build-meta] commit=${metadata.buildCommitId} time=${metadata.buildTime}\n`,
+  );
+}

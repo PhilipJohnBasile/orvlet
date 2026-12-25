@@ -1,0 +1,75 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Orvlet Desktop: Main",
+      "type": "pwa-node",
+      "request": "attach",
+      "port": 9231,
+      "preLaunchTask": "orvlet: start electron (debug)",
+      "restart": true,
+      "timeout": 30000,
+      "outFiles": ["${workspaceFolder}/packages/desktop/out/**/*.js"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/packages/desktop/out/**/*.js",
+        "!**/node_modules/**"
+      ],
+      "skipFiles": ["<node_internals>/**"],
+      "autoAttachChildProcesses": true,
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Orvlet Desktop: Main (with host inspect)",
+      "type": "pwa-node",
+      "request": "attach",
+      "port": 9231,
+      "preLaunchTask": "orvlet: start electron (debug with host inspect)",
+      "restart": true,
+      "timeout": 30000,
+      "outFiles": ["${workspaceFolder}/packages/desktop/out/**/*.js"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/packages/desktop/out/**/*.js",
+        "!**/node_modules/**"
+      ],
+      "skipFiles": ["<node_internals>/**"]
+    },
+    {
+      "name": "Orvlet Desktop: Renderer",
+      "type": "pwa-chrome",
+      "request": "attach",
+      "port": 9229,
+      "webRoot": "${workspaceFolder}/packages/desktop/src/renderer",
+      "timeout": 30000
+    },
+    {
+      "name": "Orvlet Desktop: Host",
+      "type": "pwa-node",
+      "request": "attach",
+      "port": 9230,
+      "restart": true,
+      "timeout": 30000,
+      "skipFiles": ["<node_internals>/**"],
+      "outFiles": ["${workspaceFolder}/packages/desktop/out/**/*.js"],
+      "resolveSourceMapLocations": [
+        "${workspaceFolder}/packages/desktop/out/**/*.js",
+        "!**/node_modules/**"
+      ]
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Orvlet Desktop: F5",
+      "configurations": ["Orvlet Desktop: Main", "Orvlet Desktop: Renderer"],
+      "stopAll": true
+    },
+    {
+      "name": "Orvlet Desktop: F5 (with host inspect)",
+      "configurations": [
+        "Orvlet Desktop: Main (with host inspect)",
+        "Orvlet Desktop: Renderer",
+        "Orvlet Desktop: Host"
+      ],
+      "stopAll": true
+    }
+  ]
+}

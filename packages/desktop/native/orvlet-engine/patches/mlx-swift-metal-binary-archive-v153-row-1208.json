@@ -1,0 +1,52 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "version": "0.32.4",
+  "patches": [
+    {
+      "file": "Source/Cmlx/mlx/mlx/backend/metal/device.h",
+      "beforeSha256": "74f52636ec2c3639f88e3261cf70ad76390780aa97b34842b43e8d415dba47ff",
+      "afterSha256": "1605e99d13a4b08f04749ea15bc67defaa215b21bb9a498fb8ebcc37598e92c7",
+      "patch": "mlx-swift-metal-binary-archive-device-h-v153-row-1208.patch",
+      "upgrades": [
+        {
+          "beforeSha256": "3390448e79dd8952cc7e9e6fa1862256b5ad85e1668aa0c51e049c92c2a162e7",
+          "patches": [
+            {
+              "patch": "mlx-swift-device-h-hold-buffer-pr4048.patch",
+              "afterSha256": "1605e99d13a4b08f04749ea15bc67defaa215b21bb9a498fb8ebcc37598e92c7"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "file": "Source/Cmlx/mlx/mlx/backend/metal/device.cpp",
+      "beforeSha256": "06baa8da50a38fd06187840e3905bd739d3dfa35d33f51f3d892d574d858c2fa",
+      "afterSha256": "8104400b14664884bb14e56f18d058a1ab368d70eeb9769c486bc7403af86205",
+      "patch": "mlx-swift-metal-binary-archive-device-cpp-v153-row-1208.patch",
+      "upgrades": [
+        {
+          "beforeSha256": "2b93e75df189268620358352eba1b96376de57ddfbcec147607ca0c764c1135f",
+          "patches": [
+            {
+              "patch": "mlx-swift-device-cpp-hold-buffer-pr4048.patch",
+              "afterSha256": "8104400b14664884bb14e56f18d058a1ab368d70eeb9769c486bc7403af86205"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "runtimeWarmArchive": {
+    "cacheDirectory": "~/Library/Caches/com.orvlet.engine/mlx-swift-0.32.4/metal-binary-archives",
+    "key": "Metal architecture, device registry ID, and macOS build (kern.osversion, which identifies the system Metal compiler)",
+    "flush": "first new pipeline, each 16 additional pipelines, and device destruction",
+    "fallback": "skip archive use if unavailable, invalid, or unwritable; preserve ordinary MLX pipeline compilation",
+    "maxBytes": 2147483648,
+    "directoryMode": "0700",
+    "fileMode": "0600",
+    "prune": "on device creation: this device's archives for other macOS builds or the legacy unversioned key, temporaries whose writer process has exited, and UUID-named Metal serialization temporaries older than one hour",
+    "minFreeBytesAfterSave": 8589934592,
+    "capReason": "large mixture-of-experts packs with custom kernels serialize to more than 512 MiB of pipeline binaries; saves are skipped unless the volume keeps 8 GiB free beyond a cap-sized temporary"
+  }
+}

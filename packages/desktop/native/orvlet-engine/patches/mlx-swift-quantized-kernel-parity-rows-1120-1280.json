@@ -1,0 +1,32 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/backend/metal/quantized.cpp",
+  "beforeSha256": "947e92b5d51134f329698b2497a8315b135a0012994af385ef296adb962b5850",
+  "afterSha256": "72d527b02468bfd3264fbfa38c286d3c0879819ebbae85eb8919f87a8540de4b",
+  "patch": "mlx-swift-quantized-kernel-parity-rows-1120-1280.patch",
+  "version": "0.32.4",
+  "upgrades": [
+    {
+      "beforeSha256": "947e92b5d51134f329698b2497a8315b135a0012994af385ef296adb962b5850",
+      "patches": [
+        {
+          "patch": "mlx-swift-quantized-kernel-parity-rows-1120-1280.patch",
+          "afterSha256": "79bfc3b0ea0ae11e91bc53d1de7306b487a3da0873fda22712906c28d6b2799c"
+        },
+        {
+          "patch": "mlx-swift-quantized-cpp-gather-fp-tail-pr3922.patch",
+          "afterSha256": "72d527b02468bfd3264fbfa38c286d3c0879819ebbae85eb8919f87a8540de4b"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "79bfc3b0ea0ae11e91bc53d1de7306b487a3da0873fda22712906c28d6b2799c",
+      "patches": [
+        {
+          "patch": "mlx-swift-quantized-cpp-gather-fp-tail-pr3922.patch",
+          "afterSha256": "72d527b02468bfd3264fbfa38c286d3c0879819ebbae85eb8919f87a8540de4b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+--- a/Libraries/MLXLMCommon/BaseConfiguration.swift
++++ b/Libraries/MLXLMCommon/BaseConfiguration.swift
+@@ -151,7 +151,7 @@
+ 
+                 // additional keys that are not layer instructions, see
+                 // mlx-community/bitnet-b1.58-2B-4T-4bit
+-                case "quant_method", "linear_class", "quantization_mode": continue
++                case "quant_method", "linear_class", "quantization_mode", "wisp_quant_policy": continue
+ 
+                 default:
+                     // If the value is a boolean 'false', we treat it as .skip

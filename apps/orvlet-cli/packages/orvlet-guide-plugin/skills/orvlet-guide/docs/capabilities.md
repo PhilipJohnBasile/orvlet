@@ -1,0 +1,1682 @@
+# What Orvlet can do
+
+A capability reference for Orvlet, the local-first AI workspace. Everything under a capability heading below reflects implemented features as of the snapshot date. Unfinished work is listed in LEDGER.md and the GitHub issues of the Orvlet repository.
+
+The desktop app runs on Apple Silicon Macs with macOS 27 or later. It supports remote workspaces on Linux and macOS over SSH. Choose a model on your Mac, connect to a server on your network, or use your own cloud provider key. Orvlet requires no product account.
+
+## Contents
+
+1. Voice, speech and audio (47)
+2. Image, video and vision (74)
+3. Browser and computer use (94)
+4. Model Lab — training, datasets and papers (43)
+5. The Orvlet Engine (local inference) (126)
+6. Plugins, extensions and themes (64)
+7. Knowledge, memory and search inside your files (98)
+8. Remote work and other surfaces (52)
+9. Security, privacy and updates (36)
+10. Windows, appearance and accessibility (84)
+11. CLI, APIs and SDKs (79)
+12. Models and providers (126)
+13. Agent runtime, tools and permissions (172)
+14. Tasks, projects and automation (170)
+15. Editor, files, Git and terminal (111)
+16. Conversation and composer (56)
+17. Platform, settings and everything else (137)
+
+## Voice, speech and audio
+
+Talk to Orvlet and let it talk back. Dictation, spoken replies, voice conversations and audio understanding run through engines and models on this machine first, with the same approval rules as typed work.
+
+- **/v1/audio/transcriptions** — STT
+- **Align supplied transcript to local audio with character or word timings** — qwen3-aligner takes audio plus an existing transcript and returns per-character timing.
+- **Audio STT/TTS (/v1/audio/*) and dictation** — Voice input
+- **Consented guardian and learner profiles** — Support mutually enrolled local/shared learner profiles with quiet hours and scoped voice, memory, image and study controls under a visible guardian policy.
+- **Dictation** — Mic and custom shortcut in Quick Entry and the composer
+- **Dictation dictionary, microphone choice, recent recordings** — Custom words for recognition, pick an input device, re-use a recording
+- **Dictation in the composer** — Speak into the composer; hold-to-dictate and toggle hotkeys
+- **Dots: a named primary agent with your goals, standards and voice** — Create one personal agent, name it and give it your goals, standards and voice; every task it runs uses them
+- **Editable music arrangement, lyrics and notation workspace** — Compose and revise songs using licensed references, lyrics, sections, BPM/key/time signature, notation/MIDI where supported, and stem arrangements; preserve editable source, generated audio and model/provider provenance across local and…
+- **Emotion and cadence aware speech synthesis** — Dynamic pitch and pace adjustment in TTS voice output based on message urgency and content
+- **Full video transcription and local visual understanding** — Analyze the entire timeline of an attached local video or approved Read path in bounded sections, transcribe installed on-device speech, record timestamped local-model visual observations, and supply a bounded overview plus first/last…
+- **Global dictation insertion verified through the Accessibility helper** — Dictate-into-any-app insertion that puts transcribed text into the focused element through Accessibility and verifies field length/cursor before reporting success (partial results are copied and coded typing_unverified), verified by the…
+- **In-app generation across image, music, 3D and speech surfaces** — From Orvlet's own app surfaces a user can generate: images in the image workspace (SD/FLUX on local weights), music in Audio Studio via the local MusicGen route, primitive-scene 3D within its accepted boundary, and speech via system voices…
+- **Live voice mode** — Two-way realtime voice conversation
+- **Local image diffusion and installable on-device neural TTS** — The engine generates images with local diffusion weights (SD and FLUX.1-schnell) and offers neural text-to-speech (Qwen3-TTS via TTSKit) that installs on explicit user request as pinned, checksum-verified files and then loads fully…
+- **Local, runner and hybrid media creation jobs with recovery** — Provide explicit local, runner (user-owned machine over SSH) and hybrid creation routes for supported images, audio, music and video through user-declared tool routes, with per-model capabilities, asynchronous jobs, cancellation, durable…
+- **Media restoration, upscaling and finishing pipeline** — Apply supported image/video restoration, spatial/temporal upscaling, frame interpolation, color and audio finishing through local or explicitly selected external tools; retain reversible source, edit parameters and validated exports.
+- **Meeting notes: local transcription into summaries and action items** — Record or import a meeting, transcribe it locally, save a summary with action items and discard the audio
+- **Multi-Modal Any-to-Any Unified Serving Architecture** — Single fast Rust runtime serving text, vision-language, and audio models with unified memory pool.
+- **Multi-shot video and audio creation with consented references** — Generate and edit video with timed shots, synchronized sound, remix history and explicit reusable-reference/likeness consent through available selected providers.
+- **Music video assembly with beat and lyric alignment** — Create editable music videos from source/generated music, detected beat/onset or lyric timing, planned shots and supported audiovisual conditioning; preserve source audio, consented references, per-shot regeneration and final alignment.
+- **Native incremental transcription sessions** — Chunked audio sessions with confirmed text, revisable partial tails, bounded windows and explicit finalization
+- **Non-destructive audio editing and source separation** — Edit local or externally processed audio with reversible cuts/fades, denoise/repair and supported text-guided or musical stem separation; retain originals, target/residual outputs and timed edit history.
+- **Omni multimodal (text+image+audio+video)** — Multimodal input
+- **On-device neural voice synthesis with licence-accepted model download** — Settings > Voice > Neural voice downloads Qwen3-TTS 1.7B (Core ML conversion) through the engine's own Hugging Face client after the Download action carries the licence acceptance the conversion repository's card requires; speech requests…
+- **Opt-in camera frames attached to voice-conversation utterances** — During a desktop voice conversation the user can press Use camera to grant a session-scoped, owner-window-bound camera lease; the renderer samples at most three small in-memory JPEG frames (longest edge 640 px, 750 ms apart) and attaches…
+- **Preserved media credentials and optional verification** — Inspect and preserve available Content Credentials and provider watermark metadata and offer explicit supported image/audio provenance verification.
+- **Private meeting library, personalized summaries and reviewed follow-up drafts** — Keep a private library per local workspace with editable personal notes and context; summarize saved transcript and notes using the selected model without tools; review and edit actions; copy a summary excluding private notes and…
+- **Real-time streaming Whisper voice activity detection** — Low-latency Silero-based voice activity detection coupled with streaming Whisper transcription
+- **Real-Time Streaming WhisperKit Transcriber with VAD & Word Timestamps** — Zero-latency local speech-to-text dictation with CoreML/ANE acceleration and word-level timestamps.
+- **Real-time voice interruption barge-in** — Instant audio processing cutoff when user speaks during agent speech synthesis
+- **Realtime voice / /voice** — Duplex voice conversation
+- **Skill authoring from injected window frames, Vision OCR and dictated narration** — A demonstration assembled from injected window frames and synthetic narration audio is turned into a written skill: step text is read with real Apple Vision OCR, narration is transcribed by the on-device recognizer from say test audio, and…
+- **SpeakerKit Local Voiceprint Diarization & Identity Labeling** — Identify distinct speakers in audio streams locally using acoustic voiceprints without external APIs.
+- **Speech and music model training with audio provenance** — Train supported speech, voice or music models/adapters with licensed paired audio, transcripts, lyrics and timing; bind codec/tokenizer/speaker identities, consent, held-out audio evaluation and artifact reload to local or external jobs.
+- **Start and steer CLI tasks by voice** — Speak a prompt or a steering message in the terminal CLI
+- **Streaming VAD Energy Gating for Silence Suppression** — Silero/WebRTC Voice Activity Detection energy gating that suspends transcription during background silence.
+- **Text-to-speech** — Speaks replies (local or OpenAI-compatible TTS)
+- **Timestamped and speaker-labeled transcription results** — Native model capability
+- **Voice chat hotkey** — Voice chat hotkey
+- **Voice dictation** — Speech-to-text into the composer
+- **Voice input + VAD + wake word** — On-device transcription, hands-free mode
+- **Voice mode** — Dictation, spoken replies, voice conversation
+- **Voice screen-context attach using the unpackaged test-screen image** — With the Settings opt-in on, a voice utterance that asks to see the screen carries exactly one screen image to the owning task's model request; an utterance whose capture is still pending when voice mode stops/restarts arrives with zero…
+- **Voice settings** — Voice I/O
+- **Voice transcription** — Speech to text with filler cleanup, Ctrl+M, in the composer and in artifact comments
+- **Voxtral Local Speech VAD & Real-Time Audio Streaming** — Integrated voice activity detection and local speech-to-text audio stream processing on Apple Silicon.
+
+## Image, video and vision
+
+Orvlet can see and make media: understand images and screenshots, generate and edit pictures, work with video, and read text out of images — as ordinary, approval-gated tools.
+
+- **@file fuzzy search and image paste** — Attach files and images inline
+- **Agent presets / persona with revisions** — Declarative agent capability bundles
+- **Agent tools on the preview (snapshot, console, screenshot, navigate)** — Agent tools on the preview (snapshot, console, screenshot, navigate)
+- **Agent-authored editable animated explainers from selected content, local tools only** — From selected content, the agent's CreateMotion tool (via the /motion command) creates an editable timed text/chart/shape/image animation in the design canvas; EditMotion revises scoped words, values and timing against the read version,…
+- **Window capture (capture the frontmost window into a chat)** — A hotkey attaches a screenshot of the app you are looking at
+- **Attach component context for selected visual elements** — Select one or multiple inspectable rendered elements and explicitly attach visual feedback. Composer context identifies each selected DOM target, available component props/source binding and user feedback before explicit send.
+- **Browser session recording (GIF)** — Record browser steps as a video
+- **CLI Mermaid, math and OSC 8 links verified on a real terminal emulator engine** — The terminal transcript renders Mermaid as semantic text, display math and checkboxes, and emits clickable OSC 8 links (credential-bearing links never emitted), verified byte- and cell-exactly through a PTY parsed by headless xterm.js;…
+- **Compaction family (auto, /compact, pruner, image offload)** — Condenses history; drops images when rejected
+- **Computer use** — Screenshots, AX tree, native input
+- **ControlNet Canny Edge & Depth Conditioned Generation** — Condition local image synthesis on line art, Canny edges, and depth maps directly on Apple Silicon.
+- **Dataset catalog with revision-pinned previews and downloads** — Browse Hugging Face and ModelScope datasets, select configurations and splits, preview rows/schema, and explicitly download revision-pinned files with recoverable download state.
+- **Decision calibration against a shipped held-out fixture label set** — Measure and calibrate decision distributions per model/task revision against a versioned, held-out labelled fixture set shipped in the repository, and expose caller-selected review thresholds with the accepted-error policy stated as…
+- **Diffusion LoRA Switcher with Interactive Seed & Guidance Sliders** — Load and blend image diffusion LoRA weights with real-time seed, step, and CFG guidance controls.
+- **Distributed training with one rank over a real SSH transport to a loopback test sshd** — Orchestrate a two-rank distributed training run where rank 1 is a local MLX process and rank 2 runs the same MLX worker through the system ssh client against a throwaway unprivileged sshd on 127.0.0.1, with explicit rank/topology,…
+- **Editable local design document round trip between working UI and source** — A selected working UI is exported to a local editable design document whose elements carry stable ids mapped to source, canvas edits are reviewed as a design revision, and applying the accepted revision writes the corresponding source…
+- **Encounter-review feedback verified on synthetic FHIR data** — Review explicitly selected encounter notes against identified guidelines at configured checkpoints and present cited advisory findings (with uncertainty) for acknowledgment/correction/dismissal bound to the exact note revision — verified…
+- **Evidence-based scam review of selected content** — Review user-selected messages, screenshots or pages for specific scam indicators and explain evidence, uncertainty and independent verification steps without acting on suspicious content.
+- **Exact-destination provenance before automatic web fetches** — Gate model-proposed navigation, redirects and remote image loads using exact URL provenance and existing approval rules, including query/path data.
+- **FLUX.2 [klein] image models in the engine** — Add the FLUX.2 family (klein 4B and 9B) to the Orvlet Engine image pipelines
+- **Freshness-bound task context packets with coverage and budgets** — Compile compact task-specific code context from symbols, relationships, diagnostics and tests, with exact workspace/revision identity, observed freshness, retrieval coverage/omissions and a bounded serialized packet.
+- **generate_image** — Generate or edit images via provider image models
+- **Image diff** — Side-by-side image changes
+- **Image generation tool** — The model creates or edits images inside a task
+- **Image generation/editing** — Media
+- **Image input** — Vision
+- **Image input (paste, drag, attach)** — Paste, drop or attach images as model input, in app and terminal
+- **Image workspace with sketches, region edits and reusable designs** — Create and revise images using selected references, sketch input, region comments, reusable templates and an editable generation history.
+- **Image-rich answer boards with combined filters** — An answer can group attributed images with individual explanatory captions in galleries, mosaics and comparison grids, then apply simultaneous categorical and color filters with an All/reset choice.
+- **Image/text embeddings and multimodal reranking** — Native model capability
+- **Interactive Canvas Inpainting & Outpainting Brush** — Interactive brush in the artifact canvas allowing users to mask image regions for local regenerative fill.
+- **Linked inline maps, place cards and itinerary selection** — An answer can present validated geographic points and route segments linked to selected place details, an image strip, group filters, expansion and local itinerary membership.
+- **Live preview panel streaming the controlled app during computer use** — While a computer-use session is active, the owning window shows a preview panel fed (a) by the agent's own screenshots at no extra capture cost and (b) by periodic refresh frames from a separate screenshot-only helper (max edge 800 px),…
+- **Local image generation tool** — Generates or edits images inline
+- **Local OCR Pipeline for Scanned PDFs & Image Documents** — Extracts searchable text from scanned image PDFs using Apple Vision / Tesseract OCR without cloud APIs.
+- **Local scenario and failure-injection regression simulations** — Run user-selected bounded agent scenarios with branch expectations, deterministic fault injection and independently evaluated outcomes, comparing observed traces with exact scenario/model/tool revisions.
+- **Local UI grounding model for computer use** — Optionally route screenshot-to-coordinate grounding to a local vision model trained for user interfaces when the accessibility tree is missing or thin
+- **Local vision assistance for text-only models** — For ordinary Orvlet model requests, automatically describe inline attached images with an eligible configured local vision helper when the selected model cannot accept images; deliver labelled observations to the unchanged main model,…
+- **Local vision-language adapter training on this Mac** — Train and evaluate supported vision-language adapters locally using licensed image/text pairs, explicit processor assets, target modules and frozen encoders. No remote GPU route is offered or required.
+- **Long movie projects with editable shots and continuity (local and runner tools)** — Build longer movies from editable scripts, storyboards, scenes and timelines, with bounded generated or imported shots from local or user-owned runner tools, continuity references, per-shot regeneration, sound/captions and reproducible…
+- **Multi-image document scanning and PDF assembly** — Import or capture selected document images, reorder/crop/rotate pages, OCR them and create a searchable PDF with a source preview.
+- **Multi-image interleaved vision query pipeline** — High-throughput interleaved text and multi-image parsing with automated downsampling
+- **Multi-Model Concurrent Memory Pool Sharing** — Shares base memory scratchpads between text, vision, and embedding models to eliminate duplicate VRAM overhead.
+- **Multimodal (mmproj)** — Image input
+- **Native Apple Silicon FLUX.1 & Schnell Diffusion Engine** — Local 12B diffusion image generation running natively on Apple Silicon Metal unified memory.
+- **Native System One decision scoring from image context** — Bounded image inputs influence the native closed-set /v1/systemone scorer on explicitly supported local decision models
+- **On-policy teacher distillation from local and user-run endpoint teachers** — Train from student-generated trajectories scored by a selected teacher with explicit online/on-policy objectives, bounded concurrency, budgets and revision-bound probability responses; teacher routes are a local teacher or a user-run…
+- **OpenAI-compatible image generation HTTP API** — The local engine serves POST /v1/images/generations (plus the shipped editing/inpainting routes) backed by on-disk diffusion weights (SD and FLUX.1-schnell), returning real generated images to any OpenAI-shaped client.
+- **Opened Markdown files show images by default** — A Markdown file the user explicitly opens in Preview renders its local and remote images by default: local relative paths resolve from that Markdown file directory, remote HTTPS images load without a click and without a referrer, and a…
+- **Opt-in receipt-bound verified repair memory** — Remember and recall prior bug/fix examples only after trusted exact-check receipts pass, bound to source revisions, workspace identities and encoder identity; present them as references that require current re-verification.
+- **Per-document revision and delivery receipt for the current request** — Add bounded per-document revision, activation reason and actual-delivery receipts beside existing /request and /context diagnostics.
+- **Per-model capability and lifecycle controls from declared provider metadata** — Track supported effort, verbosity, image detail, custom tools and service tiers per declared provider/model surface, including simulated preview/retirement and entitlement-refusal responses from fixture provider metadata — no premium…
+- **Provenance-bound MCP product evidence cards into explicit task review** — Supported issue/error/analytics results that an MCP tool returns in Orvlet's provider-neutral captured-evidence envelope expose title/status/source/tenant/project/query-time/stable identity and selected bounded evidence; an explicit…
+- **Reusable image-encoder/projector feature cache** — Native model capability
+- **Reviewed teacher-to-student sequence distillation** — Create a reviewed sequence-distillation curriculum from an explicitly selected local or external teacher, train a selected local or external student, and compare the reloaded student with its original base on held-out tasks.
+- **Revision-bound evidence graph with assertion and receipt authority** — Represent work, source snapshots, changes, decisions and validation as a local temporal evidence graph that distinguishes model assertions, verified source-object metadata and deterministic receipts; readiness requires complete…
+- **Runtime-bound embedding and cache compatibility identities** — Bind recorded embedding/cache/runtime identities to the exact built dependency revisions and relevant processing configuration; detect stale artifacts and offer scoped rebuild while preserving source files and user data.
+- **Source-bound iterative image inspection tool (InspectImage)** — A model-callable tool under Read's authority that crops, quarter-turns and zooms regions of an untouched source image over bounded steps, returning actual derived pixels whose every output pixel maps back to the original…
+- **Spatial and temporal reference conditioning controls** — Expose supported pose/depth/edges/masks/subject references, first/last frames, motion controls and audiovisual conditioning with model-specific validation and retained assets for local or external image/video editing.
+- **Speculative Vision-Language Decoding Pipeline** — Uses a lightweight vision backbone to draft vision-language tokens verified by a primary multimodal model.
+- **Structured model pruning with recovery and quality gates** — Produce revision-bound structured-pruned model artifacts, optionally recover quality through supported local or external training/distillation, and measure quality, memory and latency against the original on held-out tasks.
+- **Template-faithful presentation revisions verified by independent readers** — Import a selected PowerPoint reference and create editable revisions that preserve its masters, layouts, themes, placeholders, typography, spacing, assets and recurring elements; fidelity is proven by two independent readers (Orvlet's…
+- **Text + vision demos with image paths** — Multimodal
+- **Tokenizer-aligned logit and probability distillation** — Distill local or externally accessible teacher probabilities into a student using an explicit vocabulary/tokenizer alignment, temperature, loss and token mask.
+- **Tracked-revision DOCX drafting produced and verified locally** — Produce a .docx carrying reviewed tracked insertions/deletions, comments and formatting fixes from a selected source document, verified by independent local readers (python-docx and LibreOffice headless) — no live Word bridge and no…
+- **TUI image paste and approvals** — TUI image paste and approvals
+- **Typed decisions through any configured provider, with text or image context** — Ask a model to pick one answer from a closed set to classify, route or choose an agent's next step
+- **User-owned specialist agent provisioning profiles** — Import/export specialist profiles with stable local identity and declared provider/tool/permission bindings and explicit activation, without enterprise device-management accounts.
+- **view_image** — The model opens a local image file
+- **Vision** — Analyze images
+- **Vision** — Images
+- **Vision input** — Images
+- **Vision via mlx-vlm (batched_vision)** — Image input
+- **VLM: multi-image, base64/URL, tool calling with vision** — Image inputs
+
+## Browser and computer use
+
+A built-in browser the agent can drive with your approval, plus supervised control of real Mac apps — every click and keystroke behind the same permission boundary as a terminal command.
+
+- **Agent browsing in a disposable Chrome profile via the Orvlet extension** — The agent drives a throwaway Chrome-for-Testing/Chromium profile through the same MV3 extension and pairing bridge used for a personal profile; pairing, origin checks and page actions behave identically, and no everyday profile, cookies or…
+- **Agent-controllable browser CLI + DevTools** — Snapshot, refs, click, network capture; DevTools window
+- **AI command output explainer and fixer** — One-click action on failed terminal exit codes analyzing error output and suggesting fixes
+- **Air-gapped local model privacy enclave** — One-click kill switch disabling all outbound network traffic while running local models
+- **Background browser verification with scoped result and reveal** — Verification acquires a browser while retaining the user-selected panel, then renders actual checked results/failures with an explicit reveal action bound to the current task/run/browser generation.
+- **Browser allow and deny list** — Domain access control for the browser agent
+- **Browser annotation and design tweaks** — Pick a DOM element, comment on it, live-tweak CSS, send to agent
+- **Browser management (site defaults, WebMCP, extensions, passwords, downloads)** — Browser management (site defaults, WebMCP, extensions, passwords, downloads)
+- **Browser recordings** — WebM recordings of browser actions as artifacts
+- **Browser subagent (/browser)** — Sandboxed browser agent for research and UI checks
+- **Browser tool** — Drive Chromium tabs
+- **Browser use** — Agent drives the browser
+- **Browser use via Playwright/CDP MCP** — Browser tools
+- **Browser use with persistent per-agent profile** — Agent browser; sign-ins persist per agent; secure sign-in window
+- **Predicted next terminal commands** — After a command finishes, the terminal offers up to three predicted next commands from this window's history as chips; running one is your explicit choice.
+- **Chrome DevTools for the agent** — Agent reads the console and network
+- **Clickable file links open in the user's editor** — Clickable file links open in the user's editor
+- **Computer Use drag-and-drop spatial coordinate planning** — Relative coordinate mouse drag simulation for native OS UI drag-and-drop operations with boundary validation
+- **Computer use without taking over the cursor and focus** — Operate approved apps in the background through accessibility actions or a separate display, so the user keeps working
+- **Computer-use lock refusal driven by an injectable screen-lock state** — Build first: wire a screen-lock state into the computer-use controller so a pending or new computer-use action is refused/cancelled while the state is locked, the preview stops, and clearing the lock never resumes the cancelled action…
+- **Conflict resolution three-way merge tool** — Interactive 3-way merge editor displaying Base, Ours, Theirs, and Result with one-click resolution
+- **Desktop: browser comment mode** — Pin notes on a live page
+- **Desktop: file browser** — Browse the working directory
+- **Desktop: preview rail** — Web pages, files and tool output beside chat
+- **Dockable layout** — Rearrangeable panes (files, terminal, browser, preview)
+- **Domain allow and block lists for web fetch and web search** — User or project settings limit which domains WebFetch may open and which domains WebSearch may return, with a clear refusal
+- **Dots: its own computer and browser that you can open and inspect** — The agent works in its own workspace and browser; laptop use only with the user's permission
+- **Dots: proactive research in the background with read-only tools only** — When the user is not working with it, the agent looks for ways to help using read-only tools; it cannot send messages, change app content or control the browser or computer
+- **Embedded browser** — In-app browser
+- **Ephemeral Exploration Branch with One-Click Squash Merge** — Automatically isolates risky agent refactorings in temporary git branches with interactive squash-merge review.
+- **Filing-cited company research from SEC EDGAR** — Fetch a company's SEC EDGAR submissions, XBRL company facts and filing documents only on an explicit request carrying the user's declared User-Agent (or import filings the user supplies), keep them locally with accession number and…
+- **Full-screen TUI: transcript search, copy on select and right-click paste** — In the full-screen terminal UI, search the transcript, copy text by selecting it with the mouse and paste with a right click
+- **Headless server, attach and web dashboard** — `orvlet serve` runs the agent without the desktop app behind a loopback-only, token-authenticated API; `orvlet attach` is its terminal client and the server serves a static dashboard
+- **Horizontal and vertical content splits in main and side areas** — Use visible Split right and Split down actions for the main Chat workbench, main Code editor area and docked side-tool area.
+- **Hosted browser / remote PiP** — Hosted browser / remote PiP
+- **Hub browser (HF search, model cards, README, owner scope, recent searches)** — Search Hugging Face, view card/README, file sizes, download
+- **Import Chrome logins/cookies into the built-in browser** — Import Chrome logins/cookies into the built-in browser
+- **In-app browser with profile import** — Agent browser; imports Chrome cookies and storage
+- **In-app update check and verified download against a local signed feed** — Settings > What's new 'Check for updates' makes one request per click, keeps a download only if its SHA-256 matches the Ed25519-signed feed (O_EXCL/O_NOFOLLOW, re-hashed from disk) and leaves installing to the user, verified against a…
+- **In-Browser Playwright Test Recording with DevTools Log Interception** — Captures DOM state, network request logs, and console errors during agent automated browser runs.
+- **Inline Diagnostics Hover with One-Click Agent Auto-Fix** — Hovering over editor compiler/linter error squiggles displays a one-click button to trigger an agent fix.
+- **Interactive Browser DOM Element Selector Picker** — Click any element in the live web preview to inject its unique CSS/XPath selector directly into agent prompt.
+- **Interactive git reflog navigator and branch recovery** — Visual timeline of all HEAD changes allowing one-click checkout and restoration of lost commits
+- **Link routing into built-in browser with confirmations** — Link routing into built-in browser with confirmations
+- **Loaded-models indicator + eject** — Floating indicator of resident models, one-click unload
+- **Local Model Temperature & Top-P Presets Switcher** — One-click generation parameter presets (Creative, Balanced, Coding, Deterministic) with custom override sliders.
+- **MCP connectors** — Local and remote MCP servers with OAuth and a registry browser
+- **MCP registry browser** — MCP registry browser
+- **Model browser, resumable downloads, reuses LM Studio model dirs** — Download UX
+- **Named stash browser with content preview, create/apply/pop/drop and conflict handling** — Repository history and lifecycle
+- **Native chat with thinking cards, attachments, web search** — Chat UX
+- **One-click agent launch (Claude Code, Codex, Goose…)** — Launch agents
+- **One-click integrations (OpenCode, Codex, Hermes, Pi…)** — Writes agent configs
+- **One-click launch of OpenCode, Pi, Hermes and Open WebUI** — Agent launch
+- **One-click launchers (Claude Code, OpenCode, Pi)** — Agent launch
+- **Opt-in browser memory with per-site visibility** — Retain selected browsing context for recall only when enabled, with per-site visibility and deletion tied to the browser history and memory controls.
+- **Passive Bonjour discovery of nearby engine nodes without auto-connecting** — Browsing _orvlet._tcp with the real dns-sd runner lists validated nearby engine advertisements (including a second node advertised on this Mac), rejects malformed ones, and never probes, fetches models from, or silently connects to any…
+- **Per-worker isolated browser** — Separate cookie jar for each worker
+- **Performance benchmark (PP/TG tok/s, partial-cache hit test)** — One-click bench
+- **Pluggable web search (Exa, Perplexity, etc.)** — Search that works with any model
+- **Policy-verified signed OCI model gallery with digest-bound fallback** — Verify gallery provenance and artifact digests before trusting a fetched OCI model entry; retain only a last-good cache bound to the same explicit verification policy
+- **Provider OAuth login, refresh and revoke lifecycle on a loopback OIDC issuer** — Offer API-key entry plus browser-OAuth (loopback callback) sign-in for supported providers against a loopback OIDC issuer: verify state and ID tokens, share a single in-flight refresh with atomic token rotation, and revoke on sign-out —…
+- **Reflog browser and recovery of lost commits or branches** — Repository history and lifecycle
+- **Remote control (web, phone, CLI daemon)** — Drive desktop or CLI sessions from any browser
+- **Remote SFTP/S3/WebDAV file browser integration** — Browse, upload, download, and synchronize files across remote servers directly in Orvlet
+- **Research workflow with code-enforced source-triangulation rules** — The /research workflow searches and fetches through the shipped WebSearch/WebFetch tools and its code - not the model - enforces provenance and labelling: only URLs actually fetched this run can be quoted, subdomains of one site count…
+- **Saved browser shortcuts** — Saved, replayable browser routines
+- **Saved-password sign-in against the unpackaged test credential store** — The agent fills a saved password into a sign-in form through Main's per-origin, per-account grant flow — first use needs an explicit per-site allow, later use is one click, Revoke makes a direct fill return needsGrant — while the password…
+- **Selected-repository batch fetch and pull with independent results** — The Git pane's Batch fetch / pull lists this window's open repositories; you select some and fetch them or pull them fast-forward only, and each repository keeps its own result when another fails.
+- **Semantic Grounding Verifier with Interactive Workspace Citations** — Verifies generated model assertions against workspace files with clickable, highlighted citation badges.
+- **Semantic web page document distiller** — Strip ads, banners, and boilerplate from HTML pages to feed clean markdown into agent context
+- **Separate browser profile** — Isolated browser profile
+- **Settings HTTP proxy and custom root certificate** — Configure an HTTP proxy, a no-proxy bypass list (hostnames, domain suffixes, wildcards, optional ports) and a custom PEM root certificate in Settings, applied after restart to model API requests, MCP transports, web fetching, terminal…
+- **Stalled-turn detection and one-click continue under a simulated clock jump** — A turn that stops making progress across a simulated suspend/resume (wall-clock jump) is detected, the interrupted-work banner appears, and Continue resumes exactly that turn once.
+- **Strata provider template verified against a loopback OpenAI-compatible double** — Offer Strata as a user-picked bundled provider template on http://127.0.0.1:8080/v1 (never guessed from the shared port, engine never started/stopped by Orvlet), with template add, Fetch models and a tool-call task verified against a local…
+- **Supervised browser sessions with attention-based pauses** — An explicitly selected supervised browser session pauses sensitive actions when the user leaves its active tab or window and requires a deliberate, revalidated resume.
+- **Sync with base branch** — One click merges or rebases the base branch into the session worktree
+- **Temporary signed-out browser sessions** — Let a user open an explicitly temporary browser session without importing existing logins; isolate its cookies, service workers, caches and storage from normal browsing and discard session storage when it ends.
+- **Terminal Output Error Interceptor & Instant Auto-Fix Generator** — Automatically intercepts non-zero exit codes in terminal panes and proposes one-click shell fixes.
+- **TUI + Web mode (--web)** — Terminal UI and browser UI
+- **Use a running Inco Splash server as a local model provider** — Offer Inco Splash (the speculative-decoding MLX engine) the way the other user-run local engines are offered: a bundled provider template on its documented loopback default (http://127.0.0.1:8000/v1, OpenAI chat completions,…
+- **User-selected model recommendation sources** — Rank compatible local or explicitly user-selected model-source entries using task, format, memory and hardware evidence, with no vendor recommendation feed or hidden fetch.
+- **Visual Git Reflog Time Travel Recovery Browser** — Graphical browser for git reflog with one-click restoration of orphaned commits and dropped stashes.
+- **Web dashboard** — Browser admin panel and chat
+- **Web fetch** — Web fetch
+- **Web search** — Model searches the web
+- **Web search / deep research** — Private web search tool
+- **Web search / web fetch API (experimental)** — Search for agents
+- **Web search tool** — Built-in web search
+- **Web UI MCP proxy (--ui-mcp-proxy)** — Browser MCP
+- **Web UI server** — Browser UI with token
+- **webfetch** — Fetch a URL as Markdown
+- **websearch** — Web search that works with any model
+- **Worktree lifecycle settings** — Worktree root, automatic deletion of old worktrees, fetch upstream first
+
+## Model Lab — training, datasets and papers
+
+A local laboratory for models themselves: create and fine-tune, watch for drift and retrain, compare experiments in a registry with promotion and rollback, curate datasets and pull in research papers — without surrendering your data to a training cloud.
+
+- **Agent self-reflection step verification** — Explicit self-critique phase where agent evaluates its own diff against user constraints before presenting
+- **Agent-trace evaluation graded by deterministic rubrics and fixture labels** — Evaluate whole trajectories with rubrics, deterministic graders and a shipped fixture label set (authored as test data, clearly not human ratings), compare prompt candidates and cost under reproducible conditions across local providers,…
+- **Artifact-verified held-out training evaluation reports** — Inspect and export a training report tying held-out measurements to the evaluation split hash, base model, trained adapter and reloaded exported artifact; show absent measurements explicitly.
+- **Contrastive chosen/rejected dataset curation** — Generate or import prompt/chosen/rejected pairs, review each pair and its provenance, then export accepted preference JSONL for training.
+- **Core ML palettization of local sentence encoders with quality report** — Palettize a licensed local BERT-family sentence encoder's weights into Core ML lookup tables (post-training k-means or training-aware DKM) in the optional Python add-on, reload the artifact, and report size change and embedding-quality…
+- **Cross-Entropy Loss Surface Visualizer for Local Training** — Real-time loss curve and gradient norm graph during local fine-tuning to diagnose overfitting and divergence.
+- **Dataset assembly with holdout leakage guards** — Assemble multiple files with explicit source splits, normalized-input deduplication, train/validation/test separation, review of rejected rows and a source-hash manifest.
+- **Device registry and signed session binding** — Device registry and signed session binding
+- **Dynamic Custom Slash Command Shell Pipe Registry** — Allows users to define custom slash commands that pipe selected code through local shell scripts.
+- **Dynamic sequence length packing** — Attention packing for batch inputs eliminating padding overhead during local fine-tuning
+- **Exact full-state local training checkpoint continuation** — Save and restore optimizer moments, scheduler, RNG, dataset cursor and progress alongside model/adapters for reproducible local continuation, labelling legacy adapter-only resume as a fresh-optimizer continuation.
+- **Experimental features list and toggles** — See and switch unfinished features
+- **Explicit training jobs on a user-owned runner with artifact recovery** — Submit, monitor, cancel and recover training/fine-tuning jobs on a machine the user owns (SSH runner environment) with a reviewed upload (file names, sizes, SHA-256, runner identity), wall-clock and CPU budgets, restart-safe following…
+- **Fine-tuning, RL, datasets, export GGUF** — Train/quantize/export
+- **Forge (convert + train MTP adapters)** — Build models
+- **Gradient checkpointing in the local fine-tuning worker** — Train jobs can enable gradient checkpointing, which the Python worker passes to mlx-lm's grad_checkpoint so intermediate activations are recomputed in the backward pass instead of retained, lowering measured peak training memory on a real…
+- **High-Performance Pure Swift Regex Grammar Constraint Masker** — Token-level grammar masking evaluated in native Swift for instantaneous structured output enforcement.
+- **In-App QLoRA Fine-Tuning Studio for Local Codebases** — Fine-tune local models on workspace Git commits and documentation directly within the desktop UI.
+- **In-Situ Quantization (ISQ) on Model Initialization** — Dynamically quantizes FP16 weights to 4-bit/8-bit during initial load to fit constrained RAM.
+- **JSON-schema constrained decoding** — Structured output
+- **json_schema / grammar / response_format** — Constrained output
+- **Linked what-if charts with renderer-validated, retryable card authoring** — An answer can connect validated inputs (presets, categories) to derived chart series, metrics, histogram and notes in a single local state owner, with exact bounded evaluation.
+- **Local candidate-scoring model trained on the user's own labelled decisions** — Train a small local scoring head on explicitly licensed, user-supplied labelled decisions through the public training request schema, with protected holdouts, an exported/reloadable artifact and a holdout quality report; routing uses it…
+- **Local DoRA, full fine-tuning and optimizer controls reachable from the app** — Expose validated adapter type (LoRA/DoRA/QDoRA), full fine-tuning and optimizer choices (Adam/AdamW/SGD/Muon) from the app through the public training request to the local backend, admitting only modes the exact local model/environment…
+- **Local LoRA adapter hot-swapping** — Dynamically attach, swap, and detach trained LoRA adapters on active running base models without reloading weights
+- **LoRA adapters per request (/lora-adapters)** — Adapter switching
+- **MTP speculation correctness verification (identity and count reconciliation)** — For a qualified MTP model the engine proves speculation is safe: greedy and seeded-sampled outputs are token-identical to plain decoding at the exact depths, per-token log-probability drift stays within stated bounds, and every response's…
+- **Multi-LoRA Dynamic Concurrent Adapter Stacking** — Applies multiple LoRA fine-tuning adapters concurrently to a single base model without merging weights.
+- **Native interactive answer components with schema-constrained card authoring and prose fallback** — Complete native components (calculator, quiz, sortable table, chart, comparison, steps, metrics and the places/diagram/scene/board/form card kinds) render during streaming, keep local interaction state through completion, and honor the…
+- **Node SDK installable by name from an npm-protocol registry** — Build the @orvlet/sdk tarball, publish it to a local npm-protocol registry on 127.0.0.1, install it by package name into a fresh Node project, and embed the Orvlet agent (ACP/app helper discovery) from that installed copy with no…
+- **Parallel native decision scoring** — Score many questions/candidates through hardware-aware batched candidate logits instead of sequential constrained string generation.
+- **Quantized 4-bit LoRA gradient checkpointing profiler** — VRAM estimator and memory profiler for local fine-tuning jobs on Apple Silicon
+- **Repository map token budget optimizer** — Dynamic PageRank on repo graph to fit maximum structural context into constrained token budgets
+- **Reproducible scientific workflows with locked environments and re-run verification** — orvlet science lock|run|verify runs a project workflow made of Lean proofs (on the locked toolchain's own binary, never downloading), Python analyses (with locked package versions), built-in FASTA operations and BibTeX search.
+- **Saved synthetic training-data recipes with review** — Save generation prompts, templates, difficulty and output mappings; generate bounded samples through an explicitly selected model, review provenance and hand accepted records to training.
+- **Selected Python add-on runtime provenance** — Use an explicitly selected installed or user-managed Python add-on for supported training/evaluation, with visible version/dependency provenance and no mandatory bundled runtime.
+- **Small model and tokenizer pretraining experiments (local or user-owned runner)** — Create and train bounded small models or tokenizers from user-declared licensed corpora (closed SPDX allow-list), including structured music notation, with explicit architecture, train/validation splits, reproducible checkpoints and task…
+- **Structured JSON Schema grammars with constrained decoding** — Enforce strict JSON Schema output via local GGUF/MLX logit processors during inference
+- **Structured qualitative research coding and dataset reconciliation** — Apply a saved natural-language rubric to selected text and images, preserve per-item source evidence and structured scores, and review proposed deduplication or joins without overwriting original datasets.
+- **Training data column mapping across CSV, TSV, JSON and Parquet** — Preview tabular or structured input and explicitly map columns to supported training records, with bounded decoding and row-level validation.
+- **Ultra-Low Bitwidth INT2 / INT3 Quantization Support** — Experimental 2-bit and 3-bit weight quantization enabling large LLMs to run on minimal unified memory.
+- **Verified training data admission with explicit unjudged outcomes** — Admit generated training/repair examples only when the declared domain verifier actually executes and passes; preserve failed, skipped, unknown and incomplete judgments with source and toolchain provenance.
+- **Versioned design selection to implementation request** — A user explicitly submits an implementation request bound to the chosen artifact version, selected frame and decision document; stale design/owner references are refused before admission.
+
+## The Orvlet Engine (local inference)
+
+The bundled native engine serves MLX and GGUF models already on your Mac over a loopback, token-protected API. It starts only when used, and it is built for speed: speculative decoding, prefix caching, paged attention and the low-level work that makes local models feel instant.
+
+- **Long-prefill keep-alive and token-count scaling for agent clients** — Keeps a connected coding agent from timing out during a long prefill and triggers its compaction at the right point
+- **/v1/models reports context_window and tool/reasoning parsers** — Metadata for clients
+- **ACP providers (drive Claude Code/Codex)** — Use other agents as the engine
+- **Apple Neural Engine (ANE) Pipeline Profiler & Benchmark** — Analyze model layer residency and latency on Apple Neural Engine vs GPU/CPU with power draw metrics.
+- **Apple Neural Engine vs GPU Core Utilization Timeline** — Real-time timeline graphing exact percentage utilization across CPU, GPU, and Apple Neural Engine cores.
+- **Apple Silicon unified memory bandwidth monitor** — Real-time bandwidth gauge monitoring GB/s throughput across CPU, GPU, and Neural Engine
+- **Approve one fresh retry after an action refusal** — Allow one explicit user-approved fresh retry of a denied task action, preserving denial history, current owner and normal hard-limit/tool permission rules.
+- **AST-aware semantic function inliner** — Rename, inline, or extract functions across files preserving semantic scope and type signatures
+- **Attention-Score-Based KV Cache Dynamic Eviction** — Evicts low-attention KV cache positions during generation to preserve memory during infinite-context runs.
+- **Audited English interface coverage** — Audit shipped English built-in desktop/CLI/TUI labels, menus, onboarding and errors, preserving user-authored and third-party content.
+- **Authenticated prefill-only model cache warming** — Explicit bounded request populates compatible model KV state with zero decoded output tokens
+- **Automated Hardware-to-Quantization Recommender** — Inspects Apple Silicon unified RAM, core counts, and thermal state to recommend optimal GGUF/MLX quants.
+- **Background Folder Bi-Directional Cloud Storage Sync Engine** — Automated two-way folder synchronization with conflict resolution rules and bandwidth scheduling.
+- **Binary Serialized Session KV Cache Disk Hibernation** — Serializes and reloads raw KV cache states to disk to resume active conversations without prefill delay.
+- **Bind an existing PR to a session / check out a PR** — Attach or check out a PR into a task
+- **Bonjour advertisement and resolution of the shared engine on this Mac** — When sharing is on, the engine advertises _orvlet._tcp with validated TXT data that macOS dns-sd on this Mac can browse and resolve to host:port, a separate-kernel peer can then make one keyed model request to the resolved address, and…
+- **Bonjour-discovered cluster workers for sharded local inference** — An engine worker can advertise itself as an _orvlet-cluster._tcp Bonjour service (TXT carries protocol, auth mode, identity and address, never the key); Main browses for workers, validates private/link-local/loopback addresses, and builds…
+- **Bounded JSONL and NDJSON table preview** — Inspect mixed-schema line-delimited JSON as a bounded table with malformed-record errors while preserving the source file
+- **C++ High-Throughput Continuous Batching Engine for MLX** — Native C++ runtime providing continuous request batching on Apple Silicon unified memory.
+- **Cache-Line Aligned Prompt Chunk Slicing** — Slices prompt prefill tokens to align with CPU/GPU L2/L3 cache line boundaries for optimal memory bandwidth.
+- **cache_prompt (default on), --cache-reuse KV shifting** — Prefix reuse
+- **Connect to a shared engine as an OpenAI-compatible remote provider** — From a separate-kernel peer, discover a shared engine's loaded model through /v1/models and use it through Orvlet's own provider-discovery/connect path and one /v1/chat/completions request, with the shared key never persisted in the peer's…
+- **Continuous Batching Prefix Trie Lookup Engine** — Trie-based prefix matching index enabling instant prompt KV reuse across concurrent batched requests.
+- **Continuous Batching with Chunked Prefill on Apple Silicon** — Interleaves prompt prefill chunks with token generation to eliminate latency spikes for active streams.
+- **Coordinated multi-provider subagent request under the local run owner** — One user request fans out to child agents pinned to different user-configured providers/models in a single coordinated run, preserving parent/child identity, per-child tool approvals, per-child usage rolled into the parent, and unified…
+- **Cross-model generation sampling preset profiles** — Save and switch temperature, Top-P, Min-P, Top-K, Repetition Penalty, and DRY sampling profiles per model
+- **Custom kernels, oQ quantization** — Engine/quant
+- **Dashboard: live tok/s, acceptance rate, verify waterfall, cache state, system pressure** — Live runtime monitoring
+- **Loopback by default, opt-in LAN sharing** — The engine listens on loopback only; sharing the loaded model with other devices on your network is off until you turn it on, and then uses a separate key-protected listener
+- **Draft-Model-Free Self-Speculative Speculative Sampling** — Self-speculative decoding using early-exit layer skip heuristics without loading a secondary draft model.
+- **DSpark confidence-scheduled speculative decoding for a locally loadable model pair** — Run DSpark (parallel backbone, Markov head, confidence head, verification scheduler) in the native engine for a draft/target pair loadable from local weights, with exact greedy output equivalence to non-speculative decoding and visible…
+- **Durable background Responses in the local Engine with approved local tools** — Accept Responses requests with background execution in Orvlet's own Engine: poll/resume by response id across Engine restart, cancel and expire deterministically, and run only Orvlet's explicitly approved local tools…
+- **Dynamic Chunked KV Cache Compression (FP8 / INT4)** — Dynamically compresses older KV cache layers to 8-bit or 4-bit representation during long-context sessions.
+- **Dynamic KV cache quantization (FP8 / INT4)** — On-the-fly quantization of attention key-value caches to reduce memory consumption by 50-70%
+- **EAGLE-3 draft-head speculation with quantized-KV and flash-attention load controls** — A model load can attach an installed EAGLE-3 draft head (speculators checkpoint layout) whose candidates the target verifies through the same speculative iterator as native MTP, so only target samples are emitted; the same load surface…
+- **Embeddable C-FFI Inference Library for Shell & Extension Plugins** — Compact C ABI shared library allowing external plugins or shell scripts to query local models directly.
+- **Embeddable native Engine client for isolated tools** — Provide a small typed embeddable native Engine client for isolated CLI/edge tools using the existing selected Engine and declared licensed dependencies.
+- **Encrypted inactive prompt-cache snapshots** — Optionally encrypt Engine-owned inactive disk KV snapshots with authenticated model/owner/partition metadata and disclose ordinary-memory active GPU tensors.
+- **Encrypted model-weight vault lifecycle with a scripted authenticator** — Model weights are stored AES-256-encrypted in a vault whose passphrase is sealed at rest; create, unlock, load, lock, quit and restart preserve the content, and wrong passphrase, denied/unavailable authentication and interrupted rotation…
+- **Engine-owned compiled graph cache** — Compile eligible Apple Silicon native graphs and reuse a bounded cache keyed by actual device, shape, model and precision with correctness-qualified fallback.
+- **Engine-owned execution adapter portability** — Use one validated operation contract for qualified native MLX/GGUF workers and controlled reference fixtures, retaining inference ownership in the Engine.
+- **Flash Attention on/off control with a same-machine benchmark comparison** — The user can set Flash Attention auto/on/off per model load, the engine reports which mode actually ran, invalid values are refused, and orvlet-engine bench --flash-attention compare on this Apple Silicon Mac (M5 Max) emits a receipt with…
+- **Floating engine resource overlay with measured memory, GPU use and thermal state** — A floating HUD during generation showing measured values only: physical and available RAM, the engine process footprint, Metal allocated bytes and recommended working set (Apple unified memory has no separate VRAM pool, and the HUD says…
+- **Generation presets** — Named sampling presets
+- **GET /metrics (Prometheus)** — Throughput, KV usage
+- **GGUF layer-split inference across two local Engine processes** — Split one GGUF chat model's layers between a leader and a worker Orvlet Engine process joined by the authenticated TLS-PSK tunnel, generating through the leader's public API with greedy output identical to the single-process load.
+- **Grammar / tool / reasoning parsers listing (/api/grammar/parsers)** — Structured output parsers
+- **Guided Regex Grammar FSM State Cache** — Caches finite state machine regex grammar transitions across sequential decode steps to eliminate re-evaluations.
+- **Headless CLI Daemon with Unix Socket Control (llmster)** — Headless background engine management daemon operable via CLI without launching Electron GUI.
+- **HTTPS sharing with certificate-fingerprint trust from a VM peer** — Share the engine over HTTPS on a non-loopback address so a peer reached through colima ssh verifies the presented certificate against the fingerprint Orvlet shows, completes one keyed model request, refuses a stale/wrong certificate after…
+- **Inside an inference — measured single-request flow view** — Show a single served inference as a measured flow: the model stages (embedding, normalization with residuals, attention with KV cache, router, expert cache, expert compute and output head), decode tokens per second, first-token latency,…
+- **Interactive Terminal-UI Token Generation Velocity Gauge** — Live ASCII/SVG speedometer in terminal TUI visualizing token throughput, KV cache fill, and memory load.
+- **JANG quantization, GGUF→MLX converter, Smelt partial experts** — Convert/quant
+- **K-Quants dynamic context shifting** — Sliding window KV cache compression enabling infinite context rotation without full context recomputation
+- **keep_alive load/unload** — Residency control
+- **Key-authenticated engine sharing to a separate-kernel network peer** — Share the loaded local engine on a non-loopback interface so a peer in a different kernel/network namespace (a Colima VM container on this Mac) can use it with the LAN key, while unauthenticated requests, unloaded-model requests and…
+- **KV cache quantization options** — Memory
+- **Legacy language preference migration** — Normalize legacy/non-English preferences to shipped English while preserving unrelated settings, tasks and user-authored content.
+- **Link a separate host to this Mac's shared model, with unlink on stop** — A linked host in a different kernel (Colima container) uses this Mac's shared model both through the second-device helper and through Orvlet's own remote server provider path, is the only entry in the engine client list, and loses access…
+- **LM Studio speculative-decoding load arguments shaped and double-verified** — Shape every --speculative-draft-* load argument for LM Studio's lms CLI and verify the exact argv against a local lms protocol double that records its invocation; when the user installs LM Studio the same argv is used unchanged.
+- **Local private inference data-flow verification** — Provide verifiable local-only inference with explicit storage/provider disclosure, without hosted retention/confidential-computing guarantees.
+- **Local-first provider mixing with loopback-verified cloud key plumbing** — Run fully offline against local Engine models with no product sign-in, and in the same install complete turns through a user-added OpenAI-compatible provider and a supported OAuth provider pointed at loopback doubles — genuine credential…
+- **Megakernel decode with float32-referenced rounding-bounded parity** — Generate fused Metal megakernels for a model decode step and use them in the native engine for supported models, where parity means the fused step is no farther from a float32 evaluation of the same rounded inputs than the pinned graph is…
+- **Memory estimate row (weights + KV + compute)** — Estimates GB needed before load for chosen ctx
+- **Microsecond Token Jitter & Time-to-First-Token Telemetry** — Real-time timeline breakdown of prefill latency, inter-token generation jitter, and queue delays.
+- **Model kit patches per architecture** — Engine
+- **Model Quantization Trade-Off Comparison Matrix** — Interactive matrix displaying memory, latency, and perplexity trade-offs across quantization levels.
+- **MTP / DFlash speculative decoding (--no-spec-decode)** — Speed
+- **Multi-model serving: LRU eviction, pinning, per-model TTL** — Keeps models loaded / unloads idle
+- **Multi-Token Prediction (MTP) Speculative Depth Autotuner** — Dynamically adjusts speculation depth based on realtime token acceptance rate to maximize throughput.
+- **Multi-Turn Prompt Prefix Caching with Shared State Trees** — Persists and shares system prompt KV activations across multiple branch conversations to eliminate recomputation.
+- **Native TextMate & Tree-Sitter Hybrid Syntax Engine** — High-speed hybrid syntax highlighter combining TextMate grammar regexes with Tree-Sitter concrete syntax trees.
+- **Neural Engine dedicated acceleration offloading** — Route prefill and small draft tasks to the Apple Neural Engine to free GPU cores
+- **NVFP4 model inference on Apple silicon** — Load and run NVFP4-quantized checkpoints natively on Apple silicon (Metal), with bounded numerical comparison to a reference implementation.
+- **OLLAMA_KV_CACHE_TYPE, flash attention** — Engine
+- **OpenAI-compatible loopback inference server with bounded connection reuse** — Serve the OpenAI-compatible API from the Engine's loopback listener with HTTP/1.1 keep-alive connection reuse (bounded idle set, header deadlines/caps, correct HEAD/streaming behavior) and streamed replies.
+- **Orvlet Engine as a Foundation Models provider for other apps** — A Swift package implements the macOS 27 LanguageModel protocol so other Mac apps can use Orvlet Engine models through LanguageModelSession
+- **Paged attention memory manager** — Virtual memory paging for attention keys and values preventing memory fragmentation in long chats
+- **PagedAttention with Zero-Fragmentation Virtual Memory Allocator** — Virtual memory paging for KV caches preventing VRAM fragmentation during long-running sessions.
+- **Parallel Multi-Draft Speculation Verification Pipeline** — Generates multiple speculative draft candidate tokens in parallel and validates via vectorized MLX kernel.
+- **Per-model settings (sampling, chat_template_kwargs, alias, type override)** — Server-side per-model config
+- **Phase-priced adaptive prefill admission and idle-cache reclamation** — Admit prompt workspace and decode growth by phase, choose a smaller affordable prefill chunk and release eligible idle cache before a resource refusal
+- **Pinned-workload engine performance receipts against installed comparators** — Produce a reproducible same-Mac performance receipt (pinned weights, tokenizer, prompt token IDs, sampling, cache policy; cold/resident phases separated) for the Orvlet engine and for each comparator binary the user already has installed,…
+- **Power-budget decode limits driven by injected battery and thermal readings** — Batched-decode slot limits follow injected power conditions: discharge at 25W+ limits to 2 concurrent requests, 45W+ or critical thermal/Low Power Mode to 1, clearing the condition restores all slots, running requests are never stopped,…
+- **Prefix cache, paged KV, L2 disk cache** — Prefix reuse
+- **Processors (repetition penalty, logits)** — Sampling
+- **Prompt caching byte-exact prefix visualizer** — Visual timeline showing cached vs uncached tokens in chat turns to optimize KV cache hits
+- **Prompt progress (return_progress)** — Prefill %
+- **Provider cache controls verified against recorded provider wire fixtures** — Expose supported cache breakpoints, retention, explicit warming and configuration updates, separating provider-reported cache metadata from heuristics, verified against recorded OpenAI/Anthropic wire fixtures and the local engine warm path…
+- **Qualified Apple-native tensor acceleration bridge** — Bridge eligible Engine-owned MLX tensors to Apple-native accelerated operations with shape/dtype/device lifetime validation and measured numerical/performance evidence.
+- **Qualified prefix-aware speculative paged decoding** — Verify speculative draft tokens against qualified Engine-owned paged KV prefix state on Apple Silicon with explicit topology support and isolation.
+- **Quantized KV Cache (K-Quants / FP8) Support** — Enables FP8 and 4-bit K-quants KV caching to reduce memory consumption by up to 70% during 128k context runs.
+- **Quantized live KV cache** — Memory
+- **Qwen3 MLX pipeline stages across local Engine processes** — Run one Qwen3 dense safetensors checkpoint as contiguous layer-range stages in separate Engine processes (pipeline-worker/pipeline-run) over the TLS-PSK link, with real partial weight loading, activation transport, greedy streaming,…
+- **Real-Time Token Boundary Healing & Whitespace Normalizer** — Detects token-boundary splits across prompt prefixes and merges split tokens before KV evaluation.
+- **Reasoning parsers (<think> extraction)** — Reasoning
+- **Responses WebSocket transport verified against protocol fixture and the local engine** — A provider configured for Responses WebSocket keeps one persistent socket per task: tool round trips continue with previous_response_id, duplicate sequence numbers are dropped, cancel closes the socket and the next request resends full…
+- **REST v1 load/unload/download** — Model management
+- **Reusable design systems with non-destructive package import** — Version selected licensed tokens, components and assets; apply them across artifacts and import archives with per-item validation and conflict-preserving retry.
+- **Rolling Prompt Cache with Dynamic Context Shifting** — Maintains a rolling prompt KV cache across infinite multi-turn sessions by shifting token positions.
+- **Router mode /models, /models/load, /models/unload, /models/sse** — Multi-model load/unload + live events
+- **Sampler defaults (temperature/top_p/top_k/penalties) per request or server** — Sampling
+- **Secure Enclave vault wrapping keys with tamper refusal, no user-presence policy** — The model vault's wrapping key is a Secure Enclave P-256 key whose private part never leaves the Enclave: it wraps and opens vault envelopes, while a changed, foreign or tampered Enclave blob/envelope opens nothing.
+- **Separate native-engine and application benchmark timing** — Record independently observed preparation, pure prefill, raw first-token, decode and visible application reply timings under the same pinned workload, with explicit cold/resident/cache and terminal boundaries.
+- **Shared agent definitions with per-user credentials** — Export versioned Ed25519-signed agent bundles (profile, tool scope, credential-free MCP server templates) as files or to a shared catalog folder with owner and publisher roles; importers pin the owner, install, bind their own MCP…
+- **Skeletal-animation generation from a user-placed licensed motion model, with local export** — Generate a skeletal animation from a prompt using a licensed text-to-motion model the user places on disk (Orvlet downloads nothing), and export its skeleton, duration and motion data (BVH/glTF) — the engine, model-admission checks and…
+- **Speculative decoding (--spec-draft-*)** — Speed
+- **Speculative decoding (PLD, drafter, MTP), KV quant, continuous batching** — Engine speed
+- **Speculative decoding demo (draft model)** — Speed
+- **Speculative decoding with draft GGUF engine** — Dual-model speculative decoding combining a small draft GGUF model with a large target GGUF model
+- **Speculative decoding, PLD** — Speed
+- **Speculative edits multi-token speculation** — Local fast drafter model generates speculative diff hunks verified concurrently by target model
+- **Structured output (JSON schema, Outlines in mlx-engine)** — Structured output
+- **Sub-Token Logit Bias Filter Masking Engine** — Dynamically biases or suppresses specific vocabulary tokens at inference time to enforce coding conventions.
+- **Supervised one-shot custom Metal kernels with a validated tensor ABI** — Compile and run a user-supplied inline Metal kernel in a separate supervised Engine process with bounded tensor inputs/outputs, request/size/time limits and optional shader bounds checking, returning one serialized result.
+- **System monitor route** — RAM/CPU/GPU monitor
+- **Temporary-chat engine KV cache wipe** — Discarding a temporary chat removes its files and asks the built-in engine, within a bounded budget and without retries, to drop that chat's prompt caches only.
+- **Tiered KV cache (RAM hot + SSD cold, prefix sharing)** — Reuses prefixes across requests and restarts
+- **timings in responses** — Server-side prompt/decode speed
+- **TLS-encrypted LAN sharing transport with pinned self-signed identity** — When LAN sharing is on, the engine serves over HTTPS with a self-signed P-256 certificate generated locally (openssl, arguments only), stored as a 0600 PKCS#12 file with a safeStorage-sealed passphrase and loaded memory-only (never into…
+- **Token-Level Entropy & Perplexity Degradation Monitor** — Tracks token logits entropy during streaming to detect model loops, confidence collapse, or hallucination.
+- **User-controlled prefill chunk policy** — Native model capability
+- **Visual quantization comparison matrix** — Side-by-side memory usage, perplexity, and speed benchmarks across Q4_K_M, Q8_0, and BF16 model quants
+- **Warm-prefix session bank keyed by session id (x-mtplx-session-id, prompt_cache_key)** — Keeps each chat's KV warm
+- **Web UI: chat, reasoning display, attachments, per-message tok/s, import/export** — Chat UX
+- **Zero-Copy Tensor IPC Rings over Unix Domain Sockets** — Ultra-low latency shared-memory ring buffers between host workbench and local inference worker.
+
+## Plugins, extensions and themes
+
+Extend Orvlet without a vendor marketplace in the middle: plugins, skills, commands, themes, snippets and keybindings — including translating declarative add-ons written for other editors into Orvlet's own formats, reviewed before anything is enabled.
+
+- **"Fits" = catalog peak memory per pack** — Peak memory per model
+- **/reload** — Hot-reload keybindings, extensions, skills, templates, themes and context files
+- **Appearance: theme, interface font, code font, accent** — Appearance: theme, interface font, code font, accent
+- **Auto-commit / git-checkpoint extensions** — Commit or checkpoint per turn
+- **Claude plugin import** — Imports whole Claude plugins
+- **Content scan of skills and plugins before install** — Scan a skill or plugin's scripts, hook commands, MCP commands and instructions locally for risky patterns and show the findings in the install review
+- **Custom agents (prompt, memory, theme, abilities)** — Named agents, each with its own tools, prompt and look, managed in a GUI
+- **Custom keybinding shortcut matrix for agent commands** — Fully customizable keybinding map for triggering agent tools, quick edits, and interruptions
+- **Custom themes (JSON editor)** — Full theme editor and import
+- **Desktop "API" tab with live endpoint snippets** — Dev UX
+- **Desktop extensions (.mcpb/.dxt)** — One-step, reviewed MCP bundle install
+- **Discoverable side-pane new-tab tools and installed capabilities** — Offer Changes, Terminal, Files, Side chat, New page and More tools from the side-pane new-tab surface, with suggestions and recents derived from real workspace state and installed plugin/MCP capabilities.
+- **Documents, slides, sheets and LaTeX plugins** — Bundled document generation
+- **Glob-scoped project rules from other tools** — Reads rule files in place (Cursor `.mdc`, Windsurf rules and others) and applies a glob-scoped rule only when matching files are in play.
+- **Extension allowlist** — Admin YAML allowlist that limits which MCP servers can be installed
+- **Extension API** — TS extensions add tools, event handlers, UI widgets, renderers, custom compaction and providers
+- **MCP server install link** — An `orvlet://extension/install` link installs an MCP server only after you confirm a prompt
+- **Extensions manager (MCP)** — Built-in plus user MCP servers, enabled per session
+- **Guard extensions (protected paths, dirty repo, destructive confirm)** — Safety gates
+- **IDE extension** — VS Code extension with open-file and selection context
+- **IDE integration (VS Code)** — Share the open file, selection and diagnostics with VS Code, start or continue a task from VS Code, and show Orvlet's diffs there; JetBrains is out of scope.
+- **Imported Cursor chats resync on resume from a fixture Cursor database** — Changes in another agent's conversations reach Orvlet again without duplicates, verified by importing from a synthetic Cursor state.vscdb fixture, appending entries, and resuming in the desktop Host so each new message appears exactly once…
+- **Inline prompt editing in the file editor** — In-editor prompt edit of selected code, streamed diff, accept/reject, and cursor insertion without leaving the editor
+- **JS/TS plugins and custom tools** — In-process plugins subscribe to events and add tools
+- **Keybinding customization** — Rebinds shortcuts
+- **Language Server Protocol extension manager** — Install, configure, and update LSP servers for languages with zero external dependencies
+- **Lexical composer with @mentions** — Mentions files, sessions, skills, plugins, subagents and whiteboard
+- **Local Community Agent Tool & MCP Marketplace Importer** — Browse and install community agent tools and MCP server plugins directly from a curated local catalog.
+- **Memory extension** — Remembers facts across sessions
+- **Models catalog and custom provider** — models.dev catalog of 75+ providers; add a custom provider
+- **Multi-cursor and rectangular/column selection in the code editor, including select-next/all occurrence editing as one undoable change** — Interactive code editor
+- **Org plugin directory** — Org plugin directory
+- **Permission-aware search across this Mac's sources** — One knowledge search across indexed files and the Mac sources the user enrolled one by one (Notes, Mail inbox, Calendar, read through the existing Apple data helper and connector grants), with verbatim snippets and source dates on every…
+- **Pi packages (npm/git)** — Install bundles of extensions, skills, prompts and themes
+- **Plugin and skill evaluation against a baseline** — Run a plugin or skill against a set of cases with graders, compare with the same cases without it, and report per-case differences and cost
+- **Plugin creator** — Guided creation of a new local plugin: scaffold, validate and try it
+- **Plugin manager tool** — Model installs or enables plugins with approval
+- **Plugin settings: env vars, OAuth, user config** — Plugin settings: env vars, OAuth, user config
+- **Plugin sharing** — Plugin sharing
+- **Plugin store / marketplace sources** — Browse and install plugins
+- **Plugin-provided file viewers** — A plugin registers a viewer for a file type; opening such a file shows the plugin's interactive view
+- **Plugin-provided sidebar panels** — Let installed plugins contribute isolated sidebar tools with declared capabilities, persistent plugin-owned state and explicit host-mediated actions.
+- **Plugins / custom slash commands** — Command files and plugins
+- **Plugins and marketplaces** — Installs Claude Code format plugins from sources
+- **Plugins and skills** — Browses and installs them
+- **Plugins with host API** — Plugins register routes, UIs and DB
+- **Polished terminal presentation with workspace tools and Settings preferences** — Provide readable terminal tabs, explicit active-pane focus, discoverable new/split/search/block actions and compact contextual command details in the main workspace.
+- **RAG + vector DB extensions** — Retrieval
+- **Read other tools' rule formats** — Cursor MDC, .clinerules, Copilot, Gemini etc. in place
+- **Recipes** — Reusable YAML task templates with typed params, model and extensions
+- **Recommended plugins** — Recommended plugins
+- **Save an editable vector scene** — Explicitly save a current supported editable canvas scene and reopen the saved file. User-selected destination receives a valid editable scene file; reopen permits editing supported objects with preserved identity, geometry, text and…
+- **Skill and plugin mentions in the composer** — Mention a skill or plugin by name to force it into the turn
+- **Slash command menu with skills and plugin commands** — Slash menu that lists built-in, custom, skill and plugin commands
+- **Subagents, skills, plugins, MCP** — Extension surfaces
+- **Suggest skills, plugins and connectors** — Agent suggests installing a skill, plugin or connector
+- **Themes** — Many built-in and user-defined themes
+- **Themes and appearance (theme share strings, reduce motion)** — Themes and appearance (theme share strings, reduce motion)
+- **Tool search** — Defer MCP/plugin tool schemas; load on demand
+- **Tool search with deferred MCP tools** — Large MCP catalogs load on demand
+- **Tool suggestions (install a plugin for this task)** — The agent proposes a plugin or connector and the user accepts
+- **TUI syntax theme picker (/theme)** — TUI syntax theme picker (/theme)
+- **User-owned MCP presets with OAuth DCR** — Import and save user-selected MCP connection presets with source provenance and explicit OAuth DCR/PKCE consent, without a bundled vendor catalog.
+- **Vim mode in the prompt** — Vim keybindings in the composer/TUI
+
+## Knowledge, memory and search inside your files
+
+Point Orvlet at folders, documents and notes; it indexes them on this machine and answers with citations. Durable memory, project context and full-text plus semantic search stay local and inspectable.
+
+- **/compact [instructions]** — Compaction steered by user instructions
+- **/embedding, /reranking, /tokenize, /apply-template** — Utilities
+- **/v1/embeddings** — Embeddings
+- **/v1/responses + /v1/responses/compact** — Responses + server compaction
+- **Admin dashboard: real-time monitoring** — Live model/memory/request view
+- **Agent-curated memory tools** — retain / recall / reflect / memory_edit tools; mental model per session
+- **Apple Silicon Unified Memory Bandwidth Saturation Meter** — Real-time hardware gauge measuring GB/s memory bandwidth utilization against M-series hardware limits.
+- **Auto-compaction (rolling context)** — Compacts context when full
+- **Auto-compaction and /compact** — Summarize near the context limit
+- **Auto-compaction threshold and strategies** — Configurable threshold; summarize, truncate, clear or prompt
+- **Automated Context Slicing based on Tree-Sitter Scopes** — Parses surrounding AST scopes to extract only relevant parent classes/functions for context reduction.
+- **Autonomous Background Session Compaction Daemon** — Continuous background compaction of idle conversation context trees using semantic summary cascades.
+- **Chronicle (screen memory)** — Continuous screen capture feeds memory
+- **Chunked batch text embedding pipeline** — Parallelized batch generation of text embeddings utilizing Apple Silicon unified memory cores
+- **Configurable auto-compact threshold** — User sets when automatic compaction runs
+- **Context Compaction Checkpoint Recovery Tree** — Visual timeline allowing users to roll back conversation context to any pre-compaction state.
+- **Context references** — @file, @url, @diff, @git, @folder inline expansion
+- **Context shift memory re-use protocol** — Shift context tokens forward by re-using prior attention keys without re-evaluating prompt prefix
+- **Core slash commands** — /compact, /init, /status (context), /diff, /mention, /model, /new
+- **Cross-Agent Memory Fabric with Episodic Checkpointing** — Persistent session state store that can be branched and checkpointed across multi-agent pipelines.
+- **Cross-session long-term episodic memory RAG** — Local sqlite-vec storage of past session learnings, solutions, and user preferences with hybrid search
+- **Direct Memory-Mapped Safetensors Slicing & Layer Offload** — Directly mmap safetensors weights with dynamic per-layer offload between system RAM and Metal.
+- **Document conversion into context** — Document conversion into context
+- **Dynamic Metal Memory Arena Compaction & Cache Tuning** — Fine-grained control over MLX Metal buffer caching, memory limits, and explicit cache compaction.
+- **Elicitation / permission dialogs** — Structured approvals
+- **Embeddings + rerank** — Retrieval
+- **Embeddings + rerank endpoints** — Retrieval models
+- **Embeddings /api/embed** — Embeddings
+- **Embeddings and rerank in same daemon** — Retrieval
+- **Embeddings, tokenization** — Utilities
+- **Encrypted reasoning replay bound to provider, model, endpoint and credential** — With Response storage Off, opaque provider reasoning items are preserved through stateless tool round trips, the session store, restart, model switch and compaction, and are replayed only when their recorded binding (provider, model,…
+- **Enrolled cross-channel continuity with acknowledged human handoff (local doubles)** — Channels the user explicitly enrolls are bound to one verified conversation with retained permitted context and reviewed outcome records; a handoff packages the conversation for an enrolled human destination and completes only when that…
+- **Folder RAG, persistent memory** — Retrieval / memory
+- **Fuzzy file search** — Streaming fuzzy search for @-mentions
+- **Guided study with learner calibration** — A dedicated learning mode calibrates knowledge, gives hints and staged explanations, checks understanding and lets the learner control when answers are revealed.
+- **Hardware check + model recommendation by RAM tier** — Recommends pack by memory
+- **Hierarchical Workspace Symbol Tree Cache** — Maintains an in-memory hierarchical symbol tree across all workspace files with fast fuzzy lookups.
+- **Hybrid Dense-Sparse Vector Search with Reciprocal Rank Fusion** — Combines ripgrep lexical matching with dense embedding vectors using Reciprocal Rank Fusion (RRF).
+- **Incognito / temporary chat** — Chats that are not saved or added to memory
+- **Interactive artifact code sandbox with hot reload** — Isolated in-memory sandboxed iframe for previewing and modifying React/HTML artifacts with live state reload
+- **Interactive Cherry-Pick with In-Memory Conflict Dry-Run** — Tests git cherry-pick operations in memory to warn of merge conflicts before touching the working tree.
+- **Knowledge chunk and boundary inspector** — Knowledge chunk visualizer showing boundaries/overlap/source location, with inspection of the exact indexed text
+- **Knowledge chunk relationship and time projection** — Visualize indexed knowledge chunks and their recorded document order, source-root and project relationships, with source navigation and available indexing chronology.
+- **Knowledge collections (local RAG)** — Indexed document collections with retrieval and curation tools
+- **LAN group conversations with people and an AI participant** — The Mac that owns a task invites up to four peers on the user's network with a single-use code bound to its pinned certificate fingerprint (no accounts).
+- **Layered memory with consolidation** — Identity, pinned and episodic memory; salience scoring; decay and merge
+- **lms load --estimate-only / resource estimate** — Memory estimate before load
+- **Local embedding vector dimension projection** — On-the-fly dimension truncation (Matryoshka embeddings) for reduced vector index footprint
+- **LocalDocs Hybrid Semantic Vector & BM25 Keyword Search** — Fuses semantic embeddings with BM25 lexical keyword ranking for high-precision retrieval over documentation.
+- **LocalDocs Offline Multi-Format Document Indexer** — Offline vector indexing of local PDF, DOCX, and Markdown folders with automatic file change watchers.
+- **Manual and automatic compaction (/compact)** — Summarize the conversation to stay inside the context window
+- **Manual compaction (/compact)** — Compact the conversation on demand
+- **Matter-scoped legal research over public-domain authorities** — In a local matter, import public-domain authorities (US Code USLM XML, Caselaw Access Project case JSON, CourtListener opinion JSON) and the user's own documents with jurisdiction, court and date metadata, search with…
+- **MCP elicitation** — Server asks the user for structured input
+- **MCP elicitation and resources** — MCP elicitation and resources
+- **MCP elicitation forms** — Server-requested forms
+- **MCP URL-mode elicitation** — An MCP server asks Orvlet to open a URL (for example a sign-in or payment page), and Orvlet opens it only after the user confirms
+- **Meaning-based ranking for deferred tool search** — Rank deferred tools for ToolSearch and per-turn selection with a local hybrid index (BM25 plus on-device embeddings), falling back to the current word matching when no embedding model is available; no hosted ranker.
+- **Member-scoped shared projects over the local network** — The Mac that owns a local project shares a scope it chose (up to 8 conversations, up to 20 files, AGENTS.md and pinned knowledge) with up to four LAN members admitted by pinned-fingerprint single-use codes, without accounts.
+- **Memory** — Auto-memory
+- **Memory and project knowledge** — Persistent memory; project instructions and pinned files
+- **Memory read/list tools** — Memory read/list tools
+- **Memory-aware shard placement planning for 2-8 node clusters** — Plan a complete, contiguous shard placement for a model across 2-8 explicitly paired nodes from their advertised capacities, and report placement unavailable with a reason when the model cannot be fully placed.
+- **Memory-proportional per-node layer allocation for the GGUF cluster** — Compute and show each admitted node's layer share from its reported free memory before a distributed GGUF load, and refuse a load whose layers cannot be fully placed instead of partially loading.
+- **Menu bar: running models, GPU memory, quick controls** — Monitoring
+- **Model RAM Headroom Estimator with Context Sliders** — Interactive slider showing estimated unified memory consumption across 4k, 8k, 32k, and 128k context limits.
+- **Multi-file scientific writing and citation workspace** — Manage a LaTeX project with bibliography, figures, equation conversion, compile diagnostics, citation search and reviewable coauthor comments.
+- **Multi-modal document RAG pipeline with semantic chunking** — Upload PDF, DOCX, and TXT files, chunking by headings and generating hybrid BM25/vector embeddings
+- **Multi-Repo Cross-Project Context Synchronization** — Indexes and queries multiple related local repositories simultaneously for full-stack monorepo workflows.
+- **On-Device Embedding Clustering & Topic Discovery** — Unsupervised local clustering of workspace files into semantic topic clusters without external services.
+- **Opt-in watched knowledge sources** — Opt-in watched knowledge sources with visible last refresh/failure, changed-content re-embedding and deletion policy
+- **Per-model load settings / overrides (ctx, GPU memory mode)** — Stores per-model runtime overrides
+- **Per-task memory switch** — Turn memory off for one task
+- **Persistent Cross-Session Architectural Memory Store** — Retains codebase architectural decisions, past bug resolutions, and style patterns across sessions.
+- **Persistent memory** — Durable memory files, pluggable providers
+- **Persistent semantic code index** — Persistent semantic **code** index with syntax-aware chunks, configured local embeddings, incremental changed-file updates and visible freshness/rebuild controls
+- **PR-comment mention dispatch from recorded forge events** — Detect an '@orvlet' mention in a pull-request comment obtained through the forge/gh layer (fake gh double), start exactly one task carrying the PR and comment context, and ignore non-mention or duplicate comments — with nothing posted to…
+- **Process memory limit (RAM − 8 GB)** — OOM protection
+- **Profiles** — Several isolated configs/homes (keys, memory, skills)
+- **Projects (shared instructions/memory/folder)** — Groups chats with shared context
+- **Prompt template customization** — Edit system, compaction and subagent prompt templates (Jinja)
+- **RAG over files** — Retrieval over documents
+- **RAG tool/skill auto-selection** — Picks relevant tools and skills per request (capability search)
+- **Repository architecture map generator** — Tree-sitter powered visual architecture overview generating high-level component diagrams of the workspace
+- **Saved flashcard decks and practice progress** — Create editable decks from selected sources, preserve citations and known/missed state, shuffle and resume practice across sessions.
+- **Session and file @-mentions** — References other sessions or files in a prompt
+- **Subagents on other local models with RAM admission** — Delegates to a different model; manages memory residency
+- **Subagents via @mention and task tool** — Delegate to general/explore subagents; navigate child sessions
+- **Symbol-level semantic dependency graph** — Cross-file AST dependency extraction indexing imports, call hierarchies, and type definitions into an in-memory graph
+- **Symbol-Level Semantic Dependency Graph Indexer** — Pre-indexes symbol definition and reference call graphs for instant context assembly without full file scans.
+- **Syntax-highlighted file editor with Tree-sitter parsing** — Editable code view with Tree-sitter highlighting, injections for embedded languages, parsed off the UI thread
+- **Temporary chat** — A chat that is not saved and does not feed memory
+- **Time-aware memory review and corrections** — Make approved memory synthesis sensitive to elapsed time and contradictions, with editable summaries, source traces, explicit exclusions and deletion propagation.
+- **Tree-Sitter Unified Repository Map with Pagerank Context Slicing** — Calculates graph centrality across symbol definitions and references to construct token-bounded repo maps.
+- **Verified opt-in parking and recovery of unfinished checkouts** — Explicit Park checkout captures verified recoverable work and index state before reclaim, retains branch/transcript/recovery identity, and restores through current worktree/setup owner.
+- **Workspace scoped vector knowledge bases** — Isolate knowledge vector stores per workspace with custom embedding models and distance metrics
+- **Zero-Copy Unified Memory Swapfile Paging for 70B+ Models** — Streams model weights directly from high-speed APFS swapfile to Metal unified memory without RAM exhaustion.
+- **Zero-Overhead Swift ARC Unified Buffer Lifetime Tracker** — Manages Metal buffer memory directly through Swift Automatic Reference Counting for predictable deallocations.
+
+## Remote work and other surfaces
+
+The same workspace beyond this desk: SSH and container workspaces with their own identities, a self-hosted web UI, phone follow-along, and messaging channels — all opt-in, off by default, and never relayed through a vendor cloud.
+
+- **Agent swarm topology visualizer** — Interactive node graph showing communication channels, active leases, and data flow between subagents
+- **Agent teams / teammate messaging** — Agents message each other
+- **Approvals from phone / push notification** — Approvals from phone / push notification
+- **Atomic dual-pane file synchronizer** — Compare local and remote folders side-by-side with atomic synchronization rules
+- **Branch Ahead / Behind Commit Divergence Graph** — Visual timeline graph showing exact commit divergence between local tracking branch and remote upstream.
+- **Cloud-Connected Orchestration Control Plane ("Oz")** — Centralized control plane managing multiple remote and local terminal agents with unified audit logs.
+- **Contextual editor and terminal clips** — Editor, remote files and terminal workflow
+- **Cross-session messaging between independent tasks** — The agent lists the user's other live tasks and sends one a message or asks to be told when it goes idle; the receiving task accepts, holds the message for approval or refuses it
+- **Desktop: remote backend** — Chat against an agent on another machine
+- **Desktop: remote SSH servers and Docker containers** — Connect the app to remote SSH hosts and Docker containers and run a task there; WSL is out of scope because Orvlet ships no Windows app.
+- **Dispatch: start tasks from the phone** — Start a new task on this Mac from the phone in allowlisted folders
+- **Editor selection filter through a command** — Editor, remote files and terminal workflow
+- **Mail and Slack automation triggers against injected message sources** — An automation fires when an injected Apple Mail source yields a matching new message or a Slack stand-in posts in a watched channel: matching, de-duplication, event state, and not firing while already running are all asserted.
+- **MCP (local, remote, OAuth)** — Add stdio/HTTP MCP servers, including OAuth login
+- **MCP OAuth** — OAuth for remote MCP servers
+- **MCP OAuth for remote servers** — OAuth sign-in for HTTP MCP
+- **Messaging gateway routing across Slack, Discord and Telegram doubles** — Route inbound messages from Slack, Discord and Telegram protocol doubles into agent tasks through one gateway, relay approvals/questions back to the originating channel, and keep per-channel identity/context separate — with no live bot…
+- **Mobile companion** — Monitor and steer the fleet from a phone
+- **Mosh and SSH terminals that survive connection interruption** — Remote Files Mosh terminals run the real installed mosh-server/mosh-client over a throwaway unprivileged sshd, survive a suspended UDP peer and a killed SSH bootstrap connection, multiplex several Mosh/SSH shells over one SSH connection,…
+- **One agent list across SSH machines** — Agents on several machines appear in one list with independent reconnects.
+- **Passkey-gated access to explicitly enabled shared services, verified with a virtual authenticator** — An explicitly enabled Orvlet shared/remote service can require a WebAuthn passkey: the user enrolls at least one credential, sign-in demands an assertion from an enrolled credential, sessions are listed with expiry, any session or…
+- **Portable connection profiles with optional encrypted-secret export** — Editor, remote files and terminal workflow
+- **Previewable folder synchronization** — Editor, remote files and terminal workflow
+- **Project publishing mappings and changed-file queue** — Editor, remote files and terminal workflow
+- **Remote control / serve to phone** — Drives a local session from another device
+- **Remote control pairing (mobile)** — Pairs a phone and drives the desktop
+- **Remote exec-server environments** — Register a remote executor the agent runs commands on
+- **Remote Server Terminal with Synchronized Directory Tracking** — Opens terminal shell on remote server that automatically synchronizes working directory as user browses files.
+- **Remote SSH workspaces** — Remote development
+- **Resilient remote terminal transports** — Editor, remote files and terminal workflow
+- **Roaming / remote agent access** — Drive the laptop agent from another device (peer-to-peer ACP)
+- **Run agents inside the project's Dev Container** — Detect .devcontainer/devcontainer.json and run the agent's tools and terminal inside that container, locally or on an SSH host
+- **Same task reachable from desktop and chat apps via verified channel linking** — An allowlisted Slack, Teams or Telegram chat can start a task or join an open desktop/task context with a one-time /link code; channel requests are signature-verified and loopback-bound, and context carries across the linked channels, all…
+- **Sandboxed/containerized runs** — Docker or sandbox isolation for tools
+- **Scheduled-task results delivered through a Telegram protocol double** — Fire a scheduled task locally, deliver its result/notification through the Telegram bridge to a Bot-API double, and honor Telegram rate-limit (retry_after) responses on connect and polling — with no live BotFather token.
+- **Secure Enclave SSH keys verified with the no-user-presence test policy** — SSH keys are generated in the Secure Enclave, served by Orvlet's Main-owned agent and used to log in to a local unprivileged sshd; deny, unavailable and changed-blob cases fail closed.
+- **Settings sync** — Syncs settings to remote hosts
+- **Slack, Discord and Telegram channel sessions against protocol doubles** — Connect each chat channel to its local protocol double, exchange messages both ways, survive disconnect/reconnect and rate-limit responses, and surface connection state in the app — without any live workspace, bot or token.
+- **SSH jump-host routing** — Editor, remote files and terminal workflow
+- **SSH remote connections** — SSH remote connections
+- **SSH remote execution** — Files and processes on an SSH host
+- **SSH remote paths** — Tools operate on remote hosts
+- **SSH remote sessions** — Runs sessions on SSH hosts
+- **Supported-host remote shell sessions** — Open and reconnect user-configured macOS/Linux local, SSH or container shells with exact remote workspace identity, without a Windows/WSL host prerequisite.
+- **Supported-platform terminal execution and isolation** — Run local/remote terminal tasks through selected macOS/Linux shells and native sandbox with honest platform capability diagnostics.
+- **Terminal backends** — Local, Docker, SSH (plus cloud sandboxes)
+- **Terminal overview and explicit multi-session command dispatch** — Editor, remote files and terminal workflow
+- **Thinking as reasoning_content** — Reasoning channel
+- **Touch ID Hardware Biometric Authentication for SSH Keys** — Integrates Apple Touch ID biometrics into SSH authentication agent to sign requests without password prompts.
+- **User-facing multi-protocol file transfer manager** — Editor, remote files and terminal workflow
+- **User-owned scheduled remote agents** — Schedule bounded agents on explicitly configured user-owned SSH/container hosts through existing stdio and approvals, without AWS-managed infrastructure.
+- **Visual SSH Port Forwarding & SOCKS5 Tunnel Manager** — GUI dashboard for establishing, monitoring, and tearing down local, remote, and dynamic SSH tunnels.
+
+## Security, privacy and updates
+
+The trust boundary: local-only storage, protected credentials, sandboxed commands, auditable networking with your proxy and certificates, and updates that never happen behind your back.
+
+- **Answer forms, checklists and explicit local actions** — Structured answer controls include bounded select/text/range/toggle choices, checkboxes with completion counts, and explicit copying of the current derived result.
+- **Asynchronous token generation pipelining** — Interleave token generation with UI streaming dispatch for zero-latency UI updates
+- **Automatic PR review drafting on pull-request-opened events** — When the forge layer reports a new pull request (fake gh double), automatically schedule an Ask-mode code+security review task for it and produce the review as a local draft — nothing is posted to any repository without a separate explicit…
+- **Bedrock credential-source resolution: profiles, SSO, role chains and API key** — Resolve Bedrock credentials from each supported source — named profile, SSO session, static access keys, source_profile role chain via signed STS requests, and Bedrock API key — against fixture files and a fake STS/Bedrock endpoint,…
+- **Bedrock, Vertex and gateway request auth with fixture credentials** — Build and sign Bedrock (Converse/InvokeModel) and Vertex requests, resolve credentials from AWS profiles/SSO/credential_process, Google ADC files and a key-issuing helper command, and cache short-lived tokens — all against fake local…
+- **Biometric verification for sensitive actions** — Touch ID before a high-risk approval
+- **Bring-your-own Microsoft and Google OAuth apps verified on loopback identity doubles** — Register user-supplied Microsoft Entra and Google OAuth client credentials in Settings, complete PKCE sign-in against loopback Microsoft Graph/Google doubles, and perform one scoped read and one scoped write per provider — no real…
+- **CLI self-update from a local signed feed with confirmation** — orvlet update plans and, after user confirmation, executes an upgrade from a signed feed whose signature and asset hashes verify, proven against the existing local loopback fixture with a throwaway key (darwin-arm64); a normal build with…
+- **Continuing-education evidence log with signed-receipt credit confirmation** — Learning activities are kept as local reviewable records (no account needed, patient-like evidence flagged and excluded); the user reviews and exports only the chosen evidence, submits exactly the reviewed payload to a provider they added…
+- **Credential broker in the network proxy** — The proxy injects credentials so the sandbox never sees secrets
+- **Credential pools** — Rotate keys of one provider on rate limits
+- **Custom Persona Role Profiles with Scoped Tool White/Blacklists** — Configure custom roles (Architect, Coder, Reviewer, Security Auditor) with granular tool permissions.
+- **Desktop app lock verified with a scripted owner authenticator** — The app lock (lock on demand/idle/screen-lock, unlock, relock) is acceptance-tested against a scripted authenticator helper that returns success, cancel, failure, late and killed outcomes; locked surfaces hide content and only a genuine…
+- **Dots: rules for acting alone or asking, custom allow/ask/block rules, auto-review, sensitive actions kept with you** — Built-in rules decide when it asks; custom rules allow, ask or block actions; an auto-reviewer checks risky actions; sensitive tasks such as password changes stay with the user
+- **Internal proxies (responses-api-proxy, stdio-to-uds)** — Internal proxies (responses-api-proxy, stdio-to-uds)
+- **Local diagnostic recording command** — Provide a user-initiated CLI command to inspect, enable/disable and export bounded redacted local diagnostics, with no telemetry upload.
+- **Local OpenTelemetry task trace export** — Export a selected task turn/model/tool span graph as an OpenTelemetry-compatible redacted local file, with explicit coverage and no collector upload.
+- **Mask secrets in shown commands, output and replayed history** — Tokens and keys in displayed commands, tool output and resumed history are masked before they are shown
+- **Multi-guest CRDT co-editing with fingerprint-pinned guest clients** — The desktop host shares one text buffer over loopback HTTPS to two independent guest clients that each pin the host certificate by the SHA-256 fingerprint shown in the Share dialog; host and both guests type concurrently and converge on…
+- **Network proxy with domain allowlist** — Sandboxed commands reach only allowed hosts
+- **Privacy filter** — On-device PII detection, review sheet and placeholder scrub before cloud sends
+- **Round-robin credentials** — Several keys per provider with backoff
+- **Schedule tools for the model** — schedule_create/update/delete
+- **Scheduled repository security scans with new-commit checks and finding deduplication** — Scan a whole repository on a schedule or on new commits, keep findings across runs, report only new ones and prepare fixes
+- **Security presets (Default, Request Review, Turbo)** — Sandbox plus approval presets, per project
+- **Security review** — Local security review of changes
+- **security_scan** — Planned security review of the codebase
+- **Stateful MCP App interactions and negotiated host capabilities** — Let an embedded MCP App provide bounded model-visible selection/context updates and isolated instance state, and explicitly negotiate supported display, file and network capabilities without silently granting them.
+- **Streaming token velocity telemetry** — Real-time tokens-per-second, time-to-first-token (TTFT), and generation jitter sparkline graphs
+- **Threat-model-driven security finding validation** — Create editable threat models, trace reachability, validate findings in isolated owned fixtures, prepare tested patches and exchange reviewed findings in standard formats.
+- **Update status / release notes** — Checks for updates and shows release notes
+- **update_plan checklist** — The model keeps a visible step list that updates during the turn
+- **User-controlled artifact and review encryption against the OS-encryption test double** — Selected artifact content, derived files and review data are encrypted scope by scope with their own user-controlled keyring: sealed at rest (marker plaintext absent), opened only by their own store, locked without the key, rotated,…
+- **User-owned sites with per-viewer data** — Build and preview a static web app with data rendered at publish time from the user's own CSV/JSON/SQLite sources; deploy and update it to a local folder or the user's own SFTP server (system OpenSSH, strict host keys) at an unguessable…
+- **User-requested signed update staging and recovery against a local test feed** — Check a signed release feed only on explicit request, verify downloads (Ed25519 signature + SHA-256, re-hashed from disk) and support recoverable staging/rollback without background checks or self-install, verified end-to-end against a…
+- **Wake scheduling validated against the real pmset without elevation** — Orvlet computes upcoming runs, builds pmset schedule/cancel commands and records each result; acceptance proves the exact commands against this Mac's real /usr/bin/pmset and osascript with the administrator clause removed, where pmset…
+
+## Windows, appearance and accessibility
+
+How Orvlet feels: multiple windows, split panes you can rearrange by dragging, a theme system with matched dark and light designs, full keyboard control and accessibility throughout — in English, the shipped interface language.
+
+- **Adaptive token budget pruning** — Dynamic sliding window compression pruning verbose tool outputs while retaining critical error traces
+- **Agent controls the app (sessions, sidebar, panes, windows, settings)** — Built-in tools that let the agent manage sessions, panes, sidebar and settings with approval
+- **Agent notifications from integrated terminal panes** — Detect OSC 9, 99 and 777 notifications from agents running in an Orvlet terminal and show a needs-input badge on that pane and its tab
+- **Agent reads / runs in the user's terminal pane** — Agent reads the user's terminal or runs a command there with approval
+- **Agent self-report API for pane state** — An agent or script reports its own state and message for a pane over the local socket (report_agent).
+- **Agent status detection: working, blocked, done, idle** — Each agent pane is classified from its foreground process, its screen output and optional integrations, with done latched until viewed.
+- **All workbench tools visible in the Toggle panel** — Files, Search, Changes, Terminal, Run, Preview and every option behind More tools are direct, deduplicated entries in the Toggle panel Tools list, with no top-toolbar project-tools ellipsis or nested More-tools step hiding them.
+- **App menu, zoom, window list, batch actions** — App menu, zoom, window list, batch actions
+- **Apple app tools under existing local grants, with explicit no-Mail-account refusal** — Drive Notes, Music, Maps and Shortcuts (and other already-granted Apple apps) through the apple_data tools in the installed app under the owner's existing Automation grants, while Mail tools (mail_search/mail_read/mail_create_draft) return…
+- **Artifacts pane** — HTML, SVG, MD and Mermaid artifacts with versions, pop-out and export
+- **Artifacts preview panel** — HTML preview
+- **Attachments: paste, drag-drop, images, files** — Attach files and images by paste or drag
+- **Auto context-window expansion with overflow notice** — Context overflow UX
+- **Background task panel for long-running work** — Show running and finished background work in one panel: each task name, kind (shell, monitor, workflow or agent), state, elapsed time and token use. A workflow expands into phases and per-agent rows with model, tokens and time.
+- **Background tasks pane** — See and stop background shells and agents
+- **Claude Design window (canvas, prototypes, slides)** — Separate design canvas for prototypes and slides
+- **Coding-agent panes keep running after the window closes** — Agents started in terminal panes keep running when the client detaches or the app quits, and reattach with their scrollback.
+- **Command center / palette** — Recent items and keyboard hints
+- **Configurable send shortcut** — Enter or Cmd+Enter to send
+- **Context usage meter and /context** — Context-window meter and breakdown
+- **Context window and auto-compact overrides** — Context window and auto-compact overrides
+- **Contextual prompt suggestions based on active viewport** — Local ambient classifier recommending follow-up prompts based on currently visible editor lines
+- **Cross-Window Agent Workspace Sharing with Read-Only Leases** — Grants secondary windows temporary read-only leases to an active primary workspace without locking conflicts.
+- **Custom keybinds** — Rebind every shortcut
+- **Customizable shortcuts with keystroke search** — Customizable shortcuts with keystroke search
+- **Deep links** — Deep links
+- **Deep links** — Deep links
+- **Desktop: command palette** — Keyboard palette for all commands
+- **Desktop: embedded terminal** — Terminal pane
+- **Desktop: tabs, windows, pop-out, reopen** — Several sessions at once
+- **Desktop: terminal panel** — Integrated PTY terminal
+- **Diff pane with line comments** — Review the diff, comment on lines, send comments to the agent
+- **Dual-Brain Fast Reasoner and Deterministic Code Editor** — Splits planning to high-capability reasoning model while routing code diffs to high-speed local editor.
+- **Dynamic sub-artifact multi-tab view** — Render multiple related generated artifacts in tabbed side-by-side dockable workbench panes
+- **Element-level feedback with programmatically asserted accessible labels and send-only delivery** — Comments anchor to stable artifact elements (text ranges, cells, slide objects) with human-readable labels and quotes exactly as assistive tech would announce them; current/moved anchors are includable, stale/deleted/resolved are not, and…
+- **File diff of changes made by a shell command** — Snapshot the workspace around a shell command and attach the files it changed, as a diff, to the tool result and the diff pane
+- **Files pane / file tree with tabs and find in files** — Files pane / file tree with tabs and find in files
+- **Git pane (stage/commit/push)** — Git workflow
+- **Incoming Webhook Task Trigger with Token Authentication** — Allows external scripts or iOS Shortcuts to trigger agent tasks via local authenticated webhook endpoints.
+- **Inline Split-Diff Agent Edits Reviewer** — Presents proposed agent modifications as inline split diffs with symbol-level character highlights.
+- **Integrated terminal** — PTY terminal pane
+- **Integrated terminal pane, tabs** — Integrated terminal pane, tabs
+- **iOS Simulator DeviceHub window discovery and stream pane (dev-build verified)** — Find the Xcode 27 DeviceHub/Simulator device window by exact device name, read its display geometry and stream it into the app pane, verified by the window-matching suite and the read-only live probe against a booted simulator on this Mac…
+- **Jump to session 1-9 by shortcut** — Jump to session 1-9 by shortcut
+- **Keep running after the window closes** — Keep running after the window closes
+- **Keyboard shortcut customization** — Keyboard shortcut customization
+- **Keyboard shortcuts dialog** — Shows all shortcuts
+- **Launch at login, menu bar icon** — Launch at login, menu bar icon
+- **Local socket API and CLI to list, read, send to, prompt and wait for agent panes** — Scripts and agents control panes through a local NDJSON socket and a matching CLI (pane read/send_text, agent prompt/wait, api snapshot/schema).
+- **MCP Apps (in chat + standalone Apps page)** — Renders ui:// MCP UIs inline or in their own window
+- **Menu bar chat / quick entry** — Global-hotkey mini chat
+- **Menu bar item** — Menu bar item
+- **Model trajectory pane** — Raw request/response timeline
+- **Multi-file interactive staging diff inspector** — Split-pane visual diff inspector allowing staging/unstaging individual lines and hunks across multi-file agent edits
+- **Multi-tab split terminal grid with synchronized typing** — Tile terminal panes horizontally and vertically with optional broadcast typing
+- **Native menu bar app (start/stop/monitor, usage heatmap)** — Server control from menu bar
+- **Next/previous session shortcuts** — Next/previous session shortcuts
+- **Split changes into atomic commits** — Split the working tree into atomic, dependency-ordered commits with validated messages
+- **Open a session in a new window** — Open a session in a new window
+- **Pane event subscription with loss reconciliation** — Clients subscribe to pane and agent-status events and resynchronize after an events_lost error.
+- **Panel toggles (sidebar, review, file tree, bottom panel)** — Panel toggles (sidebar, review, file tree, bottom panel)
+- **Pop out side panes into their own windows** — Move the diff, terminal, files or preview pane into a separate window and dock it back
+- **Preview color-scheme emulation** — Preview a page in light or dark mode
+- **Preview pane (Office, PDF, media, markdown, code)** — Previews files
+- **Preview pane with dev servers** — Starts the dev server from config, previews it, and lets the agent inspect it
+- **Quick Entry** — Global-shortcut floating prompt
+- **Recipe share link** — An `orvlet://recipe` link opens a shared recipe for import in the desktop app
+- **Report Orvlet's agent state into a herdr pane** — When the Orvlet CLI runs inside a herdr pane it reports working, blocked, done and idle to herdr without conversation content.
+- **Responsive viewport** — Responsive viewport
+- **Restore pop-out windows after relaunch** — Reopen popped-out sessions after restart
+- **Review pane with per-hunk stage, unstage, revert** — Review pane with per-hunk stage, unstage, revert
+- **Selected-text AI actions from any app** — A global shortcut or Services entry sends the selected text of any app to a saved prompt and can replace the selection with the result
+- **Shard placement recovery after a cluster worker process is lost** — When a participating worker is missed for the bounded liveness window, invalidate the placement generation, cancel affected generations, and either commit a complete re-placement over the surviving approved peers (same model digest, acked…
+- **Shortcuts / Siri / Spotlight (App Intents)** — System-wide "Ask" and "Run agent"
+- **Side-by-Side Dual-Model Comparative Generation View** — Split-pane UI sending the identical prompt simultaneously to two models with comparative token metrics.
+- **Spell check and Look Up in context menu** — Spell check and Look Up in context menu
+- **Split view and session pop-outs** — Two sessions side by side; a session in its own window
+- **Thinking-variant cycling** — Cycle reasoning effort from the keyboard
+- **Timed multi-speaker dialogue, voiceover and dubbing** — Create or translate consented dialogue/voiceover with aligned transcript, speaker mapping, timing and background preservation using qualified local or external routes; expose only controls available to the selected model and account.
+- **Toys, Dock icon choice** — Toys, Dock icon choice
+- **TUI status line and terminal title** — Choose what the TUI status line and window title show
+- **Version control panel** — Stage, commit with a generated message, push
+- **Visual interactive rebase hunk editor** — Drag-and-drop commit reordering, squashing, rewording, and hunk-level cherry picking
+- **Workspace Task Runner with Split Terminal Panes** — Sidebar task runner for npm, cargo, and make tasks with dedicated split terminal outputs and status badges.
+
+## CLI, APIs and SDKs
+
+Everything the desktop app can do is reachable headlessly: a command-line interface, typed SDKs and a local HTTP API, so Orvlet can be scripted, tested and embedded in your own tooling.
+
+- **/api/pull streamed progress, /api/delete** — Model management
+- **/api/tags, /api/show capabilities, /api/ps** — Model facts, loaded state
+- **/api/v0/models (state, max + loaded ctx, capabilities)** — Model facts
+- **/api/version, /api/status** — Version/health
+- **ACP** — Editors (Zed etc.) drive the agent
+- **ACP** — Editor-driven agent
+- **ACP server (use in Zed etc.)** — The agent runs behind the editor's ACP
+- **Agent run HTTP API** — POST /agents/{id}/run for scripts
+- **Anthropic 5.x request shaping verified in offline rehearsal** — For 5.x-family Anthropic models Orvlet sends no forced tool choice (auto plus an instruction, one visible retry), maps thinking levels to adaptive/between_tools instead of disabled, and drops or relies on API dropping of changed thinking…
+- **Anthropic Messages Wire Protocol Compatibility Layer** — Allows Claude SDK tools and libraries to interface directly with local Ollama models over Anthropic protocol.
+- **API gateway on one port routing by model name** — Multi-model endpoint
+- **API monitor overlay** — Live list of API requests (running/completed/error), prompt, stats
+- **Autonomous multi-turn verification harness** — Structured verification protocol running linters, unit tests, and runtime smoke checks prior to task completion
+- **CLI task dashboard** — A terminal view to search tasks, filter them by status, and start, open, rename, stop, archive and delete them, including worktree tasks
+- **Client protocol for other apps (app-server)** — JSON-RPC server other clients drive
+- **Headless `orvlet exec`** — Non-interactive JSON output and resume
+- **Config overrides and feature toggles from the CLI (-c, --enable)** — Override any setting for one run
+- **Context provider extensibility SDK** — Pluggable local provider interface allowing custom scripts to inject dynamic context into chat prompts
+- **Custom model providers** — Any base URL, key, headers and wire protocol
+- **Custom status line** — User script renders the CLI status line
+- **Declarative tool capability recipe packs** — Bundle sets of shell, file, and API tools into shareable declarative YAML recipes
+- **Distributed Subagent RPC Protocol over Unix Sockets** — High-performance IPC protocol allowing external scripts and subagents to exchange structured JSON-RPC messages.
+- **Drop-in OpenAI / Anthropic / Responses API** — Wire compat
+- **Dynamic File Context Auto-Pruning based on Token Budgets** — Intelligently summarizes or slices large attached files to strictly adhere to user-specified context budgets.
+- **Dynamic request queueing and batch prioritization** — Priority queueing for local API requests prioritizing interactive agent turns over background jobs
+- **External coding-agent launcher for installed CLIs with honest absence** — Launch and Check external coding-agent CLIs that are installed on this Mac (real opencode, codex and claude wire-verified) and report every uninstalled agent by name as unavailable — Orvlet never installs or signs in to a vendor CLI on the…
+- **Four API surfaces on one port (OpenAI chat, Responses+WS, Anthropic, Ollama)** — Wire compat
+- **GitLab merge requests in tasks via the glab protocol double** — Find the merge request for the task's branch through the glab CLI contract, show its status on the task and start a task/worktree from a merge-request URL, verified in the real Electron app against a fake glab emitting recorded glab…
+- **Hand-Tuned Apple Metal Shading Language Custom Kernels** — Direct Swift integration of hand-tuned MSL kernels bypassing Python C-API bindings.
+- **Hardware buddy GATT profile conformance through the helper protocol** — Orvlet's BLE buddy support conforms to the published Orvlet Buddy GATT profile (service/status/button UUIDs, 180-byte status JSON, button bytes 3=open and 4=show only) verified end-to-end through a scripted helper stand-in: scan lists the…
+- **Headless / CI mode** — Run the agent non-interactively from scripts and CI
+- **Headless mode (-p, JSON output)** — Headless mode (-p, JSON output)
+- **Headless Scriptable Agent Workflow Runner** — Execute structured agent scripts from the command line (orvlet agent run --spec=workflow.yaml).
+- **Headless Sidecar Protocol for Autonomous Task Runners** — Background daemon receiving autonomous tasks via local IPC and streaming structured status events.
+- **Import Claude Code CLI / Codex sessions** — Import transcripts from other agent CLIs
+- **Interactive CLI Parameter Form Generator** — Parses complex CLI help outputs to generate interactive UI forms for entering flags and parameters.
+- **Language Server Protocol diagnostic bridge** — Direct integration with active language servers (tsserver, pyright, gopls) for live diagnostic retrieval
+- **Live Terminal Session Recording & WebP Animation Exporter** — Records headless terminal tool execution sessions and exports optimized WebP animations for visual summaries.
+- **lms daemon up/down (llmster headless)** — Headless service
+- **Local API server logs route** — Server logs
+- **Local API server on localhost:1337/v1** — OpenAI endpoint
+- **Local MCP Server Discovery via Bonjour/Zeroconf** — Auto-discovers Model Context Protocol servers running on the local network or localhost via mDNS.
+- **Logs (/api/logs, service + server log files)** — View server logs
+- **MCP management CLI** — `orvlet mcp add`, `remove`, `list` and `get` edit the same MCP configuration as Settings → MCP
+- **MCP via API (server-side integrations)** — Server-side MCP
+- **Multi-Agent Prompt Cache Sharing Protocol** — Shares prompt cache prefix blocks across parallel subagents to eliminate redundant prompt evaluation costs.
+- **Multi-Agent Swarm Leadership Election Protocol** — Dynamically elects coordinator vs executor agents based on benchmark latency and model specializations.
+- **Multi-agent turn hand-off protocol** — Structured message format enabling specialized agents to pass execution tokens
+- **Multiple agent accounts (Codex)** — Switches CLI accounts
+- **Native /api/chat protocol (think, format, options)** — Richer control
+- **num_ctx per request (native /api/chat options)** — Context length per request
+- **Ollama API compat (/api/tags, /api/pull, /api/embed)** — Ollama clients work
+- **Open a session in the CLI / install the CLI** — Hand a task to the terminal UI and back
+- **OpenAI + Anthropic API, /v1/responses, count_tokens** — Wire compat
+- **OpenAI Responses API (stored responses)** — /v1/responses with GET/DELETE
+- **OpenAI-compatible API server** — Serves models
+- **OpenAI-compatible streaming chat API endpoint** — Native high-performance HTTP server exposing /v1/chat/completions directly from Orvlet
+- **PR review inbox verified against a fake gh (review-requested, assigned, authored, stacked)** — The Review inbox lists pull requests via the signed-in gh CLI under three filters (review-requested:@me, assignee:@me, author:@me), shows per-file viewed state from viewerViewedState, and groups a stacked pair — verified in the desktop app…
+- **Python SDK** — Embeds the harness in programs
+- **rapid-mlx ps / ls / pull / rm / alias** — Model management CLI
+- **Restricted mode for headless and evaluation runs** — One CLI switch removes shell, code and web tools, keeps file tools inside the workspace, ignores user and project settings and refuses Full access
+- **run/pull/list CLI with name:tag** — Model mgmt
+- **SDK** — Typed client for driving sessions programmatically
+- **SDK: add outside content to a turn without user authority** — A program adds untrusted external content that starts or joins a turn, marked as not coming from the user
+- **Send a message into an existing session from outside** — Queue a prompt into a running or saved session from the CLI
+- **Shadow workspace background diagnostics** — Headless background worker compiles code and runs linter on in-flight diffs before user sees them
+- **Shell completion scripts** — Shell completion scripts
+- **Sidecars** — Supervised background processes that can post into conversations (the agentapi CLI)
+- **SIP call-control adapter verified against a local protocol double** — Connect a user-configured SIP endpoint through a Local Host-owned adapter: authenticated incoming-call admission, deduplicated events, visible ringing/accepted/transfer/ended states, approved transfer and reliable termination — verified…
+- **Staged line comments posted as a single PR review, verified against a fake gh** — Line comments written privately in the review dialog are staged with zero network writes, then posted as exactly one review (one POST with event, commit_id, body and the comments array) through the gh CLI — verified in the desktop app…
+- **Stateful chat sessions (/api/v1/chat with response ids)** — Server-held history
+- **Structured final output (--output-schema)** — Make the last answer match a JSON schema
+- **System One question API and typed client** — Shared state and named choice, yes/no probability and ordered score questions with closed-set validated results.
+- **Token budgets** — Token budgets
+- **tool_protocols.py / tool_runtime.py** — Tool-call parsing
+- **Type a prompt while the CLI starts** — The terminal UI accepts a draft prompt while it is still starting or resuming a session
+- **Typed decisions (System One /v1/systemone)** — Fast classifier API
+- **Typed decisions POST /v1/decisions** — Classifier API
+- **Web console: live monitor, API reference** — Monitoring
+
+## Models and providers
+
+No model is bundled, preselected or preferred. Connect local runtimes, your own servers or cloud APIs with your own keys; Orvlet keeps capabilities, context limits and costs honest per model, and can route work across several at once.
+
+- **!/!! shell commands** — Run a shell command with or without sending its output to the model
+- **/fresh** — Reset provider stream/cache state without changing the transcript
+- **/session info** — File, ID, message count, tokens and cost
+- **Advisor model** — A second model reviews every turn and injects concerns or blockers
+- **Advisor model** — A stronger model the working model consults on hard steps
+- **Agent execution cost and token ledger** — Per-agent accounting tracking prompt tokens, completion tokens, and dollar costs across tasks
+- **App: model search + "full GPU offload possible" badges** — Fit UX
+- **Apple Foundation Models server** — On-device model
+- **ask_user_question** — Model asks structured questions
+- **Auto review before each tool call** — Same-model review of every tool call
+- **Auto-classify sessions into projects; auto project descriptions** — Model files sessions into projects and writes project summaries
+- **Batched model kit (continuous batching)** — Parallel requests
+- **Blinded local pairwise response evaluation** — Blinded pairwise response evaluation with local votes, reveal-after-choice and reproducible per-model comparison history
+- **Calibrated Confidence Threshold Escalation Alerts** — Automatically pauses agent and prompts user only when model self-assessed confidence falls below calibrated levels.
+- **Chat template editor** — Edit Jinja template per model
+- **CI failure / review comment routing** — Sends failed checks and review comments back to the owning agent
+- **Cloud providers BYOK, per-chat model switch** — Mixed local/cloud
+- **Code mode** — The model writes code that calls tools
+- **Code Mode** — The model writes code that calls tools instead of making one call per tool
+- **Code mode (JS isolate)** — Model writes JS that calls tools
+- **Code review (/review, ultrareview)** — Model reviews the changes and posts inline findings
+- **Content-aware reduction of large tool output** — When a tool result exceeds the spill threshold, give the model a content-aware reduced view instead of a head/tail preview: JSON arrays as tables keeping head, tail, error and outlier rows; diffs with hunk headers and collapsed unchanged…
+- **Continue a turn after a provider rate limit resets** — When a provider refuses a request with a rate limit and a reset time, offer to continue the interrupted turn automatically when the limit resets
+- **Current date/time in context** — The model is told the current date
+- **Custom agents (Markdown/JSON)** — Per-agent prompt, model, tools and permissions
+- **Custom providers** — Any OpenAI/Anthropic/Google-compatible endpoint
+- **Default permission mode, model and effort** — Default permission mode, model and effort
+- **Default port 8000** — Endpoint
+- **Desktop app (context-length slider, expose to network, model dir)** — Settings UX
+- **Desktop app: model picker "fits your Mac", offline chat** — UX
+- **Detached provider hosts survive quit** — Agent turns continue while the app is closed
+- **Direct Preference Optimization (DPO) In-App Alignment Studio** — Aligns local model behavior on user feedback pairs (chosen vs rejected responses) directly in the app.
+- **Discover local model endpoints and pool requests across confirmed peers** — Loopback Bonjour announcements of Ollama/Orvlet endpoints are discovered without probing, added only after user confirmation with their confirmed models, and pooled with least-busy routing where a failed request retries only on the same…
+- **Dynamic workflows (graph/timeline UI)** — Model-written scripts driving agents
+- **Effort and thinking selector** — Per-turn reasoning effort
+- **English-only first-release source, UI and documentation** — All shipped Orvlet UI, errors, comments, documentation and release-facing source text are clear English; legacy Chinese prose is translated or removed, language preferences normalize to English without resetting other user data, and only…
+- **Estimated cost per task** — Estimated cost per task
+- **Estimated cost per turn** — Show cost of a session
+- **Explicit confidence-aware provider handoff** — Opt-in routing based on model-bound calibrated quality evidence with visible destination and decision receipts
+- **Explicit provider canaries and stream-aware circuit recovery** — Allow an explicitly selected provider canary with exact backend identity, health-based circuit admission and reviewed rollback, recording partial stream failure and avoiding hidden cross-provider replay.
+- **Export a task's run as an OTLP-JSON trace file** — From the task menu, save the task's turns, model requests and tool calls with timings as an OTLP/JSON file, redacted like the support bundle, that the user can load into their own Jaeger or Tempo.
+- **Fallback providers** — Cross-provider failover
+- **GGUF quant variant picker** — Lists quant files (Q4_K_M, UD-Q4_K_XL…) with sizes per repo
+- **Guardian auto-review** — A model approves low-risk requests
+- **Hook events for model switches and user interrupts** — Hooks run before a model switch (and can block it), after a switch (and can add context), and when the user interrupts a running turn
+- **Hooks that call MCP tools or replace MCP tool results** — A hook handler can call a configured MCP tool instead of a shell command, and a post-tool hook can replace an MCP tool's result before the model sees it
+- **Independent action auto-review and refusal recovery** — Opt-in, separate tool-free model review of eligible actions: approve low-risk actions once, deny clear task/policy conflicts with a reason and safer next step, and ask the user for uncertainty.
+- **Inline visualization** — Model-authored sandboxed HTML widgets and charts inline in chat
+- **Insights (exact request capture)** — Shows the bytes sent to the provider
+- **Inter-Token Generation Latency Heatmap** — Visual heatmap displaying generation latency variances per token to identify model computation spikes.
+- **Interactive multi-agent consensus voting** — Three distinct model agents evaluate a proposed diff and vote to accept, revise, or reject changes
+- **Lead/worker multi-model** — Strong model plans the first turns, cheaper model executes
+- **Likely cause of each prompt-cache miss** — For each request that misses the prompt cache, name the likely cause (changed system prompt or tools, a model switch, an expired cache) in /cost and in the cache timeline
+- **Live / AI-powered artifacts (call tools, ask the model, storage)** — Artifacts that call approved tools, ask the model and keep state
+- **llama.cpp router management (/llama)** — Load and unload models on a llama.cpp router
+- **lms get --mlx/--gguf --select** — Download with variant selection
+- **Local health-record timeline from the user's own exports** — Import the user's own Apple Health export.xml, FHIR R4 JSON and C-CDA XML files into a separate local timeline in which every entry keeps its source file hash and record locator, duplicates across sources merge with all provenances,…
+- **Local Model Agentic Capability Benchmark Runner** — Automated benchmark suite testing local models against standardized multi-turn tool calling tasks.
+- **Local model checkpoint version pruning** — Automated disk storage manager detecting and cleaning orphan model blobs and duplicate layers
+- **Local model providers (--oss, Ollama, LM Studio)** — Detect and use a local server; pull models
+- **Local neural detection of sensitive text** — Offer an optional reviewed local PII model alongside deterministic masking, with configurable categories and precision/recall and inspectable spans.
+- **Local semantic model and refreshable analyses over the user's data files** — Register user-selected local SQLite, CSV and Parquet files, keep a versioned semantic model of tables, column types, metric and dimension definitions and declared joins, validate each analysis's joins (key uniqueness, fan-out) and typed…
+- **Local token, cost and budget records with priced/unpriced provenance** — Every local request records tokens and, where the user has priced the model, its cost; task/model/project totals mark unpriced usage as a lower bound instead of zero, and token/cost budgets stop goals and automation runs when reached.
+- **Local usage analytics** — Charts of tokens by model, tool activity, top chats
+- **Local usage and provider-reported limits** — Show local token and cost usage together with the rate limits and resets that the provider reports; a vendor subscription plan quota is out of scope.
+- **MCP resources tools** — list/read MCP resources for the model
+- **Mixture of Agents** — Reference models advise an aggregator model
+- **MLX Custom C++ Metal Kernel JIT Compiler** — Allows developers to write inline Metal Shading Language (MSL) kernels dynamically compiled into MLX ops.
+- **Model arena blind side-by-side comparison** — Blind pairwise chat comparison between two models for objective evaluation of answers
+- **Model asks structured questions** — The model asks the user multiple-choice questions mid-turn
+- **Model downloader (HF + ModelScope search, recommended)** — Search/download MLX models
+- **Model fallback / reroute** — Model fallback / reroute
+- **Model fallback chains** — On 429 or quota errors, the next model takes over
+- **Model Hub (1000+ HF models, detail page)** — Discovery/download
+- **Model libraries (multiple ordered folders)** — Model storage
+- **Model picker and discovery** — Model picker and discovery
+- **Model picker with reasoning levels** — Per-turn model and effort
+- **Model presets .ini** — Per-model launch config
+- **Model request retry with backoff** — Transient model failures (rate limits, server errors, dropped streams) are retried with exponential backoff and jitter, honouring Retry-After, within a retry budget
+- **Modelfile manifest visual editor** — Interactive GUI for composing, editing, and packaging custom Modelfile definitions with custom prompts and stop tokens
+- **Multi-provider parallel tool calling** — Parallel non-blocking execution of independent read-only tool calls across multiple providers
+- **Multi-provider web_search + read PDF/URL** — Ranked search providers; results read as Markdown
+- **Offline Model Downloader with SHA256 Chunk Verification** — Resumable background downloader with multi-stream chunk validation against official cryptographic hashes.
+- **Ollama Cloud session lifecycle against a loopback Ollama endpoint** — Sign in to an Ollama Cloud account session against a loopback Ollama-compatible endpoint, route a ':cloud' model turn through it, sign out, and verify the next ':cloud' turn is refused while local models keep working — no ollama.com…
+- **Launch installed coding agents against a local model** — Agent launch for installed CLIs such as Claude Code, Codex and OpenCode
+- **Ollama server limits** — Settings → Local models can start `ollama serve` on your click with the parallel-request, loaded-model and queue limits you choose
+- **OpenAI + Anthropic + Ollama wire formats** — Wire compat
+- **Optional self-declared age band with visible correction** — Let the user optionally declare an age band stored only on this Mac, shown wherever it affects behavior with its declared (not verified) status and uncertainty, correctable or removable at any time, gating only features the user/policy…
+- **Orchestrate separate persistent worker chats with chosen models and reasoning** — A coordinator task creates independent ordinary worker chats, assigns bounded work and configured provider/model/reasoning settings, reads progress and results, sends follow-ups and stops its workers under explicit user delegation.
+- **Path-scoped model sets** — Different enabled models per repository path
+- **Per-request keep_alive on chat** — Keep model warm during agent session
+- **Per-step model switching** — A different model for some steps of a turn
+- **Per-task model picker and model cycling** — Choose or change the model for one session; switch mid-session
+- **Persistent multi-model comparison chats** — Persistent multi-model compare chat with synchronized input, independent ongoing histories, side-by-side output and reusable comparison presets
+- **Post-run model scorers and sampled evaluation** — Configured model judges, classifications, thresholds and sampled or on-demand scoring of completed runs
+- **Profiles (--profile)** — Named bundles of model, effort and permissions
+- **Profiles exposed as <model>:<profile> model ids** — A profile appears as its own model id
+- **Programmatic tool calling (run_code)** — The model's code calls tools in a sandboxed Node or Python process
+- **Prompt-injection scan of MCP tool definitions** — When an MCP server's tool list loads or changes, scan each tool's title, description and input-schema descriptions with the local prompt-injection detector before the model sees them.
+- **Provider-reported rate limits and resets** — Show the rate limits and usage-limit resets that the provider reports; a vendor subscription plan quota is out of scope.
+- **RAM-tier recommendation (rapid-mlx recipe)** — Picks model that fits RAM
+- **rapid-mlx agents <name> --setup / launch** — Writes agent config
+- **rapid-mlx doctor** — Health
+- **Reasoning effort per model (medium/xhigh)** — Reasoning levels
+- **Reasoning effort picker (minimal to max)** — Pick reasoning effort per task or turn, including the highest levels
+- **Recommended model chips** — Curation
+- **Reference other chats (thread:// links)** — Point the model at another task; it must read that task before relying on it
+- **Refusal fallback (retry refused prompt with another model)** — Offer to retry a refused prompt on another model
+- **Request logging (OLLAMA_DEBUG_LOG_REQUESTS), server log** — Logs
+- **Rollout trace / request inspection** — Inspects the exact model request
+- **Scoped model cycling** — Ctrl+P cycles a favorites subset of models
+- **Session query tools + FTS** — Model searches, traces and reads history
+- **Session status and context meter (/status)** — Show model, permissions, token use and context left; meter in the composer
+- **Shadow-first bounded adaptive workflow and model routing** — Evaluate adaptive routing or graph transition ranking behind deterministic authorization, validity masks and budgets; compare static, shadow, route-only and full interventions before explicit promotion.
+- **Side-by-Side Multi-Model Blind Pairwise Arena** — Evaluates two local models in a blind randomized A/B test with ELO score tracking across tasks.
+- **Signed local model artifacts with explicit publisher trust** — BaseRT sign/verify/keygen provides Ed25519 signatures for .base bundles.
+- **Signed webhook intake that queues a PR review session** — Receive HMAC-signed pull-request webhook deliveries at the local endpoint, verify the signature, deduplicate and queue them, and open a review session only after approval gating — verified with locally signed deliveries, with no webhook…
+- **Spill oversized output** — Full text goes to a file; model gets a locator
+- **Switch agent mid-session** — Changes the agent or model on an existing worker
+- **Timed sound effects and ambience creation (local and runner routes)** — Generate and place selected sound effects, ambience and transitions from local or user-owned runner tool routes in timed media projects with duration, loop/fade controls, source provenance and supported export. No external provider account.
+- **Ultrafast speed tier on OpenAI Responses providers** — Request OpenAI's premium low-latency tier (service_tier ultrafast) for supported models
+- **Point an installed coding agent at a local model** — Starts an installed coding agent (Claude Code, Codex, OpenCode…) configured to use a local model
+- **Usage stats and cost** — Token and cost statistics
+- **User-defined content policy classification** — Evaluate supplied content or bounded conversations against an explicit versioned policy using a selected supported model and reviewable decisions.
+- **Visual Modelfile Parameter Builder & Interactive Exporter** — Interactive GUI for configuring Modelfile parameters (temperature, stop tokens, system prompt) with export.
+- **Workflow tool (model-written fan-out scripts)** — Scripted multi-agent orchestration
+
+## Agent runtime, tools and permissions
+
+The agent itself: how it plans, asks, acts and is checked. Plain-English approvals for edits, commands and network calls; sandboxed execution; tools, MCP servers, skills and sub-agents — with Full access and Turbo only ever explicit, per-task choices.
+
+- **--jinja tool calling** — Native tools
+- **/learn** — Turns session corrections into rules or skills
+- **/review with P0–P3 and a verdict** — Parallel reviewer subagents over a branch, commit or working tree
+- **/teamwork** — Orchestrator, explorers, workers and critic team for repo-scale work
+- **Agent Hub** — Live roster of subagents: read the transcript, steer, revive, kill
+- **Agent-drafted feedback report** — When tools keep failing or the user flags a mistake, the agent drafts a redacted issue report for the user to review; nothing leaves the Mac unless the user opens it
+- **Alignment-aware mmap weight loading without duplicating the checkpoint** — Map safetensors weights zero-copy where tensor offsets are page/element aligned, copy only the individual misaligned tensors into aligned buffers, and report per-checkpoint mapped-vs-copied bytes — never writing a realigned copy of the…
+- **Always-allow approvals that persist as rules** — "Always allow commands that start with ..." saved as a rule
+- **apply_patch tool** — Multi-file patch format for GPT-family models
+- **apply_patch tool** — Multi-file patch edits in Codex's patch format
+- **Approval policies (untrusted, on-request, on-failure, never)** — Approval policies (untrusted, on-request, on-failure, never)
+- **Audit instructions and skills for outdated prompting** — Check project instructions, skills, agents and commands for outdated prompting patterns and suggest edits
+- **Automations triggered by MCP Events subscriptions** — Subscribe to an MCP server's events (proposed MCP Events specification) and start an automation when one arrives
+- **Autonomous Multi-Phase Milestone Checklist with Gatekeeper Reviews** — Decomposes complex requests into formal sequential milestones with interactive human approval gates.
+- **Built-in agent loop + MCP client + per-tool approvals** — Agent UX
+- **Built-in Node runtime for MCP** — Built-in Node runtime for MCP
+- **Bundled document skills** — Built-in skills create docx, pptx, xlsx and pdf
+- **Checkpoints / rewind** — Undo turns
+- **Checkpoints and /rollback** — Snapshot before destructive operations
+- **Claude Code / Codex-compatible hooks** — Reuses existing hook configs
+- **Client-defined (dynamic) tools** — A client registers extra tools the agent can call
+- **Clipboard read/write tools** — Agent reads/writes the clipboard with approval
+- **Code execution with tool RPC** — Python scripts call tools, collapsing multi-step pipelines
+- **Context checkpoint/rewind tools** — The agent prunes exploratory context and keeps a report
+- **Continuous batching for concurrent agent tasks** — Batch multiple parallel subagent queries into single unified GPU forward passes
+- **Cryptographically Signed Audit Trail with Local Ed25519 Keys** — Signs every agent tool execution and approval decision with a local hardware-backed Ed25519 signature.
+- **Custom Terminal Shell Sandbox Profiles** — Runs agent shell commands inside isolated subshells with scoped environment variables and paths.
+- **Deep research** — Orchestrator and workers produce a cited research report
+- **Demonstration recording from an injected input source, with honest permission-denied state** — The demonstration recorder builds an attachable demonstration (steps, notes, Stop, attach) from its injectable input controller, and when Input Monitoring is not granted the app reports that state and records nothing silently.
+- **Deny > Ask > Allow rules for file, URL, command and MCP** — Unified rule lists across target types
+- **Desktop: notifications and sounds** — Notify on permission, question or done
+- **Deterministic multi-subagent workflows** — workflowz/orchestrate build a scripted fan-out
+- **Deterministic sandboxed command dry-run** — Dry-run simulation of terminal commands against a temporary copy-on-write snapshot before real execution
+- **Developer tools** — Developer tools
+- **Developer tools: MCP tool inspector** — Browse and call MCP tools manually
+- **Dynamic Agent Skill Dependency Graph Resolution** — Automatically resolves and activates required skills based on prompt intent and tool requirements.
+- **Dynamic subagent auto-scaling** — Dynamically spawn worker subagents based on task dependency complexity and queue length
+- **Dynamic workflows (fan-out subagents)** — Scripted multi-agent workflows
+- **Editable approval scope** — Widen the grant (file to folder) in the prompt card
+- **Editable approval scope** — Editable approval scope
+- **Embeddable agent conversation UI with host permissions** — Provide a reusable chat interface for a user-owned application with streaming messages, tool displays, attachments, sessions and explicit approval handoff.
+- **Eval kernels (Python + JS) with tool re-entry** — Persistent cells that call the agent's own tools
+- **Evidence-linked improvement proposals from failure cohorts** — Group repeated scored failures into reviewable prompt, skill, configuration or code change proposals
+- **External-directory permission** — A separate permission for tools that touch files outside the project
+- **File-change approvals with diff** — Approve a patch after seeing its diff
+- **Ghost Caret Multi-Agent Co-Editing Indicators** — Real-time visual editor ghost carets showing where subagents are currently reading, editing, or linting.
+- **GitHub tool incl. Actions watch** — PRs, issues and CI watching
+- **Granular permission rules** — Wildcard allow/ask/deny per tool, command pattern and agent
+- **Hooks** — Lifecycle hooks with trust
+- **Hooks** — Lifecycle hooks, with /hooks
+- **Hooks** — Lifecycle hooks
+- **Hooks** — Lifecycle hooks
+- **Hooks** — Lifecycle hooks
+- **Illustrated step-by-step answer lessons** — Answer-local lessons have selectable stages, previous/next controls, progress, stage-specific diagrams or highlights, captions and hints. Instruction navigation is independent of executing tools or changing project task state.
+- **Import from other agents** — Migrate config, skills and sessions
+- **Interactive answer choices that prepare a reviewed follow-up** — Validated selections and local answer form values can prepare an editable follow-up draft in the owning conversation through an explicit action.
+- **Interactive Command Permission Exception Rules Editor** — Dedicated GUI table for viewing, adding, and tuning regex-based shell command auto-approval whitelist rules.
+- **Interactive Multi-File Filesystem Checkpoint Time Machine** — Browse and revert all file changes made by the agent at any point in the conversation history.
+- **Interactive Sandboxed Preview with Hot Reload** — Live iframe sandbox for React/HTML artifacts with stateful hot reloading and console log interception.
+- **Interactive tool permission request previews** — Granular preview modal showing exact shell commands, arguments, and affected files before approval
+- **Internal URL schemes** — pr://, issue://, skill://, agent:// readable by read/grep
+- **JSON hooks** — Scripts before tool calls and after responses
+- **learn / manage_skill** — The agent captures lessons as managed skills
+- **Local SQLite Multi-User Role-Based Access Control (RBAC)** — Local multi-profile access control with granular permissions for guest, developer, and admin roles.
+- **LSP diagnostics and lsp tool** — Diagnostics fed back after edits; definition, references, hover, symbols
+- **LSP tool** — Language-server queries
+- **Magic keywords** — ultrathink/orchestrate in prose change behavior
+- **Managed requirements (MDM policy)** — An administrator restricts approval policies, sandbox modes and MCP servers
+- **MCP Apps** — Renders a server's ui:// resources inline
+- **MCP Apps (UI widgets)** — MCP Apps (UI widgets)
+- **MCP client (stdio and HTTP)** — MCP client (stdio and HTTP)
+- **MCP resources** — MCP resources
+- **MCP roots** — Tells servers the allowed roots
+- **MCP serve** — Expose the agent's sessions and tools as an MCP server
+- **MCP server mode (`orvlet mcp serve`)** — Other MCP clients on this Mac use a curated set of Orvlet capabilities over stdio
+- **MCP servers (+ OAuth)** — MCP config
+- **MCP servers in chat** — MCP tools for local chat
+- **MCP servers settings, connectors** — MCP
+- **MCP startup status and reload** — MCP startup status and reload
+- **Monitor tool (stream a background process as events)** — Watch a background process and get notified per output line or condition
+- **Multi-Repository Automated Migration Pipeline** — Orchestrates coordinated agent refactoring workflows across multiple downstream repository dependencies.
+- **Multi-tool fallback escalation chain** — Automatic fallback to alternative search or inspection tools when primary tool returns empty results
+- **Named permission profiles** — Pick a saved sandbox/approval profile per task
+- **Native macOS Sandbox Entitlement Enforcer** — Enforces strict macOS App Sandbox entitlements and permission sandboxes for third-party agent tools.
+- **Native Messages and Calendar tools with send exercised only against a helper double** — The Apple-data Messages and Calendar tools list real chats/events read-only, and the send tool is classified always-ask and, for acceptance, dispatched only to a scripted apple-data helper double that records the exact request and delivers…
+- **Node REPL tool** — JS execution
+- **Opt-in workflow and outcome analytics** — Classify consented local task activity by workflow, effort and tools and compare outcomes to an explicit baseline with source provenance.
+- **Optional MCP servers with a startup grace period** — Mark an MCP server optional so a slow start never blocks a turn: wait a set time for its tools, then continue without it
+- **Optional restricted network and content profile** — Provide one explicit high-protection profile across tools, browsing, external embeds and connectors with visible risks and narrowly managed exceptions.
+- **Orchestrator children tree** — Shows workers spawned by the orchestrator
+- **Orchestrator default agent** — Answers questions about app state and changes settings through approval cards
+- **Orvlet as MCP server** — Exposes Orvlet's tools to other MCP clients through `orvlet mcp serve`
+- **OS sandbox** — Seatbelt on macOS, bwrap or Landlock on Linux
+- **Parallel delegation** — Isolated subagents for parallel work
+- **Per-tool output limit for MCP tools** — Set a token limit for one MCP tool's results, applied the same way when a session resumes
+- **Per-tool permissions** — Always allow, ask or deny for each tool
+- **Permission modes** — Autonomous, manual approve, smart approve, chat-only
+- **Permission modes, plan mode, auto mode** — Ask / accept edits / plan / bypass, plus a classifier for auto-approval
+- **Permission presets (sandbox + approval)** — One selector combines sandbox mode and approval policy
+- **Permission rules editor** — Permission rules editor
+- **Persistent always-allow (incl. MCP tools)** — Persistent always-allow (incl. MCP tools)
+- **Persistent PTY terminal tools** — terminal_open/send/read
+- **Plan approval and 'view this session's plan'** — Review and approve the plan
+- **Plan mode** — exit_plan_mode with approval
+- **Plan mode** — Plan approval
+- **Plan mode (/plan)** — A read-only planning mode that ends with a plan for approval
+- **Plan mode and approval modes** — Plan first, approve before execution
+- **Portable sandbox manifests and safe rehydration** — Describe user-owned execution environments with explicit mounts and resources, and restore durable agent state in a newly created approved environment after loss.
+- **Pre-approved permissions for scheduled tasks** — Pre-approved permissions for scheduled tasks
+- **Project orchestrator agent** — Persistent project planner that spawns and redirects workers
+- **Projects with worktree mode** — Local or new-worktree agents; project-scoped settings and permissions
+- **Prompt-injection detection** — Pattern-based (optionally ML) scan of tool calls and results before they run
+- **question tool** — The agent asks structured multiple-choice questions
+- **Re-approval when an always-allowed tool changes** — Ask again when an allowed MCP tool's definition changes
+- **read of archives, SQLite and notebooks** — One read tool for many formats
+- **Repeat-tool reminder** — Detects identical repeated tool calls
+- **Repository operation undo journal and safe recovery** — Repository history and lifecycle
+- **request_permissions tool** — The agent asks for more sandbox access (a folder, network) mid-turn
+- **Reviewed agent improvement from feedback** — Convert approved user corrections and failure traces into versioned regression cases and proposed prompt/skill changes with baseline comparison and rollback.
+- **Rewind and checkpoints** — Restores code and conversation to an earlier turn
+- **Role-aware administration and hierarchical budgets** — Review effective permissions and workspace/group/user run budgets, route requests to authorized approvers and audit before/after changes through one policy owner.
+- **Run any command in the sandbox (`orvlet sandbox`)** — Runs one command inside the operating system sandbox, read-only with the network off by default
+- **Sandbox modes (read-only, workspace-write, full access)** — Sandbox modes (read-only, workspace-write, full access)
+- **Sandbox with network domain allowlist and strict mode** — Sandbox with network domain allowlist and strict mode
+- **Sandboxed agent shell (Linux VM)** — Isolated shell
+- **Scriptable ADK Lifecycle Hooks for Local Tool Execution** — User-defined TypeScript/Python lifecycle hooks executed before prompts, after tools, and on failures.
+- **Seatbelt host sandbox and disposable Linux VM for agent commands** — Agent Bash/terminal commands run either under the host OS sandbox (macOS Seatbelt via sandbox-exec, Linux bwrap) with per-command filesystem/network policy, or, when a project sets isolation "vm", inside a per-command disposable Linux VM…
+- **Self-healing agent sandbox execution loop** — Automated detection of runtime sandbox exceptions with autonomous rollback to previous safe state
+- **Self-improving skills** — The agent creates and patches skills from experience
+- **Server tools (--tools), MCP servers (--mcp-servers-config)** — Server-side agent tools
+- **Session replay with checkpoint branching** — Step backwards and forwards through previous agent actions, branching into a new conversation from any historical checkpoint
+- **Skill curator** — Track skill usage; move skills to stale/archived; propose merges
+- **Skill dependency install (MCP servers a skill needs)** — Skill dependency install (MCP servers a skill needs)
+- **Skills** — Discovers and invokes SKILL.md skills
+- **Skills** — Load SKILL.md skills on demand
+- **Skills** — Agent Skills standard
+- **Skills** — Agent Skills folders
+- **Skills** — Skills management
+- **Skills (list, enable, extra roots, search)** — Skills (list, enable, extra roots, search)
+- **Skills import from GitHub** — Agent Skills from repos
+- **Skills route** — Skills
+- **Sleep / wait tool** — Pause without running a shell command
+- **Subagent control** — list_agents, send_message, interrupt
+- **Subagent goal tree visualization** — Hierarchical tree diagram visualizing active parent and child subagent goals, statuses, and dependency links
+- **Subagent sandboxed virtual environment isolation** — Spin up isolated sub-shells with separate environment variables and ephemeral file workspaces
+- **Subagents** — Delegate to child agents
+- **Subagents** — Child agents
+- **Subagents and agent command center** — Spawns subagents; switches between them
+- **Subagents and custom agents** — Define and run subagents
+- **Supported-host filesystem sandbox isolation** — Apply explicit workspace read/write and protected-state isolation on supported macOS and Linux hosts.
+- **Terminal sandbox** — OS sandbox; approval to escape it
+- **Tool calling** — Tools
+- **Tool output verbosity** — Response styles; expanded or collapsed tool calls
+- **Tool search / deferred tool schemas** — Tool search / deferred tool schemas
+- **Tool shim** — Text-based tool calling for models without native tools
+- **Tool timeout policy** — Per-tool deadline with a clear error
+- **Tool use** — Tools
+- **Tool-call detail level (chip level)** — Tool-call detail level (chip level)
+- **Tool-call parsers per family** — Structured tool calls from raw text
+- **Tool-call parsers per family (qwen, hermes, glm47, minimax…)** — Tool extraction
+- **Tools with schema-driven auto-repair** — Robust tool calls
+- **TUI subagent switcher** — TUI subagent switcher
+- **TUI turn notifications proven in a PTY with simulated terminal focus** — The TUI notifies on turn completion or queued approval only while the terminal is unfocused, stays quiet while focused or on terminals without focus reports, and never notifies for failed/interrupted turns.
+- **Turn, permission and question notifications** — Turn, permission and question notifications
+- **Typed subagent results with worktree isolation** — Parallel workers in isolated worktrees return schema-validated objects
+- **Undo a turn's file changes** — Undo a turn's file changes
+- **Undo/redo (revert/unrevert)** — Roll back files and conversation to a message, then redo
+- **User-owned Gmail, Drive and Slack connectors with scoped approvals on doubles** — Connect user-configured Gmail (OAuth or IMAP/SMTP), Google Drive and Slack accounts in Settings > Account connectors against loopback doubles, and perform one resource-scoped, approval-gated read and one write per service — no live Google…
+- **User-owned shared workspace artifacts** — Share selected pages/artifacts/task views through an explicitly enabled user-owned service with scoped client identity and approvals, without vendor accounts/public profiles.
+- **Visual editor for reusable agent workflows** — Build versioned tool/agent/branch workflows in a visual editor with templates, validation, preview and trace inspection over the existing workflow runtime.
+- **Visual Execution DAG with Interactive Node Stepping** — Step-through visual DAG of agent orchestration nodes with input/output inspection and rewinding.
+- **Workspace dependencies (managed runtimes)** — Install and reset the Node/Python tools the agent needs
+
+## Tasks, projects and automation
+
+Work is organized as tasks inside projects and workspaces — pinnable, archivable, scheduled and automatable, with history that survives restarts and an honest record of everything the agent did.
+
+- **.goosehints / AGENTS.md** — Project hint files loaded into context
+- **/admin/sessions/{id}/clear, /admin/cache/clear** — Clear cached sessions
+- **/clone** — Duplicate the session at its current position
+- **/collab live session sharing** — Share a live session read-write or view-only by link or QR
+- **/fork from an earlier message** — New session from an earlier user message
+- **/import session** — Import and resume a JSONL session
+- **/init creates AGENTS.md** — Generate a project instruction file from the repository
+- **/loop and /heartbeat** — Re-run a prompt periodically inside the current session
+- **/schedule** — One-time timers or cron from chat
+- **/share via private gist** — Upload the session to the user's own gist and get a viewer link
+- **Additional directories (/add-dir)** — Add folders outside the project to a session
+- **Agent loop with todo + verified summary** — Folder-scoped loop with todo list and final verification
+- **Agents** — Command center across agents and projects
+- **Agent self-scheduling / agent DB** — Agent schedules its own next run; private SQLite
+- **Agent Teams** — Named teammates, durable messages, shared task board
+- **Agent-created scheduled tasks** — Agent creates and edits schedules
+- **AGENTS.md rules and /init** — Project rules plus a command that generates AGENTS.md
+- **Archive, unarchive, delete sessions** — Archive, unarchive, delete sessions
+- **Auto-formatters after edits** — Runs the project formatter on edited files
+- **Automations (cron, templates)** — Recurring standalone runs
+- **Autonomous Task Dependency Inversion & Parallel Runner** — Analyzes agent task dependencies and runs independent prerequisite steps concurrently in background workers.
+- **Branch Soloing Filter in Complex Git History Graph** — Isolates selected feature branches in complex multi-branch graphs to visualize merge flows without visual noise.
+- **Branch switcher + git graph** — Branches and history graph
+- **Branchless standalone agents** — Tasks without a repo
+- **Change working directory (/cd, /pwd)** — Move the running session to another directory
+- **Change working directory / request folder / propose branch** — Agent asks to move to or add a folder, or proposes a branch name
+- **Chat session management** — History, search, pin
+- **Chat without a folder (scratch workspace)** — Start a chat or task without choosing a project
+- **Clear and continue (/clear, resume pre-clear, summarize into new session)** — Start fresh context while keeping the old session
+- **Clone repository dialog** — Clones a repo as a new project
+- **Cloud sessions / move to cloud / self-hosted runners** — Cloud sessions / move to cloud / self-hosted runners
+- **Runner tasks (`orvlet env`)** — Submit tasks to a runner environment, list them, and review and fetch their diffs
+- **Commit history and commit diffs** — Commit history and commit diffs
+- **Connect to an existing herdr server** — See and act on agents in a running herdr session (status, read, focus, send text, prompt) from Orvlet, off by default.
+- **Continue a conversation in a new worktree (/worktree)** — Move a running local task into a fresh worktree without losing history
+- **Conversations outside projects** — Scratch folder, isolated settings
+- **Copy session id, path and link** — Copy session id, path and link
+- **Copy the last response (/copy)** — Copy the last answer, or the whole task as Markdown
+- **Create PR and GitHub loop** — Opens a PR and pulls review comments back into the task
+- **Cron automations** — Natural-language scheduled jobs
+- **Custom build and run task pipelines** — Configure chained pre-build, build, test, and post-build tasks with visual progress indicators
+- **Data folder location** — Data folder location
+- **Desktop "Server" mode: start/stop/configure/monitor sessions** — Control
+- **Desktop: composer history and queue editing** — Up/down recall; edit queued prompts
+- **Desktop: multi-session tabs** — Tab strip of open sessions, reopen closed
+- **Desktop: repository discovery** — Scan home for git repos to fill the Projects sidebar
+- **Desktop: review tab** — Diff of session changes
+- **Desktop: status bar** — Context meter popover, cache hit rate, tokens/s, per-session YOLO, customizable items
+- **Desktop: workspaces (worktrees)** — Create and reset git-worktree workspaces
+- **Dots: several projects at once in one relationship, returning finished work** — One agent carries several ongoing projects and brings back finished work (pull requests, documents, analyses)
+- **Durable worktree readiness before submitted first input** — Persist compact owning-Host setup phase/failure and hold only an already-submitted first input until trusted configured setup completes. Retry/edit/discard reuse current environment and CommandInbox owners.
+- **Dynamic system prompt interpolation profiles** — Project-specific template variables injected into system prompts dynamically at session start
+- **Dynamic Variable System Prompt Template Library** — Manage reusable system prompts parameterized with {{workspace}}, {{git_branch}}, and {{datetime}} tags.
+- **Educator-led learning sessions with scoped progress** — Enroll a learner in a selected lesson with visible teacher oversight, differentiated practice and source-linked progress feedback, while keeping unrelated private practice outside the shared session.
+- **Event watchers (scripts, main-branch watcher)** — Custom script watchers that start a task when they report
+- **Export HTML/JSONL** — Self-contained HTML viewer or a raw session
+- **Extra writable folders (--add-dir, writable_roots)** — Grant the agent more folders than the project
+- **Fast mode / speed tiers** — Choose a faster (priority) or cheaper processing tier per task
+- **Fast mode toggle** — Per-session toggle for a faster, pricier output tier
+- **File explorer + file tabs per session** — Browse and open files
+- **File tree + file search** — Workspace navigation
+- **Folder trust** — Folder trust
+- **Folder trust prompt** — Folder trust prompt
+- **Fork session** — Branches a conversation
+- **Fork session** — Branch a new session from an earlier point
+- **Git LFS tracking, transfer and lock management** — Repository history and lifecycle
+- **Goals** — Long-running tasks with plan, execute and verify
+- **Hand a session to the other surface (/app, TUI)** — Continue a terminal session in the desktop app or the reverse
+- **Hand off to a new session / start a session from the agent** — Agent starts or hands work to another session
+- **Handoff** — Start a fresh session carrying a focused summary of the current one
+- **Heartbeat on an existing thread** — Automation posts into an existing task
+- **History persistence setting** — Save all history or none
+- **id_slot support** — Slot pinning
+- **Import a claude.ai data export** — Import a chat-service data export zip as local tasks
+- **Import from Claude Code** — Imports setup, project and recent chats
+- **In-Editor Dynamic Context Pinning with AST Boundary Locks** — Pin active AST nodes, test logs, and diagnostics directly to prompt context with auto-updating bounds.
+- **Inbox / needs-attention** — One place for runs that need the user
+- **Integrated terminal** — Sidebar terminal
+- **Interrupted-turn terminal scrollback receipt** — After an interrupted turn, show a redacted text tail of the workspace's terminal scrollback (up to 4 tabs × 20 lines) live and again when the task is reopened cold, without restoring processes.
+- **Isolated VM workspace for the agent** — Run the agent inside a local VM
+- **Kanban board** — Durable task board where named agents hand off work
+- **Keep awake** — Prevents sleep while tasks run
+- **Keep the Mac awake while tasks run** — Keep the Mac awake while tasks run
+- **Learning and application planning workspace** — Maintain user-entered learning goals, application requirements, deadlines and reviewed next steps with explicit calendar export.
+- **Live workspace file watcher interruption** — Immediate agent notification and replanning when user edits a file currently being modified by the agent
+- **Local analytics event archive** — Record user-selected task lifecycle outcomes in a bounded structured local event archive with explicit retention and redacted JSON export.
+- **Mark session completed / read-unread** — Mark session completed / read-unread
+- **Meetings sync for calendars macOS already has, with fixture-verified move/cancel handling** — Meetings connects the calendars configured in macOS (iCloud, CalDAV, subscriptions, and Google/Exchange when the user has added them in Internet Accounts) through read-only EventKit: the user selects calendars, sees recent/upcoming…
+- **Multi-folder projects** — One project spans several repositories
+- **Multi-session sidebar** — Parallel sessions grouped by project, with pin, unread, archive and groups
+- **Multi-Source Workspace Research Synthesizer** — Aggregates git logs, open PR diffs, source files, and local documentation into a unified briefing note.
+- **Native Docs/Slides export verified against a loopback Google Workspace double** — From an explicit, approved request, Orvlet creates a native editable Google Doc or Slides deck in the account the user connected with their own OAuth client: PKCE sign-in with one scope, consent shown before anything is sent, content…
+- **Native TUI mode per session** — Runs the agent's own terminal UI inside the app
+- **Nested sessions (child sessions under parent)** — Sessions started by another session nest under it and archive with it
+- **Non-mutating target-branch conflict preview** — Repository history and lifecycle
+- **Notification center (history, unread)** — Durable list of needs-input, merged, etc.
+- **Onboarding** — Onboarding
+- **Onboarding and tips** — Onboarding and tips
+- **Open folder and Finder integration** — Open folder and Finder integration
+- **Per-session connector toggles** — Enable or disable a connector for one session
+- **Pin sessions** — Pin sessions
+- **Pull request checkout** — Check out a pull request into a new worktree and start a session on it
+- **PR monitor and auto-merge** — Watches CI and reviews on the session PR; optional auto-merge
+- **PR status badges on sessions** — PR status badges on sessions
+- **Present files / deliverables to the user** — Agent hands finished files to the user as cards and an outputs folder
+- **Prewarmed sessions** — Prewarmed sessions
+- **Private financial accounts and planning workspace** — Import user-selected account data to explain spending, subscriptions, upcoming payments and goals with source-bound dashboards and optional summaries.
+- **Project environments: setup script, env vars, presets** — Project environments: setup script, env vars, presets
+- **Project settings per project** — Agent defaults per repo
+- **Project trust** — Asks before loading project resources
+- **Projectless tasks** — Projectless tasks
+- **Projects + conversation tree** — Organization
+- **Projects and sidebar sections** — Projects and sidebar sections
+- **Prompt history (up arrow)** — Recall earlier prompts in the composer
+- **Prompt history and jump between prompts** — Recall earlier prompts; jump between prompts in the transcript
+- **Pull requests page** — All PRs of the project in one view
+- **Quit confirmation with running tasks** — Quit confirmation with running tasks
+- **Quit guard while tasks run** — Quit guard while tasks run
+- **Reasoning-context tracking** — Reasoning history
+- **Rename a session** — Rename a session
+- **Rename session, auto titles** — Rename sessions; automatic titles
+- **Reopen closed session** — Reopen closed session
+- **Resume interrupted sessions after relaunch** — Resume interrupted sessions after relaunch
+- **Resume picker (search, sort, cwd filter, preview)** — Pick a past session to continue, with transcript preview
+- **Routines (cloud scheduled agents)** — Routines (cloud scheduled agents)
+- **Run a shell command from the composer (!cmd)** — A !-prefixed line runs in the task's shell and its output joins the context
+- **Scheduled tasks** — Cron or interval local tasks
+- **Scheduler (cron recipes)** — Runs recipes on a schedule in the background
+- **Schedules** — Recurring agent runs
+- **Semantic rule triggering on file path glob** — Workspace rules scoped to specific file patterns to prevent system prompt bloat
+- **Session export/import** — Export and re-import sessions
+- **Session import** — Import an exported session JSON
+- **Session log export (zip)** — Downloads a session bundle
+- **Session management (search, rename, export)** — Find, resume and export sessions
+- **Session naming and --continue** — Name sessions; resume the latest in this folder
+- **Session recovery** — Restores state after a crash
+- **Session rollback / restore** — Rolls a worker back to earlier state
+- **Session search** — FTS over past sessions for agent and user
+- **Session search** — Session search
+- **Session tree navigation (/tree)** — Every branch is kept in one session file; jump to any node and continue
+- **Shadow Workspace Background Compilation & Typecheck Validator** — Maintains an invisible background git worktree executing typechecks and tests concurrently with agent thoughts.
+- **Shell command editor, inspector and completion** — Multiline shell editing, contextual command inspection, shell-aware completions and history suggestions
+- **Side sessions (/btw)** — Asks a side question without derailing the task
+- **Sidebar customization** — Position, style, reorder and hide sidebar items
+- **Spawn-task chips and chapters** — Agent suggests follow-up tasks; chapter table of contents
+- **SSD session cache across restarts** — Restores sessions fast
+- **Start a task from a GitHub or GitLab issue** — Pick an issue, create a branch and worktree for it, and start a task with the issue text as context
+- **Steering vs follow-up messages** — Enter steers the current task; Alt+Enter queues until done; queued items return to the editor
+- **Submodule lifecycle UI and parent pointer review** — Repository history and lifecycle
+- **Suggested prompts and ambient suggestions** — Empty composer suggests next steps from project files and connected apps
+- **Task list artifact** — Live checklist
+- **Terminal session bookmarks and annotations** — Bookmark critical command outputs and add persistent markdown notes to terminal scrollback
+- **Todo list** — Task checklist
+- **todowrite** — Session todo list shown in UI
+- **Token activity / profile stats** — Token usage history charts
+- **Transcript overlay and session playback** — Full transcript view and step-by-step replay
+- **Transcript search, find in task, export** — Searches all sessions, finds in the current one, exports Markdown
+- **Transcript views (Normal / Verbose)** — Switch transcript density per session with a default
+- **Troubleshooting, task manager, log export** — Troubleshooting, task manager, log export
+- **Unified Multi-Worktree Dashboard with Dirty State Badges** — Visual manager displaying all active linked worktrees, their branch assignments, and uncommitted change badges.
+- **Usage stats** — Token usage history
+- **Visual interactive rebase: reorder, squash, fixup, edit/drop commits, resolve and continue/abort** — Repository history and lifecycle
+- **Walkthrough** — Summary of changes after a task
+- **Watchers** — Folder changes trigger an agent
+- **Whiteboard** — Sketches as context
+- **Worker = task + agent + worktree** — Every task gets its own branch or worktree
+- **Workspace diff view** — Changed files
+- **Workspace worktree management UI** — Create, switch, and prune git worktrees for working on multiple branches simultaneously
+- **Worktree per session** — Isolated git worktree for each session
+- **Worktrees** — Isolated tasks
+
+## Editor, files, Git and terminal
+
+A real workbench around the conversation: code editor, file navigation, diffs and reviews, Git and worktrees, an integrated terminal, language intelligence and live preview — sharing one identity and one approval model.
+
+- **/annotate** — Pin notes to diff lines, then send them to the prompt
+- **/codesearch with line comments** — Searches code and sends line-anchored comments to the agent
+- **/review presets** — Reviews uncommitted changes, against a base branch, a specific commit, or with custom instructions
+- **Adversary mode** — A second LLM reviews shell calls against a plain-language policy file
+- **AGENTS.md discovery rules** — Global plus nested files, AGENTS.override.md, size cap, fallback file names
+- **Apple Metal Shader Debugger & Performance Counters** — Captures GPU shader execution traces and instruction counters to diagnose Metal kernel bottlenecks.
+- **Apply an agent diff to the local tree (`orvlet env apply`)** — Writes a runner task's changes into your working tree only when you run it
+- **ast_grep / ast_edit** — Structural search and codemods, previewed then accepted
+- **Auto-commit with semantic conventional commit messages** — Local agent automatically generates conventional git commits on verified unit changes
+- **Automated Semantic Commit Message & PR Generator** — Synthesizes Conventional Commits messages and structured PR descriptions directly from staged diff hunks.
+- **Autonomous agent factory pipeline builder** — Configure recurring multi-step workflows triggered by webhooks, git commits, or timers
+- **Background terminals (/ps, /stop)** — Lists and stops background processes
+- **Batch File Renamer with Live Regex & Counter Previews** — Powerful multi-file renaming utility supporting regex patterns, case conversion, and sequential numbering.
+- **Branch prefix setting** — Branch prefix setting
+- **Campaign drafting and measurement from user-supplied exports** — Measure campaigns from ad-platform CSV/TSV exports the user supplies, with every metric attributed to the export rows it was summed from and attribution limits stated; check draft creative variants against the platforms' text limits; and…
+- **Career search and human-reviewed candidate evidence** — Use selected goals, job listings and candidate material to explain job-related matches, prepare applications or interview practice, and support a human reviewer through cited evidence and visible uncertainty.
+- **Cross-file edit tracking and next steps** — After hand edits to two or more files, the file editor shows what changed, infers the remaining steps and hands the whole picture to the side pane's task in one click.
+- **CI/CD Failure Webhook Listener with Auto-PR Fixer** — Receives CI/CD webhook failure notifications, diagnoses root causes, and automatically generates fix PRs.
+- **Code folding, bracket matching and auto-closing pairs** — Fold regions from the syntax tree, matching-bracket and tag highlight, per-language auto-closing pairs
+- **Command menu with file and chat search** — Command menu with file and chat search
+- **Command palette** — Global command search
+- **Comments on any artifact** — Inline feedback on artifacts, walkthroughs and diffs
+- **Commit and pull request instructions** — User instructions for generated commit messages and PR descriptions
+- **Commit, push, branch switch** — Commit, push, branch switch
+- **Confidence-scored step pruning** — Automatically trim unproductive reasoning branches when confidence heuristic falls below threshold
+- **Config layer debugging (/debug-config)** — Show which layer set each value
+- **Conversation branch explorer and diff** — Conversation branch explorer with named branches and a textual side-by-side diff between two selected conversation branches
+- **Custom base or developer instructions** — Replace or extend the built-in system prompt
+- **Custom slash commands** — Markdown commands with $ARGUMENTS, inline shell output and @file
+- **Deep research** — Multi-agent research report
+- **Deliverables (present + changed-files card)** — Declares final files; shows each turn's changed files
+- **Dependent branch stacks with explicit parent relationships and restacking** — Git Graph's Branch stacks view gives local branches explicit parents, notices when a parent moves, changes a stack's parents and restacks the descendants with conflict resolution.
+- **Desktop: artifacts gallery** — Searchable gallery of all generated images, files and links
+- **Desktop: file tree and file tabs** — Browse and open files in tabs
+- **Diff selection → agent** — Sends a selected diff range to the agent
+- **Doctor** — Environment diagnostics
+- **Edit files in the app** — Edit files in the app
+- **Editor minimap** — Optional minimap beside the code editor
+- **Event triggers** — Runs on CI failure, review or file change
+- **Export conversation as Markdown (/export)** — Save the transcript to a Markdown file
+- **External editor (Ctrl+G)** — Write the prompt in $EDITOR
+- **External editor for the draft** — Write the prompt in $EDITOR
+- **Find in thread** — Search inside the open conversation with next/previous
+- **Framebuffer (VNC) preview** — Views and controls a VNC or RFB guest
+- **GitHub/GitLab agent from comments** — A command in an issue or pull request comment runs the agent in CI
+- **Hardware diagnostics / preflight** — Probes GPU/NPU/iGPU carve-out
+- **Host helpers: open in editor, reveal path, storage usage, clean up worktrees** — Agent opens files in the editor, reveals paths, checks storage
+- **In-editor find and replace** — Find bar with regex, case, whole word, in-selection and replace all inside the code editor
+- **In-editor language intelligence: completion, hover, definition/reference navigation, rename/code actions and diagnostic markers/problem navigation** — Interactive code editor
+- **In-process native search** — Embedded ripgrep and glob, no shell-outs
+- **Inline color previews** — Color swatches next to CSS/hex color literals in the editor
+- **Instructions files and /init** — Instructions files and /init
+- **Integrated macOS Color Picker & SVG Asset Inspector** — Inspects and edits hexadecimal, HSL, and RGB colors with native macOS color picker and live SVG previews.
+- **Integrated terminal** — Integrated terminal
+- **Interactive agent reviewers** — Another agent reviews the PR and results go back to the owner
+- **Interactive Git Submodule & Worktree Manager** — Visual management of Git submodules and secondary worktree checkouts with branch switching.
+- **Interactive Run/Debug interface: breakpoint gutter, launch/attach, pause/step/continue, call stack, variable/watch inspection and debug output** — Interactive code editor
+- **Interactive shopping research and comparison** — Collect requirements, accept visual inspiration and product feedback, compare current sourced offers and preserve a user-reviewable buying guide.
+- **Interactive terminals for the agent** — Interactive terminals for the agent
+- **Link preview cards** — Unfurls links in chat
+- **Live Kanban from PR/CI/review facts** — Columns: Working, Needs you, In review, Ready to merge
+- **Live scene previews controlled by color and region choices** — Answers can preview validated color/style choices in a bounded illustrative scene with named/hex swatches, selected-state feedback and a region or whole-scene target. This is a local scene preview, not an AR or physical-rendering guarantee.
+- **Local vs. worktree threads with handoff** — Runs in a worktree and brings changes back
+- **LSP diagnostics and navigation** — LSP diagnostics and navigation
+- **LSP rename, navigation and code actions** — Refactors through the language server
+- **Managed policy file (MDM)** — Admin-locked settings read from a system file
+- **Markdown shell runbooks with parameterized insertion** — Author, search and export Markdown runbooks with parameterized shell blocks inserted into an identified terminal
+- **Merge PR from app** — Merges with confirmation
+- **Multi-Buffer Concurrent Regex Search and Live Replace** — Interactive multi-file regex replacement with live visual diff preview before committing changes.
+- **Multi-Document Comparative Matrix Synthesizer** — Extracts and cross-references data points from multiple local files into structured comparison tables.
+- **Multi-File Interactive Staging Diff Inspector** — Inspect and cherry-pick individual file diff hunks before committing or applying agent edits.
+- **Multi-Pass Self-Correction Loop for Syntactic Errors** — Automatically feeds compiler and linter syntax errors back into the agent loop for immediate self-correction.
+- **Multiple preview tabs, reopen closed tab** — Multiple preview tabs, reopen closed tab
+- **Next-Edit Location Suggestions across Dependent Files** — Predicts and navigates to the next file/symbol that needs updating following a code refactor.
+- **Office and PDF preview** — Renders docx, xlsx, pptx and PDF in-app
+- **Open in editor** — Opens the worktree in an IDE
+- **Open in editor / reveal / open in default app** — Open in editor / reveal / open in default app
+- **Per-turn diffs** — Per-turn diffs
+- **Persistent instructions (every turn)** — Text or file injected on every turn as guardrails
+- **Personality / SOUL.md** — Persona file and presets
+- **Preview targets** — Choose which dev server the preview shows
+- **Product comparison and reviewed cart drafts from merchant feeds** — Compare products from product and promotion feed files the user supplies (Merchant Center CSV/TSV, RSS/Atom, JSON) or saved public product pages (schema.org JSON-LD), matched across merchants, with prices at a given time, sales,…
+- **Prompt templates** — Reusable Markdown prompts as slash commands
+- **Raw config editing in Settings** — Edit the config file directly from Settings
+- **Real debugger (DAP)** — Breakpoints, stepping, variables with lldb/dlv/debugpy
+- **Reasoning chain tree-of-thought explorer** — Visual tree explorer allowing users to inspect and navigate alternative reasoning branches
+- **Redacted local support bundle preparation** — Prepare a selected local bundle of diagnostics, aggregate analytics and OTLP traces plus an editable issue draft, without upload.
+- **Review changes** — Conversation-wide diff with comments
+- **Rules and workflows** — Persistent rules; /workflow-name step files
+- **Semantic terminal command blocks and actions** — Command and output boundaries, exit status, block navigation, copy, search and filtering
+- **Slash-Command Dynamic AST Context Injectors** — Type /symbols, /diagnostics, or /git in chat to inject filtered structured context into prompt.
+- **Storage usage and cleanup with preview** — Storage usage and cleanup with preview
+- **Sub-Artifact Dynamic Multi-Tab Canvas** — Tabbed canvas view rendering multiple related code, markdown, SVG, and HTML artifacts side-by-side.
+- **Supercomplete Predictive Inline Next-Action Vorschau** — Predicts the next action (editing another function, creating a test, or running a build) with preview.
+- **Tab (Supercomplete, Tab-to-Jump, Tab-to-Import)** — Inline AI completions in the editor
+- **Terminal mux: shells persist across restart** — Side shells reconnect after app restart
+- **Terminal search** — Find in terminal
+- **Terminal search and persistent terminals** — Terminal search and persistent terminals
+- **Test Explorer with discovered tests, selected/all run and debug, cancellation, structured results/failure navigation and coverage display** — Interactive code editor
+- **Uncommitted stash manager with per-file diffs** — Inspect, create, apply, and drop git stashes with full visual diff previews
+- **Uncommitted-change and blame gutters in the editor** — Gutter markers for uncommitted lines and inline authors in the editable code view
+- **Vim mode in the file editor** — Normal/insert/visual/command modes, operators, motions, text objects, registers, :w/:q in the code editor
+- **Visual Git Blame Heatmap with Author Velocity Insights** — Color-coded commit recency and author frequency heatmap overlay in the file editor gutter.
+- **Visual git graph commit timeline filter** — Search and filter commit graph by author, date, message, file path, and ref
+- **Visual Git Stash Content Diff Inspector** — Inspect individual modified files and hunks inside any git stash entry before applying or dropping.
+- **Visual Interactive Merge Conflict Solver with 3-Way AST View** — Side-by-side 3-way merge conflict editor with syntactic conflict detection and resolution previews.
+- **Parameterized terminal workflows** — The terminal's Workflows button opens a searchable library of parameterized shell workflows written in Markdown; each step is inserted or run only when you click it, and project workflows can be shared through the repository.
+- **Watch and fix pull requests** — Watch and fix pull requests
+- **Workbook-aware assistance on local .xlsx files with stable cell references** — The agent reads a local Excel workbook with stable sheet/cell references and makes reviewable, single-cell edits that leave every other cell and part byte-identical, refusing stale or ambiguous cell anchors — no live Excel or Google Sheets…
+- **Workflows library with parameterized inputs** — Searchable library of reusable shell workflows with form inputs for dynamic parameters
+- **Write the last message to a file (-o)** — Write the last message to a file (-o)
+
+## Conversation and composer
+
+The conversation itself: a composer with attachments, context and commands; streaming answers with rich rendering; branching, export and sharing — designed for long sessions without losing your place or your drafts.
+
+- **! shell in the prompt** — Run a shell command and add its output to context
+- **/copy last response** — Copy the last assistant message
+- **/slots/{id}?action=save|restore|erase** — Persist prompt cache
+- **/v1/chat/completions/control reasoning_end** — Force end of thinking
+- **/v1/messages + /v1/messages/count_tokens, /v1/*/input_tokens** — Anthropic + token counting
+- **/v1/messages Anthropic compat** — Anthropic wire
+- **Anthropic /v1/messages + /v1/messages/count_tokens** — Anthropic wire + token counting
+- **Artifact comments and threads** — Artifact comments and threads
+- **Artifact review policy** — "Request review" vs. "Always proceed" for plans
+- **Artifact sharing / publishing** — Publish artifacts to a hosted link
+- **Built-in chat** — Chat UI
+- **Cache wrapper (prompt cache reuse across turns)** — Prefix reuse
+- **cache_salt / prompt_cache_key** — Cache isolation/affinity
+- **Chat↔TUI handoff** — Moves one conversation between modes
+- **Code execution in chat** — Run code inside a chat
+- **Composer shell mode (! command)** — Run a shell command from the composer and add its output to context
+- **Conversation share** — Hosted share links
+- **Custom assistants with system prompts** — Personas
+- **Custom prompts as slash commands** — Custom prompts as slash commands
+- **Desktop: context tab** — Context breakdown, system prompt and raw messages
+- **Desktop: find in transcript** — Cmd+F in the chat
+- **Desktop: Simple/Advanced mode** — Chat-first reduced interface
+- **Desktop: timeline rail** — Jump between prompts
+- **Doom-loop detection** — Detects a stuck agent that repeats the same calls and prompts recovery
+- **Draft PRs, merge method, auto-merge** — Draft PRs, merge method, auto-merge
+- **Edit a sent message (in place or fork)** — Rewrites an earlier prompt; later turns are dropped or forked
+- **Edit and resend an earlier prompt** — Go back to an earlier user message, edit it and rerun from there
+- **Follow-up queue dock** — Queue prompts while the agent works
+- **Fork thread** — Forks with ancestry
+- **Hardware-Accelerated KaTeX & LaTeX Math Renderer in Canvas** — Native hardware-accelerated KaTeX and LaTeX mathematical equation rendering in chat bubbles and artifact canvas.
+- **Loops (/loop)** — Repeat a prompt on an interval
+- **Message queue and interrupt** — Queue prompts while the agent runs, or interrupt
+- **Message queue and send-now** — Queues follow-ups or interrupts to steer
+- **Message timestamps and a time format setting** — Show the time of each prompt and reply and when a turn finished, with a 12- or 24-hour setting
+- **Metal kernel autotuning benchmarking suite** — Automated benchmark sweep finding optimal threadgroup sizes for local Apple Silicon hardware
+- **Native Swift AsyncSequence Backpressure-Aware Token Streamer** — Pure Swift AsyncSequence implementation preventing UI thread blocking during high-throughput token bursts.
+- **OpenAI compat incl. Responses, Anthropic /v1/messages** — Wire compat
+- **Plain-text composer option** — Turn off rich composer formatting
+- **Prompt cache (radix + DeltaNet snapshots)** — Prefix reuse
+- **Prompt caching keys** — Prompt caching keys
+- **Prompt from stdin** — Pipe a prompt in with -
+- **prompt_cache_key → metadata.user_id → system prompt as workload cache key** — Hot-cache eviction per workload
+- **Questions that do not block the turn** — The agent asks the user a question and keeps working; the user answers inline later without losing the draft
+- **Quick chat overlay / avatar** — Floating quick chat and mascot
+- **Regenerate / edit a turn** — Regenerate or edit and resend a message
+- **Side conversation in an ephemeral fork (/side)** — Ask a side question without polluting the main thread
+- **Slash commands** — Built-in and custom
+- **Standalone server/ (http, chat)** — Dev server
+- **Structured document attachments** — Parses CSV, XLSX, PPTX and PDF anchors for the agent
+- **Thread goals (/goal)** — Long-running objective with continuation and budget
+- **Token-budgeted repository dependency map** — Token-budgeted repository map of definitions/signatures ranked by dependency graph and current chat relevance
+- **Token/context usage display** — Per-message usage and context meter
+- **Treemapping** — Visual mapping of the conversation
+- **Trusted contact check-ins the user sends themselves** — Optionally name one trusted contact; send them an invitation you review yourself; record their acceptance after they agree; then have Orvlet prepare a minimal check-in, held back until you confirm you reviewed it, and open it in your own…
+- **Unified exec / interactive PTY** — Agent drives REPLs and prompts (write_stdin)
+- **Zero-Allocation Token Streaming Ring Buffer** — Pre-allocated circular ring buffer in Rust enabling zero-overhead token streaming directly to UI.
+
+## Platform, settings and everything else
+
+The supporting cast: settings with honest defaults, diagnostics, data import and export, and the small correctness work that keeps the whole system trustworthy.
+
+- **"Fits this device" recommendation** — Marks models that fit RAM/VRAM
+- **--think/--no-think, enable_thinking** — Reasoning toggle
+- **/boost** — One-command multi-agent reasoning with a verify-until-green loop
+- **/btw** — Background quick question
+- **/goal** — Autonomous work until the objective is met
+- **/goal persistent goal** — Keep working across turns until the objective is met
+- **/health** — Health check
+- **/plan and /grill-me** — Requirement interview before planning
+- **/props (n_ctx, role, sleeping)** — Server properties
+- **/v1/models/status** — Loaded/unloaded state
+- **/v1/mtplx/cancel/{request_id}** — Server-side cancel
+- **12 wire-verified agents incl. Tier-1 smoke test** — Compat matrix
+- **About and What's new** — About and What's new
+- **Agent factory output validation checklist** — Automated verification rules validating that factory outputs satisfy schema, lint, and test criteria
+- **Agent identity, attestation** — Agent identity, attestation
+- **Agent readiness / install dialog** — Detects installed CLIs and shows install hints
+- **Ahead-of-Time Metal Shader Compilation for Extreme Throughput** — AOT compiles optimized Metal shaders for specific Apple GPU cores, minimizing runtime kernel launch latency.
+- **AIME benchmark runner** — Quality bench
+- **Air-Gapped Network Enforcer & Zero-Leak Audit Log** — Kernel/OS-level socket blocking ensuring zero outbound packets leave the machine when air-gap is active.
+- **Android emulator** — Same, for the Android emulator
+- **AskUserQuestion structured questions** — Agent asks multiple-choice questions
+- **Auditable bounded attention operator** — Provide a compact documented native attention operator with explicit tensor bounds, supported dtype/shape and measured correctness/latency, without whole-app zero-dependency claims.
+- **Auto-tune depth per Mac (mtplx tune)** — Measures best depth
+- **Automated test failure auto-repair loop** — Agent captures test runner stdout/stderr, extracts failure traces, and iteratively patches code until tests pass
+- **Automated unit test scaffold synthesis** — Synthesize full test suite scaffolding covering newly generated functions
+- **Autovisualiser** — Renders charts and diagrams from data
+- **Background jobs** — job list, output, kill
+- **Bearer auth on local server** — Optional key
+- **Check a command against the rules (`orvlet execpolicy check`)** — Shows which permission rule allows, asks for or denies a command
+- **Clear browsing data** — Clear browsing data
+- **Clone a repository** — Clone a repository
+- **Cloud environments** — Cloud environments
+- **Hardware macro keypad** — Keys sent by a programmable keypad bind to Orvlet actions such as new task, Quick Entry, and approve or deny
+- **Command palette** — Command palette
+- **Community benchmark (local, consent-gated share)** — Bench
+- **Companion pet overlay and custom pets** — Companion pet overlay and custom pets
+- **Connection retries** — Connection retries
+- **Connector OAuth, reconnect, re-authenticate** — Connector OAuth, reconnect, re-authenticate
+- **Continuous batching, configurable max concurrent** — Parallel requests
+- **Desktop notifications with sound, per event** — Desktop notifications with sound, per event
+- **Developer tab: server logs, loaded models** — Dev UX
+- **Doctor** — Doctor
+- **Document extraction** — Read docx/xlsx/pptx into text
+- **Dots: Activity View of background work with redirect, pause and stop** — One view of what the agent is doing in the background, with redirect, pause and stop
+- **Dots: always on while Orvlet runs, or on the user's own always-on host** — The agent keeps working without being asked, on the user's own Mac or server, never on a hosted service
+- **Dots: learns your preferences and standards from feedback** — Feedback on the agent's work becomes standing preferences it applies to later work
+- **Dynamic Compute Auto-Balancing across CPU and Metal GPU** — Automatically migrates non-critical layers to Apple Silicon CPU cores when GPU thermal throttling is detected.
+- **Element picker (send element + styles to the agent)** — Element picker (send element + styles to the agent)
+- **Encrypted local storage (opt-in)** — SQLCipher at rest
+- **Exec policy rules** — Prefix and argument rules decide allow, ask or deny for commands
+- **Export to Google Drive** — Export to Google Drive
+- **Feedback upload / support bundle** — Feedback upload / support bundle
+- **Finder quick action / Services** — Finder quick action / Services
+- **Full access confirmation** — Full access confirmation
+- **GET /slots** — Per-slot state (n_ctx, processing)
+- **GET /v1/cache/stats** — Cache statistics
+- **Goal mode (/goal)** — Durable objective with auto-continuation rounds, pause, resume and block
+- **GPU crash fallback (disable hardware acceleration)** — Turn off GPU acceleration after repeated GPU crashes
+- **Hashline edits** — Edit by content-hash anchors; reject stale patches
+- **Hide or show raw reasoning** — Hide or show raw reasoning
+- **id_slot + --parallel slots** — Slot affinity
+- **Implementation plan with inline comments** — Comment on plan blocks before approving
+- **Inline charts and diagrams** — Charts and diagrams rendered inline in the transcript
+- **Inline ghost text autocomplete with delay tuning** — Configurable latency and debounce controls for multi-token inline autocomplete suggestions
+- **isModelSupported → RED/YELLOW/GREEN/GREY fit** — Hardware fit badge
+- **JIT loading + idle TTL + auto-evict** — Residency
+- **Jupyter notebook editing (NotebookEdit)** — Cell-level notebook edits
+- **lms load --gpu, --parallel, --ttl, --context-length** — Load config
+- **lms log stream --stats** — Live logs incl. token stats
+- **lms ps / lms ls --json** — Loaded/downloaded listing
+- **lms server start/stop, lms status** — Server control
+- **Local environments (setup, cleanup, actions, variables)** — Local environments (setup, cleanup, actions, variables)
+- **Logprobs** — Token probabilities
+- **Manual /compact** — User compacts on demand
+- **Memories** — Extracts, recalls and reviews memories
+- **Menu-bar app: server settings, live logs, start/stop** — Control surface
+- **Merge-conflict resolution** — Merge-conflict resolution
+- **Merge-conflict resolution (conflict://)** — Resolve conflicts with ours/theirs/base per hunk
+- **Methods (learned workflows)** — Agent saves reusable procedures
+- **mtplx doctor / inspect compatibility report** — Health & compat
+- **Multi-account and org switching** — Multi-account and org switching
+- **Multi-agent fan-out** — Parallel agents with barriers
+- **Multi-Line Inline Ghost Text Intent Completion** — Predictive multi-line ghost text completions matching indentation and AST context as user types.
+- **Multiple displays and full-screen control** — Multiple displays and full-screen control
+- **Needs-input indicator and dock badge** — Needs-input indicator and dock badge
+- **Non-interactive review (`orvlet review`)** — Run a review from the command line for scripts or CI
+- **Notification sound** — Notification sound
+- **notify: run a program when a turn ends** — notify: run a program when a turn ends
+- **Office add-in setup bridge verified without a Microsoft Office host** — Set up and hand off to the Orvlet Office add-in through the local setup bridge, verified against the bridge/host test doubles and by an honest refusal when no Office host exists; a user's own Word/Excel/PowerPoint only re-runs the same…
+- **Outlines structured output** — JSON schema
+- **Output styles** — Switchable response styles
+- **Performance trace recording** — Record a local performance trace for troubleshooting
+- **Personality / communication style (/personality)** — Pick how the agent communicates (terse, explanatory, ...)
+- **Personalization (about you, instructions)** — Personalization (about you, instructions)
+- **Personalization / custom instructions** — Personalization / custom instructions
+- **Port auto-select 8000–8009** — Free port fallback
+- **POST /models download, DELETE /models** — Download/delete from HF cache
+- **Preregistered benchmark claims with verifiable evidence and corrections** — Persist one falsifiable claim, an immutable preregistered decision rule, successful instrument controls, exact environment and hash-verified raw receipts; render verdicts and preserved corrections from the recorded rule.
+- **Primary agent modes (build/plan)** — Switch between a full-access agent and a read-only planning agent
+- **Print/JSON mode** — One-shot runs with machine-readable output
+- **Ralph loop** — Runs fresh agents repeatedly until done
+- **Read aloud** — Speak an answer
+- **Real-Time Cross-Agent Signal Bus with Pub/Sub Queues** — Shared event bus enabling multiple concurrent agents to publish and subscribe to domain-specific lifecycle events.
+- **Reasoning stream separation** — Reasoning
+- **Reasoning summary level and output verbosity** — Request detailed/concise reasoning summaries and low/medium/high answer verbosity
+- **Resource/storage manager** — Disk usage and cleanup
+- **RPC mode** — Drive the agent over stdio JSON
+- **Selectable schematic diagrams with assembled and exploded views** — Validated diagrams expose part identities, hotspots, category filtering, assembled/exploded views and a bounded separation control. A selected part changes emphasis and linked explanation.
+- **Shell environment policy** — Choose which environment variables commands inherit (inherit/exclude/set)
+- **Shell snapshot** — Reuses the login-shell environment
+- **Single instance, crash-loop stop** — Single instance, crash-loop stop
+- **Sleeping on idle** — Auto-unload
+- **Soft wrap with wrap-to-indent and hanging indent** — Wrapped lines align to their indentation, with an optional hanging indent
+- **Steerable turn queue** — Queues or steers mid-turn
+- **Stop-string processor** — Stop sequences
+- **Storage management** — Storage management
+- **Strict config validation and warnings** — Strict config validation and warnings
+- **Structured output** — JSON output
+- **Structured outputs (format JSON schema)** — Structured output
+- **Sub-recipes / parallel sub-recipes** — A recipe calls other recipes, optionally in parallel
+- **Teach mode (step-by-step guided walkthrough)** — Agent teaches the user by highlighting UI step by step
+- **Template picker / template creator** — Start a document or deck from a template gallery
+- **Thermal / fan control** — Fan mode
+- **Thinking (think levels)** — Reasoning
+- **Thinking display: summaries vs full thinking trace** — Show reasoning in full, summarized, or in a dedicated Thinking view
+- **Thinking level cycling** — Shift+Tab cycles levels
+- **Time-traveling stream rules (TTSR)** — A regex match aborts the stream, injects a rule and retries
+- **Todo** — todo_write
+- **Token usage and context percentage** — Token usage and context percentage
+- **Top-logprobs output** — Logprobs
+- **Trajectory viewer** — Raw event timeline
+- **Transcript paging (load earlier)** — Transcript paging (load earlier)
+- **Tray** — Tray with status
+- **Troubleshooting: logs, diagnostic report, clear cache** — Troubleshooting: logs, diagnostic report, clear cache
+- **TUI keymap and Vim mode** — TUI keymap and Vim mode
+- **Turn brief** — One-line brief of each finished turn
+- **Write in my style** — Find examples of the user's writing and compose in that style
+
+---
+Snapshot generated on 2026-10-19. Feature wording reflects implemented capabilities at that date; check the current specs for the latest status.

@@ -1,0 +1,86 @@
+--- a/Libraries/MLXLLM/Models/GPTOSS.swift
++++ b/Libraries/MLXLLM/Models/GPTOSS.swift
+@@ -317,11 +317,14 @@
+         let (experts, indices) = mlxTopK(g, k: numExpertsPerTok, axis: -1)
+         let stopIndices = MLX.stopGradient(indices)
+         let expertWeights = softmax(experts, axis: -1, precise: true)
++        OrvletForwardStageProbe.mark(.router, stopIndices)
+ 
+         var x = self.experts(x, stopIndices)
+ 
+         x = x * expandedDimensions(expertWeights, axis: -1)
+-        return x.sum(axis: -2)
++        let out = x.sum(axis: -2)
++        OrvletForwardStageProbe.mark(.expertCompute, out)
++        return out
+     }
+ }
+ 
+@@ -345,16 +348,19 @@
+         mask: MLXFast.ScaledDotProductAttentionMaskMode,
+         cache: KVCache? = nil
+     ) -> MLXArray {
+-        var residual = x
+-        var x = inputLayerNorm(x)
+-        x = selfAttn(x, mask: mask, cache: cache)
+-        x = residual + x
+-
+-        residual = x
+-        x = postAttentionLayerNorm(x)
+-        x = mlp(x)
+-        x = residual + x
+-        return x
++        let normed = inputLayerNorm(x)
++        OrvletForwardStageProbe.mark(.normalization, normed)
++        let attended = selfAttn(normed, mask: mask, cache: cache)
++        OrvletForwardStageProbe.mark(.attention, attended)
++        var out = x + attended
++        OrvletForwardStageProbe.mark(.normalization, out)
++        let postNormed = postAttentionLayerNorm(out)
++        OrvletForwardStageProbe.mark(.normalization, postNormed)
++        let mlpOut = mlp(postNormed)
++        OrvletForwardStageProbe.mark(.mlp, mlpOut)
++        out = out + mlpOut
++        OrvletForwardStageProbe.mark(.normalization, out)
++        return out
+     }
+ }
+ 
+@@ -399,6 +405,7 @@
+         } else {
+             x = embedTokens(inputs)
+         }
++        OrvletForwardStageProbe.mark(.embedding, x)
+ 
+         let cache: [KVCache?] = cache ?? [KVCache?](repeating: nil, count: layers.count)
+ 
+@@ -407,6 +414,7 @@
+         var slidingMask: MLXFast.ScaledDotProductAttentionMaskMode?
+ 
+         for (i, layer) in layers.enumerated() {
++            OrvletForwardStageProbe.layer(i)
+             let maskMode: MLXFast.ScaledDotProductAttentionMaskMode
+             if let mask {
+                 maskMode = mask
+@@ -432,8 +440,10 @@
+ 
+             x = layer(x, mask: maskMode, cache: cache[i])
+         }
++        OrvletForwardStageProbe.layer(nil)
+ 
+         x = norm(x)
++        OrvletForwardStageProbe.mark(.normalization, x)
+ 
+         return x
+     }
+@@ -484,7 +494,9 @@
+ 
+     public func callAsFunction(_ inputs: MLXArray, cache: [KVCache]? = nil) -> MLXArray {
+         let hidden = model(inputs, cache: cache)
+-        return lmHead(hidden)
++        let out = lmHead(hidden)
++        OrvletForwardStageProbe.mark(.outputHead, out)
++        return out
+     }
+ 
+     public func sanitize(weights: [String: MLXArray]) -> [String: MLXArray] {

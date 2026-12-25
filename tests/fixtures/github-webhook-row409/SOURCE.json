@@ -1,0 +1,10 @@
+{
+  "source": "GitHub REST API, unauthenticated public reads (no account)",
+  "fetchedAt": "2026-10-14T04:12:59Z",
+  "requests": [
+    "GET https://api.github.com/repos/octocat/Hello-World/pulls/1",
+    "GET https://api.github.com/repos/octocat/Hello-World"
+  ],
+  "githubRequestId": "FAB2:372BB4:8A9BD:1CB412:6ACF014B",
+  "use": "Real pull_request and repository objects placed in GitHub's documented pull_request webhook envelope by the row 409 tests; the deliveries are signed locally and never come from GitHub."
+}

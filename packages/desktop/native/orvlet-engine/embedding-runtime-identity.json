@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "runtime": "mlx-swift-0.32.4@dbce77f5973f9ac9a4039b18e437e9b6c35f8873/lm-3b339ad6e3b3f44c8121ecff5131c7fd55e075e6/tokenizers-1.3.4@c21fdcde390313a6d98d8e33a346f2c3486c3ab0",
+  "boundPatchSetSha256": "e0d0796ec709f806ba3b8d6f7f891a3a1b8633f5ef4592ae4ecb1b0f64803a18",
+  "reviewedPatchSets": [
+    {
+      "sha256": "df96aecf5095524c0128e44a5652d84735c9af08f320f1a6231db29366991963",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-18 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): changes since f2077a43 are MTP/EAGLE-3 speculation-only patches, opt-in Qwen3 feature capture that delegates to the original forward unless the emit flag is set, manifest re-pins, and the row-1116 memory-mapped loader alignment change whose copied tensor bytes are identical to the buffered loader (asserted by the row 1116 suite). No encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "462f1d159e4eab055473a873bb3ce7ce22fc02a4667ab7d7012cbfd2256ff29a",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-20 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): adds the row 504 seeded-sequential MTP verify step to the MTPSpeculativeTokenIterator upgrade chain and a SpeculativeDecoding telemetry patch recording the target forwards a round ran. Both are confined to MTP speculative decoding; no encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "2d031e939b3d2c02d1f54a507297fe02f01bcac8b164f69ad8631a57168b5769",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-20 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the only change since 462f1d15 is the row 1116 Load.swift manifest gaining the row 1550 load-each-file-once upgrade step. Each safetensors file is opened once and, when the memory-mapped reader already materialized it, its work items select their tensors from that same load instead of reopening the file; the buffered path is unchanged. Tensor values come from the same reader either way (asserted per tensor by MLXLoadEachFileOnceRow1550Tests). No encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "42b2016e27825b95bb88f7d94af281148aaf92a21b55571666a724e935b39732",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-24 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the changes since 2d031e93 are two manifest upgrade steps. The row 1116 Load.swift manifest gains the row 1547 skip-streamed-banks step: loadWeights drops tensors only when OrvletSkippedWeights has a predicate registered for that model directory, which the engine does only around a streaming-routed-experts load and removes after it; with no predicate the loader returns the same tensors as before. The row 1194 Qwen3 manifest gains the draft-tree per-token rotary positions step in MLXLLM Qwen3Attention, taken only when the cache is an OrvletTokenPositionedKVCache view (the EAGLE-3 draft-tree verifier); MLXEmbedders does not depend on MLXLLM. No encoder, pooling or normalization numerics change; MiniLM and CLIP text vectors are bitwise identical to the installed 2d031e93 engine (row1540/patch-review-vectors-42b2016e.json)."
+    },
+    {
+      "sha256": "75fffb75bbf87e7f81424966f46a1146343da7fd94e1b2ce2bbe9e4bf51448f0",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-24 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the change since 42b2016e adds three mlx-swift manifests carrying upstream MLX fixes (row 1708). PR 3922 changes only the sorted-RHS affine NAX gather_qmm kernel's row clamp, which only mixture-of-experts gather_qmm calls reach; PR 4453 changes when an array's descriptor is released on assignment (memory lifetime, not values). No encoder, pooling or normalization numerics change; MiniLM and CLIP text vectors are compared bitwise against the installed 42b2016e engine (receipts/1708-mlx-upstream-fixes-20261024/patch-review-vectors-75fffb75.json)."
+    },
+    {
+      "sha256": "d5adaf07c45abe021e2765974b8ca77ccb52c15bc88d59f725b0fbbeb411b79b",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-24 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the only change since 42b2016e is the row 1116 safetensors.cpp manifest gaining the parallel-copy upgrade step. Misaligned tensors of a memory-mapped load are read with concurrent pread (16 MiB chunks, F_NOCACHE) from the same private clone the mapping uses, instead of memcpy from the clone's mapping; aligned tensors, the buffered reader, tensor selection and the bytes themselves are unchanged (byte-for-byte against the buffered loader in MLXMemoryMappedSafetensorsV153Row1116Tests). No encoder, pooling or normalization numerics change; MiniLM and CLIP text vectors are bitwise identical to the 42b2016e engine (engine-perf-20261024/load/patch-review-vectors-d5adaf07.json)."
+    },
+    {
+      "sha256": "aae7388b871a48a3e0b2f706a47f9ffb79df37370496ae2820d6c2bd52101bb0",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-25 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the merge of work/eng-perf into main combines the two reviewed sets 75fffb75 (row 1708 upstream MLX fixes) and d5adaf07 (row 1116 parallel copy of misaligned mapped tensors); no patch was added or changed by the merge itself. MiniLM and CLIP text vectors of the merged engine are bitwise identical to the installed 42b2016e engine, and the compatibility identities are equal (engine-perf-20261024/merge/patch-review-vectors-aae7388b.json)."
+    },
+    {
+      "sha256": "eded2c8765a64810396aded093e3a5add106f39f2fcc0be4a970e281a81f04bb",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-27 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the row 504 MTPSpeculativeTokenIterator manifest gains the row 2311 async-eval scheduling step (draft tokens and the commit seed start evaluating earlier; values and read order unchanged). Confined to MTP speculative decoding; no encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "163bbf9991769332947a3ec81d45d259d3cf6c9a2eae30f7f52435a2567f04a2",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-29 qwen3.8 speed lane review: the added patches are the MLX NAX head-dim-split JIT instantiation fix (Metal kernel declaration only; attention math unchanged), the Gated DeltaNet verify-snapshot kernel (same recurrence, extra prefix-state stores; no encoder path touched) and the MTP round-depth policy (iterator bookkeeping only). No encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "9a8bbd353321e99678deff0d9515cef0f1be870ce6f8861915d770fa507dde39",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-30 review after merging two speed branches: the added MLX patch is the MTP round-profile timing patch plus the iterator depth-policy upgrade; it adds counters and round scheduling only and touches no encoder, pooling, normalization or embedding kernel. MLXBatchInvariantRow1691Tests and NativeMTPHybridRewindRow504Tests are green on the merged tree."
+    },
+    {
+      "sha256": "802833ad3e0cd1d2c924169b9cc7ebdb2b2fa0891721620874ddda7323e5a656",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-30 review for rows 2020/2126/2133/2298 (concurrent MTP verification): the MambaCache patch now exposes the speculative checkpoints of a batched verify pass (read + install per row) without changing their values, and the Qwen35MTP patch lets a row-batched target view answer the existing embedding/output-head lookup. Neither touches an encoder, pooling, normalization or embedding kernel; per-stream identity is measured against the solo engine in the row receipts."
+    },
+    {
+      "sha256": "183caff8be16ed936b51aa7203ba61a85ab4403f2f4e174649100338765edbb9",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-30 m1b review (rows 2231/2273/2240): the MTP iterator now prepares and queues the next round's draft before the caller drains pending tokens (scheduling only; same proposals, verify rows and read order, and the target cache is untouched until the round starts), and the Qwen3.5 MTP draft heads can score a reduced set of output-layer rows (draft-side proposal rule only; the target verifies every candidate). Neither touches an encoder, pooling, normalization or embedding kernel."
+    },
+    {
+      "sha256": "71c7c3302b976de2d0f6161c8e993f30500fc6a731eb3d365e5f92675ec743e8",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-31 coordinator review (rows 2010/1945/2009): the Nemotron-H patch only decodes the per-layer layers_block_type list into the existing hybrid override pattern during config parsing; it touches no encoder, pooling, normalization or embedding kernel."
+    },
+    {
+      "sha256": "9a2a7db3033264e419ae101fb7537d904ff98a18be86514ba4be000833544fd1",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-10-31 coordinator review (row 2010): the patch only changes Libraries/MLXLLM/Models/NemotronH.swift to expose the embedded MTP drafting head and Mamba state checkpoints for speculative decoding; it touches no embedding encoder, pooling, normalization or embedding kernel."
+    },
+    {
+      "sha256": "6ea7ac1af382b0774ad8bb45e2a76e8992f375ccb37b86444d66b4555468dc5f",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-01 review (row 2911, specs/model-family-mistral-row2911.md): adds three mlx-swift-lm patches: ToolCallProcessor Mistral end-of-sequence tool-call parsing (reads the legacy [TOOL_CALLS] JSON array); Mistral3 VLM config compatibility (RoPE base falls back to the flat rope_theta, eos_token_id as a number or list, plain-string system and assistant turns); and pairing the split Pixtral processor files (no embedding path uses any of them). Text tool-call parsing only; no encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "51af6829032b1e743488c03c506a2984757609f8539160e2425b56f79da967fb",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-02 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): the row 2978 patches add an OrvletMTPQwenTargetSource protocol in MLXLMCommon and resolve the MTP draft heads' target embedding and output head through it instead of a concrete Qwen35 cast (MLXVLM and MLXLLM Qwen35MTP), so a prompt-boundary wrapper can serve as the MTP iterator's main model. The resolved modules are the same objects the casts reached; confined to MTP speculative decoding. No encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "fec3fc5c0578393553ef784abdc29b2f24f7a05afd176d8e9599ded63ccbbad1",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-02 w53 review (rows 2448 and 2436): the GatedDelta.swift chain takes MLX core's fused gated-delta primitive for supported layouts, keeps the Orvlet kernel otherwise, and exposes its admission predicate for the parity test; the MTPSpeculativeTokenIterator chain gains a plain-round width (0), a per-round width callback, plain-round timing and a hidden-slot reset. Both affect text-model inference only; no encoder, pooling or normalization kernel is touched, and embeddings never enter a GDN layer or an MTP iterator."
+    },
+    {
+      "sha256": "770c53c6fafb7cab4359342e1b4eb8dc15db80e469f05cfcc9b96529eca3f48b",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-02 w153 review (row 2465, specs/orvlet-engine-lfm2-moe-fusion-row-2465.md): adds the LFM2MoE.swift single-row decode patch, two Metal kernels for sigmoid/top-k/normalize routing and the weighted expert combine behind ORVLET_LFM2_MOE_FUSION, with the stock path unchanged when it is off. It touches only LFM2 MoE language-model decode; no encoder, pooling or normalization kernel is reachable from an embedding path."
+    },
+    {
+      "sha256": "3be42239fe4abec715c8cb717910aa0ecfb53b18b039c3bf00678e1db7544a86",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-03 review (row 2913): adds the SuScaledRoPE short-factor patch (Libraries/MLXLMCommon/SuScaledRoPE.swift). It changes which LongRoPE frequency table a Phi-3 style LLM rotates with for sequences within original_max_position_embeddings. No embedding encoder, BERT, CLIP, T5 or decoder-embedding model in the engine builds a SuScaledRoPE, so embedding numerics are unchanged. The same review covers the PhiMoE sparsemixer routing patch (Libraries/MLXLLM/Models/PhiMoE.swift): it changes how the Phi-3.5-MoE chat model weights its two experts; no embedding model is a phimoe model."
+    },
+    {
+      "sha256": "039dd43d44d8c5abd0c9437dd17b3ff8c9061c48010782c8c5c522ec66846b59",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-09 review (row 2465): the LFM2MoE.swift fusion patch now rounds each expert product to the output dtype before the float sum and takes the routing sigmoid from MLX instead of the kernel. It touches only the LFM2 MoE single-row decode path behind ORVLET_LFM2_MOE_FUSION; no encoder, pooling or normalization kernel is reachable from an embedding path."
+    },
+    {
+      "sha256": "e5f7066f881b857cea46bbd7de5f191bae80f5167496b68ec9645171155c54b3",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-09 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): adds registeredTypes() to the model-type registry (row 1721 trending coverage) and forward-stage probe marks in GPTOSS.swift (row 2912 prefill measurement; marks evaluate only when a probe is armed, same arithmetic), and removes three duplicate localPatches declarations whose patches are already applied through their real manifest chains (row 1607 inventory; no checkout bytes change). No encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "55404b42cb655e2f447f1bba3ea171ea348acf39de7826cef7d1c25e0535c1ce",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-09 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): rows 2166/2225 add two manifests. The GatedDelta.swift chain routes a speculative verify (prefix states, a block marked sequential, a tree of slots) through the decode step's own one-step arithmetic; a plain forward with no task-local bound and no prefix-state request takes the same dispatch as before, statement for statement. The Qwen35.swift chain adds a tree forward that runs only while OrvletGatedDeltaKernel.treeParents is bound and per-token rotary positions that apply only to a cache view carrying them. No embedding model has a Gated DeltaNet layer or binds either task-local, so embedding numerics are unchanged."
+    },
+    {
+      "sha256": "939ab4ec64825e760e0ac0b398a366b1397ae3a43ed48d4c11498a53c8c18844",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-10 review (row 2465, specs/orvlet-engine-lfm2-moe-fusion-row-2465.md, Exactness): the LFM2MoE.swift patch manifest changes. The two Metal kernels of the single-row LFM2 MoE decode now repeat the stock arithmetic step for step (top-k by scans instead of an insertion sort, the combine rounded to the activation type after every addition), the setting is read with getenv, and a process-wide audit plus a probe-block factory are added for tests; an upgrade patch moves a checkout from the first version. It touches only LFM2 MoE language-model decode; no encoder, pooling or normalization kernel is reachable from an embedding path."
+    },
+    {
+      "sha256": "41acff846a951f2af33e08d46e3c1f7407e0d74a5003b0479c75f0790e69d65a",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-14 review (specs/orvlet-engine-embedding-runtime-identity.md, Reviewed patch sets): combines 939ab4ec (row 2465 LFM2 MoE single-row decode exactness) with the row 2311 MTP plain-schedule prefill patches in MTPSpeculativeTokenIterator.swift, Libraries/MLXLLM/Models/Qwen35.swift, and Libraries/MLXVLM/Models/Qwen35.swift, which forward MTP prompts on plain decoding's chunk schedule and emit hidden rows per prefill window. Confined to LFM2 MoE decode and Qwen3.5 MTP speculative decoding; no embedding encoder, pooling or normalization numerics change."
+    },
+    {
+      "sha256": "6b7ba313fd6693714b7aff1e1e2e9b90e35d04d95e1e709b822d1aa9e19aea08",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-17 independent source review f15fdd82-b702-40c4-89e0-87e01c7e2900 (specs/orvlet-engine-embedding-runtime-identity.md): relative to reviewed41acff84, only two Qwen35 manifest chains change, adding opt-in residual capture and prepared GDN source-view inspection in Libraries/MLXLLM/Models/Qwen35.swift. Admitted decoder embeddings require model_type qwen3 and use EmbedderModelFactory; they do not enter this Qwen35 implementation. BERT/RoBERTa/MPNet/CLIP routes, pooling, normalization and embedding selection are unchanged. Source-review declaration; no new vector-parity execution is claimed."
+    },
+    {
+      "sha256": "eaf506cfe6f471f80f54972129412d510098df0a1ef6dcd2af90677122bc244d",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-19 review (specs/orvlet-engine-embedding-runtime-identity.md, row 1116): relative to 6b7ba313, only patches/mlx-swift-memory-mapped-loading.json gains mlx-swift-memory-mapped-loading-coalesced-copy-row-1116.patch in mlx/io/safetensors.cpp. Misaligned tensor slices in a memory-mapped load are coalesced into bounded <= 16 MiB page-aligned pread spans and copied byte-for-byte into each tensor destination instead of issuing one pread per tensor; aligned tensors, buffered loading, and all tensor bytes are bitwise identical (asserted by MLXCoalescedSafetensorsLoadTests and MLXMemoryMappedSafetensorsV153Row1116Tests, 17/17 passing). No encoder, pooling, normalization, or embedding kernel numerics change."
+    },
+    {
+      "sha256": "a2dca46ff4e7b4a2beebd3b7918ec029962a4d7b033ba06080a66518980a6795",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-21 review (specs/orvlet-engine-embedding-runtime-identity.md): relative to eaf506cf, only four mlx-swift-lm chat/VLM decoder patch chains change — NemotronH.swift (BF16 dtype preservation in NemotronHRMSNormGated and compiledRelu2, plus single-token CompiledTrace decode on NemotronHBlock), GPTOSS.swift (BF16 dtype preservation in swiglu, weightedExpertSum, and single-token unprobed CompiledTrace decode on GPTOSSTransformerBlock), SwitchLayers.swift (compiledGeluApproximateProduct, optional activationProduct on SwitchGLU/FusedGateUpSwitchGLU, supportsCompiledDecode), and MLXVLM/Models/Gemma4.swift (compiled GeGLU, callAndWeightedReduce, _addRMSNorm, and single-token CompiledTrace decode on Gemma4TextDecoderLayer). None of these modules are reachable from MLXEmbedders or any admitted embedding encoder, pooling, normalization, or embedding kernel."
+    },
+    {
+      "sha256": "a8865c591a2982a080e73cd39839f6cb96551853cfe8678ebb1b9f19bf4a12a8",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-22 review (specs/m5-neural-accelerators.md, specs/orvlet-engine-embedding-runtime-identity.md): relative to a2dca46f, only mlx-swift manifests change — row-1116 safetensors.cpp manifest alignment (identical loaded bytes), PR #4048 Metal CommandEncoder buffer lifetime retention in device.h/device.cpp/eval.cpp (lifetime/scheduling only, bitwise identical outputs), D=512 causal NAX head-dim-split admission threshold in scaled_dot_product_attention.cpp (min_query_blocks 1024 -> 256, triggered only when head_dim==512 && do_causal && qL>=1024; no admitted embedding encoder has head_dim 512), PR #3922 MoE gather_qmm_rhs_nax boundary/overflow fixes (reachable only by MoE gather_qmm_rhs), PR #3932 compile_dfs multi-output sibling detach (memory lifetime only), and PR #3955 random::randint integer-domain sampling (deterministic embedding encoders never call randint). No BERT/RoBERTa/MPNet/CLIP/Qwen3 embedding encoder, pooling, or normalization numerics change."
+    },
+    {
+      "sha256": "27b6a0841eedfc3be0ca13661af93e035e96ab5ade1bb41d5c8a6c394f195fcc",
+      "embeddingNumerics": "unchanged",
+      "reason": "2026-11-23 review (specs/wisp-fim-model-library.md, specs/orvlet-engine-embedding-runtime-identity.md): relative to a8865c59, only patches/mlx-swift-lm-jangh-owned-quantization.json gains mlx-swift-lm-base-configuration-wisp-policy.patch in Libraries/MLXLMCommon/BaseConfiguration.swift, adding scalar metadata key wisp_quant_policy to QuantizationContainer's non-layer skip switch so Wisp-2-0.8B-MLX-8bit decodes its 8-bit quantization block. No encoder, pooling, normalization, or embedding kernel numerics change."
+    },
+    {
+      "sha256": "c5036d715f04cf5f12875899b19a59af9263dec7b38cf78e04f47e4babab209f",
+      "embeddingNumerics": "unchanged",
+      "reason": "Relative to 27b6a084, only the float32 D=192 full steel attention tile changes. Ordinary D=192 full attention uses the unfused fallback. Embedding inference does not request forced fusion or training log-sum-exp output. The D=512 NAX threshold is preserved."
+    }
+  ]
+}

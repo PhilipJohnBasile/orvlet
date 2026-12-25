@@ -1,0 +1,21 @@
+{
+  "//": "Type-checks the ledger row 1387 Anthropic 5.x acceptance tests and their support files (tests/ is otherwise outside the root typecheck). Part of `pnpm typecheck`.",
+  "compilerOptions": {
+    "noEmit": true,
+    "strict": true,
+    "allowImportingTsExtensions": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "target": "es2023",
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "files": [
+    "anthropic-5x-compatibility.test.ts",
+    "anthropic-5x-live-row-1387.test.ts",
+    "anthropic-5x-live-built-cli-row-1387.test.ts",
+    "anthropic-recording-proxy-row-1387.test.ts",
+    "support/anthropic5xFakeServer.ts",
+    "support/anthropicRecordingProxy.ts"
+  ]
+}

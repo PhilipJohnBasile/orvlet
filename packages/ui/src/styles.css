@@ -1,0 +1,2939 @@
+@import "tailwindcss" source(".");
+@import "tw-animate-css";
+@import "tailwind-scrollbar-hide/v4";
+@import "shadcn/tailwind.css";
+@import "@xterm/xterm/css/xterm.css";
+@import "./appearance-preferences.css";
+@import "./open-weight-fonts.css";
+@import "./work-chat/workChatThemes.css";
+
+@plugin "@tailwindcss/typography";
+
+/* Native Chromium 146 MathML Core & CSS Custom Highlight API syntax tokens (zero katex/shiki CSS). */
+.katex-display { display: block; margin: 0.75rem 0; text-align: center; overflow-x: auto; }
+.katex math, .katex-display math { font-family: "STIX Two Math", "Cambria Math", "Apple Symbols", math; font-size: 1.05em; }
+::highlight(orvlet-tok-keyword) { color: var(--color-syntax-keyword, #cf222e); }
+::highlight(orvlet-tok-string) { color: var(--color-syntax-string, #0a3069); }
+::highlight(orvlet-tok-comment) { color: var(--color-syntax-comment, #6e7781); }
+::highlight(orvlet-tok-number) { color: var(--color-syntax-number, #0550ae); }
+::highlight(orvlet-tok-type) { color: var(--color-syntax-type, #953800); }
+::highlight(orvlet-tok-fn) { color: var(--color-syntax-fn, #8250df); }
+
+/*  macOS desktop Use of hidden The original title bar, the upper right corner floating operation must avoid its original life area. */
+@custom-variant platform-mac-desktop (&:where(.platform-mac-desktop, .platform-mac-desktop *));
+
+/*
+ * `dark:` follows the app theme, not the operating system (council round 1, finding 14). Tailwind's default dark variant is the
+ * prefers-color-scheme media query, so a light app theme on a dark Mac rendered every `dark:` utility (for example the
+ * agent avatar fills with near-white initials, about 2.2:1). useTheme and bootTheme toggle `.dark` on the root element.
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * The current UI uses shadcn's radix-mira style component source directly; these components rely heavily on
+ * variants such as data-active / data-horizontal / data-vertical.
+ * This is not written by hand one by one as data-[state=active], but via @custom-variant in shadcn/tailwind.css,
+ * which maps Radix's data-state and data-orientation consistently.
+ * The repo only pulled in tailwindcss, so a local build matches only bare data-active attributes,
+ * which leaves the Tabs, Separator, ScrollArea, ButtonGroup components in a "class names present, effect absent" state.
+ * Here, following the official registry, shadcn/tailwind.css and tw-animate-css are added,
+ * restoring these components all at once and matching the upstream compilation vocabulary and animation utility classes.
+ */
+
+/*
+ * styles.css is pulled in indirectly from @orvlet/ui by web/desktop; in this workspace scenario, Tailwind v4
+ * relying only on source(".") cannot steadily add every TSX component in the UI package to the scan. For example, when new components such as Select use
+ * utilities like bg-popover, shadow-md, overflow-x-hidden, those utilities are simply missing, and the page is left with only some generic classes that "happen to coincide".
+ * Here an explicit @source is added, so Tailwind always scans the UI package source and avoids components like dropdowns and menus rendering half-styled.
+ */
+@source "./**/*.{ts,tsx}";
+/* Cloud templates are built in the common style of security, not when running class The white list. */
+@source inline("text-center text-ui-base/relaxed text-foreground-subtle font-semibold font-normal text-foreground whitespace-nowrap underline decoration-foreground-subtle decoration-dashed underline-offset-4");
+
+/* Orvlet brand faces (website/src/assets/fonts, SIL OFL): Jost is scoped to the draft greeting and brand
+   surfaces (`font-brand`); the interface uses the system sans stack (DESIGN.md "Clean pro direction").
+   Newsreader italic carries editorial emphasis. Licenses ship beside the files. */
+@font-face {
+  font-family: "Jost";
+  src: url("./assets/fonts/jost-var.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Jost";
+  src: url("./assets/fonts/jost-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Newsreader";
+  src: url("./assets/fonts/newsreader-italic-var.woff2") format("woff2");
+  font-weight: 400 500;
+  font-style: italic;
+  font-display: swap;
+}
+/* The effect of sand glass: html/body We need a clear background, so Electron vibrancy to reveal */
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  background: transparent !important;
+}
+
+:root {
+  --ui-font-size: 14px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", Inter, "Segoe UI", system-ui, Roboto, "Helvetica Neue", sans-serif;
+  --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Clean pro geometry and motion (DESIGN.md "Clean pro direction"). */
+  --control-radius: 0.5rem;
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html:not(.dark) {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--color-primary);
+}
+
+/* A Tools full-page view owns the main pane; the base task row must not remain a second active item. */
+[data-task-list-active="false"] [data-sidebar-task-row][aria-current="page"] {
+  background-color: transparent;
+  box-shadow: none;
+  font-weight: 400;
+}
+
+[data-task-list-active="false"] [data-sidebar-task-row][aria-current="page"] [data-sidebar-task-title] {
+  font-weight: 400;
+  color: var(--color-foreground-subtle);
+}
+
+::selection {
+  background: var(--color-brand);
+  color: var(--color-primary-foreground);
+}
+
+/* The Chinese template describes how a phrase like "reference" gets broken so each character is on its own line and the period is pushed to the next line.
+ * Chromium supports enabling word-level line breaking; other environments keep normal wrapping, to avoid keep-all overflowing on narrow screens. */
+.text-wrap-phrase {
+  overflow-wrap: break-word;
+  word-break: normal;
+  line-break: strict;
+  text-wrap: pretty;
+}
+
+@supports (word-break: auto-phrase) {
+  .text-wrap-phrase {
+    word-break: auto-phrase;
+  }
+}
+
+.side-pane-open-tab-shell {
+  container: side-pane-open-tab / inline-size;
+}
+
+/* Code is a full-width projection of the same pane, preserving editor and guest identity. */
+[data-workspace-code-focus="true"] > [data-workspace-side-pane-resize-handle] {
+  display: none !important;
+}
+
+/* Row 1609: the hidden conversation stays laid out at its last width (out of flow, invisible, inert),
+   so its scroll offsets, virtualized rows and measurements survive Code focus. The width comes from
+   useConversationStateAcrossCodeFocus. */
+[data-workspace-code-focus="true"] {
+  position: relative;
+}
+
+[data-workspace-code-focus="true"] > [data-panel][id="conversation-column"] {
+  position: absolute !important;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--workspace-conversation-hidden-width, 0px) !important;
+  flex: none !important;
+  z-index: -1 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Prevent descendants with explicit `visible` or `pointer-events-auto` (e.g. floating status pills)
+   from painting over the active Code editor or full-page view while their panel stays mounted. */
+[data-workspace-code-focus="true"] > [data-panel][id="conversation-column"] *,
+[data-workspace-full-page="true"] > [data-panel][id="browser"] * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Code focus is an instantaneous projection change, not the open/close slide:
+   the panel hook's flex-grow transition must not animate it, or the pane ramps
+   up from 0px (flex-basis 0) for a few frames while the conversation is
+   already hidden. */
+[data-workspace-code-focus="true"] > [data-panel] {
+  transition: none !important;
+}
+
+[data-workspace-code-focus="true"] > [data-panel][id="browser"] {
+  flex-grow: 1 !important;
+  max-width: none !important;
+}
+
+/* Full-page workspace destinations (Work chat, Studio, Rooms, Automations, Plugin marketplace,
+   Agent manager, Pending clone) hide the docked side pane immediately and span full width. */
+[data-workspace-full-page="true"] > [data-workspace-side-pane-resize-handle] {
+  display: none !important;
+}
+
+[data-workspace-full-page="true"] > [data-panel][id="browser"] {
+  flex: 0 0 0px !important;
+  max-width: 0px !important;
+  z-index: -1 !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+[data-workspace-full-page="true"] > [data-panel][id="conversation-column"] {
+  flex-grow: 1 !important;
+  max-width: none !important;
+}
+
+/* Keep the Browser guest connected to the DOM while changing its visual dock side. */
+[data-workspace-body-panel-group][data-side-pane-dock="left"] > [data-panel][id="browser"] {
+  order: 0;
+}
+
+[data-workspace-body-panel-group][data-side-pane-dock="left"] > [data-workspace-side-pane-resize-handle] {
+  order: 1;
+}
+
+[data-workspace-body-panel-group][data-side-pane-dock="left"] > [data-panel][id="conversation-column"] {
+  order: 2;
+}
+
+[data-workspace-body-panel-group][data-side-pane-dock="right"] > [data-panel][id="conversation-column"] {
+  order: 0;
+}
+
+[data-workspace-body-panel-group][data-side-pane-dock="right"] > [data-workspace-side-pane-resize-handle] {
+  order: 1;
+}
+
+[data-workspace-body-panel-group][data-side-pane-dock="right"] > [data-panel][id="browser"] {
+  order: 2;
+}
+
+@container side-pane-open-tab (min-width: 480px) {
+  .side-pane-open-tab-content {
+    max-width: 34rem;
+  }
+
+  .side-pane-open-tab-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  }
+
+  .side-pane-open-tab-button {
+    flex-direction: column;
+    gap: 0.375rem;
+    height: 5.5rem;
+    justify-content: center;
+  }
+
+  .side-pane-open-tab-button-label {
+    flex: 0 1 auto;
+    text-align: center;
+  }
+}
+
+#root {
+  /*  After the window is stretched, the root node would otherwise only be sized by its content.
+   * here to take React The charging point is fixed to a full dynamic viewpoint, allowing the desktop/Web/The phone ends are clearly filled with visible areas from the root nodes. */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/*
+ * Focus: the browser's default focus outline is removed in `@layer base` so component utility
+ * outlines (`focus-visible:outline-2`) remain authoritative, and keyboard focus (`:focus-visible`)
+ * gets one product ring (`--color-ring`) on interactive controls so Tab navigation is always
+ * visible (DESIGN.md, "Accessibility"). Pointer focus stays unmarked.
+ */
+@layer base {
+  * {
+    outline-color: var(--color-ring);
+  }
+  *:focus,
+  *:focus-visible {
+    outline-style: none;
+    outline-color: var(--color-ring);
+  }
+}
+
+:where(
+    button,
+    a[href],
+    summary,
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="slider"],
+    input[type="range"],
+    [role="combobox"]:not(input),
+    [role="treeitem"],
+    [tabindex]:not([tabindex="-1"]):not(input):not(textarea):not([contenteditable="true"]):not(
+        [role="menu"]
+      ):not([role^="menuitem"]):not([role="option"]):not([role="listbox"]):not([role="dialog"]):not(
+        [role="alertdialog"]
+      )
+  ):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 1px;
+}
+
+/* Elevate focused items inside a bordered segmented pill so the 2px ring sits flush inside the track without spilling past top/bottom borders (DESIGN.md:596). */
+:is(
+    [data-slot="segmented-control"] > button,
+    [data-slot="workbench-mode-switch"] button,
+    [data-testid="v4-composer-intent-pill"] > button
+  ):focus-visible {
+  position: relative;
+  z-index: 10;
+  outline: 2px solid var(--color-ring);
+  outline-offset: 0px;
+}
+
+/* Joined stepper buttons sit inside an h-7 bordered track with p-0.5 padding; 1px offset matches SegmentedControl without crowding the outer corner. */
+[data-slot="stepper-control"] > button:focus-visible {
+  position: relative;
+  z-index: 10;
+  outline: 2px solid var(--color-ring);
+  outline-offset: 1px;
+}
+
+/* Primary/semantic filled buttons keep an explicit 2px focus gap so same-hue rings stay distinct from the button fill. */
+:is(
+    [data-slot="button"][data-variant="default"],
+    [data-slot="button"][data-variant="destructive"],
+    [data-slot="button"][data-variant="warning"]
+  ):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* In Dark and Dim modes, use high-luminance foreground ink on filled primary/semantic buttons so the 2px focus ring never blends into a same-hue fill. */
+:is(.dark, .theme-orvlet-dark, .theme-orvlet-dim)
+  :is(
+    [data-slot="button"][data-variant="default"],
+    [data-slot="button"][data-variant="destructive"],
+    [data-slot="button"][data-variant="warning"]
+  ):focus-visible {
+  outline-color: var(--color-foreground);
+}
+
+/*
+ * One select look (clean-pro council round 1, finding 8). Native selects across settings and tools share this
+ * shape, border, height and chevron so they read as the same control as the Select component; unlayered, so a call
+ * site's own classes do not bring back a different radius or border. Multi-row list boxes are left alone.
+ */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  min-height: 1.75rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-control-border);
+  background-color: var(--color-input);
+  color: var(--color-foreground);
+  padding-block: 0.125rem;
+  padding-inline: 0.5rem 1.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2343434d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.5rem center;
+  background-size: 0.875rem;
+}
+.dark select:not([multiple]):not([size]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23c6c6d0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+html[data-contrast="more"] select:not([multiple]):not([size]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%230d0d0d' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+html.dark[data-contrast="more"] select:not([multiple]):not([size]) {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23ffffff' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+}
+select:not([multiple]):not([size]):hover:not(:disabled) {
+  border-color: var(--color-control-border-hover);
+}
+select:not([multiple]):not([size]):focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 1px;
+}
+select:not([multiple]):not([size]):disabled {
+  color: var(--color-foreground-subtlest);
+  border-color: var(--color-border);
+  opacity: 1;
+}
+
+/*
+ * Glass materials for menus, popovers and dialogs (DESIGN.md "Materials"): the opaque token at 92% over a
+ * blurred backdrop with a 1px border at 10% foreground. The higher opacity keeps bright primary
+ * buttons and dark brand marks behind a menu from tinting its option text; the blur remains as a
+ * subtle material cue. The material is opaque again for increased
+ * contrast, reduced transparency, or when the engine cannot blur. Component layer, so a call site's own
+ * utilities (bg-*, border-*) still win.
+ */
+@layer components {
+  .glass-menu,
+  .glass-popover,
+  .glass-dialog {
+    --glass-opaque: var(--color-popover);
+    background-color: color-mix(in oklab, var(--glass-opaque) 94%, transparent);
+    border-color: var(--color-popover-border);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, white 55%, transparent) inset,
+      0 4px 12px -2px rgb(0 0 0 / 0.08),
+      0 14px 36px -6px rgb(0 0 0 / 0.14);
+    -webkit-backdrop-filter: blur(12px) saturate(1.14);
+    backdrop-filter: blur(12px) saturate(1.14);
+  }
+
+  .glass-menu {
+    --glass-opaque: var(--color-menu);
+    background-color: color-mix(in oklab, var(--glass-opaque) 98%, transparent);
+  }
+
+  :is(.dark, .theme-orvlet-dark, .theme-orvlet-dim) :is(.glass-menu, .glass-popover, .glass-dialog) {
+    background-color: color-mix(in oklab, var(--glass-opaque) 93%, transparent);
+    border-color: var(--color-popover-border);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, white 9%, transparent) inset,
+      0 6px 18px -2px rgb(0 0 0 / 0.42),
+      0 20px 44px -8px rgb(0 0 0 / 0.56);
+    -webkit-backdrop-filter: blur(16px) saturate(1.08);
+    backdrop-filter: blur(16px) saturate(1.08);
+  }
+
+  :is(.dark, .theme-orvlet-dark, .theme-orvlet-dim) .glass-menu {
+    background-color: color-mix(in oklab, var(--glass-opaque) 98%, transparent);
+  }
+
+  .theme-orvlet-dim :is(.glass-menu, .glass-popover, .glass-dialog) {
+    background-color: color-mix(in oklab, var(--glass-opaque) 96%, transparent);
+    border-color: var(--color-popover-border);
+    box-shadow:
+      0 1px 0 0 color-mix(in oklab, white 16%, transparent) inset,
+      0 8px 22px -2px rgb(0 0 0 / 0.44),
+      0 22px 48px -8px rgb(0 0 0 / 0.58);
+  }
+
+  .theme-orvlet-dim .glass-menu {
+    background-color: color-mix(in oklab, var(--glass-opaque) 98%, transparent);
+  }
+
+  /* In default Solid mode, menus, popovers, and dialogs stay 100% opaque so underlying marks, icons, pills, and hairlines never ghost behind labels or prompts. */
+  html:not([data-surface-style="glass"]) :is(.glass-menu, .glass-popover, .glass-dialog) {
+    background-color: var(--glass-opaque);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-menu,
+    .glass-popover,
+    .glass-dialog {
+      background-color: var(--glass-opaque);
+    }
+  }
+
+  html[data-contrast="more"] :is(.glass-menu, .glass-popover, .glass-dialog) {
+    background-color: var(--glass-opaque);
+    border-color: var(--color-popover-border);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :is(.glass-menu, .glass-popover, .glass-dialog),
+    :is(.dark, .theme-orvlet-dark, .theme-orvlet-dim) :is(.glass-menu, .glass-popover, .glass-dialog) {
+      background-color: var(--glass-opaque);
+      border-color: var(--color-popover-border);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+  }
+}
+
+/* The modal backdrop keeps its dimming but drops the blur when transparency is reduced. */
+@media (prefers-reduced-transparency: reduce) {
+  [data-slot="dialog-overlay"],
+  [data-slot="alert-dialog-overlay"] {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+html[data-contrast="more"] :is([data-slot="dialog-overlay"], [data-slot="alert-dialog-overlay"]) {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Increased contrast and the High contrast theme give every quiet control the 3:1 text-field border again. */
+html[data-contrast="more"],
+html[data-color-theme="high-contrast"] {
+  --color-control-border: var(--color-input-border);
+  --color-control-border-hover: var(--color-input-border-hover);
+}
+
+/* Press feedback (Button: active:scale-[0.97]) never moves anything under reduced motion. */
+html[data-reduce-motion="reduce"] [data-slot="button"] {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="button"] {
+    transform: none !important;
+  }
+}
+
+/* Windows High Contrast and other forced-color modes always get the system focus indicator. */
+@media (forced-colors: active) {
+  *:focus-visible {
+    outline: 2px solid CanvasText;
+    outline-offset: 1px;
+  }
+}
+
+/* === Theme variables === */
+
+@theme {
+  /* Keyboard focus ring, shared by the global :focus-visible rule and ring-ring utilities. */
+  --color-ring: color-mix(in oklab, var(--color-brand) 95%, transparent);
+  /* Windows of Consolas Not in the form of text, Tailwind The default stack will eventually put the Chinese into the Song body.
+   * Keep the wide fonts like the Western platforms and in general monospace Pre-represented access to platforms CJK No covered fonts. */
+  --font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", monospace;
+  /* Brand display face (website and brand art only; no interface label uses it); the `font-brand` utility. */
+  --font-brand: "Jost", var(--font-sans);
+  /* Calm retune (2026-12-13): a five-step ramp, 20 / 16 / 14 / 13 / 12 at the 14px default, each step with its own
+   * unitless line height so it scales with --ui-font-size. No interface text drops below 12px (DESIGN.md "UI font tokens"). */
+  --text-ui-xl: calc(var(--ui-font-size) + 6px);
+  --text-ui-xl--line-height: 1.4;
+  --text-ui-lg: calc(var(--ui-font-size) + 2px);
+  --text-ui-lg--line-height: 1.5;
+  --text-ui-base: var(--ui-font-size);
+  --text-ui-base--line-height: 1.4286;
+  /* Deprecated alias of the sm role (same 13px default); no new uses. */
+  --text-ui-caption: calc(var(--ui-font-size) - 1px);
+  --text-ui-caption--line-height: 1.3846;
+  /* Helper text and metadata. */
+  --text-ui-sm: max(12px, calc(var(--ui-font-size) - 1px));
+  --text-ui-sm--line-height: 1.3846;
+  /* Badges, counters and keyboard hints only. */
+  --text-ui-xs: max(12px, calc(var(--ui-font-size) - 2px));
+  --text-ui-xs--line-height: 1.3333;
+  /* Graph axis furniture only (timing labels, channel codes, unit suffixes); never content text. */
+  --text-ui-2xs: max(12px, calc(var(--ui-font-size) - 2px));
+  --text-ui-2xs--line-height: 1.3333;
+  /* A large and small label ( CAUSALITY GRAPH / TIMEBASE / KEY)in 9-10px It is necessary to increase the word distance. */
+  --tracking-wf-label: 0.09em;
+  /* iOS Safari It will be smaller than 16px The focus input; the platform’s bottom limit cannot follow the interface signals decreased. */
+  --text-mobile-input-safe: 16px;
+  --animated-gradient-text-strong: rgba(10, 10, 10, 1);
+  --animated-gradient-text-soft: rgba(10, 10, 10, 0.22);
+  --color-background: var(--color-neutral-50);
+  --color-background-alt: color-mix(in oklab, var(--color-neutral-100) 60%, transparent);
+  --color-background-win-alt: var(--color-neutral-200);
+  --color-brand: var(--color-sky-400);
+  --color-icon-blue: var(--color-terminal-bright-blue);
+  --color-trajectory-user: #2563eb;
+  --color-trajectory-assistant: #0f766e;
+  --color-trajectory-reasoning: #7c3aed;
+  --color-trajectory-tool-call: #d97706;
+  --color-trajectory-tool-result: #0284c7;
+  /* Workflow Cause Graphics Instrumentation rendering:
+   * rule More than --color-border weaker——Repeat the time and the free track each picture 40 The next, 10% It will become ash. */
+  --color-workflow-rule: color-mix(in oklab, var(--color-neutral-950) 5.5%, transparent);
+  --color-workflow-trace: color-mix(in oklab, var(--color-neutral-950) 30%, transparent);
+  --color-workflow-trace-strong: color-mix(in oklab, var(--color-neutral-950) 55%, transparent);
+  --color-accent: var(--color-sky-50);
+  --color-find-highlight: #fde68a;
+  --color-find-highlight-active: #facc15;
+  --color-border: color-mix(in oklab, var(--color-neutral-950) 10%, transparent);
+  --color-border-hover: color-mix(in oklab, var(--color-neutral-950) 20%, transparent);
+  --color-hover: var(--color-neutral-200);
+  --color-selected: color-mix(in oklab, var(--color-neutral-950) 21%, transparent);
+  --color-header: var(--color-neutral-100);
+  --color-panel: var(--color-neutral-100);
+  --color-sidebar: var(--color-neutral-100);
+  --color-surface: color-mix(in oklab, var(--color-neutral-950) 3%, transparent);
+  --color-surface-hover: color-mix(in oklab, var(--color-neutral-950) 5%, transparent);
+  --color-markdown-inline-code: var(--color-tag);
+  --color-card: var(--color-white);
+  --color-card-selected: var(--color-neutral-200);
+  --color-card-border: var(--color-border);
+  --color-popover: var(--color-white);
+  /* Repair: Floating components have been used text-popover-foreground, But the lack of the variable will allow the dark theme log floating layer to inherit black text. */
+  --color-popover-foreground: var(--color-foreground);
+  --color-popover-header: var(--color-neutral-100);
+  --color-popover-border: var(--color-border);
+  --color-input: var(--color-white);
+  --color-input-focused: var(--color-neutral-50);
+  --color-input-border: color-mix(in oklab, var(--color-foreground) 45%, transparent);
+  --color-input-border-hover: color-mix(in oklab, var(--color-foreground) 60%, transparent);
+  --color-input-border-focused: var(--color-brand);
+  /* Quiet perimeter for controls whose label or glyph identifies them (outline buttons, Select triggers, segmented
+   * tracks, chips). Derived from the foreground, so every built-in, seasonal and user theme gets it. Text fields,
+   * textareas, checkboxes, radios and switch tracks keep the 3:1 input-border. Increased contrast maps it back below. */
+  --color-control-border: color-mix(in oklab, var(--color-foreground) 20%, transparent);
+  --color-control-border-hover: color-mix(in oklab, var(--color-foreground) 32%, transparent);
+  /* Opaque hover/open fill for outline buttons and chips resting on bg-card: a clear step from the card in every
+   * appearance (Clean 1.33-1.35:1), where translucent bg-hover over the canvas was ~1.04:1 in Dim and ~1.10:1 in Dark. */
+  --color-control-hover: color-mix(in oklab, var(--color-foreground) 12%, var(--color-card));
+  --color-terminal-bg: var(--color-neutral-50);
+  --color-terminal-fg: var(--color-neutral-950);
+  --color-terminal-cursor: var(--color-neutral-950);
+  --color-terminal-cursor-accent: var(--color-neutral-50);
+  --color-terminal-selection: color-mix(in oklab, var(--color-sky-500) 32%, transparent);
+  --color-terminal-selection-inactive: color-mix(in oklab, var(--color-sky-500) 22%, transparent);
+  --color-terminal-black: var(--color-neutral-700);
+  --color-terminal-red: var(--color-red-500);
+  --color-terminal-green: var(--color-green-500);
+  --color-terminal-yellow: var(--color-yellow-500);
+  --color-terminal-blue: var(--color-sky-500);
+  --color-terminal-magenta: var(--color-fuchsia-500);
+  --color-terminal-cyan: var(--color-cyan-500);
+  --color-terminal-white: var(--color-neutral-500);
+  --color-terminal-bright-black: var(--color-neutral-500);
+  --color-terminal-bright-red: var(--color-red-500);
+  --color-terminal-bright-green: var(--color-green-500);
+  --color-terminal-bright-yellow: var(--color-yellow-500);
+  --color-terminal-bright-blue: var(--color-sky-500);
+  --color-terminal-bright-magenta: var(--color-fuchsia-500);
+  --color-terminal-bright-cyan: var(--color-cyan-500);
+  --color-terminal-bright-white: var(--color-neutral-950);
+  /* Apply the scale chart using a separate colour board to avoid re-use terminals ANSI The colour causes red yellow green high saturation. */
+  --color-usage-chart-1: var(--color-sky-600);
+  --color-usage-chart-2: var(--color-teal-600);
+  --color-usage-chart-3: var(--color-violet-600);
+  --color-usage-chart-4: var(--color-rose-500);
+  --color-usage-chart-5: var(--color-indigo-500);
+  --color-usage-chart-6: var(--color-cyan-600);
+  /* Context breakdown Use of approximate reference UI The single blue layer, avoiding the high-sized rainbow appearance in the small ball window. */
+  --color-context-breakdown-1: var(--color-sky-600);
+  --color-context-breakdown-2: var(--color-sky-500);
+  --color-context-breakdown-3: var(--color-sky-400);
+  --color-context-breakdown-4: var(--color-sky-300);
+  --color-context-breakdown-5: var(--color-sky-200);
+  --color-context-breakdown-6: var(--color-sky-100);
+  --color-context-breakdown-7: color-mix(in oklab, var(--color-sky-100) 72%, var(--color-white));
+  /* The heat map used to reuse the brand color, but the brand color is black/white in the Orvlet themes, so it uses sky explicitly. */
+  --color-usage-heatmap-0: color-mix(in oklab, var(--color-sky-500) 0%, var(--color-surface));
+  --color-usage-heatmap-1: color-mix(in oklab, var(--color-sky-500) 18%, var(--color-surface));
+  --color-usage-heatmap-2: color-mix(in oklab, var(--color-sky-500) 36%, var(--color-surface));
+  --color-usage-heatmap-3: color-mix(in oklab, var(--color-sky-600) 58%, var(--color-surface));
+  --color-usage-heatmap-4: color-mix(in oklab, var(--color-sky-700) 82%, var(--color-surface));
+  --color-tab: var(--color-neutral-100);
+  --color-tab-active: var(--color-white);
+  --color-tab-border: var(--color-border);
+  /* Interim aliases (DESIGN.md "Legacy colour aliases"): shadcn-era `muted`/`outline` utilities resolve to the
+     real tokens instead of printing nothing. New code uses the real names; a scan test ratchets the old ones. */
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-foreground-subtle);
+  --color-outline: var(--color-border);
+  --color-menu: var(--color-white);
+  --color-menu-hover: var(--color-neutral-100);
+  --color-primary: var(--color-neutral-950);
+  --color-primary-foreground: var(--color-neutral-50);
+  --color-secondary: var(--color-neutral-300);
+  --color-interaction-ask-surface: var(--color-sky-50);
+  --color-interaction-ask-foreground: var(--color-sky-700);
+  --color-interaction-ask-fill: color-mix(in oklab, var(--color-green-500) 20%, transparent);
+  --color-interaction-confirmation-surface: var(--color-green-50);
+  --color-interaction-confirmation-foreground: var(--color-green-700);
+  --color-foreground: var(--color-neutral-700);
+  --color-foreground-subtle: color-mix(in oklab, var(--color-neutral-700) 82%, transparent);
+  --color-foreground-subtlest: color-mix(in oklab, var(--color-neutral-700) 74%, transparent);
+  --color-foreground-inverse: var(--color-white);
+  --color-success: var(--color-green-600);
+  --color-success-foreground: var(--color-foreground-inverse);
+  --color-idle-task: var(--color-violet-600);
+  --color-idle-task-surface: var(--color-violet-50);
+  --color-destructive: var(--color-red-600);
+  --color-destructive-foreground: var(--color-foreground-inverse);
+  --color-warning: var(--color-yellow-600);
+  --color-feedback-privacy-hint: var(--color-yellow-600);
+  --color-warning-foreground: var(--color-foreground-inverse);
+  --color-diff-added: var(--color-green-600);
+  --color-diff-added-foreground: var(--color-foreground-inverse);
+  --color-diff-removed: var(--color-red-600);
+  --color-diff-removed-foreground: var(--color-foreground-inverse);
+  --color-git-none: var(--color-foreground);
+  --color-git-modified: var(--color-amber-600);
+  --color-git-added: var(--color-teal-600);
+  --color-git-deleted: var(--color-red-600);
+  --color-git-renamed: var(--color-sky-600);
+  --color-git-untracked: var(--color-teal-600);
+  --color-git-ignored: var(--color-foreground-subtlest);
+  --color-git-descendant: var(--color-amber-600);
+  --color-toast: var(--color-white);
+  --color-tooltip: var(--color-neutral-100);
+  --color-tooltip-foreground: var(--color-neutral-950);
+  --color-tooltip-tag: var(--color-neutral-200);
+  --color-tooltip-tag-foreground: color-mix(in oklab, var(--color-neutral-950) 60%, transparent);
+  --color-tag: var(--color-neutral-200);
+  --color-file-node: color-mix(in oklab, var(--color-sky-600) 14%, transparent);
+  --color-file-node-hover: color-mix(in oklab, var(--color-sky-600) 20%, transparent);
+  --color-file-node-foreground: var(--color-sky-600);
+  --color-skill-node: color-mix(in oklab, var(--color-violet-600) 14%, transparent);
+  --color-skill-node-hover: color-mix(in oklab, var(--color-violet-600) 20%, transparent);
+  --color-skill-node-foreground: var(--color-violet-600);
+  --color-command-node: color-mix(in oklab, var(--color-slate-500) 14%, transparent);
+  --color-command-node-hover: color-mix(in oklab, var(--color-slate-500) 20%, transparent);
+  --color-command-node-foreground: var(--color-slate-600);
+  --color-subagent-node: color-mix(in oklab, #6f7a2f 14%, transparent);
+  --color-subagent-node-hover: color-mix(in oklab, #6f7a2f 20%, transparent);
+  --color-subagent-node-foreground: #6f7a2f;
+  --color-session-node: color-mix(in oklab, var(--color-teal-600) 14%, transparent);
+  --color-session-node-hover: color-mix(in oklab, var(--color-teal-600) 20%, transparent);
+  --color-session-node-foreground: var(--color-teal-600);
+  --color-plugin-node: color-mix(in oklab, var(--color-amber-600) 14%, transparent);
+  --color-plugin-node-hover: color-mix(in oklab, var(--color-amber-600) 20%, transparent);
+  --color-plugin-node-foreground: var(--color-amber-600);
+}
+
+.dark {
+  --animated-gradient-text-strong: rgba(255, 255, 255, 1);
+  --animated-gradient-text-soft: rgba(255, 255, 255, 0.2);
+  --color-background: var(--color-neutral-900);
+  --color-background-alt: color-mix(in oklab, var(--color-neutral-800) 60%, transparent);
+  --color-background-win-alt: var(--color-neutral-800);
+  --color-brand: var(--color-sky-500);
+  --color-trajectory-user: #60a5fa;
+  --color-trajectory-assistant: #2dd4bf;
+  --color-trajectory-reasoning: #a78bfa;
+  --color-trajectory-tool-call: #f59e0b;
+  --color-trajectory-tool-result: #38bdf8;
+  --color-workflow-rule: color-mix(in oklab, var(--color-white) 6.5%, transparent);
+  --color-workflow-trace: color-mix(in oklab, var(--color-white) 35%, transparent);
+  --color-workflow-trace-strong: color-mix(in oklab, var(--color-white) 60%, transparent);
+  --color-accent: color-mix(in oklab, var(--color-sky-950) 50%, transparent);
+  --color-find-highlight: #713f12;
+  --color-find-highlight-active: #a16207;
+  --color-border: color-mix(in oklab, var(--color-neutral-50) 10%, transparent);
+  --color-border-hover: color-mix(in oklab, var(--color-neutral-50) 30%, transparent);
+  --color-hover: var(--color-surface-hover);
+  --color-selected: color-mix(in oklab, var(--color-white) 22%, transparent);
+  --color-header: var(--color-neutral-900);
+  --color-panel: var(--color-neutral-900);
+  --color-sidebar: var(--color-neutral-950);
+  --color-surface: color-mix(in oklab, var(--color-white) 5%, transparent);
+  --color-surface-hover: color-mix(in oklab, var(--color-white) 10%, transparent);
+  --color-card: var(--color-neutral-800);
+  --color-card-selected: var(--color-neutral-700);
+  --color-card-border: var(--color-border);
+  --color-popover: var(--color-neutral-800);
+  --color-popover-foreground: var(--color-foreground);
+  --color-popover-header: var(--color-neutral-700);
+  --color-popover-border: var(--color-border);
+  --color-input: var(--color-neutral-800);
+  --color-input-focused: var(--color-neutral-950);
+  --color-input-border: color-mix(in oklab, var(--color-foreground) 45%, transparent);
+  --color-input-border-hover: color-mix(in oklab, var(--color-foreground) 60%, transparent);
+  --color-input-border-focused: var(--color-brand);
+  --color-terminal-bg: var(--color-neutral-950);
+  --color-terminal-fg: var(--color-neutral-50);
+  --color-terminal-cursor: var(--color-neutral-50);
+  --color-terminal-cursor-accent: var(--color-neutral-950);
+  --color-terminal-selection: color-mix(in oklab, var(--color-sky-500) 26%, transparent);
+  --color-terminal-selection-inactive: color-mix(
+    in oklab,
+    var(--color-neutral-50) 16%,
+    transparent
+  );
+  --color-terminal-black: var(--color-neutral-800);
+  --color-terminal-red: var(--color-red-600);
+  --color-terminal-green: var(--color-green-600);
+  --color-terminal-yellow: var(--color-yellow-600);
+  --color-terminal-blue: var(--color-sky-600);
+  --color-terminal-magenta: var(--color-fuchsia-600);
+  --color-terminal-cyan: var(--color-cyan-600);
+  --color-terminal-white: var(--color-neutral-200);
+  --color-terminal-bright-black: var(--color-neutral-500);
+  --color-terminal-bright-red: var(--color-red-600);
+  --color-terminal-bright-green: var(--color-green-600);
+  --color-terminal-bright-yellow: var(--color-yellow-600);
+  --color-terminal-bright-blue: var(--color-sky-600);
+  --color-terminal-bright-magenta: var(--color-fuchsia-600);
+  --color-terminal-bright-cyan: var(--color-cyan-600);
+  --color-terminal-bright-white: var(--color-neutral-50);
+  --color-usage-chart-1: var(--color-sky-500);
+  --color-usage-chart-2: var(--color-teal-400);
+  --color-usage-chart-3: var(--color-violet-400);
+  --color-usage-chart-4: var(--color-rose-400);
+  --color-usage-chart-5: var(--color-indigo-400);
+  --color-usage-chart-6: var(--color-cyan-400);
+  --color-context-breakdown-1: var(--color-sky-400);
+  --color-context-breakdown-2: var(--color-sky-300);
+  --color-context-breakdown-3: var(--color-sky-200);
+  --color-context-breakdown-4: color-mix(in oklab, var(--color-sky-200) 84%, var(--color-white));
+  --color-context-breakdown-5: color-mix(in oklab, var(--color-sky-200) 72%, var(--color-white));
+  --color-context-breakdown-6: color-mix(in oklab, var(--color-sky-200) 60%, var(--color-white));
+  --color-context-breakdown-7: color-mix(in oklab, var(--color-sky-200) 48%, var(--color-white));
+  --color-usage-heatmap-0: color-mix(in oklab, var(--color-sky-400) 0%, var(--color-surface));
+  --color-usage-heatmap-1: color-mix(in oklab, var(--color-sky-400) 24%, var(--color-surface));
+  --color-usage-heatmap-2: color-mix(in oklab, var(--color-sky-400) 42%, var(--color-surface));
+  --color-usage-heatmap-3: color-mix(in oklab, var(--color-sky-400) 62%, var(--color-surface));
+  --color-usage-heatmap-4: color-mix(in oklab, var(--color-sky-300) 78%, var(--color-surface));
+  --color-tab: var(--color-neutral-800);
+  --color-tab-active: var(--color-neutral-950);
+  --color-tab-border: var(--color-border);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-foreground-subtle);
+  --color-outline: var(--color-border);
+  --color-menu: var(--color-neutral-950);
+  --color-menu-hover: var(--color-neutral-900);
+  --color-primary: var(--color-neutral-50);
+  --color-primary-foreground: var(--color-neutral-950);
+  --color-secondary: var(--color-neutral-700);
+  --color-interaction-ask-surface: color-mix(in oklab, var(--color-sky-950) 50%, transparent);
+  --color-interaction-ask-foreground: var(--color-sky-300);
+  --color-interaction-ask-fill: color-mix(in oklab, var(--color-green-400) 24%, transparent);
+  --color-interaction-confirmation-surface: color-mix(
+    in oklab,
+    var(--color-green-950) 45%,
+    transparent
+  );
+  --color-interaction-confirmation-foreground: var(--color-green-300);
+  --color-foreground: var(--color-neutral-200);
+  --color-foreground-subtle: color-mix(in oklab, var(--color-neutral-200) 76%, transparent);
+  --color-foreground-subtlest: color-mix(in oklab, var(--color-neutral-200) 62%, transparent);
+  --color-foreground-inverse: var(--color-white);
+  --color-success: var(--color-green-500);
+  --color-success-foreground: var(--color-foreground-inverse);
+  --color-idle-task: var(--color-violet-400);
+  --color-idle-task-surface: color-mix(in oklab, var(--color-violet-950) 50%, transparent);
+  --color-destructive: var(--color-red-500);
+  --color-destructive-foreground: var(--color-foreground-inverse);
+  --color-warning: var(--color-yellow-500);
+  --color-feedback-privacy-hint: var(--color-yellow-300);
+  --color-warning-foreground: var(--color-foreground-inverse);
+  --color-diff-added: var(--color-green-500);
+  --color-diff-added-foreground: var(--color-foreground-inverse);
+  --color-diff-removed: var(--color-red-500);
+  --color-diff-removed-foreground: var(--color-foreground-inverse);
+  --color-git-none: var(--color-foreground);
+  --color-git-modified: var(--color-amber-400);
+  --color-git-added: var(--color-teal-400);
+  --color-git-deleted: var(--color-red-400);
+  --color-git-renamed: var(--color-sky-400);
+  --color-git-untracked: var(--color-teal-400);
+  --color-git-ignored: var(--color-foreground-subtlest);
+  --color-git-descendant: var(--color-amber-400);
+  --color-toast: var(--color-neutral-900);
+  --color-tooltip: var(--color-neutral-900);
+  --color-tooltip-foreground: var(--color-neutral-50);
+  --color-tooltip-tag: var(--color-neutral-800);
+  --color-tooltip-tag-foreground: color-mix(in oklab, var(--color-neutral-50) 60%, transparent);
+  --color-tag: var(--color-neutral-700);
+  --color-file-node: color-mix(in oklab, var(--color-sky-400) 18%, transparent);
+  --color-file-node-hover: color-mix(in oklab, var(--color-sky-400) 24%, transparent);
+  --color-file-node-foreground: var(--color-sky-300);
+  --color-skill-node: color-mix(in oklab, var(--color-violet-400) 18%, transparent);
+  --color-skill-node-hover: color-mix(in oklab, var(--color-violet-400) 24%, transparent);
+  --color-skill-node-foreground: var(--color-violet-300);
+  --color-command-node: color-mix(in oklab, var(--color-slate-300) 16%, transparent);
+  --color-command-node-hover: color-mix(in oklab, var(--color-slate-300) 22%, transparent);
+  --color-command-node-foreground: var(--color-slate-300);
+  --color-subagent-node: color-mix(in oklab, #b7bd75 18%, transparent);
+  --color-subagent-node-hover: color-mix(in oklab, #b7bd75 24%, transparent);
+  --color-subagent-node-foreground: #b7bd75;
+  --color-session-node: color-mix(in oklab, var(--color-teal-400) 18%, transparent);
+  --color-session-node-hover: color-mix(in oklab, var(--color-teal-400) 24%, transparent);
+  --color-session-node-foreground: var(--color-teal-300);
+  --color-plugin-node: color-mix(in oklab, var(--color-amber-400) 18%, transparent);
+  --color-plugin-node-hover: color-mix(in oklab, var(--color-amber-400) 24%, transparent);
+  --color-plugin-node-foreground: var(--color-amber-300);
+}
+
+.theme-orvlet-light {
+  --animated-gradient-text-strong: rgba(13, 13, 13, 1);
+  --animated-gradient-text-soft: rgba(13, 13, 13, 0.22);
+  --color-background: #f6f6f7;
+  --color-background-win-alt: #ececef;
+  --color-background-alt: color-mix(in oklab, var(--color-background) 70%, transparent);
+  --color-brand: #2a4da6;
+  --color-icon-blue: #1b47bf;
+  --color-ring: rgba(42, 77, 166, 0.94);
+  --color-switch-track-disabled: color-mix(in srgb, var(--color-foreground-subtlest) 78%, var(--color-background));
+  --color-switch-thumb-disabled: #e0e0e6;
+  --color-trajectory-user: #2563eb;
+  --color-trajectory-assistant: #0f766e;
+  --color-trajectory-reasoning: #7c3aed;
+  --color-trajectory-tool-call: #d97706;
+  --color-trajectory-tool-result: #0284c7;
+  --color-workflow-rule: rgba(24, 24, 27, 0.08);
+  --color-workflow-trace: rgba(24, 24, 27, 0.3);
+  --color-workflow-trace-strong: rgba(24, 24, 27, 0.55);
+  --color-accent: #e9eefc;
+  --color-find-highlight: #fff4eb;
+  --color-find-highlight-active: #ffb26b;
+  --color-border: rgba(24, 24, 27, 0.10);
+  --color-border-hover: rgba(24, 24, 27, 0.22);
+  --color-hover: rgba(24, 24, 27, 0.08);
+  --color-selected: rgba(24, 24, 27, 0.12);
+  --color-header: #f6f6f7;
+  --color-panel: #f1f1f3;
+  --color-sidebar: #ececef;
+  --color-surface: rgba(24, 24, 27, 0.045);
+  --color-surface-hover: rgba(24, 24, 27, 0.08);
+  --color-card: #ffffff;
+  --color-card-selected: #e2e4eb;
+  --color-card-border: rgba(24, 24, 27, 0.10);
+  --color-popover: #ffffff;
+  --color-popover-foreground: var(--color-foreground);
+  --color-popover-header: #efeff1;
+  --color-popover-border: rgba(24, 24, 27, 0.12);
+  --color-input: #ffffff;
+  --color-input-focused: var(--color-input);
+  --color-input-border: rgba(24, 24, 27, 0.50);
+  --color-input-border-hover: rgba(24, 24, 27, 0.62);
+  --color-input-border-focused: var(--color-brand);
+  --color-switch-track: color-mix(in oklab, var(--color-foreground) 58%, transparent);
+  --color-switch-track-checked: #3a5fc0;
+  --color-terminal-bg: var(--color-background);
+  --color-terminal-fg: var(--color-foreground);
+  --color-terminal-cursor: #0d0d0d;
+  --color-terminal-cursor-accent: var(--color-background);
+  --color-terminal-selection: rgba(11, 127, 255, 0.22);
+  --color-terminal-selection-inactive: rgba(13, 13, 13, 0.1);
+  --color-terminal-black: #5c5c5c;
+  --color-terminal-red: #e03131;
+  --color-terminal-green: #1e8a3e;
+  --color-terminal-yellow: #e07b00;
+  --color-terminal-blue: #0b7fff;
+  --color-terminal-magenta: #9e77ed;
+  --color-terminal-cyan: #0aa7a7;
+  --color-terminal-white: #adadad;
+  --color-terminal-bright-black: #888888;
+  --color-terminal-bright-red: #e03131;
+  --color-terminal-bright-green: #1e8a3e;
+  --color-terminal-bright-yellow: #e07b00;
+  --color-terminal-bright-blue: #0066dd;
+  --color-terminal-bright-magenta: #9e77ed;
+  --color-terminal-bright-cyan: #0aa7a7;
+  --color-terminal-bright-white: #0d0d0d;
+  --color-usage-chart-1: #0b7fff;
+  --color-usage-chart-2: #1e8a3e;
+  --color-usage-chart-3: #7c3aed;
+  --color-usage-chart-4: #e03131;
+  --color-usage-chart-5: #e07b00;
+  --color-usage-chart-6: #0f766e;
+  --color-context-breakdown-1: #0b7fff;
+  --color-context-breakdown-2: #338fff;
+  --color-context-breakdown-3: #5ca7ff;
+  --color-context-breakdown-4: #85bbff;
+  --color-context-breakdown-5: #acd0ff;
+  --color-context-breakdown-6: #c8ddff;
+  --color-context-breakdown-7: #e0ecff;
+  --color-usage-heatmap-0: color-mix(in oklab, #0b7fff 0%, var(--color-surface));
+  --color-usage-heatmap-1: color-mix(in oklab, #0b7fff 18%, var(--color-surface));
+  --color-usage-heatmap-2: color-mix(in oklab, #0b7fff 36%, var(--color-surface));
+  --color-usage-heatmap-3: color-mix(in oklab, #0b7fff 58%, var(--color-surface));
+  --color-usage-heatmap-4: color-mix(in oklab, #0066dd 82%, var(--color-surface));
+  --color-tab: #ececef;
+  --color-tab-active: #ffffff;
+  --color-tab-border: var(--color-border);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-foreground-subtle);
+  --color-outline: var(--color-border);
+  --color-menu: #ffffff;
+  --color-menu-hover: #e4e6ed;
+  --color-primary: #3a5fc0;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #ebebed;
+  --color-interaction-ask-surface: #e9eefc;
+  --color-interaction-ask-foreground: #1b4ed8;
+  --color-interaction-ask-fill: rgba(37, 37, 37, 0.1);
+  --color-interaction-confirmation-surface: #e3f1e8;
+  --color-interaction-confirmation-foreground: #0e602d;
+  --color-foreground: #18181b;
+  --color-foreground-subtle: #52525c;
+  --color-foreground-subtlest: #5a5a64;
+  --color-foreground-inverse: #ffffff;
+  --color-success: #0e602d;
+  --color-success-foreground: #ffffff;
+  --color-idle-task: #7c3aed;
+  --color-idle-task-surface: #f5f3ff;
+  --color-destructive: #9f1515;
+  --color-destructive-foreground: #ffffff;
+  --color-warning: #7a3b00;
+  --color-feedback-privacy-hint: var(--color-yellow-600);
+  --color-warning-foreground: #ffffff;
+  --color-diff-added: #0e602d;
+  --color-diff-added-foreground: #ffffff;
+  --color-diff-removed: #a81919;
+  --color-diff-removed-foreground: #ffffff;
+  --color-git-none: var(--color-foreground);
+  --color-git-modified: #7a3c00;
+  --color-git-added: var(--color-success);
+  --color-git-deleted: #a81919;
+  --color-git-renamed: var(--color-brand);
+  --color-git-untracked: var(--color-success);
+  --color-git-ignored: var(--color-foreground-subtlest);
+  --color-git-descendant: #7a3c00;
+  --color-toast: #ffffff;
+  --color-tooltip: #18181b;
+  --color-tooltip-foreground: #f4f4f5;
+  --color-tooltip-tag: #27272a;
+  --color-tooltip-tag-foreground: #d4d4d8;
+  --color-tag: #ebebed;
+  --color-file-node: rgba(26, 112, 184, 0.1);
+  --color-file-node-hover: rgba(26, 112, 184, 0.16);
+  --color-file-node-foreground: #1a70b8;
+  --color-skill-node: rgba(116, 83, 176, 0.1);
+  --color-skill-node-hover: rgba(116, 83, 176, 0.16);
+  --color-skill-node-foreground: #7453b0;
+  --color-command-node: rgba(86, 98, 112, 0.1);
+  --color-command-node-hover: rgba(86, 98, 112, 0.16);
+  --color-command-node-foreground: #566270;
+  --color-subagent-node: rgba(111, 122, 47, 0.1);
+  --color-subagent-node-hover: rgba(111, 122, 47, 0.16);
+  --color-subagent-node-foreground: #6f7a2f;
+  --color-session-node: rgba(20, 128, 122, 0.1);
+  --color-session-node-hover: rgba(20, 128, 122, 0.16);
+  --color-session-node-foreground: #14807a;
+  --color-plugin-node: rgba(184, 122, 26, 0.1);
+  --color-plugin-node-hover: rgba(184, 122, 26, 0.16);
+  --color-plugin-node-foreground: #b87a1a;
+}
+
+.theme-orvlet-dark {
+  --animated-gradient-text-strong: rgba(244, 244, 245, 1);
+  --animated-gradient-text-soft: rgba(161, 161, 170, 0.24);
+  --color-background: #15171f;
+  --color-background-win-alt: #090a0d;
+  --color-background-alt: color-mix(in oklab, var(--color-background) 78%, transparent);
+  --color-brand: #94bcff;
+  --color-ring: rgba(122, 168, 255, 0.94);
+  --color-switch-track-disabled: color-mix(in srgb, var(--color-foreground-subtlest) 66%, var(--color-background));
+  --color-switch-thumb-disabled: #cfd1da;
+  --color-trajectory-user: #7aa8ff;
+  --color-trajectory-assistant: #2dd4bf;
+  --color-trajectory-reasoning: #b197fc;
+  --color-trajectory-tool-call: #f5a524;
+  --color-trajectory-tool-result: #38bdf8;
+  --color-workflow-rule: rgba(255, 255, 255, 0.08);
+  --color-workflow-trace: rgba(255, 255, 255, 0.34);
+  --color-workflow-trace-strong: rgba(244, 244, 245, 0.62);
+  --color-accent: #1c2233;
+  --color-find-highlight: #5c3409;
+  --color-find-highlight-active: #9e580c;
+  --color-border: rgba(255, 255, 255, 0.10);
+  --color-border-hover: rgba(255, 255, 255, 0.22);
+  --color-hover: rgba(244, 244, 245, 0.075);
+  --color-selected: rgba(244, 244, 245, 0.14);
+  --color-header: #15171f;
+  --color-panel: #0f1117;
+  --color-sidebar: #090a0d;
+  --color-surface: rgba(255, 255, 255, 0.045);
+  --color-surface-hover: rgba(255, 255, 255, 0.085);
+  --color-card: #1d202a;
+  --color-card-selected: #2d3343;
+  --color-card-border: rgba(255, 255, 255, 0.10);
+  --color-popover: #222530;
+  --color-popover-foreground: var(--color-foreground);
+  --color-popover-header: #191b23;
+  --color-popover-border: rgba(255, 255, 255, 0.14);
+  --color-input: #0c0d11;
+  --color-input-focused: var(--color-input);
+  --color-input-border: rgba(244, 244, 245, 0.40);
+  --color-input-border-hover: rgba(244, 244, 245, 0.52);
+  --color-input-border-focused: var(--color-brand);
+  --color-switch-track: color-mix(in oklab, var(--color-foreground) 34%, var(--color-background));
+  --color-switch-track-checked: #3b68dc;
+  --color-terminal-bg: var(--color-background);
+  --color-terminal-fg: var(--color-foreground);
+  --color-terminal-cursor: #7aa8ff;
+  --color-terminal-cursor-accent: #0a0a0b;
+  --color-terminal-selection: rgba(122, 168, 255, 0.28);
+  --color-terminal-selection-inactive: rgba(244, 244, 245, 0.1);
+  --color-terminal-black: #343e49;
+  --color-terminal-red: #ff5265;
+  --color-terminal-green: #4ade80;
+  --color-terminal-yellow: #facc15;
+  --color-terminal-blue: #7aa8ff;
+  --color-terminal-magenta: #c084fc;
+  --color-terminal-cyan: #38bdf8;
+  --color-terminal-white: #d6dbe0;
+  --color-terminal-bright-black: #747d89;
+  --color-terminal-bright-red: #ff7a88;
+  --color-terminal-bright-green: #86efac;
+  --color-terminal-bright-yellow: #fde047;
+  --color-terminal-bright-blue: #a5c4ff;
+  --color-terminal-bright-magenta: #d8b4fe;
+  --color-terminal-bright-cyan: #7dd3fc;
+  --color-terminal-bright-white: #ffffff;
+  --color-usage-chart-1: #7aa8ff;
+  --color-usage-chart-2: #3fd07a;
+  --color-usage-chart-3: #b197fc;
+  --color-usage-chart-4: #ff5265;
+  --color-usage-chart-5: #f5a524;
+  --color-usage-chart-6: #38bdf8;
+  --color-context-breakdown-1: #4f86f7;
+  --color-context-breakdown-2: #6ea0ff;
+  --color-context-breakdown-3: #88b5ff;
+  --color-context-breakdown-4: #a2c7ff;
+  --color-context-breakdown-5: #bcd8ff;
+  --color-context-breakdown-6: #d5e7ff;
+  --color-context-breakdown-7: #eaf3ff;
+  --color-usage-heatmap-0: color-mix(in oklab, #7aa8ff 0%, var(--color-surface));
+  --color-usage-heatmap-1: color-mix(in oklab, #7aa8ff 24%, var(--color-surface));
+  --color-usage-heatmap-2: color-mix(in oklab, #7aa8ff 42%, var(--color-surface));
+  --color-usage-heatmap-3: color-mix(in oklab, #7aa8ff 62%, var(--color-surface));
+  --color-usage-heatmap-4: color-mix(in oklab, #a5c4ff 78%, var(--color-surface));
+  --color-tab: #0e0e11;
+  --color-tab-active: #1c1d24;
+  --color-tab-border: var(--color-border);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-foreground-subtle);
+  --color-outline: var(--color-border);
+  --color-menu: #232630;
+  --color-menu-hover: #323747;
+  --color-primary: #6e9cff;
+  --color-primary-foreground: #0a0d14;
+  --color-secondary: #262934;
+  --color-interaction-ask-surface: #1b1d26;
+  --color-interaction-ask-foreground: #f4f4f5;
+  --color-interaction-ask-fill: rgba(244, 244, 245, 0.12);
+  --color-interaction-confirmation-surface: #0d1f18;
+  --color-interaction-confirmation-foreground: #4ade80;
+  --color-foreground: #f4f4f5;
+  --color-foreground-subtle: #b4b4bf;
+  --color-foreground-subtlest: #a3a3b0;
+  --color-foreground-inverse: #13141a;
+  --color-success: #4fd685;
+  --color-success-foreground: #041e0f;
+  --color-idle-task: #b197fc;
+  --color-idle-task-surface: #17142b;
+  --color-destructive: #ff9ca6;
+  --color-destructive-foreground: #140406;
+  --color-warning: #f7b342;
+  --color-feedback-privacy-hint: var(--color-yellow-300);
+  --color-warning-foreground: #1b1002;
+  --color-diff-added: #3fd07a;
+  --color-diff-added-foreground: #041e0f;
+  --color-diff-removed: #ff8a94;
+  --color-diff-removed-foreground: #1f0508;
+  --color-git-none: var(--color-foreground);
+  --color-git-modified: #f5a524;
+  --color-git-added: #3fd07a;
+  --color-git-deleted: #ff5265;
+  --color-git-renamed: #7aa8ff;
+  --color-git-untracked: #3fd07a;
+  --color-git-ignored: var(--color-foreground-subtlest);
+  --color-git-descendant: #f5a524;
+  --color-toast: #16161a;
+  --color-tooltip: #1c1c21;
+  --color-tooltip-foreground: #f4f4f5;
+  --color-tooltip-tag: #27272d;
+  --color-tooltip-tag-foreground: #d4d4d8;
+  --color-tag: #1c1c21;
+  --color-file-node: rgba(112, 174, 224, 0.16);
+  --color-file-node-hover: rgba(112, 174, 224, 0.22);
+  --color-file-node-foreground: #8fc5ef;
+  --color-skill-node: rgba(166, 137, 218, 0.16);
+  --color-skill-node-hover: rgba(166, 137, 218, 0.22);
+  --color-skill-node-foreground: #bda5e6;
+  --color-command-node: rgba(154, 166, 180, 0.14);
+  --color-command-node-hover: rgba(154, 166, 180, 0.2);
+  --color-command-node-foreground: #b5c0cc;
+  --color-subagent-node: rgba(183, 189, 117, 0.16);
+  --color-subagent-node-hover: rgba(183, 189, 117, 0.22);
+  --color-subagent-node-foreground: #c8cd90;
+  --color-session-node: rgba(104, 196, 188, 0.16);
+  --color-session-node-hover: rgba(104, 196, 188, 0.22);
+  --color-session-node-foreground: #93d8d2;
+  --color-plugin-node: rgba(224, 174, 112, 0.16);
+  --color-plugin-node-hover: rgba(224, 174, 112, 0.22);
+  --color-plugin-node-foreground: #efc58f;
+}
+
+.theme-orvlet-dim {
+  --animated-gradient-text-strong: rgba(234, 236, 239, 1);
+  --animated-gradient-text-soft: rgba(183, 192, 204, 0.28);
+  --color-background: #262a32;
+  --color-background-win-alt: #1d2128;
+  --color-background-alt: color-mix(in oklab, var(--color-background-win-alt) 78%, transparent);
+  --color-brand: #aacbff;
+  --color-ring: rgba(164, 200, 255, 0.94);
+  --color-switch-track-disabled: color-mix(in srgb, var(--color-foreground-subtlest) 69%, var(--color-background));
+  --color-switch-thumb-disabled: #d5d9e2;
+  --color-trajectory-user: #8bb4ff;
+  --color-trajectory-assistant: #4fdcc8;
+  --color-trajectory-reasoning: #c0a8ff;
+  --color-trajectory-tool-call: #f6b24c;
+  --color-trajectory-tool-result: #58c9fa;
+  --color-workflow-rule: rgba(234, 236, 239, 0.1);
+  --color-workflow-trace: rgba(234, 236, 239, 0.34);
+  --color-workflow-trace-strong: rgba(234, 236, 239, 0.62);
+  --color-accent: #2d3852;
+  --color-find-highlight: #6b4514;
+  --color-find-highlight-active: #b86e1a;
+  --color-border: rgba(234, 236, 239, 0.11);
+  --color-border-hover: rgba(234, 236, 239, 0.22);
+  --color-hover: rgba(234, 236, 239, 0.07);
+  --color-selected: rgba(234, 236, 239, 0.13);
+  --color-header: #262a32;
+  --color-panel: #20242c;
+  --color-sidebar: #1a1e25;
+  --color-surface: rgba(234, 236, 239, 0.055);
+  --color-surface-hover: rgba(234, 236, 239, 0.105);
+  --color-card: #303540;
+  --color-card-selected: #394050;
+  --color-card-border: rgba(234, 236, 239, 0.12);
+  --color-popover: #363c49;
+  --color-popover-foreground: var(--color-foreground);
+  --color-popover-header: #303540;
+  --color-popover-border: rgba(234, 236, 239, 0.14);
+  --color-input: #1a1e25;
+  --color-input-focused: var(--color-input);
+  --color-input-border: rgba(234, 236, 239, 0.42);
+  --color-input-border-hover: rgba(234, 236, 239, 0.54);
+  --color-input-border-focused: var(--color-brand);
+  --color-switch-track: color-mix(in oklab, var(--color-foreground) 34%, var(--color-background));
+  --color-switch-track-checked: #3e6ce3;
+  --color-terminal-bg: #23272f;
+  --color-terminal-fg: var(--color-foreground);
+  --color-terminal-cursor: #8bb4ff;
+  --color-terminal-cursor-accent: #23272f;
+  --color-terminal-selection: rgba(139, 180, 255, 0.28);
+  --color-terminal-selection-inactive: rgba(234, 236, 239, 0.14);
+  --color-terminal-black: #3e4652;
+  --color-terminal-red: #ff6e7d;
+  --color-terminal-green: #63dc92;
+  --color-terminal-yellow: #fad147;
+  --color-terminal-blue: #8bb4ff;
+  --color-terminal-magenta: #c996ff;
+  --color-terminal-cyan: #58c9fa;
+  --color-terminal-white: #dce0e6;
+  --color-terminal-bright-black: #8590a0;
+  --color-terminal-bright-red: #ff939e;
+  --color-terminal-bright-green: #94f2b7;
+  --color-terminal-bright-yellow: #fde46b;
+  --color-terminal-bright-blue: #b3ceff;
+  --color-terminal-bright-magenta: #dfc2ff;
+  --color-terminal-bright-cyan: #8ce0ff;
+  --color-terminal-bright-white: #f6f8fa;
+  --color-usage-chart-1: #8bb4ff;
+  --color-usage-chart-2: #5cd68c;
+  --color-usage-chart-3: #c0a8ff;
+  --color-usage-chart-4: #ff7e8a;
+  --color-usage-chart-5: #f6b24c;
+  --color-usage-chart-6: #58c9fa;
+  --color-context-breakdown-1: #5f94ff;
+  --color-context-breakdown-2: #7caaff;
+  --color-context-breakdown-3: #96bcff;
+  --color-context-breakdown-4: #aecfff;
+  --color-context-breakdown-5: #c6deff;
+  --color-context-breakdown-6: #dcecff;
+  --color-context-breakdown-7: #eef5ff;
+  --color-usage-heatmap-0: color-mix(in oklab, #8bb4ff 0%, var(--color-surface));
+  --color-usage-heatmap-1: color-mix(in oklab, #8bb4ff 24%, var(--color-surface));
+  --color-usage-heatmap-2: color-mix(in oklab, #8bb4ff 42%, var(--color-surface));
+  --color-usage-heatmap-3: color-mix(in oklab, #8bb4ff 62%, var(--color-surface));
+  --color-usage-heatmap-4: color-mix(in oklab, #b3ceff 78%, var(--color-surface));
+  --color-tab: #262a32;
+  --color-tab-active: #333945;
+  --color-tab-border: var(--color-border);
+  --color-muted: var(--color-surface);
+  --color-muted-foreground: var(--color-foreground-subtle);
+  --color-outline: var(--color-border);
+  --color-menu: #363c49;
+  --color-menu-hover: #434a5a;
+  --color-primary: #6e9cff;
+  --color-primary-foreground: #0a0d14;
+  --color-secondary: #363d4b;
+  --color-interaction-ask-surface: #2d3852;
+  --color-interaction-ask-foreground: #eaecef;
+  --color-interaction-ask-fill: rgba(234, 236, 239, 0.14);
+  --color-interaction-confirmation-surface: #20362d;
+  --color-interaction-confirmation-foreground: #6ee7a0;
+  --color-foreground: #eaecef;
+  --color-foreground-subtle: #c0c7d2;
+  --color-foreground-subtlest: #b4bcc8;
+  --color-foreground-inverse: #1d2128;
+  --color-success: #72e29d;
+  --color-success-foreground: #0a2114;
+  --color-idle-task: #c0a8ff;
+  --color-idle-task-surface: #2d2948;
+  --color-destructive: #ffb8c0;
+  --color-destructive-foreground: #24080c;
+  --color-warning: #f8c268;
+  --color-feedback-privacy-hint: var(--color-yellow-300);
+  --color-warning-foreground: #221504;
+  --color-diff-added: #5cd68c;
+  --color-diff-added-foreground: #0a2114;
+  --color-diff-removed: #ff7e8a;
+  --color-diff-removed-foreground: #24080c;
+  --color-git-none: var(--color-foreground);
+  --color-git-modified: #f6b24c;
+  --color-git-added: #5cd68c;
+  --color-git-deleted: #ff7e8a;
+  --color-git-renamed: #8bb4ff;
+  --color-git-untracked: #5cd68c;
+  --color-git-ignored: var(--color-foreground-subtlest);
+  --color-git-descendant: #f6b24c;
+  --color-toast: #363c49;
+  --color-tooltip: #3b4252;
+  --color-tooltip-foreground: #eaecef;
+  --color-tooltip-tag: #4a5366;
+  --color-tooltip-tag-foreground: #dce1e8;
+  --color-tag: #343a46;
+  --color-file-node: rgba(126, 184, 235, 0.18);
+  --color-file-node-hover: rgba(126, 184, 235, 0.25);
+  --color-file-node-foreground: #9ed0f5;
+  --color-skill-node: rgba(178, 152, 228, 0.18);
+  --color-skill-node-hover: rgba(178, 152, 228, 0.25);
+  --color-skill-node-foreground: #cbb6f0;
+  --color-command-node: rgba(168, 180, 194, 0.16);
+  --color-command-node-hover: rgba(168, 180, 194, 0.22);
+  --color-command-node-foreground: #c4ceda;
+  --color-subagent-node: rgba(193, 199, 130, 0.18);
+  --color-subagent-node-hover: rgba(193, 199, 130, 0.25);
+  --color-subagent-node-foreground: #d4d9a0;
+  --color-session-node: rgba(118, 208, 200, 0.18);
+  --color-session-node-hover: rgba(118, 208, 200, 0.25);
+  --color-session-node-foreground: #a2e2dc;
+  --color-plugin-node: rgba(232, 185, 126, 0.18);
+  --color-plugin-node-hover: rgba(232, 185, 126, 0.25);
+  --color-plugin-node-foreground: #f4d09e;
+}
+
+/*
+ * Before only task The list is customized by rolling bars, and other panels, drop lists, code zones still retain the system’s default style,
+ * In the same set of interfaces there will be a problem with the rough, round and orbit background unconformity + The Circular thumb
+ * to the original rotating style, to desktop/web, The visual performance under a dark topic remains unified.
+ */
+* {
+  scrollbar-width: auto;
+  scrollbar-color: transparent transparent;
+}
+
+/* Native scrollbars are quiet: transparent at rest, shown on hover, focus-within, a held pointer or
+ * recent scrolling (data-quiet-scroll-intent, set by installGlobalQuietScroll; specs/quiet-scrollbars.md). */
+*[data-quiet-scroll-intent] {
+  scrollbar-color: var(--color-input-border) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  min-height: 32px;
+  min-width: 32px;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background: transparent;
+  background-clip: padding-box;
+}
+
+*[data-quiet-scroll-intent]::-webkit-scrollbar-thumb {
+  background: var(--color-input-border);
+  background-clip: padding-box;
+}
+
+@media (forced-colors: active) {
+  * {
+    scrollbar-color: auto;
+  }
+  *::-webkit-scrollbar-thumb,
+  *[data-quiet-scroll-intent]::-webkit-scrollbar-thumb {
+    background: ButtonText;
+    background-clip: padding-box;
+  }
+}
+
+*::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/*
+ * Quiet scrollbars (specs/quiet-scrollbars.md): the thumb is transparent at rest and appears while
+ * the pointer is over the container, focus is inside it, a pointer is held on it, or it was
+ * scrolled in the last moments (the data attribute is set by useScrollIntent). Edge curtains are
+ * drawn only for the directions that are clipped. Forced colors keep the system scrollbar and
+ * reduced motion removes the fades.
+ */
+.quiet-scroll-viewport {
+  scrollbar-color: transparent transparent;
+}
+
+.quiet-scroll-viewport[data-quiet-scroll-intent] {
+  scrollbar-color: var(--color-input-border) transparent;
+}
+
+.quiet-scroll-viewport::-webkit-scrollbar-thumb {
+  background: transparent;
+  background-clip: padding-box;
+  transition: background-color 150ms ease;
+}
+
+.quiet-scroll-viewport[data-quiet-scroll-intent]::-webkit-scrollbar-thumb {
+  background: var(--color-input-border);
+  background-clip: padding-box;
+}
+
+.quiet-scroll-curtain {
+  transition: opacity 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiet-scroll-viewport::-webkit-scrollbar-thumb,
+  .quiet-scroll-curtain {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .quiet-scroll-viewport,
+  .quiet-scroll-viewport[data-quiet-scroll-intent] {
+    scrollbar-color: auto;
+  }
+
+  .quiet-scroll-viewport::-webkit-scrollbar-thumb,
+  .quiet-scroll-viewport[data-quiet-scroll-intent]::-webkit-scrollbar-thumb {
+    background: ButtonText;
+  }
+
+  .quiet-scroll-curtain {
+    display: none;
+  }
+}
+
+/*
+ * Bottom pane alignment (specs/side-pane-layout.md, "Bottom alignment"): the columns the bottom dock
+ * spans end above it; an unlisted column keeps its full height and owns its lower corner.
+ */
+[data-workspace-shell][data-bottom-dock~="sidebar"] #sidebar,
+[data-workspace-shell][data-bottom-dock~="conversation"] [data-panel][id="conversation-column"],
+[data-workspace-shell][data-bottom-dock~="side-pane"] [data-panel][id="browser"] {
+  /* Resizable panels set an inline padding of 0. */
+  padding-bottom: var(--workspace-bottom-dock-height, 0px) !important;
+}
+
+/*
+ * xterm own viewport It will eat the overall rolling line style, and a separate rolling line appears on the right side of the terminal.
+ * The terminal rolls are still delivered xterm Internal processing, here is hidden only the original rolling bar, avoiding the addition of visual noise on the terminal panel.
+ */
+.terminal-xterm-shell .xterm-viewport {
+  scrollbar-width: none;
+}
+
+.terminal-xterm-shell .xterm-viewport::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/*
+ * pptx Slideshow after rendering in the indigenous size transform A small flow of internal elements, such as text boxes
+ * The overall rolling bar style above in the session, the rolling bar appears inside the slide. the slide content does not exist by the user rolling interaction,
+ * Here is the whole hiding rendering the original rolling lines inside the surface.
+ */
+[data-orvlet-pptx-render-surface] * {
+  scrollbar-width: none;
+}
+
+[data-orvlet-pptx-render-surface] *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@layer utilities {
+  .button-gradient {
+    background-image: linear-gradient(to bottom right, #191a1d, #747689);
+  }
+
+  .dark .button-gradient {
+    background-image: none;
+    background-color: #484a58;
+  }
+
+  .animated-gradient-text {
+    display: inline-block;
+    background: linear-gradient(
+      90deg,
+      var(--animated-gradient-text-strong) 0%,
+      var(--animated-gradient-text-strong) 34%,
+      var(--animated-gradient-text-soft) 50%,
+      var(--animated-gradient-text-strong) 66%,
+      var(--animated-gradient-text-strong) 100%
+    );
+    background-size: 300% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-flow 4s linear infinite;
+    will-change: background-position;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .animated-gradient-text-subtle {
+    --animated-gradient-text-strong: var(--color-foreground-subtle);
+  }
+
+  .cua-group-gradient-text {
+    display: inline-block;
+    background: linear-gradient(
+      90deg,
+      var(--animated-gradient-text-strong) 0%,
+      var(--animated-gradient-text-soft) 40%,
+      var(--animated-gradient-text-soft) 60%,
+      var(--animated-gradient-text-strong) 100%
+    );
+    background-size: 200% 100%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    animation: cua-group-gradient-flow 1s linear infinite;
+    animation-delay: 0.5s;
+    will-change: background-position;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @keyframes cua-group-gradient-flow {
+    0% {
+      background-position: 100% 0;
+    }
+
+    100% {
+      background-position: -100% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cua-group-gradient-text {
+      animation: none;
+    }
+  }
+
+  @keyframes gradient-flow {
+    0% {
+      background-position: 100% 0;
+    }
+
+    50% {
+      background-position: 0% 0;
+    }
+
+    100% {
+      background-position: 0% 0;
+    }
+  }
+}
+
+@keyframes orvlet-stream-text-in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes orvlet-draft-prompt-waterfall {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+.orvlet-draft-prompt-waterfall {
+  animation: orvlet-draft-prompt-waterfall 260ms cubic-bezier(0.22, 1, 0.36, 1)
+    var(--orvlet-draft-prompt-waterfall-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvlet-draft-prompt-waterfall {
+    animation: none;
+  }
+}
+
+@keyframes markdown-image-loading-shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+.markdown-image-loading-shimmer {
+  background-color: var(--color-card);
+  background-image: linear-gradient(
+    135deg,
+    var(--color-card) 0%,
+    var(--color-background) 50%,
+    var(--color-card) 100%
+  );
+  background-size: 240% 100%;
+  animation: markdown-image-loading-shimmer 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .markdown-image-loading-shimmer {
+    animation: none;
+  }
+}
+
+@keyframes orvlet-stream-marker-in {
+  0% {
+    color: transparent;
+  }
+
+  100% {
+    color: var(--color-foreground-subtlest);
+  }
+}
+
+/* Gen-4 streaming Markdown reveal (`specs/streaming-window-step.md`, row 3316).
+ * Only opacity (and `li::marker` color) transition: arrived text occupies its final layout on frame 1
+ * so virtual-scroll height measurement and bottom anchoring stay stable. Omit `will-change` to avoid
+ * promoting per-unit spans onto separate compositor layers. Both `new` and `settled` keep the transition
+ * declaration so flipping `new` -> `settled` on the next chunk never aborts an in-flight fade. */
+:root {
+  --orvlet-reveal-duration: 300ms;
+  --orvlet-reveal-ease: ease-out;
+}
+
+[data-orvlet-reveal] {
+  transition: opacity var(--orvlet-reveal-duration) var(--orvlet-reveal-ease)
+    var(--orvlet-reveal-delay, 0ms);
+}
+
+@starting-style {
+  [data-orvlet-reveal="new"] {
+    opacity: 0;
+  }
+}
+
+[data-orvlet-reveal-marker]::marker {
+  transition: color var(--orvlet-reveal-duration) var(--orvlet-reveal-ease)
+    var(--orvlet-reveal-marker-delay, 0ms);
+}
+
+@starting-style {
+  [data-orvlet-reveal-marker="new"]::marker {
+    color: transparent;
+  }
+}
+
+html[data-reduce-motion="reduce"] {
+  --orvlet-reveal-duration: 0ms;
+}
+
+html[data-reduce-motion="reduce"] [data-orvlet-reveal],
+html[data-reduce-motion="reduce"] [data-orvlet-reveal-marker]::marker {
+  transition: none;
+  transition-delay: 0ms;
+  transition-duration: 0ms;
+}
+
+[data-orvlet-stream-animate="true"] {
+  animation: orvlet-stream-text-in 900ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--orvlet-stream-animation-delay, 0ms) both;
+  will-change: opacity;
+}
+
+[data-orvlet-stream-marker-animate="true"]::marker {
+  animation: orvlet-stream-marker-in 900ms cubic-bezier(0.16, 1, 0.3, 1)
+    var(--orvlet-stream-animation-delay, 0ms) both;
+}
+
+[data-orvlet-tool-stream-animate="true"],
+[data-orvlet-chat-loading-animate="true"] {
+  animation: orvlet-stream-text-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: opacity;
+}
+
+/*  Radix Collapsible in measurement closed The height is written inline animation-name:none.
+   assistant The historic zone automatically ends with the need to continue playing high-level animation during the delayed discharge,
+   So use here !important covered Radix of inline style,It only works on the pickup window with a clear label. */
+[data-orvlet-collapsible-animate-close="true"][data-state="closed"] {
+  animation: orvlet-collapsible-up 300ms ease-in-out forwards !important;
+}
+
+[data-orvlet-collapsible-animate-close="true"][data-state="closed"] > * {
+  animation: orvlet-collapsible-fade-out 300ms ease-in-out forwards !important;
+}
+
+@keyframes orvlet-collapsible-up {
+  from {
+    height: var(--radix-collapsible-content-height);
+  }
+
+  to {
+    height: 0;
+  }
+}
+
+@keyframes orvlet-collapsible-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --orvlet-reveal-duration: 0ms;
+  }
+
+  [data-orvlet-reveal],
+  [data-orvlet-reveal-marker]::marker {
+    transition: none;
+    transition-delay: 0ms;
+    transition-duration: 0ms;
+  }
+
+  [data-orvlet-stream-animate="true"],
+  [data-orvlet-stream-marker-animate="true"]::marker,
+  [data-orvlet-tool-stream-animate="true"],
+  [data-orvlet-chat-loading-animate="true"],
+  [data-orvlet-collapsible-animate-close="true"][data-state="closed"],
+  [data-orvlet-collapsible-animate-close="true"][data-state="closed"] > * {
+    animation: none;
+  }
+}
+
+/* The praise/Reply at the time of the selection: reference microscope/X The practice, only make the symbol back + The small particles are divided into two parts
+   The particles box-shadow Painted in ::after Up and follow currentColor,0 additional DOM,Not introducing new colors. */
+.orvlet-reaction-burst {
+  position: relative;
+  display: inline-flex;
+}
+
+.orvlet-reaction-burst > svg {
+  animation: orvlet-reaction-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.orvlet-reaction-burst::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3px;
+  height: 3px;
+  margin: -1.5px 0 0 -1.5px;
+  border-radius: 50%;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  animation: orvlet-reaction-particles 560ms cubic-bezier(0.16, 1, 0.3, 1) 60ms forwards;
+}
+
+.animate-orvlet-alarm-ring {
+  animation: orvlet-alarm-ring 600ms ease-in-out infinite;
+}
+
+@keyframes orvlet-alarm-ring {
+  0%,
+  100% {
+    transform: rotate(-10deg);
+  }
+
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+@keyframes orvlet-reaction-pop {
+  0% {
+    transform: scale(0);
+  }
+
+  45% {
+    transform: scale(1.3);
+  }
+
+  70% {
+    transform: scale(0.95);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes orvlet-reaction-particles {
+  0% {
+    opacity: 0;
+    box-shadow:
+      7.7px 2.1px 0 0,
+      2.1px 7.7px 0 0,
+      -5.7px 5.7px 0 0,
+      -7.7px -2.1px 0 0,
+      -2.1px -7.7px 0 0,
+      5.7px -5.7px 0 0;
+  }
+
+  20% {
+    opacity: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    box-shadow:
+      15.5px 4.1px 0 -1px,
+      4.1px 15.5px 0 -1px,
+      -11.3px 11.3px 0 -1px,
+      -15.5px -4.1px 0 -1px,
+      -4.1px -15.5px 0 -1px,
+      11.3px -11.3px 0 -1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvlet-reaction-burst > svg,
+  .orvlet-reaction-burst::after {
+    animation: none;
+  }
+}
+
+@keyframes workspace-remote-connecting-breathe {
+  0%,
+  100% {
+    background-color: color-mix(in oklab, var(--color-brand) 10%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 10%, transparent);
+  }
+
+  50% {
+    background-color: color-mix(in oklab, var(--color-brand) 16%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 18%, transparent);
+  }
+}
+
+@keyframes orvlet-task-interaction-countdown {
+  from {
+    transform: scaleX(var(--orvlet-interaction-progress, 1));
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+.orvlet-task-interaction-countdown-fill {
+  animation: orvlet-task-interaction-countdown var(--orvlet-interaction-remaining-ms, 240000ms) linear
+    forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvlet-task-interaction-countdown-fill {
+    animation: none;
+    transform: scaleX(var(--orvlet-interaction-progress, 1));
+  }
+}
+
+.workspace-remote-connecting-breathe {
+  animation: workspace-remote-connecting-breathe 1.8s ease-in-out infinite;
+}
+
+.orvlet-update-charge-progress [data-slot="progress-indicator"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.orvlet-update-charge-progress [data-slot="progress-indicator"]::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  top: 0;
+  width: min(3.5rem, 70%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-primary-foreground) 62%, transparent),
+    transparent
+  );
+  animation: orvlet-update-charge-sweep 1.15s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  transform: translateX(-120%);
+}
+
+@keyframes orvlet-update-charge-sweep {
+  0% {
+    opacity: 0.35;
+    transform: translateX(-120%);
+  }
+
+  50% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0.35;
+    transform: translateX(260%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvlet-update-charge-progress [data-slot="progress-indicator"]::after {
+    animation: none;
+    opacity: 0.2;
+    transform: none;
+  }
+}
+
+/*
+ *  General animate-pulse Only allow 14px of SVG using 2 The second cycle changes the transparency, while running is running,
+ * But visually almost like static. hang the dedicated breathing animation to the icon’s outer layer, while changing transparency and scratch, ensuring that the operating state is perceived.
+ */
+@keyframes browser-use-operation-breathe {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+.browser-use-operation-breathe {
+  transform-origin: center;
+  animation: browser-use-operation-breathe 900ms ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+/*
+ * Browser Use During the implementation resize Reduce directly webview guest The brightness, so that the clues will not only float on the complex web pages.
+ * filter No added click cover, the address bar is not within the nod, so automatic operations and user control remain available.
+ */
+.browser-use-viewport {
+  transition: filter 160ms ease-out;
+}
+
+.browser-use-viewport[data-browser-resize-dimmed="true"] {
+  filter: brightness(0.88);
+  will-change: filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .browser-use-operation-breathe {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    will-change: auto;
+  }
+
+  .browser-use-viewport {
+    transition: none;
+  }
+}
+
+@keyframes task-search-result-highlight {
+  0% {
+    background-color: color-mix(in oklab, var(--color-brand) 20%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 28%, transparent);
+  }
+
+  45% {
+    background-color: color-mix(in oklab, var(--color-brand) 14%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 20%, transparent);
+  }
+
+  100% {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+.task-search-result-highlight {
+  animation: task-search-result-highlight 1.2s ease-out both;
+}
+
+@keyframes fork-highlight-pulse {
+  0% {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+  20% {
+    background-color: color-mix(in oklab, var(--color-brand) 24%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--color-brand) 32%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+  }
+}
+
+[data-fork-highlight="true"] {
+  animation: fork-highlight-pulse 1.6s ease-out 1;
+  border-radius: 0.5rem;
+}
+
+/* When the lighting text enters from both sides, it only keeps the right side hidden, the left edge will appear hard. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .task-title-marquee:hover .task-title-marquee-track {
+    will-change: transform;
+  }
+}
+
+/* Workflow map: control flows into the current station
+ * that side is **lit and does not move** — it depicts the past (control has flowed away from that side); the motion belongs to the current light (hereafter wf-beat).
+ * The light is the colour of the light, brightest at the head and pointing in the direction control flows, as a lamp lighting the way it came along.
+ * A colourful dotted line warns, read as "the path still leads from the previous station to this station."
+ * The track is one border; the light is a ::after at 1.5px, going from the far end to fully transparent 80%, then full colour; the last 4px at the right end of the track
+ * light up. The SVG inner sides (arc, crossing and combined curves, crossings of the spine) are drawn by WorkflowMarchLight.tsx as one
+ * .wf-lit path, drawn on that side as a gradient change along the path's head. Everything is static paint; reduced-motion needs no change.
+ */
+.wf-rail-march::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: -4px;
+  top: -1.25px;
+  height: 1.5px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, transparent, var(--color-warning) 80%);
+}
+.wf-lit {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+/* Side bar line: the passage is two-part 1.5px The line, by
+ * data-rail-position Change gradually——The second half of the previous section is set from transparency to 70 percent, the first half of the run section is set up from 70 percent to full, always bright into
+ * In the light, the whole day passed full The light on the back line is the same class as the light on the card ( wf-lamp-running), Fight together.
+ */
+.wf-spine-march[data-rail-position="below"] {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in oklab, var(--color-warning) 70%, transparent)
+  );
+}
+.wf-spine-march[data-rail-position="above"] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-warning) 70%, transparent),
+    var(--color-warning)
+  );
+}
+.wf-spine-march[data-rail-position="full"] {
+  background: color-mix(in oklab, var(--color-warning) 70%, transparent);
+}
+
+/* Workflow time line; sport word: four hours long
+ * A curve, card, confirmation window and side bar list are shared / Shot into / opened / The word only moves opacity and transform,
+ * The light and the tinta only move color; never move layout properties. reduced-motion All down to zero, the circle stops in a stable line.
+ */
+.wf-motion {
+  --wf-t-fast: 120ms;
+  --wf-t-base: 160ms;
+  --wf-t-enter: 200ms;
+  --wf-t-ink: 320ms;
+  --wf-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  /* Current lights are running heart rate cycles; the backbone is shared with the card. */
+  --wf-beat: 1.6s;
+}
+.wf-pill {
+  box-shadow: inset 0 0 0 1px transparent;
+  transition:
+    background-color var(--wf-t-base) var(--wf-ease),
+    box-shadow var(--wf-t-base) var(--wf-ease),
+    transform var(--wf-t-fast) var(--wf-ease);
+}
+.wf-pill-avatar {
+  transition:
+    transform var(--wf-t-base) var(--wf-ease),
+    background-color var(--wf-t-base) var(--wf-ease);
+}
+.wf-pill-name {
+  transition: color var(--wf-t-base) var(--wf-ease);
+}
+.wf-pill-go {
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity var(--wf-t-base) var(--wf-ease),
+    transform var(--wf-t-base) var(--wf-ease),
+    color var(--wf-t-base) var(--wf-ease);
+}
+.wf-pill-open:hover,
+.wf-pill-open:focus-visible {
+  background-color: var(--color-surface-hover);
+  box-shadow: inset 0 0 0 1px
+    color-mix(in oklab, var(--wf-avatar, var(--color-border-hover)) 35%, transparent);
+}
+/* The agent capsule is suspended with only lower-colored feedback, avoiding the coloring side to occupy the state level. */
+.wf-agent-pill:hover {
+  box-shadow: none;
+}
+.wf-pill-open:hover .wf-pill-avatar,
+.wf-pill-open:focus-visible .wf-pill-avatar {
+  transform: scale(1.08);
+  background-color: color-mix(
+    in oklab,
+    var(--wf-avatar, var(--color-border-hover)) 30%,
+    transparent
+  );
+}
+.wf-pill-open:hover .wf-pill-name,
+.wf-pill-open:focus-visible .wf-pill-name {
+  color: var(--color-foreground);
+}
+.wf-pill-open:hover .wf-pill-go,
+.wf-pill-open:focus-visible .wf-pill-go {
+  opacity: 1;
+  transform: none;
+  color: var(--color-foreground-subtle);
+}
+/* Workflow pill tile: hover transition for background color and foreground color. */
+.wf-pill-tile {
+  transition:
+    background-color var(--wf-t-base) var(--wf-ease),
+    color var(--wf-t-base) var(--wf-ease);
+}
+.wf-pill-open:hover .wf-pill-tile,
+.wf-pill-open:focus-visible .wf-pill-tile {
+  background-color: var(--color-hover);
+  color: var(--color-foreground);
+}
+/* Hover/focus indicator: hides mark and reveals navigation indicator. */
+.wf-pill-open:hover .wf-mark,
+.wf-pill-open:focus-visible .wf-mark {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.wf-pill-open:active {
+  transform: scale(0.985);
+}
+/* "+N more" overflow deck: avatars overlap with border knockout, expanding slightly on hover. */
+.wf-more-face {
+  border-radius: 35%;
+  box-shadow: 0 0 0 1.5px var(--color-background);
+  transition: margin-left var(--wf-t-base) var(--wf-ease);
+}
+.wf-more-deck > * + * {
+  margin-left: -5px;
+}
+.wf-more-row:hover .wf-more-deck > * + *,
+.wf-more-row:focus-visible .wf-more-deck > * + * {
+  margin-left: -2px;
+}
+.wf-pill-go-rest {
+  opacity: 1;
+  transform: none;
+}
+/* Meter segment: transitions flex-grow on phase count changes. */
+.wf-meter-seg {
+  transition: flex-grow var(--wf-t-ink) var(--wf-ease);
+}
+/* Artifact preview card hover styles and focus rings. */
+.wf-tile-hit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 0.5rem;
+}
+.wf-tile:has(.wf-tile-hit:focus-visible) {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+  border-radius: 0.5rem;
+}
+.wf-tile-frame {
+  transition:
+    border-color var(--wf-t-base) var(--wf-ease),
+    transform var(--wf-t-fast) var(--wf-ease);
+}
+.wf-tile:has(.wf-tile-open:hover) .wf-tile-frame,
+.wf-tile:has(.wf-tile-open:focus-visible) .wf-tile-frame {
+  border-color: var(--color-border-hover);
+}
+.wf-tile-open:hover .wf-pill-tile,
+.wf-tile-open:focus-visible .wf-pill-tile {
+  background-color: var(--color-hover);
+  color: var(--color-foreground);
+}
+.wf-tile-open:hover .wf-pill-go,
+.wf-tile-open:focus-visible .wf-pill-go {
+  opacity: 1;
+  transform: none;
+  color: var(--color-foreground-subtle);
+}
+.wf-tile-open:hover .wf-mark,
+.wf-tile-open:focus-visible .wf-mark {
+  opacity: 0;
+  transform: scale(0.6);
+}
+.wf-tile:has(.wf-tile-open:active) .wf-tile-frame {
+  transform: scale(0.99);
+}
+/* Product index line: the rest of the product after delivery line is a line
+ * Text, not box. suspended / Fill the focus surface-hover (like a side bar, kind The signs turn forward, in the end ↗ Replace the version number——
+ * The same set of grammar as the pill, just without the bottom and without the sides: a line of texts should be lifted only a layer of filling N One of those lines is
+ * A door,↗ without waiting for hover, already within ( wf-pill-go-rest).
+ */
+.wf-line {
+  transition: background-color var(--wf-t-base) var(--wf-ease);
+}
+.wf-line-icon {
+  transition: color var(--wf-t-base) var(--wf-ease);
+}
+.wf-line-open:hover,
+.wf-line-open:focus-visible {
+  background-color: var(--color-surface-hover);
+}
+.wf-line-open:hover .wf-line-icon,
+.wf-line-open:focus-visible .wf-line-icon {
+  color: var(--color-foreground);
+}
+.wf-line-open:hover .wf-pill-go,
+.wf-line-open:focus-visible .wf-pill-go {
+  opacity: 1;
+  transform: none;
+  color: var(--color-foreground-subtle);
+}
+.wf-line-open:hover .wf-mark,
+.wf-line-open:focus-visible .wf-mark {
+  opacity: 0;
+  transform: scale(0.6);
+}
+/* Document in the Preview Area: By 2× Reduced to half——It is a shortage of content, not a shortag of interface.
+ * The box width**and high**All are multiplied and shortened in the box: only relieved and not raised, the shortened box only covers the upper half of the box, the second half is empty. */
+.wf-preview-doc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  transform: scale(0.5);
+  transform-origin: top left;
+  padding: 22px 26px;
+  overflow: hidden;
+  animation: wf-arrive var(--wf-t-ink, 320ms) var(--wf-ease, ease);
+}
+.wf-station {
+  transition: color var(--wf-t-base) var(--wf-ease);
+}
+.wf-lamp {
+  transition:
+    background-color var(--wf-t-ink) var(--wf-ease),
+    border-color var(--wf-t-ink) var(--wf-ease),
+    box-shadow var(--wf-t-base) var(--wf-ease);
+}
+/*
+ * Current lighting: always bright 3px glow, plus each 1.6s a heart attack ( wf-beat)——The lamp arrived 1.12 double
+ * Fall back again, while releasing a ring from the lighting edge, rise to the light outside 8px The ring is the second layer box-shadow, static time transparent; the light is on the page
+ * The only thing in the clock. reduced-motion There is only a constant light shake.
+ */
+.wf-lamp-running {
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--color-warning) 20%, transparent),
+    0 0 0 3px transparent;
+}
+.wf-station-open:hover .wf-lamp[data-lamp="pending"] {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-foreground) 10%, transparent);
+}
+.wf-station-open:hover .wf-lamp[data-lamp="done"] {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-success) 18%, transparent);
+}
+.wf-station-open:hover .wf-lamp[data-lamp="failed"] {
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--color-destructive) 18%, transparent);
+}
+.wf-ink {
+  transition:
+    stroke var(--wf-t-ink) var(--wf-ease),
+    fill var(--wf-t-ink) var(--wf-ease),
+    border-color var(--wf-t-ink) var(--wf-ease);
+}
+/* The animation does not bring fill: Only declaration from In the end of the transition, it will be returned to the suspension transition (mark the place, press down the shrinking). */
+.wf-arrive {
+  animation: wf-arrive var(--wf-t-enter) var(--wf-ease);
+}
+.wf-mark {
+  transform-origin: center;
+  animation: wf-mark 180ms var(--wf-ease);
+  transition:
+    opacity var(--wf-t-base) var(--wf-ease),
+    transform var(--wf-t-base) var(--wf-ease);
+}
+.wf-unfold {
+  animation: wf-unfold var(--wf-t-enter) var(--wf-ease);
+}
+.wf-swap {
+  display: inline-block;
+  animation: wf-swap var(--wf-t-enter) var(--wf-ease);
+}
+.wf-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wf-draw 420ms var(--wf-ease) forwards;
+}
+.wf-caret {
+  animation: wf-caret 1s step-end infinite;
+}
+/* The draft pen: the orbit section stretches from the left, the light falls on the ground, and then the name is written by letter. */
+.wf-rail-grow {
+  transform-origin: left center;
+  animation: wf-rail-grow var(--wf-t-base) var(--wf-ease);
+}
+.wf-land {
+  animation: wf-land var(--wf-t-enter) var(--wf-ease);
+}
+/* Summary of: Starting / The outer box height is transitioning between two values; the pill is charged when it is opened, followed by
+ * The land ( wf-arrive + 30 ms The error is only the height when picking up. */
+.wf-digest-plot {
+  transition: height var(--wf-t-ink) var(--wf-ease);
+}
+/* The time line freely rolls, the original rolling line is hidden;
+ * It is in the shadow of the shadow ( 160 ms after visibility Cut, not point and not focus during the release; the light on the curtain is suspended
+ * increased 1.25; The bottom 2px The rolling line is stable and invisible, indicating on the timeline or rolling / The trajectory is closed, the trajectory has been shrinking 4px.
+ */
+.wf-scroller {
+  scrollbar-width: none;
+}
+.wf-scroller::-webkit-scrollbar {
+  display: none;
+}
+.wf-foldable {
+  transition:
+    opacity var(--wf-t-base) var(--wf-ease),
+    visibility 0s linear 0s;
+}
+.wf-folded {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--wf-t-base) var(--wf-ease),
+    visibility 0s linear var(--wf-t-base);
+}
+.wf-ledge-lamp {
+  transition: transform var(--wf-t-base) var(--wf-ease);
+}
+.wf-ledge-lamp:hover,
+.wf-ledge-lamp:focus-visible {
+  transform: scale(1.25);
+}
+.wf-sb {
+  opacity: 0;
+  transition:
+    opacity var(--wf-t-base) var(--wf-ease),
+    height var(--wf-t-fast) var(--wf-ease);
+}
+.wf-timeline:hover .wf-sb,
+.wf-sb[data-scrolling="true"],
+.wf-sb[data-dragging="true"] {
+  opacity: 1;
+}
+.wf-sb:hover,
+.wf-sb[data-dragging="true"] {
+  height: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .wf-lamp-running {
+    animation: wf-beat var(--wf-beat, 1.6s) var(--wf-ease, ease-in-out) infinite;
+  }
+}
+/* workspace transcript:
+ * The article is present ( wf-arrive + Every mistake 24 ms, Covered 360 ms); The horizon of the chapter grows out from the left; the output command of the tail
+ * With the opening panel falls from above; the item is put to the bottom of the position and bright down and back (one time, not the constant focus belt);
+ * The word in the operation is cleared; when the state word changes the value, the old word returns to the new word entering ( wf-swap). All is moving opacity / transform /
+ * background-color; reduced-motion Down, down and lighting are zero.
+ */
+.wf-ws-entry {
+  transition: background-color var(--wf-t-base) var(--wf-ease);
+}
+.wf-ws-landed {
+  animation: wf-ws-land 1.4s var(--wf-ease) 1;
+}
+/* The detailed page’s point of departure: the head to the bottom color holding 400 ms Use again 800 ms Return once. */
+.wf-landed {
+  animation: wf-land 1.2s var(--wf-ease) 1;
+}
+@keyframes wf-land {
+  0%,
+  33% {
+    background-color: var(--color-surface-hover);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-landed {
+    animation: none;
+  }
+}
+.wf-ws-body {
+  animation: wf-unfold var(--wf-t-enter) var(--wf-ease);
+}
+.wf-ws-peek {
+  animation: wf-unfold var(--wf-t-enter) var(--wf-ease);
+  -webkit-mask-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), #000 40%),
+    linear-gradient(90deg, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), #000 40%),
+    linear-gradient(90deg, #000 82%, transparent);
+  mask-composite: intersect;
+}
+.wf-ws-rule {
+  transform-origin: left center;
+  animation: wf-rail-grow var(--wf-t-ink) var(--wf-ease);
+}
+.wf-ws-shine {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    var(--color-foreground-subtle) 0%,
+    var(--color-foreground) 40%,
+    var(--color-foreground-subtle) 80%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: wf-ws-shine 2.4s linear infinite;
+}
+@keyframes wf-ws-land {
+  0% {
+    background-color: transparent;
+  }
+  20% {
+    background-color: var(--color-surface-hover);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+@keyframes wf-ws-shine {
+  to {
+    background-position: 200% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-ws-landed,
+  .wf-ws-body,
+  .wf-ws-peek,
+  .wf-ws-rule {
+    animation: none;
+  }
+  .wf-ws-shine {
+    animation: none;
+    color: var(--color-foreground-subtle);
+    background: none;
+  }
+}
+/* The color of identity does not change with the expression, the movement only affects the eyes, the body is always stable. */
+.wf-face {
+  min-width: 20px;
+  min-height: 20px;
+  flex-shrink: 0;
+  --wf-face-body: #54b9a6;
+  --wf-face-eye: #ffffff;
+  --wf-face-x: 0px;
+  --wf-face-y: 0px;
+}
+.wf-face-eyes {
+  transform: translate(var(--wf-face-x), var(--wf-face-y));
+  transition: transform 360ms ease-in-out;
+}
+.wf-face-lids {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.wf-face [data-eye-expression] {
+  display: none;
+}
+.wf-face[data-expression="dots"] [data-eye-expression="dots"],
+.wf-face[data-expression="pill"] [data-eye-expression="pill"] {
+  display: inline;
+}
+.wf-face[data-expression="happy"] [data-eye-expression="happy"] {
+  display: inline;
+}
+.wf-face[data-expression="sleepy"] [data-eye-expression="sleepy"] {
+  display: inline;
+}
+.wf-face[data-expression="focused"] [data-eye-expression="focused"] {
+  display: inline;
+}
+.wf-face[data-expression="sad"] [data-eye-expression="sad"] {
+  display: inline;
+}
+.wf-face[data-expression="confused"] [data-eye-expression="confused"] {
+  display: inline;
+}
+
+.wf-face[data-motion="blink"] .wf-face-lids {
+  animation: wf-face-blink var(--wf-face-blink-time, 230ms) ease-in-out var(--wf-face-blinks, 2);
+}
+.wf-face[data-motion="morph"] .wf-face-lids {
+  animation: wf-face-morph 180ms ease-in-out;
+}
+.wf-face[data-motion="hop"] .wf-face-bounce {
+  animation: wf-face-hop 240ms ease-in-out var(--wf-face-hops, 2);
+}
+.wf-face-closed {
+  opacity: 0;
+}
+.wf-face[data-motion="blink"] .wf-face-closed {
+  animation: wf-face-closed-blink var(--wf-face-blink-time, 230ms) ease-in-out
+    var(--wf-face-blinks, 2);
+}
+.wf-face[data-motion="morph"] .wf-face-closed {
+  animation: wf-face-closed-morph 180ms ease-in-out;
+}
+@keyframes wf-face-blink {
+  0%,
+  70%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  35% {
+    transform: scaleY(0.333333);
+    opacity: 0;
+  }
+}
+@keyframes wf-face-closed-blink {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 1;
+  }
+}
+@keyframes wf-face-morph {
+  0%,
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  40%,
+  50% {
+    transform: scaleY(0.333333);
+    opacity: 0;
+  }
+}
+@keyframes wf-face-closed-morph {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  40%,
+  50% {
+    opacity: 1;
+  }
+}
+.wf-face[data-motion="float"] .wf-face-bounce {
+  animation: wf-face-float 600ms ease-in-out var(--wf-face-floats, 1);
+}
+.wf-face[data-motion="shake"] .wf-face-bounce {
+  animation: wf-face-shake 90ms linear var(--wf-face-shakes, 3);
+}
+@keyframes wf-face-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-0.5px);
+  }
+  70% {
+    transform: translateY(0.5px);
+  }
+}
+@keyframes wf-face-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-0.9px, -0.35px);
+  }
+  75% {
+    transform: translate(0.9px, 0.35px);
+  }
+}
+.wf-face[data-motion="dots-wave"] [data-eye-expression="dots"] circle {
+  animation: wf-face-dot-float 500ms ease-in-out both;
+}
+.wf-face[data-motion="dots-wave"] [data-eye-expression="dots"] circle:nth-child(2) {
+  animation-delay: 200ms;
+}
+.wf-face[data-motion="dots-wave"] [data-eye-expression="dots"] circle:nth-child(3) {
+  animation-delay: 400ms;
+}
+@keyframes wf-face-dot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+@keyframes wf-face-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(-1px);
+  }
+  70% {
+    transform: translateY(0.7px);
+  }
+}
+@keyframes wf-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes wf-mark {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes wf-unfold {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+@keyframes wf-swap {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+@keyframes wf-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes wf-caret {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes wf-rail-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes wf-land {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@keyframes wf-beat {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--color-warning) 20%, transparent),
+      0 0 0 3px color-mix(in oklab, var(--color-warning) 35%, transparent);
+  }
+  12% {
+    transform: scale(1.12);
+  }
+  40% {
+    transform: scale(1);
+  }
+  70%,
+  100% {
+    box-shadow:
+      0 0 0 3px color-mix(in oklab, var(--color-warning) 20%, transparent),
+      0 0 0 8px color-mix(in oklab, var(--color-warning) 0%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf-arrive,
+  .wf-mark,
+  .wf-unfold,
+  .wf-swap,
+  .wf-draw,
+  .wf-caret,
+  .wf-rail-grow,
+  .wf-land {
+    animation: none;
+  }
+  .wf-draw {
+    stroke-dashoffset: 0;
+  }
+  .wf-pill,
+  .wf-pill-avatar,
+  .wf-pill-tile,
+  .wf-pill-name,
+  .wf-pill-go,
+  .wf-mark,
+  .wf-station,
+  .wf-lamp,
+  .wf-ink,
+  .wf-tile-frame,
+  .wf-line,
+  .wf-line-icon,
+  .wf-meter-seg,
+  .wf-digest-plot,
+  .wf-foldable,
+  .wf-folded,
+  .wf-ledge-lamp,
+  .wf-sb {
+    transition: none;
+  }
+  .wf-preview-doc {
+    animation: none;
+  }
+  /* Wave face: motion to zero, not following the indicators; the expression itself remains displayed according to the state——It is information not decoration. */
+  .wf-face [data-eye-expression="dots"] circle,
+  .wf-face-body,
+  .wf-face-lids,
+  .wf-face-closed,
+  .wf-face-eyes,
+  .wf-face-bounce {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Mention The symbol does not enter TextNode DOM, Avoid the first img/svg Cut off Lexical The original election area. */
+.prompt-mention::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  background: var(--mention-icon-color, transparent) var(--mention-image, none) center / contain
+    no-repeat;
+  mask: var(--mention-mask, none) center / contain no-repeat;
+}
+
+.prompt-mention[data-mention-category="plugins"]::before {
+  border-radius: var(--radius-sm);
+}
+
+/* Agent Office (specs/agent-office.md): one pixel-art canvas, scaled with nearest-neighbour
+   sampling so every art pixel stays a crisp square. Occupant hit targets are transparent buttons
+   over the canvas; only their focus ring is drawn. The crew panel uses the same station
+   terminal frame as the in-scene windows. */
+.agent-office-scene canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+.agent-office-party {
+  /* Station terminal frame: Station White with Void Black type by day, reversed at night.
+     Signal red is kept for the zones that need the user. */
+  --agent-office-window-fill: #f2f1ed;
+  --agent-office-window-edge: #050608;
+  --agent-office-window-rule: #747d89;
+  --agent-office-window-text: #050608;
+  --agent-office-window-name: #050608;
+  --agent-office-window-sub: #474e58;
+  --agent-office-window-alert: #c80f24;
+  --agent-office-window-hover: rgb(5 6 8 / 0.06);
+  --agent-office-meter-track: #d6d6d1;
+  --agent-office-meter-fill: #747d89;
+  border: 2px solid var(--agent-office-window-edge);
+  box-shadow: inset 0 0 0 1px var(--agent-office-window-fill), inset 0 0 0 2px var(--agent-office-window-rule);
+  background: var(--agent-office-window-fill);
+  color: var(--agent-office-window-text);
+}
+.theme-orvlet-dark .agent-office-party,
+.dark .agent-office-party {
+  --agent-office-window-fill: #050608;
+  --agent-office-window-edge: #f2f1ed;
+  --agent-office-window-text: #f2f1ed;
+  --agent-office-window-name: #f2f1ed;
+  --agent-office-window-sub: #b9bec5;
+  --agent-office-window-alert: #ff5a6a;
+  --agent-office-window-hover: rgb(242 241 237 / 0.08);
+  --agent-office-meter-track: #1c2027;
+  --agent-office-meter-fill: #a9b0b9;
+}
+.theme-orvlet-dim .agent-office-party {
+  --agent-office-window-fill: #262a32;
+  --agent-office-window-edge: #eaecef;
+  --agent-office-window-text: #eaecef;
+  --agent-office-window-name: #eaecef;
+  --agent-office-window-sub: #b7c0cc;
+  --agent-office-window-alert: #ff7e8a;
+  --agent-office-window-hover: rgb(234 236 239 / 0.11);
+  --agent-office-meter-track: #343a46;
+  --agent-office-meter-fill: #b7c0cc;
+}
+.agent-office-party-title {
+  color: var(--agent-office-window-text);
+  border-bottom: 1px dotted var(--agent-office-window-rule);
+}
+.agent-office-party-name {
+  color: var(--agent-office-window-name);
+}
+.agent-office-party-sub {
+  color: var(--agent-office-window-sub);
+}
+.agent-office-party-zone {
+  color: var(--agent-office-window-text);
+}
+.agent-office-party-zone[data-zone="waiting"],
+.agent-office-party-zone[data-zone="blocked"] {
+  color: var(--agent-office-window-alert);
+}
+.agent-office-party-row:not(:disabled):hover,
+.agent-office-party-row:focus-visible {
+  background: var(--agent-office-window-hover);
+}
+.agent-office-party-meter {
+  background: var(--agent-office-meter-track);
+}
+.agent-office-party-meter > span {
+  background: var(--agent-office-meter-fill);
+}
+.agent-office-party-swatch {
+  box-shadow: 0 0 0 1px var(--agent-office-window-edge);
+}
+
+/* Row 1680: a quoted reply flashes when its link back is clicked. */
+[data-quote-highlight="true"] {
+  outline: 2px solid var(--color-accent, currentColor);
+  outline-offset: 2px;
+  border-radius: 6px;
+  transition: outline-color 0.3s;
+}
+
+/* Loading skeleton: invisible during its grace delay, then a short fade-in (components/ui/skeleton.tsx). */
+@keyframes orvlet-skeleton-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.orvlet-skeleton {
+  opacity: 0;
+  animation-name: orvlet-skeleton-in;
+  animation-fill-mode: forwards;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orvlet-skeleton {
+    animation-duration: 1ms !important;
+  }
+}
+
+/* Template slot sessions in the composer (specs/prompt-template-slots.md): CSS Custom Highlight API. */
+::highlight(orvlet-slot-unfilled) {
+  background-color: color-mix(in srgb, var(--color-accent, #3b82f6) 22%, transparent);
+}
+::highlight(orvlet-slot-filled) {
+  background-color: color-mix(in srgb, var(--color-accent, #3b82f6) 8%, transparent);
+}
+::highlight(orvlet-slot-active) {
+  background-color: color-mix(in srgb, var(--color-accent, #3b82f6) 45%, transparent);
+}
+
+/* Row 3131: the composer's Markdown, styled as typed (the text itself is unchanged; markers stay visible). */
+[data-md-kind="heading"] { font-weight: 700; font-size: 1.15em; }
+[data-md-kind="heading"][data-md-level="1"] { font-size: 1.4em; }
+[data-md-kind="heading"][data-md-level="2"] { font-size: 1.25em; }
+[data-md-kind="quote"] { font-style: italic; color: var(--color-foreground-subtle); border-left: 3px solid currentColor; padding-left: 0.5em; }
+[data-md-kind="bullet"], [data-md-kind="numbered"], [data-md-kind="task"], [data-md-kind="task-done"] { font-variant-numeric: tabular-nums; }
+[data-md-kind="task-done"] { text-decoration: line-through; opacity: 0.7; }
+[data-md-kind="rule"] { opacity: 0.5; letter-spacing: 0.2em; }
+[data-md-kind="fence"], [data-md-kind="code"] { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; background: color-mix(in srgb, currentColor 8%, transparent); }
+[data-md-kind][data-md-caret="true"] { background-image: linear-gradient(color-mix(in srgb, currentColor 5%, transparent), color-mix(in srgb, currentColor 5%, transparent)); }
+
+/* Clean Pro selected app-sidebar rows: unified tonal --color-selected across Light, Dim, and Dark (matching sub-nav and tabs). */
+.sidebar-row-selected,
+.sidebar-row-selected:hover {
+  background-color: var(--color-selected);
+  color: var(--color-foreground);
+  box-shadow: none;
+}
+
+/* MAC-24: WebKit / ProMotion 120 Hz containment, MathML font fallback, and backdrop-filter parity. */
+.orvlet-virtual-turn {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 96px;
+  contain: layout style;
+}
+
+.orvlet-virtual-log {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 40px;
+  contain: layout style;
+}
+
+.orvlet-scroll-120hz {
+  overscroll-behavior: contain;
+  will-change: scroll-position;
+}
+
+@supports ((-webkit-backdrop-filter: blur(2px)) or (backdrop-filter: blur(2px))) {
+  .orvlet-webkit-blur-sm {
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
+  }
+}
+
+math {
+  font-family: STIXGeneral, "Cambria Math", "Apple Symbols", serif;
+}
+

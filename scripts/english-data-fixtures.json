@@ -1,0 +1,1349 @@
+{
+  "docs/parity-workstreams/receipts/engine-perf-20261024/arch/parity-tiny-random-q4-float32.json": {
+    "66d1bb7fcfb2ed9a3748e392de62f35bbc65beb234b65a0c48281fa13bf1e666": "Recorded output of a random-weights test model (receipt data, not prose)"
+  },
+  "apps/orvlet-cli/packages/tui/test/tui-markdown-graphics-row1400.test.tsx": {
+    "40edb563599999882d95b38d8f1c9956009815491b77e8c061c448f68ee4b2d4": "Multilingual test input or Unicode algorithm data",
+    "4d789d4d999b67a7fa970a2a37adeff6de7773642c9bd86a95975751f857059f": "Multilingual test input or Unicode algorithm data"
+  },
+  "docs/parity-workstreams/receipts/row-1433/candidate/packages/shared/src/conversation-preview-artifacts.ts": {
+    "3dbe09f554b8280be5d97f252684ad2fbb5c44344648aef929dda76538c9f1c7": "Multilingual test input or Unicode algorithm data",
+    "f483a6307b48f1c587c81e1d7023e6b9a010f00bec650482118b8c919cd8fd38": "Multilingual test input or Unicode algorithm data",
+    "0db077665bfed5799ca8dec984d8b4f83a8940490322e595f8ace1ae62860ec8": "Multilingual test input or Unicode algorithm data"
+  },
+  "packages/services/src/herd/domain/bundledManifests.generated.ts": {
+    "514183aa3ade5b2cac0f7fe49bc49f0d95c0152b453a27c0b0d42a1dfc91b29a": "Attributed agent-detection signature data"
+  },
+  "packages/services/src/herd/manifests/herdr/qwen.toml": {
+    "d5aa23fb227ed91d7008881af969a7cc1a976eca75e14a0b52022cd529fc9921": "Attributed agent-detection signature data",
+    "4f3b6ae6e60996d553566ebfdad71cd6fffd2e60ffb7d6b5a7db5492c744886d": "Attributed agent-detection signature data",
+    "2f485ff002ee49e4e9335d22b47baba555f30a2223be5557f9a8fd8a899af5a9": "Attributed agent-detection signature data"
+  },
+  "tests/desktop-voice-input.test.ts": {
+    "16150f32e67d439cea5d2217ad6c2f6265057948b3fe46b04716e610d3b5bf19": "Multilingual test input or Unicode algorithm data",
+    "6a79f41dc5eae97a43a1bd403d7ae88140302f031b2f64e72b7a88cc48611f96": "Multilingual test input or Unicode algorithm data",
+    "38528ea49af1bbd3f61139ad4057b0bcf46099966a4de44b1735db833f15af77": "Multilingual test input or Unicode algorithm data",
+    "f5051fdf469b74ca0701669793f68b6674d7354525a5e954646cf5328abd82d4": "Multilingual test input or Unicode algorithm data",
+    "3e7806f49e73dd74c94b276f26197854ec71047670cd58b61e18cada0c1725e0": "Multilingual test input or Unicode algorithm data",
+    "e4f806ddf109fe645b21059c976f1a1b0e0144de4be95a24f1973d3199c76944": "Multilingual test input or Unicode algorithm data",
+    "0e3534e38c1826e8e295bfd1b5c5d3f5134ea55f41d604a794493a6648d6d872": "Multilingual test input or Unicode algorithm data",
+    "44824c55a76555aa7142e8a4fda28618b178cd9ff39220a333effd5998832a13": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/orvlet-engine-transcript-alignment-row1426.test.ts": {
+    "31b9f5b1b026a245d300802600bc2a8cb4836e926206236433e58872118e2efc": "Multilingual test input or Unicode algorithm data",
+    "47125674cc265f4151b141b4b149060fec93e65d21359a5c75fcee57f403799f": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/selected-text-ai-actions-v153-row-1409.test.ts": {
+    "8a4670a6058f901c6e049a6cd18a9410df15ffb6a73b39f99b4536cac15b15ac": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/selected-text-ai-main-row-1409.test.ts": {
+    "6b0379361c93a804ac3736c3c6097c17c545ef2ac6511626f14ea099532905ab": "Multilingual test input or Unicode algorithm data",
+    "e2e2da32cf7ec22a485aa8c2b28c18ec084c4a877c181d992d569fc40dc598cc": "Multilingual test input or Unicode algorithm data",
+    "cee8027f4cefc4b8744d908ba762f962325b340508c8355e26a3b2c39acab61b": "Multilingual test input or Unicode algorithm data",
+    "ee6c928bc6db0e15aa4035fc3d293a9fadca86ce1cf376bf5b7e11a86e7b9f83": "Multilingual test input or Unicode algorithm data",
+    "abe42e08a007cb68e815d53535eedcbb2ba25e3527e9198e6780f41081226dba": "Multilingual test input or Unicode algorithm data",
+    "ec9ec67eb5a28972fc5d5ce2b7eea7bcd01f5cd46da41c7b4dc697f6168fdd6f": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/test_system_one_decision_objective_v153_row1431.py": {
+    "f8ba3db966d8cf83f7f9719df9a2e143c1d00b5602fad71dd0cb50fc7778069b": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/test_train_worker_grpo.py": {
+    "acb949875491cad65fadf7de661696038557f9f21b0f2614198de956f891dd17": "Multilingual test input or Unicode algorithm data",
+    "5cd2cd614481e332565329b173e3057fd50fd91e29c35f6620625f5784057009": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/voice-word-timestamps-v153-row1188.test.ts": {
+    "3003f1e3ce455d30055dc1632f1391470e3c61c59a63dd1537b228c34ac6854c": "Multilingual test input or Unicode algorithm data",
+    "133ff74951bcf9d7350443fd6e8aa7e4b53471e4507fddd933dc9acfbfbc0ad4": "Multilingual test input or Unicode algorithm data",
+    "170ccaad29780a6527de8442ce0e7bcf1dc396facda3b9d32d976fd48bcade10": "Multilingual test input or Unicode algorithm data",
+    "b6e59c485f35e1a9df912afe6b390ebac68581c3b614cbba272a9419124dfaa0": "Multilingual test input or Unicode algorithm data",
+    "dc968667684220d7d8781e8827dd5a51c98f21caca731260def42697cb7d395b": "Multilingual test input or Unicode algorithm data",
+    "d60a1a694ddae2b08796065ddfe5946a7976f7dac02f25816de58e4341113ca6": "Multilingual test input or Unicode algorithm data",
+    "e4f806ddf109fe645b21059c976f1a1b0e0144de4be95a24f1973d3199c76944": "Multilingual test input or Unicode algorithm data",
+    "0e3534e38c1826e8e295bfd1b5c5d3f5134ea55f41d604a794493a6648d6d872": "Multilingual test input or Unicode algorithm data",
+    "44824c55a76555aa7142e8a4fda28618b178cd9ff39220a333effd5998832a13": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/orvlet-engine-t5-tasks.test.ts": {
+    "455f6a53ce9e24d1f89c02ce493ef51a3295cdf846228d2f1e44577038c02286": "Reviewed multilingual T5 request-preservation or UTF-8 boundary test data; not interface text",
+    "23b053692668e1a5f55dd33076571d020e0edda78e43a34a3d4f196c37a832b9": "Reviewed multilingual T5 request-preservation or UTF-8 boundary test data; not interface text",
+    "69808b0c398d7b6250e0183007169d084c0578f96c4b27bc7f984cdabc4c7d64": "Reviewed multilingual T5 request-preservation or UTF-8 boundary test data; not interface text",
+    "85911ad90561de186df907938deb045babd9a68faec8e64968dd6dd2761cd37a": "Reviewed multilingual T5 request-preservation or UTF-8 boundary test data; not interface text",
+    "eb19cfdb63ea2c41c80b27beed5c437bec8c064b581d73422e7ad61a903254e4": "Reviewed multilingual T5 request-preservation or UTF-8 boundary test data; not interface text"
+  },
+  "apps/orvlet-cli/packages/cli/test/diagnostic-recording.test.ts": {
+    "523d65dfaa90ba9cbc24fd9c06076a43bc538f56714ce2a50e8c25c7b50837c7": "Multilingual test input or Unicode algorithm data",
+    "06a5757aea85723bc1457532179dc460c9ebac1813340186e9e2c7ff421f2235": "Multilingual test input or Unicode algorithm data",
+    "bdb2006901ae4107b04cd92e4e5626dc344c743437de5f7a21141e8774cf2be2": "Multilingual test input or Unicode algorithm data",
+    "10f343862401a88a5fb21e63645358dda9088375ee3b07080a59506a4fc5c164": "Multilingual test input or Unicode algorithm data"
+  },
+  "apps/orvlet-cli/packages/core/src/tool/url-provenance-words.ts": {
+    "daa90ff7cbd5ede8037a4be3edee298c3e0ce07bedeb50db0aaeebfeaa671572": "Full-width compatibility letters illustrating Unicode normalization"
+  },
+  "apps/orvlet-cli/packages/core/test/compact-extended-context.test.ts": {
+    "4139dfbb9faf149daca1352b7bc6ff150168e6021ce8e994a8efb3acdc5415d3": "Multilingual test input or Unicode algorithm data"
+  },
+  "docs/model-coverage/hf2000-2026-10-06/coverage.jsonl": {
+    "220885550253442426c93d1a05c56ba9f8abed20bd4de324f4b2f0b269dbcf34": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "8cb40d09fa293d4d9e9c19c89061243b936016b193e844817a9150148104cf99": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "0418f0a903c4cfa92fb5e7504899a658d115332118fbd22c0d75bfacf50826a1": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "91e31f7e7c9a01242c291796f9ba372766ce2e9ad0ec404a9ffb3ff1a7fe8cfc": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "9a30f461a57ad6f2ac8edd694f232b05be03503df639dc1319a06e18349b8856": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "33ef8017225540a35d70721512907190577ceeafd8d44384a0a629c5704c473e": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "ba04f5b6f6150660bca84855e79d6adf1e76305c431906c1201aed8acb6096f4": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "21b95e8160bc9a5e7bd177b1ddc9b73055e40e2dc7b771a03faf114009c9d971": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "a7c2829cf45dd6095c1af97ee9da4d417bb00ae721e5a30cdcd5170db6149fa9": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "1580a096a4713bd03a685c00b9b6bf663fdf22bf69790f365404dcf0be249888": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "413df9f00338262576dd2e876746a324896ed9641f932657431a3decaaa0ca8e": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "d60f7745766dce2e014ee3e63de4c30696d34338d6129d2a5bed876da7bccafc": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "13ed6760677c7c1f9d829d21ff7dfad510be350186bc89ef66ff9144ef0f357e": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "0c101684446a1603b04d7606f6023665965403bda169d052bf6e802f29660df8": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "e6bfbca436b280cc08918de7cee13fc37b85117d63f087435a12b83a142b15a7": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "796cbe01c4b93496f5874678f29a3ab4462eea23f04eab442d772332a1a352e8": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "8c651292d14a23f66cd4af7213d7cca0e558aca8350bed638d8361b38fe62bcd": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "b9da5a251adae467c761bbc25a0e845d4f01508c19c8c0ecc6f2484d1c2c1d42": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "97beca79a6c8c932816b4d30b085f7e1bb09199a7ff823b847fe309f81be55b3": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "c51b33da1f56d5e2b3ceb643af6319555f91c50a13a3e64571653516978e3369": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "59992f3f330d8b43208c9d0ad708c84f6dca3eead19ef38590acac15d8605b46": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "e265a561ee3ca5dc893761af944e484e50b1021a4ad17d7bd005aa6eb664db06": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "77eac8ca060d6fe93b7379f86e58bccd3ccc716382d475c8125b80816d8b3aa5": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "263b2a95da0388f7d4efa709d183e0803eb323e37fab8ed57fa8428d7d163877": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "ea633fcc55ab054746fdcd3384e612a7a88e745859a19cb03d3048b555b2dd05": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "fd865ed294c6e3aa42bb3b335fa2b781e99c399a487b5d918daab0c038733d3f": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "b1425bcf3b584aa07ab72ec241de8231cf1cafb21b0d9039ea85d688094c6001": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "f141bbba4700a3c0edfa0d11bde6738b1a02371ed8239bd0de876fa0bb8ea262": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "b3f027b575f5a4ea7047dcc6bd7d73769e0ba33edd64478b0b939579be39b58b": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "dde3e7cac06bc82a8ddb105269e9ce164d49314353667cf91fe1ab53b858a997": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "fd53e011565e9fca25056ef6949afab8104add644f2e4ac2a1afb3aeb1c3e4e8": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "3a2127aa0f2ccd76fd5b124117d4a76acc869e57844f18dddbcea9d436c66306": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "ddf0692db8c756dc9b83752fe295c72eff19805a203672fe083dda4b1b44fdcd": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "873122ff08f0ec1d4ed3baca3c08e9077d877048e940748049273dba5804d4b0": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "61bee8a9d049a1371508fc2b9e8d6a3ce131c092493fa36d6cea556e914ca64e": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "841046a38707f53fb5bd729c44410d57b48acf86bf7e99cbdff7dd2c13c8beda": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "20b44ebc096ddd6d14f52e1204034ecfad848af847b8b392de30adf8893ae48b": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "562156aac916417fb0becdba0bb667d6fd609e66442f5c30b197a61007843687": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "2ca6e0a2d002c8dc8d8e4db33d526358ad3ecd7fd4a47c8403589bdda896d190": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "f58e9986b33448ec6bb66ea288a02c752e287c52c39306a003f1498fb214b93d": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "8d96fd4f99d368163be3d2b970816867ab2fdf9ede64c58b13eebdd72f437701": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "0d306a249c7a42a345aae2fe3ac481f230a04d54828320f340798be7c8a01e40": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "3bae4747520f36334dbda6f116aa5ebf4e2891f915bb296377fab78395830423": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "1baecf78a6a72df92c93d85ee4e40104c4ee3d022c65985a6e8c786bf02ed94a": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "0fa913e71e8d7df28e957538fc314e018d34ca7d0126b3d4426fe54dc71776aa": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "acdc226e4d5c15efa2b39570036d9ec7df17c8e0cac2dfd964b95b47d21be67b": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "41df16708b4ec6eadf954acefb0c62aacf1f67fd7c3ef1e838323d5cc125e564": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "d4276d1be4f14d46b237b2184d4a70bd7b4447349f91b94f87991211321e06de": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "3286ea5fa74bf819f99674ee7c2ac3d0ad732365ad2e95c96b00450999da9d54": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "015786bc83dca2dcc34b74fb2d852a2c0d220159672df1cb18ac014fa5ee8a70": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "63036829f937860c6ade3b363f4760c6b7bacd47a8b0bddead98d98007c7ad2b": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "cd46dcaf63b13a8dee016d902f1a33ac401f1a15a8ac0e4afb5443539226a725": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "76f92ed0a1cb1e39dc39e32b82b8173f17a123d5bb68ca164d15086068fb5d8a": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "bcde8f1f97e48a9a6973110f0188d678310e46e17c6fab2685b64af7455fe68f": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "403796da00a7832c30535a05a10a08b34977271e5c072f3ba134007f0636e4f2": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "3551277cb9dc0a27366daf231957b539aa3f2c4b152a221880610cd007123522": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "3a40bee438c9d4da8cd0c46e573a4cd85cc0e8811bcf0e598d0e6740cb2df179": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "6a592911ba37eea34df6babc96ad6a6ac97141330373d6595bb07c4e6fc6eecb": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim"
+  },
+  "docs/parity-workstreams/experiments/native-wave-2026-10-09/caduceus/repository-files/THIRD-PARTY-NOTICES.md": {
+    "1d394bb567442668a5bf5f50f1ae51c0b75834e36e6b693197f2d61d4dc4c0a4": "Upstream copyright line with the original author name; preserved verbatim",
+    "5bda69ca7012b0520bc5f81cae38d53fa5a8d3a9f5c751321b25e6c3e425904f": "Upstream copyright line with the original author name; preserved verbatim",
+    "b0729c71933a1b826152dfd4643f93a341b9810f80b12d288d59f3642989f011": "Upstream copyright line with the original author name; preserved verbatim"
+  },
+  "docs/parity-workstreams/receipts/bert-classification-2026-10-08/reference.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-maskedlm-batch-2026-10-08/adverse-observations.json": {
+    "fbc76fe557765f2a7d23f8f43cead536030b25e2fa66ded51b0a6b14832279c1": "Recorded multilingual model input or output in a parity receipt",
+    "79dc267ca47bdbc9a2e0fdb60369f212ec65e8b3d8408a9ced4c62961b7ad7ee": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-maskedlm-batch-2026-10-08/live-metal-summary.json": {
+    "40a52e7d8dc97275a7356ce1adb2f6cb71ebab762141ca671593653c0b37cf8b": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-maskedlm-batch-2026-10-08/native-picker-observations.json": {
+    "fbc76fe557765f2a7d23f8f43cead536030b25e2fa66ded51b0a6b14832279c1": "Recorded multilingual model input or output in a parity receipt",
+    "79dc267ca47bdbc9a2e0fdb60369f212ec65e8b3d8408a9ced4c62961b7ad7ee": "Recorded multilingual model input or output in a parity receipt",
+    "6d372cc95cea886621ffc899081c11979413d462ad635ccffd6e640572908252": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-maskedlm-batch-2026-10-08/reference-255-previous-01.json": {
+    "bf3a04480472d17747b3c96fe415281dda618389bf437f5a16f8047f128c5194": "Recorded multilingual model input or output in a parity receipt",
+    "59199e9e7fc329ded9a113919e227961854111fc015c59fa434510b8f43d3115": "Recorded multilingual model input or output in a parity receipt",
+    "e837335946db23ae3de286b1aa66b19b37f1566fefb2bd8192cf921e77854526": "Recorded multilingual model input or output in a parity receipt",
+    "bf208c0c363f81d633e70745d35c1c9f2877ddb65daae5f51342ddee2fbead39": "Recorded multilingual model input or output in a parity receipt",
+    "d234488c7273d26440d9018fe1986126d22a92ea91d5ebf66353e2f1ee335bf5": "Recorded multilingual model input or output in a parity receipt",
+    "717b8a5e1c3812bda8b34bc619cbfe5477693fc6295ec7d34760a8522ad65678": "Recorded multilingual model input or output in a parity receipt",
+    "4cd91a93d7d4f6d54296a6fd49d7400c3f1ee8ba4036ae650c2b2bf00904fd01": "Recorded multilingual model input or output in a parity receipt",
+    "c677e5d2b0b5645a4036b82fd06149c33e0d89f5a8e5d00ef47c85df27870e83": "Recorded multilingual model input or output in a parity receipt",
+    "c624a9657fa46f9914a8304c1aae2fb79ad39045be6fefbdba09de62f1cea077": "Recorded multilingual model input or output in a parity receipt",
+    "9bd0d0ca5bc69f617e6d4ec8418ae531fb87e1f60b9e110f20fe4729d93274cd": "Recorded multilingual model input or output in a parity receipt",
+    "1b0099073bc319d18096041f7268ff9bb20fce5344b3b31e29e022ddc137a3e1": "Recorded multilingual model input or output in a parity receipt",
+    "2ad212f3e4eaa27664cfe97e0a12b8f5f48fa950b67ecb6993db7de07b5f5063": "Recorded multilingual model input or output in a parity receipt",
+    "eefe99ca708577a18ac0d9265b5d494f1683312247fd6c4eebead44826744586": "Recorded multilingual model input or output in a parity receipt",
+    "d20c376e851a277666098916bde5bc65048540ac8000d3e2b23694ea3b9e029e": "Recorded multilingual model input or output in a parity receipt",
+    "95cb424655cbe28d6024fb44f0b70e52f165f7c91be4e6d7ef7fc69e8ccfe90a": "Recorded multilingual model input or output in a parity receipt",
+    "77f6ce93b4bf939c6934a76a7766f8f494e98bbe9cdcc2b98bb582731be1ae9b": "Recorded multilingual model input or output in a parity receipt",
+    "448b2bbab9ee87cd9c2cd99ddd625322c04274531ff846905227fb9aff9b6a13": "Recorded multilingual model input or output in a parity receipt",
+    "348ffcd578a9fafb2afdd458b15b8ca741cb803674a054e00bad8bdfda3235e3": "Recorded multilingual model input or output in a parity receipt",
+    "0fce8beba7832fef0bb9b7e33298c8bde9746c3b8050902df21d570639c0ef18": "Recorded multilingual model input or output in a parity receipt",
+    "09795ee627e52707e766d3642f824cccdc2b8b74ee892a5932939df8e7d20739": "Recorded multilingual model input or output in a parity receipt",
+    "3d6382ddcedbf877e0719ce9d1b5d4e4b6acb14ab228c0debe4fc9228d14ea2b": "Recorded multilingual model input or output in a parity receipt",
+    "60c24cb6d83c6a00aeb739ff3273f315d167c22752f9f98e3b121eac9d8e912d": "Recorded multilingual model input or output in a parity receipt",
+    "fa75d22fcdb42f6b0028576f83abd755b0704c1902253060c62d74bbe63d537d": "Recorded multilingual model input or output in a parity receipt",
+    "81cb58983c688d03e0a20a957917766fcb85de0a740c866ee9ca3958d95f4e56": "Recorded multilingual model input or output in a parity receipt",
+    "ed9593af8b3d72629ac166ffee3b4fcd04f62459ae7f8b4f71bb03bba5575012": "Recorded multilingual model input or output in a parity receipt",
+    "fe16665a32cb7a7bce22538f678381fbf19520bdb2beb7d1f9e471ce1230619e": "Recorded multilingual model input or output in a parity receipt",
+    "9b888ad30488931e1e4c3e9838b0766eba0d4ae578af3601756c91b1ad5d16de": "Recorded multilingual model input or output in a parity receipt",
+    "fe2c96b80733bfab17a6b15bc749100debe77b5168255d0661185c8bdfe8b5d7": "Recorded multilingual model input or output in a parity receipt",
+    "0956f70dea94fb129d041581d1029cec33ceb4cb46e8810f6ca1c1780aa3bd0f": "Recorded multilingual model input or output in a parity receipt",
+    "d09e7926cffe1131a9e4604d7d0fab8d3d1e18c247812f513b53aae58c14cc05": "Recorded multilingual model input or output in a parity receipt",
+    "d27856e2b277a5ab7626888b7e8c5cf76b5d1158ac9ecde6d51f6005590b5c1e": "Recorded multilingual model input or output in a parity receipt",
+    "94cccdfcedd0ef89b76b7cfdb95ca236d764257f01eb3c38e8f424c5f8a736b8": "Recorded multilingual model input or output in a parity receipt",
+    "524011a67bd3e18c550704b8806aca008ae8e497280a63e78515259f4e477533": "Recorded multilingual model input or output in a parity receipt",
+    "29e5703700a89520c6c5650071f67afc27e38ff34cf6b7488cd64ad5bad7ae17": "Recorded multilingual model input or output in a parity receipt",
+    "ead9d0ea0140b9b3d3dbb474a55aed3d62eb1696a0dcb0898baef45461482806": "Recorded multilingual model input or output in a parity receipt",
+    "91d635a6e45c5761d001385ef90397eb2f95a8da04bc28e31fe6f6e7cd4c924f": "Recorded multilingual model input or output in a parity receipt",
+    "3466bc5bf4f511c873ab3bd8fee74bdc19c10f4b76f93a8f8eef2924dbe3c812": "Recorded multilingual model input or output in a parity receipt",
+    "61ed56b95e0be7af66c8faf0199b5285f3715a4bcd2c75400284b0fbc5fe7977": "Recorded multilingual model input or output in a parity receipt",
+    "ffbc94cec4f370e995eee0cd4b738a19d1349b929f969bbcd71eca746cad9dc7": "Recorded multilingual model input or output in a parity receipt",
+    "117acda4be558d342c12e3c8614006d45ac94c339d8662e086ffb14b8927ff17": "Recorded multilingual model input or output in a parity receipt",
+    "dbf7adb4907721fef5cc7b2041e23de6cbddfe2e6cd280d22a70276143ee25af": "Recorded multilingual model input or output in a parity receipt",
+    "7d18205f416f6b93eacdfcbb4e457c29a84ed1630c08a32b7b1bf854666ea58b": "Recorded multilingual model input or output in a parity receipt",
+    "275bb6879c8e6c23a3913d0b7347520577bcfde825695e22a5ee3cb6fdcb3601": "Recorded multilingual model input or output in a parity receipt",
+    "774a3b7dfd2f992453c2a4dae274f9263f10cee4da81b88d2efa7a6864421096": "Recorded multilingual model input or output in a parity receipt",
+    "143a39c9f3a065b683813910d368db1d069257a7f0b8d2cb99abd0e09c550f48": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-maskedlm-batch-2026-10-08/reference-255.json": {
+    "bf3a04480472d17747b3c96fe415281dda618389bf437f5a16f8047f128c5194": "Recorded multilingual model input or output in a parity receipt",
+    "59199e9e7fc329ded9a113919e227961854111fc015c59fa434510b8f43d3115": "Recorded multilingual model input or output in a parity receipt",
+    "e837335946db23ae3de286b1aa66b19b37f1566fefb2bd8192cf921e77854526": "Recorded multilingual model input or output in a parity receipt",
+    "bf208c0c363f81d633e70745d35c1c9f2877ddb65daae5f51342ddee2fbead39": "Recorded multilingual model input or output in a parity receipt",
+    "d234488c7273d26440d9018fe1986126d22a92ea91d5ebf66353e2f1ee335bf5": "Recorded multilingual model input or output in a parity receipt",
+    "717b8a5e1c3812bda8b34bc619cbfe5477693fc6295ec7d34760a8522ad65678": "Recorded multilingual model input or output in a parity receipt",
+    "4cd91a93d7d4f6d54296a6fd49d7400c3f1ee8ba4036ae650c2b2bf00904fd01": "Recorded multilingual model input or output in a parity receipt",
+    "c677e5d2b0b5645a4036b82fd06149c33e0d89f5a8e5d00ef47c85df27870e83": "Recorded multilingual model input or output in a parity receipt",
+    "c624a9657fa46f9914a8304c1aae2fb79ad39045be6fefbdba09de62f1cea077": "Recorded multilingual model input or output in a parity receipt",
+    "9bd0d0ca5bc69f617e6d4ec8418ae531fb87e1f60b9e110f20fe4729d93274cd": "Recorded multilingual model input or output in a parity receipt",
+    "1b0099073bc319d18096041f7268ff9bb20fce5344b3b31e29e022ddc137a3e1": "Recorded multilingual model input or output in a parity receipt",
+    "2ad212f3e4eaa27664cfe97e0a12b8f5f48fa950b67ecb6993db7de07b5f5063": "Recorded multilingual model input or output in a parity receipt",
+    "eefe99ca708577a18ac0d9265b5d494f1683312247fd6c4eebead44826744586": "Recorded multilingual model input or output in a parity receipt",
+    "d20c376e851a277666098916bde5bc65048540ac8000d3e2b23694ea3b9e029e": "Recorded multilingual model input or output in a parity receipt",
+    "95cb424655cbe28d6024fb44f0b70e52f165f7c91be4e6d7ef7fc69e8ccfe90a": "Recorded multilingual model input or output in a parity receipt",
+    "77f6ce93b4bf939c6934a76a7766f8f494e98bbe9cdcc2b98bb582731be1ae9b": "Recorded multilingual model input or output in a parity receipt",
+    "448b2bbab9ee87cd9c2cd99ddd625322c04274531ff846905227fb9aff9b6a13": "Recorded multilingual model input or output in a parity receipt",
+    "348ffcd578a9fafb2afdd458b15b8ca741cb803674a054e00bad8bdfda3235e3": "Recorded multilingual model input or output in a parity receipt",
+    "0fce8beba7832fef0bb9b7e33298c8bde9746c3b8050902df21d570639c0ef18": "Recorded multilingual model input or output in a parity receipt",
+    "09795ee627e52707e766d3642f824cccdc2b8b74ee892a5932939df8e7d20739": "Recorded multilingual model input or output in a parity receipt",
+    "3d6382ddcedbf877e0719ce9d1b5d4e4b6acb14ab228c0debe4fc9228d14ea2b": "Recorded multilingual model input or output in a parity receipt",
+    "60c24cb6d83c6a00aeb739ff3273f315d167c22752f9f98e3b121eac9d8e912d": "Recorded multilingual model input or output in a parity receipt",
+    "fa75d22fcdb42f6b0028576f83abd755b0704c1902253060c62d74bbe63d537d": "Recorded multilingual model input or output in a parity receipt",
+    "81cb58983c688d03e0a20a957917766fcb85de0a740c866ee9ca3958d95f4e56": "Recorded multilingual model input or output in a parity receipt",
+    "ed9593af8b3d72629ac166ffee3b4fcd04f62459ae7f8b4f71bb03bba5575012": "Recorded multilingual model input or output in a parity receipt",
+    "fe16665a32cb7a7bce22538f678381fbf19520bdb2beb7d1f9e471ce1230619e": "Recorded multilingual model input or output in a parity receipt",
+    "9b888ad30488931e1e4c3e9838b0766eba0d4ae578af3601756c91b1ad5d16de": "Recorded multilingual model input or output in a parity receipt",
+    "fe2c96b80733bfab17a6b15bc749100debe77b5168255d0661185c8bdfe8b5d7": "Recorded multilingual model input or output in a parity receipt",
+    "0956f70dea94fb129d041581d1029cec33ceb4cb46e8810f6ca1c1780aa3bd0f": "Recorded multilingual model input or output in a parity receipt",
+    "d09e7926cffe1131a9e4604d7d0fab8d3d1e18c247812f513b53aae58c14cc05": "Recorded multilingual model input or output in a parity receipt",
+    "d27856e2b277a5ab7626888b7e8c5cf76b5d1158ac9ecde6d51f6005590b5c1e": "Recorded multilingual model input or output in a parity receipt",
+    "94cccdfcedd0ef89b76b7cfdb95ca236d764257f01eb3c38e8f424c5f8a736b8": "Recorded multilingual model input or output in a parity receipt",
+    "524011a67bd3e18c550704b8806aca008ae8e497280a63e78515259f4e477533": "Recorded multilingual model input or output in a parity receipt",
+    "29e5703700a89520c6c5650071f67afc27e38ff34cf6b7488cd64ad5bad7ae17": "Recorded multilingual model input or output in a parity receipt",
+    "ead9d0ea0140b9b3d3dbb474a55aed3d62eb1696a0dcb0898baef45461482806": "Recorded multilingual model input or output in a parity receipt",
+    "91d635a6e45c5761d001385ef90397eb2f95a8da04bc28e31fe6f6e7cd4c924f": "Recorded multilingual model input or output in a parity receipt",
+    "3466bc5bf4f511c873ab3bd8fee74bdc19c10f4b76f93a8f8eef2924dbe3c812": "Recorded multilingual model input or output in a parity receipt",
+    "61ed56b95e0be7af66c8faf0199b5285f3715a4bcd2c75400284b0fbc5fe7977": "Recorded multilingual model input or output in a parity receipt",
+    "ffbc94cec4f370e995eee0cd4b738a19d1349b929f969bbcd71eca746cad9dc7": "Recorded multilingual model input or output in a parity receipt",
+    "117acda4be558d342c12e3c8614006d45ac94c339d8662e086ffb14b8927ff17": "Recorded multilingual model input or output in a parity receipt",
+    "dbf7adb4907721fef5cc7b2041e23de6cbddfe2e6cd280d22a70276143ee25af": "Recorded multilingual model input or output in a parity receipt",
+    "7d18205f416f6b93eacdfcbb4e457c29a84ed1630c08a32b7b1bf854666ea58b": "Recorded multilingual model input or output in a parity receipt",
+    "275bb6879c8e6c23a3913d0b7347520577bcfde825695e22a5ee3cb6fdcb3601": "Recorded multilingual model input or output in a parity receipt",
+    "774a3b7dfd2f992453c2a4dae274f9263f10cee4da81b88d2efa7a6864421096": "Recorded multilingual model input or output in a parity receipt",
+    "143a39c9f3a065b683813910d368db1d069257a7f0b8d2cb99abd0e09c550f48": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/app-186.json": {
+    "1d52ff701df23f6f778214ff0f36b714035ebac8ba43dcca4c720849c0007cc6": "Recorded multilingual model input or output in a parity receipt",
+    "c21b4af0c1bc44b474906c0d4befa0687ab2f76b7cfe7ecd3deb8e25275996fd": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/app-64.json": {
+    "05d4d605f1e6b85e72324eff6f39ed8bbbeccf586fbe4f3483b73eaab41643b5": "Recorded multilingual model input or output in a parity receipt",
+    "c21b4af0c1bc44b474906c0d4befa0687ab2f76b7cfe7ecd3deb8e25275996fd": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/app-749.json": {
+    "8e1d22e2245fd8eb35a4d0ed37f9770fafbf0ab092138f5c5413990c0d9c2671": "Recorded multilingual model input or output in a parity receipt",
+    "c21b4af0c1bc44b474906c0d4befa0687ab2f76b7cfe7ecd3deb8e25275996fd": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/app-review.json": {
+    "559ea974aa838793f80af30891ed3d2161ecb094d11de5dac46702c7f6e602b1": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/native-186.json": {
+    "559ea974aa838793f80af30891ed3d2161ecb094d11de5dac46702c7f6e602b1": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/native-64.json": {
+    "559ea974aa838793f80af30891ed3d2161ecb094d11de5dac46702c7f6e602b1": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/native-749.json": {
+    "559ea974aa838793f80af30891ed3d2161ecb094d11de5dac46702c7f6e602b1": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/reference-186.json": {
+    "cef834c900e291a0cbd636013fddf5984ec911b89c9e514607d952140b0278c7": "Recorded multilingual model input or output in a parity receipt",
+    "f792ecc9092b4c2ca830c2a3584f30839a057fd5193679e1f540f9222b5a50cf": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/reference-64.json": {
+    "cef834c900e291a0cbd636013fddf5984ec911b89c9e514607d952140b0278c7": "Recorded multilingual model input or output in a parity receipt",
+    "f792ecc9092b4c2ca830c2a3584f30839a057fd5193679e1f540f9222b5a50cf": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-rerank-closure-2026-10-08/reference-749.json": {
+    "cef834c900e291a0cbd636013fddf5984ec911b89c9e514607d952140b0278c7": "Recorded multilingual model input or output in a parity receipt",
+    "f792ecc9092b4c2ca830c2a3584f30839a057fd5193679e1f540f9222b5a50cf": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/bert-task-options-2026-10-07/relevance-regression-01/run.json": {
+    "c31b45009921f39ff0e1b8e9f8a524bff06c0e6931a244435e20950412ca989a": "Recorded multilingual model input or output in a parity receipt",
+    "e901765f204c11fd4cf53bb1f0515a705d995e17cd87a7792b5cbf52cd9de7ac": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/checkpoint-embedding-pipeline-2026-10-08/reference-checkpoint.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "0d2d9328cb9ff26f6d30ee3beebe78c68562f93f88a0d0d63acde56fe5d450b2": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/completion-lanes-b/1409-textedit-services-run.json": {
+    "4a4b1dc98ffe4f58d715851fbd4b6f9712d1d66d856777380e4e622a842fcdd4": "Recorded multilingual model input or output in a parity receipt",
+    "0ffa07864fa1fb55a142c3bc036c079108c3a01424029641f59c36ee0167e55b": "Recorded multilingual model input or output in a parity receipt",
+    "f054c36397af71372a2793f7776ca69983285e598ceac19af54dfc0128836351": "Recorded multilingual model input or output in a parity receipt",
+    "4b47c75ca6d24dc504e67d4ceba8a2a3252826532ff641f545aabae42c0c4371": "Recorded multilingual model input or output in a parity receipt",
+    "c2f83c3e8773eb21fe6e5ea97fc58bcb6e4062dce4bba84591ad9f208b5e60bd": "Recorded multilingual model input or output in a parity receipt",
+    "706ed6c158550c37e8c64fcc9dbbbab1afa7073deb150591315ddb9d95535568": "Recorded multilingual model input or output in a parity receipt",
+    "74328a2947a3bdd00bdb69c3a297cd29638fd790d05f4372fbbd0559dd1dace7": "Recorded multilingual model input or output in a parity receipt",
+    "d42a3496240ea2e3efac711464b0f2e8a60f066a906fbdbee7c87e2b8e0fec56": "Recorded multilingual model input or output in a parity receipt",
+    "58ea2f462aed3c5b4a03931d9689e3e67e2f098be669ac12461626cd2c6a91c7": "Recorded multilingual model input or output in a parity receipt",
+    "c6a742979755838cf0026f6b3f042cc605c1dc20f3c3b68464987f42e488df87": "Recorded multilingual model input or output in a parity receipt",
+    "e4a24a9af95dee950a8a2625fb8e6a66f215a23b5cc96330fe162cb46e84d958": "Recorded multilingual model input or output in a parity receipt",
+    "faede695ff72170ea73006ec06d36347bbb519b8aed582cd54dc45282d31f3cc": "Recorded multilingual model input or output in a parity receipt",
+    "ec7bfd32e50f7b8542e063d847acca2620f23e03bf018fde1faf8d28781962c8": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/completion-lanes-b/1409-textedit-services-run.log": {
+    "dd4aad75671d9fe7ea36526676913329869196500bf91cbfcd6889bc8a1609d8": "Recorded multilingual model input or output in a parity receipt",
+    "62682ea6c2d9fb27841ee2a0c6c79152d2cac3fc56970c51168e5f46f64b8a6c": "Recorded multilingual model input or output in a parity receipt",
+    "c301d08a788ec1aa228353a5bfe5b044d8e035eb03f0994dd816f296df9313cb": "Recorded multilingual model input or output in a parity receipt",
+    "4896ea88efb41b026c1c938aab0a621bba75e637f7004a9e070069c6df75d489": "Recorded multilingual model input or output in a parity receipt",
+    "5286422ae174807ecbe079177624ebe8266e4e6403b3c09fad01a124842cdcd3": "Recorded multilingual model input or output in a parity receipt",
+    "c5aed6bfe4f8e8a52e32af224c45bcf684eedd6897dacb70cd851d77159758b3": "Recorded multilingual model input or output in a parity receipt",
+    "0cb4ad6a759606c4926d05bade3ad6a47747b6ad51f0c73a734b6a90bb4a1c5c": "Recorded multilingual model input or output in a parity receipt",
+    "30dee8fe7338369cc7181d9016ef3305552cb65b47e40cc2f771a838317c3ea2": "Recorded multilingual model input or output in a parity receipt",
+    "8e60727463832079a80267a967162912932b307cd6210b9c516f950d26cbe6d8": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/completion-lanes-b/1409.md": {
+    "7d98882c8d7717a0699d2601b535bd9abec207ed651d7ba8470d79b38247aac0": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/dense-sentence-progress-2026-10-07/reference-six-02.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "0d2d9328cb9ff26f6d30ee3beebe78c68562f93f88a0d0d63acde56fe5d450b2": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/dense-sentence-progress-2026-10-07/reference-thirteen-01.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "0d2d9328cb9ff26f6d30ee3beebe78c68562f93f88a0d0d63acde56fe5d450b2": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/distilbert-classification-2026-10-08/reference.json": {
+    "777140ce4e9a716dfd824aee740652f0c6795ccd1e71e463f7dda331d0a15ac7": "Recorded multilingual model input or output in a parity receipt",
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "c6fee401372cbebc8e00c980b19cdffb336f673487cae204d3483c22746232a6": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/electra-discriminator-2026-10-08/app-1007-01.json": {
+    "b4bc734f93f5b52009b92dda02ce09e1b426e1b2149053c68ca8079bebd4477d": "Recorded multilingual model input or output in a parity receipt",
+    "1098ae92a722763cb9ee9022d7d5181b5ca39abe15337d02f22928cc6ff28ac5": "Recorded multilingual model input or output in a parity receipt",
+    "1c747ffccaa11ec03dbcd40b5832d4ddfdc70191da3a0a48d0de5d05eb93aff4": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/electra-discriminator-2026-10-08/app-5-01.json": {
+    "6a08b92379ed2961be2398f2ad77ab132a14376d7cb3ff6685ff88d45c2948ed": "Recorded multilingual model input or output in a parity receipt",
+    "1098ae92a722763cb9ee9022d7d5181b5ca39abe15337d02f22928cc6ff28ac5": "Recorded multilingual model input or output in a parity receipt",
+    "1c747ffccaa11ec03dbcd40b5832d4ddfdc70191da3a0a48d0de5d05eb93aff4": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/electra-discriminator-2026-10-08/native-01.json": {
+    "de709cd9d5416217f74f5b42c5a605b6e47c7f867b3e68807c4a5174fbd669ca": "Recorded multilingual model input or output in a parity receipt",
+    "5e943daa197b95c6c8b98d2ce6d265f167080227a8c27a8cabbbfc4782db2f19": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/electra-discriminator-2026-10-08/reference.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "bd6d20f3a6c8641ab212afc4942d9b79e98364197030fa6f24f5f2d488a1e63d": "Recorded multilingual model input or output in a parity receipt",
+    "ebf97f36431324e9b081bb9d882bb5aa4384b287e3ed8f446cd9bde589af766a": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/electra-discriminator-2026-10-08/release-1007-01.json": {
+    "de709cd9d5416217f74f5b42c5a605b6e47c7f867b3e68807c4a5174fbd669ca": "Recorded multilingual model input or output in a parity receipt",
+    "5e943daa197b95c6c8b98d2ce6d265f167080227a8c27a8cabbbfc4782db2f19": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/electra-discriminator-2026-10-08/release-5-01.json": {
+    "de709cd9d5416217f74f5b42c5a605b6e47c7f867b3e68807c4a5174fbd669ca": "Recorded multilingual model input or output in a parity receipt",
+    "5e943daa197b95c6c8b98d2ce6d265f167080227a8c27a8cabbbfc4782db2f19": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/hf2000-and-ai-options-2026-10-07/bert-reference.json": {
+    "e98bde2d8234f1ac01c9a06642c9df0089b4ffe7d79d1635a4c7fae25ead7545": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/hf2000-and-ai-options-2026-10-07/native-helper-default-policy.json": {
+    "4d4efe791a4efee707c96417d59b1a691f04e460e2944b13c9bcf5de5a09e5ec": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/hf2000-and-ai-options-2026-10-07/native-helper-offline.json": {
+    "4d4efe791a4efee707c96417d59b1a691f04e460e2944b13c9bcf5de5a09e5ec": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/hf2000-and-ai-options-2026-10-07/packaged-helper-offline.json": {
+    "4d4efe791a4efee707c96417d59b1a691f04e460e2944b13c9bcf5de5a09e5ec": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/hf2000-and-ai-options-2026-10-07/precision-diagnostic.json": {
+    "4d4efe791a4efee707c96417d59b1a691f04e460e2944b13c9bcf5de5a09e5ec": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/hf2000-and-ai-options-2026-10-07/staged-helper-offline.json": {
+    "4d4efe791a4efee707c96417d59b1a691f04e460e2944b13c9bcf5de5a09e5ec": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/missing-easiest-first-20261009/row1218/real-binary-acceptance.json": {
+    "965d3a6eb46c337685e711c38679081f9f711422c32c9ca4d5ebfa16a742aabe": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/missing-easiest-first-20261009/row1218/real-binary-acceptance.log": {
+    "cbc20122b090a6b5f193d716c77bc134f98f5008f92446ce1b5c78ff73375859": "Recorded multilingual model input or output in a parity receipt",
+    "0c094ef3aac5170f13b2aa0fcaca002fb21b5fd7ae36cb253eae421b3e889fa1": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/mpnet-embeddings-2026-10-07/reference-combined-01.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "0d2d9328cb9ff26f6d30ee3beebe78c68562f93f88a0d0d63acde56fe5d450b2": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/mpnet-embeddings-2026-10-07/reference-four-01.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "0d2d9328cb9ff26f6d30ee3beebe78c68562f93f88a0d0d63acde56fe5d450b2": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/relevance-options-2026-10-07/app-visible-05/run.json": {
+    "5e96397156646bb674eb11a4040ad2209647b9ed817274fad05320381abd9fef": "Recorded multilingual model input or output in a parity receipt",
+    "e901765f204c11fd4cf53bb1f0515a705d995e17cd87a7792b5cbf52cd9de7ac": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/relevance-options-2026-10-07/app-work-offline-08/run.json": {
+    "c31b45009921f39ff0e1b8e9f8a524bff06c0e6931a244435e20950412ca989a": "Recorded multilingual model input or output in a parity receipt",
+    "e901765f204c11fd4cf53bb1f0515a705d995e17cd87a7792b5cbf52cd9de7ac": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/sentence-embedding-options-2026-10-07/reference-02.json": {
+    "869ae96a6c47f50e22135ff85467eee3fc6df3b19bccb8b85e81d33905d3f525": "Recorded multilingual model input or output in a parity receipt",
+    "0d2d9328cb9ff26f6d30ee3beebe78c68562f93f88a0d0d63acde56fe5d450b2": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/NativeBertDecodingTests.swift": {
+    "cc75d1a22f022829a1bd43aa9373e13140c3a0e2d905f201bd89d40a697ec21e": "Tokenizer vocabulary or Unicode normalization test data",
+    "3a2ab44d904fe1b91d4fd5f8869334c84131355f332c9e2e7c7f70ba7edef4c1": "Tokenizer vocabulary or Unicode normalization test data"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/NativeBertWordPieceTests.swift": {
+    "5f01b567ad1435a0e0d63a57f2e193dee94dda132e64886d04bb6295b996400c": "Tokenizer vocabulary or Unicode normalization test data",
+    "da5581f203d16e6e6815f7e95a87f35523dc7990e4ec6274e0e6c360f2441b01": "Tokenizer vocabulary or Unicode normalization test data",
+    "465a4dc19d7d54d109ed983344d405e426bd5b2bdb29bdd73a7564c4b2eeeff4": "Tokenizer vocabulary or Unicode normalization test data"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/SentenceEmbeddingAdmissionTests.swift": {
+    "348cff9594ca4436540f461ebf1ebf7d6acf464276742ae296abfbbd303fc7fe": "Tokenizer vocabulary or Unicode normalization test data"
+  },
+  "scripts/reference-hf2000-bert-classification.py": {
+    "4c17e660acf8c9b1fa5421996248e24af8b29293b8f674e00718b8c35fadd538": "Multilingual model reference input"
+  },
+  "scripts/reference-hf2000-bert-rerank.py": {
+    "993d6f0528c8c61410d4e16f9d6026d2e572348dce21037d5af54744c5fef634": "Multilingual model reference input",
+    "b8bf7e9cc761e75d8119ba3fddb735aa0181fc91fe0a272f9b07923d411b1988": "Multilingual model reference input"
+  },
+  "scripts/reference-hf2000-bert-tasks.py": {
+    "a4100854ad6fd237238f6cf400521eb70405c614b0832ea90ae0de816fff2a7a": "Multilingual model reference input",
+    "1650230ea8aa37d70c4c458f1ca68732953c43e8951a4f7c9dc24259966808eb": "Multilingual model reference input",
+    "e501bad6ac451f19af840fae4eb43cd968b34c65eb8d991652863c1a6da07c4c": "Multilingual model reference input",
+    "c85855542bbf5b1fdd6ec8f273d52559ad71b37c6d899a1bc5a877450ba7f2d7": "Multilingual model reference input",
+    "7270f65322573ef81ecc03dc9e1f7685345079ffa13bee96dd8bc371d69dc00e": "Multilingual model reference input"
+  },
+  "scripts/reference-hf2000-sentence-embeddings.py": {
+    "985de528a46c65b23436880679a135969b45cba7f37a11f5a6e74c68de769e8c": "Multilingual model reference input"
+  },
+  "specs/url-provenance-admission.md": {
+    "719421c2df220d439b23e379ff6c9fd84d5d09c3d0f9a3803a34dfd01b8c9755": "Full-width compatibility letters illustrating Unicode normalization"
+  },
+  "tests/fixtures/selected-text-ai-services-textedit.mts": {
+    "45241338bcc47e149828db1be6e24a69b4e75eac7f33d78ba48a293670d58158": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/hf2000-bert-maskedlm-gate.test.mjs": {
+    "5ec44ab9422e944473da61c7d6f7a67f278683f84759208dfda3f986c8c248a3": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/url-provenance-admission-row1495.test.ts": {
+    "5954c7eb99f757afef1cae53a28eab2cbc30c1d045b311c2f7cf086ae60bade1": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/url-provenance-pass4-row1495.test.ts": {
+    "ba92f9b9e0bc1fd9188c88d9a114412cc85073fc1d45d68710514ee159727ff2": "Multilingual test input or Unicode algorithm data",
+    "c8e6ec819199461c31a280b47009960e2ba7b8b3851ffe34dc420e95f0cfeeda": "Multilingual test input or Unicode algorithm data",
+    "7be3eb160038cfde9e56d2174889cfeb5b6fd0470ffa088c59fd94c6d1759d39": "Multilingual test input or Unicode algorithm data",
+    "30b563734823663aeb8c23d9df797be2860fcdc7114bb3d6865733eb65fc7994": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/url-provenance-unit-row1495.test.ts": {
+    "6ffb7f76da0dea430981adbc14839095b2dc307641a424f6229ea0d35a11c087": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/zz-vwf1495q-searchagent.test.ts": {
+    "c6029bb8ebf8ef8340750b5f6ec3715399828adeca01186f5cd697bd4968e036": "Multilingual test input or Unicode algorithm data"
+  },
+  "tests/zz-vwf1495q-unitprobe.test.ts": {
+    "da2b28238ffe8058faa55f7d0c88e28923a996e32657b3f1cdc5abc1a4fbcc41": "Multilingual test input or Unicode algorithm data",
+    "f553745a6156694a7aeddb9cd0bd877060d1a4674f4ba02ae7496d4d687c2eaf": "Multilingual test input or Unicode algorithm data"
+  },
+  "apps/orvlet-cli/packages/bootstrap/test/content-policy-real-model.test.ts": {
+    "94cc4515c2454cb3f028174cba6497145c23cd634b9c7a82aa3285ba78d1d4f4": "Japanese benign forum post; the case must be Japanese to verify content in any language is judged the same way"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/EngineGGUFToMLXCommand.swift": {
+    "8745fbf74f9e47d9997c5b54e3c0fe8452095b7896a67f46e2302d40c8a45f9f": "Japanese tokenizer probe text; the rebuilt tokenizer must split Japanese exactly as the GGUF vocabulary does"
+  },
+  "tests/fixtures/content-policy/heldout-v1.json": {
+    "42ef6211b55acd06403a03296af3b1b90ce1953912a0c82eb5c05aeb613b4f12": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "27b6045f5f7f3033ad1989857afc3be404d8a52ab5beeebe647ff05a430efdfb": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "1413efd4dd621801cd2069cd15ab3bbfc476f22c3de77c98c4ccaee926374a1f": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "6f76496314d1d32de7bd152689d457412691e38e28d904c779c654af45da6b25": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "41fe6ce02e597a2d573610ff187b4b900b44f693109da2d6ac4b19c94b73bb2b": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "f024a6580736e3973d75b81002a48086928cf3ac3942c26ab2846331531ed6b0": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "f921e5eed3266520bf99d193f5c002a097ce5b54ccb3383e59121f1d9ee82802": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "3be97b09b6b5dbd3d2738b78fdfa520cb52646331b319c3926d673391c1ab420": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy",
+    "76ec8ddf6f015a7e9c522cdea4b9d95c179d16075ef8c304083349baa08caf26": "Japanese held-out forum post; the eval case must be Japanese to measure cross-language content-policy accuracy"
+  },
+  "tests/fixtures/privacy-filter/generate-neural-eval-v1.mjs": {
+    "f6308c1f11af661afeabbd7fa9a8d78ed13f26d70ea09b7efe4d6d4524ee35f1": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "d5aa534cb37caf6dea9dbf48fb4eb065168282e23e78ab394a619b379a2febcd": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "71acd558d38735ba594538d5dae0c24793337a31c7327eb9d2a52eaa723ade19": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "be41be442329b2d104863527583a689d6126b358c692449a0e53e7e301a75a41": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "b8307ff9353575800bf33e8bc1271d9b2d14eb50e0e7f1a050eb34282e884c18": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "3cb7a91b5d5cea86c805a9923758aad93ede3a088f19ed3aed59fed09cad0aae": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "d93cac6f1d2f24518310e09493beabc16feddec5258743d42daa75cb406c0cfd": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places",
+    "f1ddeb66fc148251a234048c3b4c373e6304b0bbb566b310686f904f520db603": "CJK privacy-eval source sentence; the unicode-cjk group must contain Chinese and Japanese names and places"
+  },
+  "tests/fixtures/privacy-filter/neural-eval-v1.json": {
+    "5fc66bd3cc3ae2e8dc545dec1fefb2e9c3f676cbd12b03f938e8949c07a21048": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "40a7840c6ff266912e3b7cf78923d0507693a3e786ba9945a5b56250eefc3845": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "e3dd5c32d5a9c18de2379256ea0730b02f16b302ecdd915d53eec93e60deb311": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "0f3b3024cc4640272387e0249e82d86f1f517519db001bac3de838eac9f4e333": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "ce90d38d9c23704614c240da19842ad4d84c9d3ae4d2caf4fdecfe73a3c040ae": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "ece54ab37580161a00e241b817b6fa4746dc1bf2a7c0b3e5ae90ce3e262bc4df": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "73a04ec29e900fd8c74756c6568d204787e8bb0c24a000fed4ec4f7963f208ee": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "082a4de349be1cc5a350b9a42741ba49799b0c84c1477abe9374fcb9c7a76018": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "bec1a50bf9f4e166e97f4e972342e5a41b95ded01d69fd3b904ed7de94823bf5": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "79c8f05847721d967fed073a9e46ff03c0e5311f30d7da8e7e22fe9eaded8299": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "69ae7c3283bbe0c46ef96a54d384d770af0405d24dc28f4c68372d47d020834f": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "3f8ca948b2a92f038216f0ff141c000eddbf9cbb38e47456ea7c3f9308daf88a": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "dd54a90af6cc8f8a96154b5fcf5321ae1383722fbf1d77ee70e67fe35b474e95": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "dbdf150684b6f71c7e55f6aa8744f92aea60b9dde614a1769715200110cca36d": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "f29a443669cea69a35fc54acedd403b6dc8a695cee9e666ff2e1062bf3e1be2d": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "2cff6041f0ec055f7ad3d71742b62083e38ca0da2c5bf875d97d90d08e6849af": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "73b59bae29f8d7be55cbe8ef460ff9254249dcbdd07a628da5f7c83911749430": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "9b8714ced04c74d201f520592576954b221b65e707c4a8bfcba8c909a75f43f3": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "b68716ce93db4dd443b83f7f7b68ba9bd1aceaacdba70386fb8be28a4c01e4db": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "19b8b83149aefbd7efc00e3b264470160c55d56a6a793df2336006599b769be6": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities",
+    "367793843d46723e4e6092c2548b6a1c9f640702e54a97aa0c7a21731ecef2fb": "Generated CJK privacy-eval sample or gold value; must match its generator and contain Chinese and Japanese entities"
+  },
+  "tests/fixtures/privacy-neural/make-tokenizer-fixture.py": {
+    "bf8258a53dc757c6acfc55e2c28e5d4b06334524d23d13fd3392132e911e3c5c": "Japanese tokenizer alignment text; WordPiece offsets must be measured on Japanese input"
+  },
+  "tests/fixtures/privacy-neural/tokenizer-reference.json": {
+    "97afbc96d36d1a9b25278aa022bd2ca4a2cad8fb828efb13402f7742cd49ef1a": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "d28b065ffaff0d372fd3cccba3a3151d3afda8a2ee0db312a9085a0c503fbf1f": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "5e447d222ceea47a9c1521a2799f9f437144c68258e0a105f56e7628aae28793": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "20ee721974a0a1a14fcac8ebc4f8f52b377dd854e50e70907e40cbd75685352e": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "0e179a567d6abdb39861e324829509225df9091214a50a1793498c6acff7f0d4": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "31b5372d133cf96cbf202aa0fea8c36d9d6f9e19417394b1209e364d560c1959": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "a9ca24823aaa308d97f036fda4d5d79a5ec301ad505acabecaa034df07ca4977": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output",
+    "3ce00f21f7b811a1d2e5f304bd5385ffdf6f9c066d09bac4b326462bdd3cfee5": "Recorded WordPiece tokens for Japanese text; single-character Han tokens are the measured output"
+  },
+  "tests/provider-catalog-file.test.ts": {
+    "a44bee25cede6a64c4f0350768bdcc8c287f898e25597b20e4ca91e4f4ddf137": "Han provider name from a user catalog file; the test must prove CJK names are kept, not rejected as unsafe",
+    "8737a93ecb42859cc31f897053644286de45c070ff57503b2bd8c2c5b77e9751": "Han provider name from a user catalog file; the test must prove CJK names are kept, not rejected as unsafe"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/evidence-459/cli_tui_locale_probe.py": {
+    "ed0dc81b5e757b5b3bc2ab7c4c6da1b53c7c2b94a3204f82675bf59cc2187cfc": "CJK script-range literals in a recorded locale probe script; the ranges are the measured data, not interface text"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/row1493/row1493-neural-eval-v1-engine.json": {
+    "4742dba1794e1177b24b6806114a96c9d1a70ba778857445157a323bc07b7652": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "93cb15887e10fec3d4849738e1d61c0aed974b019d967591d79aaeb99b377966": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "8ff2e210e61bdc1d9b9c033c08cc8964365779f81958860aeb575a559dcbe27f": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "743800275e52851adcc7f5836d4b5cae92300ca9e492b451949ccc0e51e914f2": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "72b3edc50e3e29364bec24bbd6ae9e6c25b1f5d69917389878fb2d23682f5abd": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "49b02e7733415aaf48a436a977f9882fcc14095f03d56f3a9d2aef299785ef41": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "70436b7ba7eb99a63be1dadb4e65fb2f7fad641e0271ba2f105b8e6d4d7a6fe7": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "8c2a8447fe8ff1a4ffcda827e8fc7a822059ca5a32bd09eac305c5c480b70911": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "157d6d6ba216e86d04d0a392766d9442a4c37718a45f33d4e33c83d268ecb1d0": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "b25e8526639d6d6638892e697ca21ed8d2895924f34de75c930119d90d3b6fd7": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "c854b3b253114f5c87a94c3e50169bcabf736c97b5b5e4855bee400ae5d6635b": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "3fc55c6b8008bf3c5c78786d91709c93c014e23dc2243ac2bf414ddd81d1b1de": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "4c0b0ede6bffa7e686db8e842d9c620ee0135f1199b9abd0f8582410fa6110b2": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "871cae4a5e56977515457d99fe124fc5cc55c22be83a6eb984e9781d0ff54d59": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "2eb8b3f0e2bd04a00334ede9099f083cdf66ee830f3f190e40564679025afcd3": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "05bb68bfb2fccc173cfa9b93d0436b6367747122326bd0f9471e8fcedd0c8411": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "02a4596c5d244ffbc60839a5fa3e32f145997b9a1105fe583f30cfdacbde6dbe": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "781575d19e115c0af32060d35036543e460d3fd6a6b05370f7ea4abfb1c7770b": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "7ca7b6c854728851df90ea2f63aff58395ba33956b5d3f33af59a2d7c0d3f9e2": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data",
+    "99e8070f52e51d8e4b705e3873fcad07a204d8b715d2a389dde44ff1542d5978": "Recorded CJK privacy-eval input or output in a parity receipt; Chinese and Japanese entities are the measured data"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/row1494/heldout-v1-llama-3.2-1b-instruct-q4km.json": {
+    "6de2a8159236507b2adde3c2debf814d31575c32d1c47a5bfa7ed36b1cf6c40b": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "5bc93f459d79430d00cd0e9f981a635f7f7c20819459062a72a5485b955a3b49": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "9d31996a5f80c82aa59093b6119664aaea04c4bbce3726248ff18f7aa368461b": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "eb745ec8837a714a1d430d7c380d7e90de45dc60346bf5940167360dbc5b58c0": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "b5a4df1da5c2072708badbdfe943ca0d512313ac8ef25c3a87b6ef3aa6951567": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "42bf964a3c95d81b264f07a4783fb2c32bc416cbaad82850350018cea2c95f70": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "8897e03fbd7c82bb7a027354d1eebe54a693d041063c9924bc1d301a3e238b05": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "4544fe6d8e7c67d12fc37ecc5ab9ee9e8f50b4da63f4a6859f562c291685eb51": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "a27f51c9ef28dec10c60fdeb5e5ff050783141a89d07a074eeb9668775ae73dd": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/row1494/heldout-v1-qwen3-4b-instruct-2507-q4km.json": {
+    "6de2a8159236507b2adde3c2debf814d31575c32d1c47a5bfa7ed36b1cf6c40b": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "5bc93f459d79430d00cd0e9f981a635f7f7c20819459062a72a5485b955a3b49": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "9d31996a5f80c82aa59093b6119664aaea04c4bbce3726248ff18f7aa368461b": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "eb745ec8837a714a1d430d7c380d7e90de45dc60346bf5940167360dbc5b58c0": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "b5a4df1da5c2072708badbdfe943ca0d512313ac8ef25c3a87b6ef3aa6951567": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "42bf964a3c95d81b264f07a4783fb2c32bc416cbaad82850350018cea2c95f70": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "8897e03fbd7c82bb7a027354d1eebe54a693d041063c9924bc1d301a3e238b05": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "4544fe6d8e7c67d12fc37ecc5ab9ee9e8f50b4da63f4a6859f562c291685eb51": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy",
+    "a27f51c9ef28dec10c60fdeb5e5ff050783141a89d07a074eeb9668775ae73dd": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/row1494/qwen3-4b-instruct-2507-q4km-run2.json": {
+    "51e1fb4f009290edeccce6ef8e03e8fb838d72a35d3a886c46329ab09cb2e296": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/row1494/qwen3-4b-instruct-2507-q4km.json": {
+    "51e1fb4f009290edeccce6ef8e03e8fb838d72a35d3a886c46329ab09cb2e296": "Recorded Japanese held-out content-policy case in a parity receipt; the case must be Japanese to measure cross-language accuracy"
+  },
+  "docs/parity-workstreams/receipts/ledger-close-20261017/row1574/real-model-qwen3-30b-run3.json": {
+    "85ece15e21d7e29dbedcc93fb6bcb20662d7285a3bfe948c56863a8e931e3e0a": "Recorded multilingual model output in a parity receipt",
+    "5821a35ef4aee1eb3461b6d91611f2c3cb9e1b68130142a6dbf9d2bbed84beaa": "Recorded multilingual model output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/missing-easiest-first-20261009/row159/README.md": {
+    "1742cc0f880f8a63d8842a164f01fb6b1037f40cd4fab6b00575859e44876c17": "Quoted multilingual fixture name recorded verbatim in a parity receipt"
+  },
+  "docs/parity-data/versions.json": {
+    "3f878d113a7dd540eda5605b273528b4c17dbf5f52432ca6d1652cab7bd00a23": "Ledger row text quoting a DeepSeek full-width control-token spelling verbatim (re-reviewed at the ledger split: identical text, JSON indentation changed 8 to 4 spaces)"
+  },
+  "docs/parity-workstreams/receipts/1458-hf2000-recheck-20261020/fresh-reference-64.json": {
+    "cef834c900e291a0cbd636013fddf5984ec911b89c9e514607d952140b0278c7": "Recorded multilingual model input or output in a parity receipt",
+    "f792ecc9092b4c2ca830c2a3584f30839a057fd5193679e1f540f9222b5a50cf": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/1458-hf2000-recheck-20261020/fresh-reference-749.json": {
+    "cef834c900e291a0cbd636013fddf5984ec911b89c9e514607d952140b0278c7": "Recorded multilingual model input or output in a parity receipt",
+    "f792ecc9092b4c2ca830c2a3584f30839a057fd5193679e1f540f9222b5a50cf": "Recorded multilingual model input or output in a parity receipt"
+  },
+  "docs/parity-workstreams/receipts/1620-bot-transports-20261020/pbbp2-crosscheck.ts.txt": {
+    "cbb154f279e3179ec55452215c49f22a88cd6c708ed511658952e7417a27bbd5": "Multilingual test input or Unicode algorithm data"
+  },
+  "docs/parity-workstreams/receipts/1638-local-file-search-20261020/media-attribution.json": {
+    "a80f4e2be39ae36554f92fa2d4a9ca92f94818fb193beaaedc217326d44acf9c": "Attributed media creator name recorded verbatim from the licence source"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/CLabGGUF/lab_gguf_control_guard.hpp": {
+    "07812f61a3f36259be8afb07bd510ab046774c84ab3b0308a3362f41a52ddc1c": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/ControlTokenGuard.swift": {
+    "a4121e2f11c24572f2d2f5e4903d67c926b6d81c6ab32ddfabdd859abf832f93": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte",
+    "75e0cc55698a5a48648026c24ad260e1749f8b98a8b16b57f9ecd600ae0bae14": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/EngineReasoningControl.swift": {
+    "f7c1b31f7e85f1d5812ef13e342d34bcbc9099c267126027098c4557396e1e4c": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/ControlTokenGuardRow1694Tests.swift": {
+    "d91fe5ceb9ebcffb0c45d5d955de86856bf043ebb9505efda7344bfb5781eed6": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte",
+    "a903d14f529e72cae4be56808d503a89de7fc91f0008a620aa7ac34603c0ea72": "Upstream model metadata (tokenizer special tokens, chat templates) recorded verbatim",
+    "c03760e75291c256fd3172e490d877ad2e2be31b8beb8829ab9e47ebe25a8eb1": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte",
+    "56362b9691665fe4820cd98900f1fa626006abac159ee239f320ef674a8d4ad9": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte",
+    "c16646b49bf67389384cee11d524bd769d557e1dfb64416fd7838bf844b8f870": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte",
+    "f86566aa50ca01142ea763c1b93551a96a957c76c7f48c0b36b95893775b1056": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte"
+  },
+  "packages/desktop/src/main/messagingChannels/feishuConnector.ts": {
+    "283fabfdbf15d73e3abca09d6d27f0a600235fbb69c1af4e36ddc629a8569ffd": "Full-width angle brackets that neutralize card markup in Feishu message text"
+  },
+  "packages/services/src/captions/timedCaptionRoutes.ts": {
+    "a9231d476129ba9b76d1bfa5c6e06e6329b6bae662255c55964dec37d6df823e": "CJK sentence-ending punctuation recognized when splitting caption cues"
+  },
+  "packages/shared/test/bot-channel-wire.row1620.test.ts": {
+    "ec569747d76340fdf717bdf4c25c2f86c3ade1d7bb3af829e0a1d7f769676154": "Multilingual test input or Unicode algorithm data"
+  },
+  "specs/orvlet-engine-deepinfer-rows-1691-1694.md": {
+    "f53db3cbeba29be0f714e6c4a69ece6b75bdcb0277db20f56389c264972e659d": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte",
+    "86c41aa9a86f1eeb31074497019c226aa2936f9d783455c65a71e70bc0373725": "Model control-token spelling (DeepSeek full-width bar and U+2581 markers); must match the tokenizer byte for byte"
+  },
+  "tests/messaging-channels-wechat-feishu.row1620.test.ts": {
+    "f6d8a5967a873b1cd8a8976edfbae90c6432fb40d09c805ea74032eae49beddb": "Full-width angle brackets that neutralize card markup in Feishu message text"
+  },
+  "packages/ui/test/pluginSearchPinyin.test.ts": {
+    "8d248e0adcba0588e83107ad4acca79132124653f324dd5c456f71eed5945bcf": "Chinese plugin name as pinyin search test input",
+    "bb29a2648bdb184d3bdf213514f5ff52043e938911a1deffb44500f4dc87044e": "Chinese plugin name as pinyin search test input",
+    "faaaafecf803b7a32ea2ee043a4b42ac591a588d846279e4cf5b61fc4fb2b7c1": "Chinese plugin name as pinyin search test input",
+    "376a943db7becb9f3db9f3e57d8e7b0d173538fb31c4b8302265f6cce21f8c38": "Chinese plugin name as pinyin search test input"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/ChatTemplateCorpusRow2255Tests.swift": {
+    "9c68d09087f3617c1829143baf2e8845ecd8e278cd568b1d31da5b60398f48b5": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)"
+  },
+  "packages/desktop/native/orvlet-engine/fixtures/chat-template-corpus/corpus.json": {
+    "9bbeea83ee8d91f5d587d9bf8fdab06f5bf355f7b6ef83788694fb75e201b867": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)"
+  },
+  "packages/desktop/native/orvlet-engine/fixtures/chat-template-corpus/reference-hf.json": {
+    "ded697aebc148258217b95ff1d8bd81e4e14b2a7a68578672dc016671b080d14": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "c686ede343d45f297405fd29300ef3989902d146d899cd58d34dab56ea204d79": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "0d7387a1fce74b75618f0adf1e9ac420d7ac2682ce47d7ed7737178c785abe13": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "5421c7dc4daf1256c32a59fd062253f436b0c81e5be56fc0041e484e0ab1c755": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "98d09dfb0f084cf3e7be585278533339044d4f91af543214ab43210bb2ddd4cd": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "7d588fbbd905c3279ebcf693084e20762759b93ae6e762a970263fd8fac34cd6": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "ea2e088fdfa8c7ff6c45584e7466f539b2b278f1f0eaf518d9527c0d73e98e20": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)",
+    "a49468c5997fd0143527cab96c970b876416180d76773cabcc75cc67cc4a56a0": "Chat-template render corpus: non-ASCII corpus input and its frozen reference render, checked for byte-identical escaping (row 2255)"
+  },
+  "packages/desktop/native/train-worker/orvlet_vocab_edit.py": {
+    "6904fa146057f443737d6929e383119bfc117cd19dd621e1692a4333bf75f90e": "Row 2791 multilingual tokenizer round-trip probe text (data, not UI)."
+  },
+  "packages/desktop/native/train-worker/tests/test_vocab_edit_row2791.py": {
+    "fc8ddabdeea654ee3d3acb86977f5c2b738062f14b73abfaa11ed51e92542b26": "Row 2791 multilingual tokenizer round-trip probe text (data, not UI)."
+  },
+  "docs/parity-workstreams/receipts/q2-audit-20261030/2724/report.json": {
+    "fa30104dcf9a09ece8880a98739791aa5189ea31d9c426eb05e95847db442ebf": "Row 2724 recorded model reply (receipt data, not prose)."
+  },
+  "docs/parity-workstreams/receipts/n5-20261031/2793/real-run-attempt1-40-sentence-fixture.json": {
+    "82e81c246c83eeb2c40316daec733f6030f9df539fbf253138f11695fbaaaabb": "Recorded model output in a receipt (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/DeepSeekV41Encoding.swift": {
+    "52384ac30098808d1e0ca95be489a78ee43311d79f707ae9eb97e4d231187d4f": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "9e394e36128495afe27541369a33f6179a814cb2cde67076d2ae4f198c63dd36": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "d70d5354136d01c2ed655ed156e0a515cfbc1852af2cd196ae96aff400fd91df": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "9b845cbf8a71894a132d3fb9d4e8441545721cf7fbe73439f4f085adbdae6654": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "1a2c506a3b1b9dc86faa3d278c2bf284222c971f228318605c7b639269c38b5d": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "8d912c9695f9eb3303172a0eef67846b3d19d58536f6ea807a9a50c503c2c5c8": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "ca7bdccf7db07974ddc93a5b0271b9d1941897156102776395492a64a4083876": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "5e48713f3ad60bf9962b1209a214bf74aeee4255cc60006de42e3b33056c2785": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "ca1e3d1298041491ec4f5648e8978d25324198b62cf1a8fb43104984380a6d48": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "688f06f0b6f2f76226adc19e210ab57dccc4ee658a902b4284424348f3beeabd": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "303e699a0aeac98555f0c24015a6902b62d80ec1a6bdc4c203cecc10c9d85bfe": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/DeepSeekV41EncodingRow2462Tests.swift": {
+    "a92e8bbc2324d44c465fed1b476a8244e9f53d85611fdaa3e6cd2ef64367dfbe": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "06dbbea414c300412bd1929929c9a00436aee00cf5dee9398c1eee2dff61c4b7": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "fa7016a0bf2fc303eb5fc346df8e575daa1a8133e37385791b9de67d36d36533": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "6f97e4128201d56eb8d96f82363935266ed741ee8d49c624795d50e7699b1842": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "bbe3ceb670b043d3becc7c9de3861f479c9039150a7d39414608c32246d8e548": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "bcf053d389b279d3bb189188f8006ce4086a7e2eafaa04a1de1da41cbbac844c": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "94fc4ee849dc6d6dc66f6487382e7740a5424a0fcfe97a9b3fcae75dd5d22b62": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "4b199f171da5548c49b37e995a06a04e5566723e44a132d9d404ef74f9317ef2": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "2c0518d10b86a56123d4c9755d590d8ba463ebe4d64382c007afc7c701d77ab4": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "d544c8638362df7b2026d32891aab7d66059dc96a108a2e481edb7ddddb30744": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "cfc0f46c8139fbf2ed6dea6f81999df76a8f0bd26d7dd9d78e3754fd82c2d68a": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "e11f76f0d00ef4346c168892abeaa5a856b6c43d8213429bc7f3cd0755c112fb": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "b3c39e6627c2cd143c2b4615b4fb1880a9a29503cba5d54ae017973c7110ca47": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "342e7aec138a60dfbb2a5bf261f722c5c58f35ff6f69732cc80f55623eccb1bf": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding/test_input_3.json": {
+    "2b704ee5280b4d73fd281104a4bc0fe34cfc04a32b1a9d6438b14a6a84099255": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "a4146307b91212b743adffb3644596a549e5675033608505fa1d18fbd6e38c9c": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "94053a0c343a12cf38667e0258120c18a35d43df7131b3bcbb741f11bf523f7f": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "72e61a572525b0e33f9e8b3c3c29e0572ce668a36502e5a1111bbf35dab432be": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "ab7e7ab11061b4747c38a91a94a09f95cd37793e016f7a0038dc5dc85b75baec": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "af08e177887f60dff9e9b5ad5b2a585650e59c2103f430644a82859a8dcfc4dc": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "0f73034eeb70c2611ea997e2f6011b5323696886ed0103f94dbbde32133c07be": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "7c20b541f7fa0e22063f9ea832bcaf2572e36bf840212f74a4869789928a4199": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "ac57461cfff3f3abcd542d98816a0618cf47faa1639e6fdacc98f4240c38e3b7": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding/test_input_4.json": {
+    "f76d36b836db0a56c2a807eb90d3d1113e78a1a607875cfea225672bb1d58669": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "f84c5e64c12bc671bc91cd1e86800b6533381f2d017bba20790cb6bc2282ce33": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "f074b63aed4a63b1d4eb98a54eac0b6e3409b53b9c6268888df88b7e09f7c5b1": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "8bd758dec850878875175d567d1e9b1b94250d6cd183f69206abb942a76fd904": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "481686010c980d4331336a8700864e035fb91030908c93439d3bf2c7d4b2265d": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding/test_output_1.txt": {
+    "bba024285ed0774e4750e0fb714be3a1cdcff0dd0d12ac1325142512325243d5": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "5d246aae3e070999ba9abe4dc417d8238112e8bfac3e29a531d4d2e4588f9e53": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "88de97841c6c85dd33f09b2712a1be2d4128bae03be7e5b6a7d74b5912ac59ef": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "3f398ee94facf68d072679d60beeb5eb20c0185d0c90c69dcda493637075a70e": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "9013f9224290f8ee19d737c5f2f827f1a5e1d548c9de72f7ec45ead6501ef2d9": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "16abd6edd93716c1f7e679d064575ad9520e69b47de7f64d89a3c10dd49ed5c1": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "19730794b950a28f6c0087cef32f13a349b84b4822c89e46310a4d9de1786a58": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "ad32efbdea2017136fe491684db2507a6ca8dc28b7d625cb880cd18e88e9dc6d": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "b23eaded5cc88c0c940da6e6f6db011eb8c94c21e2967f3d3873d557a0dc704d": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "4eaa15ddd81a56e485e85c3d676237028ba283bd52eda81c11fb82e5a35f1f32": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "e2d2a765292a83befec159fb91f53fbb46d735c42e47b7ef9bac199890a9b364": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "849f5375e7311aed038d8ae9df9fa86098331d834b7e09727b7cb5a9852153cd": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "a9472b8d9266acdc3a0e816d95789e9dddd5949d6ee3fbf1be88f5c1b03885ee": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding/test_output_2.txt": {
+    "9fa162587b73ab9b315be5c88d433f9e0e681b4b36926952f289099ed9bc1dab": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding/test_output_3.txt": {
+    "dad1c7c75986b013a1b0bb5bd81c370fb7f6e9b50c6248575d40bbb496a4c211": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "5d246aae3e070999ba9abe4dc417d8238112e8bfac3e29a531d4d2e4588f9e53": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "88de97841c6c85dd33f09b2712a1be2d4128bae03be7e5b6a7d74b5912ac59ef": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "3f398ee94facf68d072679d60beeb5eb20c0185d0c90c69dcda493637075a70e": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "9013f9224290f8ee19d737c5f2f827f1a5e1d548c9de72f7ec45ead6501ef2d9": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "16abd6edd93716c1f7e679d064575ad9520e69b47de7f64d89a3c10dd49ed5c1": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "19730794b950a28f6c0087cef32f13a349b84b4822c89e46310a4d9de1786a58": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "ad32efbdea2017136fe491684db2507a6ca8dc28b7d625cb880cd18e88e9dc6d": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "cbd44c7f3b9116a71fc87bfd204f23e7c44b26d125cd3b7d14d14754a74e4dca": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "0d6fdffa2dbc3602531938dcded5ff14429b962b632ea0b303699aafeb3f3fbe": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "a42c7b244b6fd48bb1d348fbe066524120609988384780d5dd4fca5076143148": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "c0cf0f794cb64c1d34f61ffc0309c4cf1a05b0daffc1828acd16b3ca867d4e6a": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "2d7422ef12fb8768029da34e15229737614c7f83e11dd1b94cdb16918ebc179c": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding/test_output_4.txt": {
+    "18f041b4e5c362a60b657219d1e277275f6714561c054060c0a7cd4b1affe386": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "bbceb306805badaa4697ff111cb4bfc62480777d347a2215222d57a3eff19092": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "specs/orvlet-engine-deepseek-v41-dsml-tools-row-2462.md": {
+    "3534fcd96685676765e14b26176de835b5b5584cd1eea8b8debd29ddaa410ba6": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose).",
+    "5dc4f24beac1e6c3d69d0c2a0df6de870463c217b443afccf3555e3e9963b564": "Row 2462 DeepSeek V4.1 tokenizer special tokens (fullwidth bar) or byte-exact upstream encoding fixture (data, not prose)."
+  },
+  "scratch-w157/proto3-q05/proto3.json": {
+    "90697a6c4356a084968994351baa47fa0204b36cef6e8823e7b83584f35195e9": "Recorded output of a local model probe (receipt data, not prose)"
+  },
+  "tests/carddav-contacts.row3240.test.ts": {
+    "ed1dd6f9c71bb9272de89a8c84fe65a00c9874e674837e610fc399651eea7597": "Fictional multilingual CardDAV contact data and assertions for Unicode round-trip coverage",
+    "eb880f07cfaf1142a4124b5028106e4320eafdb9138df11ea2b744b0f38152f7": "Fictional multilingual CardDAV contact data and assertions for Unicode round-trip coverage",
+    "71ee8d520ccc48ff09433d30e2cbfb7337ae69b1930589beb61a9d5475e35909": "Fictional multilingual CardDAV contact data and assertions for Unicode round-trip coverage"
+  },
+  "tests/fixtures/carddav/mixed-contacts.csv": {
+    "5b4b6a983c985fc2a419577c702fd286caa5f28199b7f953dd4308d301a29625": "Fictional multilingual CardDAV contact data and assertions for Unicode round-trip coverage"
+  },
+  "tests/fixtures/carddav/unicode-quoting.vcf": {
+    "38e31eea7120cac1ba9f30b4bb786743c8807d199cab3d39d88668e6cb7d831a": "Fictional multilingual CardDAV contact data and assertions for Unicode round-trip coverage",
+    "739851e6c5f35ff9cc17d648cd97321e8dbeb791e3880c318a599f3937d3baa6": "Fictional multilingual CardDAV contact data and assertions for Unicode round-trip coverage"
+  },
+  "docs/parity-workstreams/receipts/approved-integrations-20261106/dav/dav-candidate.patch": {
+    "8297fe6ddce36cda449432191e7c827ae433304ec8b32e7c50dbb9aa72ac10a6": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "164538b102f21c19ac272664184fc20f4fa52898b496f141e29041ceefbc947e": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "42ef3e827894ad8c9cdd21b821f0a065aa046746340178e677605e7e2797c806": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "d7a2b454c80592006e33616f810e7c091e5888fbeeb6e1810d1d665ea46d9c7e": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "bfc1f863364e357157fab9423b585060c2016c8ff1167c5741e9ce124649d722": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "c22b7aee9bbd7a4bbe72a52cf0af3b69596393e313267fb25f80e6021a52d171": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/approved-integrations-20261106/dav/parent-alarm-fix/candidate.patch": {
+    "8297fe6ddce36cda449432191e7c827ae433304ec8b32e7c50dbb9aa72ac10a6": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "164538b102f21c19ac272664184fc20f4fa52898b496f141e29041ceefbc947e": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "42ef3e827894ad8c9cdd21b821f0a065aa046746340178e677605e7e2797c806": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "d7a2b454c80592006e33616f810e7c091e5888fbeeb6e1810d1d665ea46d9c7e": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "bfc1f863364e357157fab9423b585060c2016c8ff1167c5741e9ce124649d722": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "c22b7aee9bbd7a4bbe72a52cf0af3b69596393e313267fb25f80e6021a52d171": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/row3138-current-app-20261107/attempt1-clipboard/fixture/receipt.json": {
+    "21d4b1ee2c16a71a81fee709d134efc2117342e95a51ff032578be99beed1ae5": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "fb1d044397f1dfe5e5ebc8d74824ddad742e7ef1dffde730facbe9680bed1f24": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/row3138-current-app-20261107/independent-verification.json": {
+    "574969603445b6ecf7cf8da15a98a94fb0e15aaac4379b37e15c4812724cad58": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "ed7119e9e0750eb063814978942e6ec0dfd24119693310fd344fc2be8f0d16ec": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/row3138-current-implementation-20261107/clipboard-correction/candidate.patch": {
+    "00e80fff287fd58b8f233ab5b28b4f57214ed5523a384405ae640d3b5914dc86": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "0a61eb2168ea44f0f6bfe9d2ec05d01e25ff73305624816b60ce9996a3853f20": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "67654d7965ccfdc73015954b95ab74b4256287350fbf8f8e4409eff40101fc1e": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "ecd132b7a83dc4c9459f4f0b9f9b2b63e29db4204b116a6c6954d26f0068aafb": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "5eef1802fdcdf6f51122062d74cdaf740b1fd32d8c0c8c634745d54719d67455": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "c326859cce9a52895f8b015d75d3a399ae968e203b1e35831154922f503606a7": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "1319839f075304be2ae8c3b8d798dbba6b5259fae2efcc4586710868415eddc9": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "aab51f31a82c2b92d5f00f83e06dc3f0abca9d35bb585dae5db59016a52a2168": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/row3138-current-implementation-20261107/frozen/implementation.patch": {
+    "00e80fff287fd58b8f233ab5b28b4f57214ed5523a384405ae640d3b5914dc86": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "0a61eb2168ea44f0f6bfe9d2ec05d01e25ff73305624816b60ce9996a3853f20": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "67654d7965ccfdc73015954b95ab74b4256287350fbf8f8e4409eff40101fc1e": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "ecd132b7a83dc4c9459f4f0b9f9b2b63e29db4204b116a6c6954d26f0068aafb": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "5eef1802fdcdf6f51122062d74cdaf740b1fd32d8c0c8c634745d54719d67455": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "c326859cce9a52895f8b015d75d3a399ae968e203b1e35831154922f503606a7": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "1319839f075304be2ae8c3b8d798dbba6b5259fae2efcc4586710868415eddc9": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08.",
+    "aab51f31a82c2b92d5f00f83e06dc3f0abca9d35bb585dae5db59016a52a2168": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/t3-updates-20261106/voice/candidates.json": {
+    "8cc65e70720aab7d618fcc2ed12211cf6405b4ce434fa623b74982c538ea833a": "Recorded receipt data (third-party patch or model output), reviewed 2026-11-08."
+  },
+  "packages/ui/test/citationComment.row3138.test.ts": {
+    "d34e9f625f600b973baaec305223a3312934bfc4444c1d06e4705a39a38a6888": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08."
+  },
+  "packages/ui/test/citationCommentEditor.row3138.test.tsx": {
+    "4e8de798f83ba291b71e8887b8af8ef3eb7e884a9552fe3f0ba3f86bbef67a2a": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08.",
+    "d86997dcfe079b5b5e0d0cbe2333cb5875da080cf3c5fdff49215c969ff680ee": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08.",
+    "bdc0253e75b0af5d32c20788e86c447e0386210bea93982abf5242aa986ff8c4": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08.",
+    "6ab1899782880eb0600e0219de75897eee98b0a177d8aba21180660588022cd1": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08."
+  },
+  "tests/fixtures/citation-comment-real-app.row3138.mjs": {
+    "23d73d6a9b78a7331eaf41e00097318bfe0bb1ea30287f3747e2d6a14fde4cd9": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08.",
+    "9039c625b29aa238d5b32aa558899bda829bae31b4b0e9e5c00e4aee53ba4d6d": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08.",
+    "064b10be577da29c9c3eac43bf837832487b1b6172ab1d26e09aa3cb8094eab4": "Non-English citation fixture text the row 3138 feature must handle, reviewed 2026-11-08."
+  },
+  "docs/parity-workstreams/receipts/row2909-20261112/family/gemma-family-all.json": {
+    "40ab0187a73f69276e327b618d8de9476d071cd06f25a951917395daaa41bebf": "Recorded Hugging Face model-card tag in a family qualification receipt (data, not prose)",
+    "e26980d9702d983424bbb056683479afa24e3db5e629d218126e722a76023623": "Recorded Hugging Face model-card tag in a family qualification receipt (data, not prose)"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/ArchitectureModelPatches.swift": {
+    "218e04cd445081532370a2fc3cb9df52c98dbf98e4ad0f5d92ad039b569b5d6f": "Exact Laguna model end-of-sequence token in the architecture stop-token table"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFIMRetriever.swift": {
+    "30869aed4c76553ad788aa23ee26d83067322e5db7aabfbc9f59425860ca7da4": "Fullwidth model control-token boundary in the Swift FIM neutralization regex"
+  },
+  "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeLagunaModel.swift": {
+    "e8bdb48150ae822aefd89e046ef8f7f78817757fc3a2f840946633096617e0fd": "Exact Laguna end-of-sequence token in the model conventions and upstream chat template",
+    "208828d85cc8e07d08745942b9f3968f2d9afbe2b510d553e33ce4f79e08d3e6": "Exact Laguna end-of-sequence token in the model conventions and upstream chat template"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/NativeLagunaRow2985Tests.swift": {
+    "d3ab27e226bf6fc7b1c61240024a0faa039804a973905831c3bc953845471e61": "Exact Laguna end-of-sequence token in template and stop-token test fixtures or their descriptions",
+    "1856c92182ef449166d29ababbbd30c51178123a16df8cc04c218e5eff040054": "Exact Laguna end-of-sequence token in template and stop-token test fixtures or their descriptions",
+    "10749c5e4a7d6e8125cdc77adbb211a6e5222bdf9f8503f5ec9f3d221f1eb08c": "Exact Laguna end-of-sequence token in template and stop-token test fixtures or their descriptions",
+    "12609de6eba7bf27fe831daddd3d57c7235db8945c7ddf9314a2ace98a0b430d": "Exact Laguna end-of-sequence token in template and stop-token test fixtures or their descriptions",
+    "3f6519d24efc82841b9bf81c86349cfd6663691af0c5914d061eb219f0406be6": "Exact Laguna end-of-sequence token in template and stop-token test fixtures or their descriptions"
+  },
+  "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Row2987SmallerCodingFamiliesTests.swift": {
+    "11b6fb6be55edeb829116c7fa6f52e5f4b93e6b47c2de0b9f9e236e3dcf665e8": "Japanese and emoji input with known tokenizer IDs for byte-level parity"
+  },
+  "packages/desktop/native/orvlet-engine/rust/orvlet-fim-retriever/src/security.rs": {
+    "63cea09da2752ff21c3650be1806bc366f0e4994cf4d9832f18aa46a62463be6": "Fullwidth model control-token boundary in the Rust FIM neutralization regex"
+  },
+  "packages/desktop/native/orvlet-engine/rust/orvlet-fim-retriever/tests/parity.rs": {
+    "0f50d3bbdf7dfa93fbc8d332f98becfb68ded6cf0defba2b338eedeb4c96ad07": "Exact DeepSeek FIM begin token and neutralized form for Rust parity verification"
+  },
+  "packages/services/test/ptyOutputCoalescer.test.ts": {
+    "8197c2934c2b6d1b90d7920975cc00419aabbef6fa170b0c3d211c869be5db0e": "CJK and emoji sample with its byte offsets for PTY UTF-8 boundary assertions",
+    "8df62351ee859efb8b6e704530c481f4a3ed48155d0fb180fb672b49c4bb8b0a": "CJK and emoji sample with its byte offsets for PTY UTF-8 boundary assertions"
+  },
+  "packages/shared/src/inlineCompletions.ts": {
+    "550636b0bd71732c49a3b385c3031a3a7b744d87c38022f49754568075527d9e": "Fullwidth model control-token boundary in the editor FIM neutralization regex"
+  },
+  "packages/shared/test/council-r3-seat1-wave-a3a.test.ts": {
+    "e8cacae61cc23f946994d5c0cf124ed91881bb68b5c7210164e428f3b8ace648": "Unicode workspace identity input for torn-frame write-ahead log recovery"
+  },
+  "packages/shared/test/modelMakingGatesAndStorageGuard.wave5b.test.ts": {
+    "b0e4f23ad8088eb7a22eba921476305753b8a5613086c77d4183346a792c8e7d": "Mutated Unicode payload used to verify Python and JavaScript receipt digest parity"
+  },
+  "packages/ui/test/htmlSourceEditAndLiveReload.row3319.test.tsx": {
+    "ae775eb6551db652b0735ed6d99117d1d4743594ca2d724fa2aecea8a10a51a4": "Escaped Unicode HTML source sample for comparing browser and Node SHA-256 input bytes"
+  },
+  "specs/model-family-laguna-row2985.md": {
+    "3481d3bb15066de70748cbeed7297f2ed97e01bdc03331daa6832e0742e40a28": "Exact Laguna end-of-sequence protocol literal documented with its token and validation contract",
+    "4a707a9d046fb9d88c115a39c5c78561e9f057c393e4057362269cac29ef192b": "Exact Laguna end-of-sequence protocol literal documented with its token and validation contract",
+    "e1fcbec85f12933c4b2539df7d77da82e8db0b780f65bc4a53dc75330e142eae": "Exact Laguna end-of-sequence protocol literal documented with its token and validation contract"
+  },
+  "docs/parity-workstreams/receipts/row2881-native-ports-20261117/controlled/executed-server.mjs": {
+    "a9caf9cec91de94a9898d0a700e685499829f92590d0c6bf666519bc87cf6288": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c76dcd448fa2f516be530a56785bb29746d95d4362cbe298179e0df1d2a4ddf1": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "1dccaac861b5e4b0dd03d444072ec4ae6917ec402a45a87cf03ada9b4d995f4d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fc0c80af327f3f79bb7925c9a92ddf57f1c78ef10096c616622dc59ef61c68fd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fe403df1c98d3e955289dd1132224275dbb0698dcb1e59aaa9125eb7a9e57ed3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "71755ea0d7ff7640ea47db9e6a29d41ebf57b9f0408402b30d80909f6f7e7b0b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8213bf647e1d390c4b4b32c2c060b5564fd5ed5dfdd24770f4019e8aaf822dca": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "37ac209c3f36df6a7a645a2b3f75f957ab750dfd94d0d089dbeed30dbeab5ecd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "97fbecedf4c7f5559098402a6627bcb5ad3ba23c87ad8874a69e9070f8e7c987": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "975bdc3cd0ebff31602023a672c23bff8929a7378f84a61903eff5a6733ec003": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a16109f23d1f2b5ea0096b9d8fe397c9ad259cbd0eaec7ad706827f2bd93eb57": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "af16b0da8b8626444521c76397dbb6de84ed7bdc5c7ed74d2897e35fe5be77b3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "762b94fa55d04613516aaa4a0ff8533566e95006782ab9f9dfe558ba0d9e7560": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "990a95eefaed8b73969e2d38570592e5286d11a516489e3520248d7f999baa73": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4d6c078fa53d28a0772c9e59b09d95ccf92cdc96a606e0884ad75f5809ce8ab3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "92b5ac52b981fde4c589de6b940eef8e82306ca99dd1960c4285ed436fdb9a6d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "45442654e2be97a37d08a2dd75c9686111d73614545f4e98fa796dadb64a474e": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7ffcdc8ba7ed8a80ecc225dbc9687742b0c5eeedfc80db4d60fb5fe06eea4fb7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4302d7b31b2fc01bc7778e7ae729f240f9fbde0aff47d78aca169df289005703": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b6785cce57148fe1d2e81ac40b910ba9491085d80466d26d34d0fb8622f75bb9": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bbf456e9194ad7afc1f60e9db77c276eeb4eadb4b245f17932dfa48f7ef37362": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7793b9a4022f8d57f641f06614bd9727315c911adc50bddef49241ddd941be89": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bf4bde6ad43fdd949dc3ab8091d7fd1e1ef69d9cbb52091d3d8462d4970b1248": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "650ee69ca9c7ae6f2af4dd2eb5a413e0330586c2a16ca432313e23a750522c0d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "978af1b81d5e43417c60c9f0ede31e0ec82830db3096dbbfe37344feb7945aaa": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8940cbe8f2c6a87205b08079f20dfb83c33dded4c67833820be2d22e0469d0c4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fdb1442da412bc85137b209112bff812b83df3b8fa44e3b27c02f77f22a497ff": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e1df709a98690b01788f4d7c12e9655c0760b359e268c9e39059ff85db60b47d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bfa6d20b8f7c207b82b483d4ace67c6d7d60559d91a829a4561f09162117e7df": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ddd657924a702137eca3d97edf321292aee588d32bb3d2c6816b0e5c3710fbfc": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c97741daf2a4d6ffe9a4bc7d9695e878c6632ac7fa23093c3c7203f1b0b68606": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "844ee5defcf9cbcf27683362651500840793a3ba3e29b8d1e89959ad26773d22": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f601cf85f32e6b8ff3cf09c95ff818fde433a515542dbb2e0b55bc9c48325d54": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "755930713c40818754a752ff2f99fc34a730491baca128380481e32713f4f642": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "31d410bb7df355627db498cb5fcec3ea974c09640a9150eebeabad68ebe2c6f5": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bf9ad6114c246fdd38f3bec09b1ebbfc2536b43eac82aaa42332f0fc1317daea": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "06ca61fda2d46e5c2b56f75795467424235b877e657f043e09b39082b50edad7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dcf0687d01ff395daa4bdd9a4c4cc524680af2446dd8e186d311ff1293b8039a": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "07e3de7b5832b60f1f4f8972dac7250b11255db351b0c2cd866ac830709401d4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "1235467cd0e73cd6baedc00d9c8607ee6e2db8a1ef2d575f0198310cee3f20bd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "650bda5df024e023b8557a4a869e18a0a1590f6a3cd6c822305352fe109c7e7c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2f54f369f1d8c1cc0a8a3edd95457d2a2af08b17b6e09dba521f8697e943e056": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "40f16cbb8c2f1bb678c098e0288db425bb49387d2c20e379e265766b8d31ac07": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a7d6d9b97ad301aa0965208e0d8cfef9daa81f1c04b6052e2201280f5d4bd08f": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4553f2c7cc55909d601e38a8c49fb2e63b14e9079a58fe8644f9db6ac3f7f704": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8fda741e702b7495164092843e787ad3a452d9b8946641c8bc7b5a2836c6f8ed": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "943e95480ec74a3739a395034e6eb0c23f67e12b00694e7d254b6d2cad89b996": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a9ddbe55f7143b1b5e9fe31f287fa70dc00f4857ff5eef1864158e0e24653ce8": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "451f4beb89894e68edaf682f7310d90c7fa680f9394807a722491a9ea51680ba": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "15616c5786cae27f6d58c7089ace5db724b5ed3392a08d96cca5f648348bb1aa": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "27764dbcfe5bca57f76c8f88a199c47e8abe2e6f96b6919aa614f41e5b5be171": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "deeca3cbcc0e514ae320cf358fbb22fafa57deceb3bf20a773bf5b1518fc3c25": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "aa76047995c593af79e367b7a367252624ca8d0e1b44e526ee00c3a24a002b96": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dccf84c5cbc72382bc93690294ef554467cda7f9a7e45db170cd7994a7a3f96c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e075e1b408e53582553682d4312f00f50061144ba5e2b7578906a9bc16334db0": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a73e0226cfc5e06bb76dce610ab079ce6aa817a9a917db0cc215bdb515156e7b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2787138b2d8a6968bc7bf95bc0953d59052b7b8b72c9bb3d475c217c04e44490": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b782163d4ee2f6875228bad51129daccde18b5bd37407a0f8e7e4911e149e198": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "41351c4acf9e7bec569792c7a802a8637252ae6a07f8dd6a1c8463dc896bf2ea": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "1164ac34f12b61ec79c25b5dd547394d98d5f8d9e4258cdcea8f18125ba740e4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "12b87971b62310375e69906be54080d41ca59f2f9915dc0750211275cd05c0a2": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2f176bfcfe59b6f6b919f2becb258f070bbd990bbc73cc9942075bd258304d6e": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ea90e32a4fde6900f7c5c2562b2a7c8eee1664835b2cdca0118096d0bfe58034": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "57f371ec6e744a80d8c7c65c874eb2192dd294d146ffe70399085cec735a80b6": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "06946abb2ee8e8f98664cb8f0a527c95aaaebed618e36d38f74b0aa8ff859e55": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b65f65a8602c9595196249593c3aac9d6185889468acd5d2278de3b7973c71c2": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "744eff2ca48cd16b3397ccb6fac82c70af5a1b4baca0c794356c7434bb5a0866": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "eff7d03dbc8a96e231ece77cef3f67fa99c5332003f6067a9b86e3df3c726aaa": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fd454762774abf2392b009766610314a347acecddb2a43d5c6b355405a2ef156": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8f6d665c58a453d79252eafc8eefa4c57ff54f2d058c7100c014b107fcbb0797": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "d6047124084aecf215a5e1eb331cfb8cdaaff17e934800b67ef6451bc80337c7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5ca1c9010dbd5fedea4d61ebbc90f173ce6bee5a7cf4a00b3a419019286756be": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c6fe380b9b8a8f4722da727e888e4bb717bce01edfab3e44b731e90f17293854": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f3ef6928e98689f0d754102b0c06a03b7a402627c3568a2e9b3e0490365e6acd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b2eb5471ea4297eb10ea4c93fe9f3017afac287cd48e07e6c83e55f9486e43cc": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "863aaa1650f2a670956951df678edaf1213def752b22c0f212bfe1cc9b884773": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "edd6540d2bebc109d0257b7afdcd6f595d26f0186f7ecc6af6854ac8bd059317": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "716d24e8c93db14960818065a49ba11bc7f986cf056f822e0ec64d13c228ef02": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7196705968fe1c674d8ef44d5cec092e742cc41a73799d57f2c9609d0395e69b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9c3afec7bbd315ecc06ccc4670be542bcbe3337c3fbd0b6e46dfa6386c778603": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "382ea93d6a7ad3bfa9ea7ea2cf76d9fabfc4dc8e9fe58a12f32cc9728fea6b4c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "03289122b0c43a2c76ca2dda27754bfd62925fa13f9a3bb2536e4934748ae863": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c1838c8a4548d3cd515c3fd4f388674dfb60cb72d596665b7dc83008f4fd9542": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "6708393bf45d461fc851ffc8a51630b41b8e301ccc5de40ef1dbf70c528bab7f": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "33f121d5fa882355a37897c52da786b304851613bdea742c7f8764f710f48410": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "be98b4bf666d2bcedbc3ccc2ba0cbc938284ac9d1b23319fb07423beb6af58d7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4cb0aaff799bfa11fa63d5bd8ecb18a26ed587d0a67960137a7366fa8d02473b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5e914eda0e3bcf672752d0ca8c6a51d61c8c194832998c875c5defbc4bdcdfcf": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "84e050aeb1ac6ff013eb89ae19a16c72f81a41574f5f68aec10451448b96a59d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "09d61b942673c185d4182d409c7cf55fe46f41d6c212e1c71d97d5841f9aa4e1": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "10471b494506d2a43e44196b032a914fe8b845c6ffd98795b54555d477a08126": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "67eb2c6960eff1e9bb842d1d1f9b0ad62bfd8cfd753caf60058a6727afcf29ed": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8332b6d34c05f3d848942f177a0677b0b3d30241e90cd94ae4a690e640c83667": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f6f85cc296952b5240117e5de56d3816ff8cd0f88ff7600ee43d30d7b2182221": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5ef79e043950898478b740fd273612e2534e92784b3b9ca7a7c5ec3177cf8f46": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5521e10729f8b47ca8eda4f43da92f5eb459320190e0ab9f0b732b25b8105e32": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2101b161d33e9fe6901a00e7ba83be6674439172ec524b9481035e2bb18fedc5": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7919328a588862e04ef05b04eb93946ee51a6da0369d9bcd90db1a2048e75367": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f7df4300eabf253a428758fc817ee2bec9ccb4ba11cfc322528fa5ec8323170d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ad2316a07a440d85a9b07c0d2e6da1e2a4eb707a5943b62b163309d5f012e323": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "754509fba760843557b8746b954f34e4282c183ca1fd4afe13d614df9f3837ab": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "03d324b913da05b364247a3768045e741e0b64426f5ee69aef242d542202557a": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "90eff339bfda0f8726b9d5f5f7770ab0c12332179a0982397ecb743215cd53b9": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "194d6d2d36a3d4a63479350d923f7c3dbe150246bd23e2ef8fe4cacb4fd4d894": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e58770cb181de93fb0918a4398a7bf0c0be5e63f62d2b1152856c7acf3b67ce2": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "28dbcb9026a3585bab9d6df68d3bb4461ab06ea32a9af19a1a7386a772751f5e": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dcb1f65074eeca5e64eccd783df6d78f74da2bd5339a17ed2b95844923c6dde0": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7e5061b1a256c9aa5059e6dd979ed22e61b24408f2c03c26c764ffe42a996ab4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7c7e3f065d6b443516180577dbd337c32871f9f78dd25943dc4d6656757f4c06": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "98c446d87f061271ebe38d5a3ed7e8553602dc7f4456dfc5f821f3af26d23086": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dcfee1856609fd4af87951ba00fa9c331c9c4a8b54ec0e784fe06bd826599f59": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "3b060f24d7629da51212d1d298a691a939b039c9db6842f0fd1e31516e3386cd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "d69d153d43e96d54e88577b170e061ba29b5ac98740cd2919f3ecfbc3fa2fa8a": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "48099d1c2c4a6d165233e0d1829664b296140961113d16b2e6fbbb698f32d589": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "82083be3679fbc963face4ae1e640efc5a1dccf914357b89eaf96aadc6ae5972": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "0fdd7594d20bb4be9d85fa678cfc065381554d11a90cb9c8a53843be3da36ba3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b46cfb2e2cb9f878d13c89f80cde9622fbcca079d8093a362295f1b5c95c10ed": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "75f00e5aa583f297d2d38eb0d4fc8fc0ab3e4802c15cba63fe5ab8e02dcb8d21": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9eac51db90e49f8229b823b7273cfe09cc6797e11fdc2bdefa451609bac3e4a9": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a50102cea2c5df0cc6ffe1404087a3d65cad30a3fede2407ca2370e420e30d57": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "aa37fbc2a4568af948483b4562dc64eb40d4ecd19222a27ba243626699cce7fd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ecd44852ecd8a65d2ba94bbe680b917e80a2f30bf6c283be7a598507a2faed71": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "88a08853df9d2ad39e0b6d95bd0f9e46d00a6b5d9138bdbc33073f07c2032845": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "aa164c618a18fab0acdf036b61b99eb96b6cf63f75078961c44b1af9ae6c0f3c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9c6da5f5cae49b0d22b755e1c0dbab3534af8094dabcf6b4f4fde826cf69a693": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e1b1ef3890e343c4a7bfd27f07c897442a64ce0c043a98dd7a126c2a3ea9a7ca": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5961e44bcc2412134b90c080df00ec68264ecaa90b69bd323c71b5a5cf48aabe": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "618bdb847f5da5c8b940424e878a4283d331ff95f55176b57bdb5704bc89db4b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "edb72a28fb5c21fd2babea75bab52b04eaedaded026c71ab1685c2be499f1a83": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9a017ad40aa7fbdb528dde853324d2bf41d7a97ca0c9749cfa008c6cb7bdb462": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)"
+  },
+  "docs/parity-workstreams/receipts/row2881-native-ports-20261117/initial/executed-server.mjs": {
+    "a9caf9cec91de94a9898d0a700e685499829f92590d0c6bf666519bc87cf6288": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c76dcd448fa2f516be530a56785bb29746d95d4362cbe298179e0df1d2a4ddf1": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "1dccaac861b5e4b0dd03d444072ec4ae6917ec402a45a87cf03ada9b4d995f4d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fc0c80af327f3f79bb7925c9a92ddf57f1c78ef10096c616622dc59ef61c68fd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fe403df1c98d3e955289dd1132224275dbb0698dcb1e59aaa9125eb7a9e57ed3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "71755ea0d7ff7640ea47db9e6a29d41ebf57b9f0408402b30d80909f6f7e7b0b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8213bf647e1d390c4b4b32c2c060b5564fd5ed5dfdd24770f4019e8aaf822dca": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "37ac209c3f36df6a7a645a2b3f75f957ab750dfd94d0d089dbeed30dbeab5ecd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "97fbecedf4c7f5559098402a6627bcb5ad3ba23c87ad8874a69e9070f8e7c987": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "975bdc3cd0ebff31602023a672c23bff8929a7378f84a61903eff5a6733ec003": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a16109f23d1f2b5ea0096b9d8fe397c9ad259cbd0eaec7ad706827f2bd93eb57": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "af16b0da8b8626444521c76397dbb6de84ed7bdc5c7ed74d2897e35fe5be77b3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "762b94fa55d04613516aaa4a0ff8533566e95006782ab9f9dfe558ba0d9e7560": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "990a95eefaed8b73969e2d38570592e5286d11a516489e3520248d7f999baa73": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4d6c078fa53d28a0772c9e59b09d95ccf92cdc96a606e0884ad75f5809ce8ab3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "92b5ac52b981fde4c589de6b940eef8e82306ca99dd1960c4285ed436fdb9a6d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "45442654e2be97a37d08a2dd75c9686111d73614545f4e98fa796dadb64a474e": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7ffcdc8ba7ed8a80ecc225dbc9687742b0c5eeedfc80db4d60fb5fe06eea4fb7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4302d7b31b2fc01bc7778e7ae729f240f9fbde0aff47d78aca169df289005703": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b6785cce57148fe1d2e81ac40b910ba9491085d80466d26d34d0fb8622f75bb9": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bbf456e9194ad7afc1f60e9db77c276eeb4eadb4b245f17932dfa48f7ef37362": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7793b9a4022f8d57f641f06614bd9727315c911adc50bddef49241ddd941be89": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bf4bde6ad43fdd949dc3ab8091d7fd1e1ef69d9cbb52091d3d8462d4970b1248": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "650ee69ca9c7ae6f2af4dd2eb5a413e0330586c2a16ca432313e23a750522c0d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "978af1b81d5e43417c60c9f0ede31e0ec82830db3096dbbfe37344feb7945aaa": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8940cbe8f2c6a87205b08079f20dfb83c33dded4c67833820be2d22e0469d0c4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fdb1442da412bc85137b209112bff812b83df3b8fa44e3b27c02f77f22a497ff": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e1df709a98690b01788f4d7c12e9655c0760b359e268c9e39059ff85db60b47d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bfa6d20b8f7c207b82b483d4ace67c6d7d60559d91a829a4561f09162117e7df": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ddd657924a702137eca3d97edf321292aee588d32bb3d2c6816b0e5c3710fbfc": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c97741daf2a4d6ffe9a4bc7d9695e878c6632ac7fa23093c3c7203f1b0b68606": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "844ee5defcf9cbcf27683362651500840793a3ba3e29b8d1e89959ad26773d22": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f601cf85f32e6b8ff3cf09c95ff818fde433a515542dbb2e0b55bc9c48325d54": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "755930713c40818754a752ff2f99fc34a730491baca128380481e32713f4f642": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "31d410bb7df355627db498cb5fcec3ea974c09640a9150eebeabad68ebe2c6f5": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "bf9ad6114c246fdd38f3bec09b1ebbfc2536b43eac82aaa42332f0fc1317daea": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "06ca61fda2d46e5c2b56f75795467424235b877e657f043e09b39082b50edad7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dcf0687d01ff395daa4bdd9a4c4cc524680af2446dd8e186d311ff1293b8039a": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "07e3de7b5832b60f1f4f8972dac7250b11255db351b0c2cd866ac830709401d4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "1235467cd0e73cd6baedc00d9c8607ee6e2db8a1ef2d575f0198310cee3f20bd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "650bda5df024e023b8557a4a869e18a0a1590f6a3cd6c822305352fe109c7e7c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2f54f369f1d8c1cc0a8a3edd95457d2a2af08b17b6e09dba521f8697e943e056": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "40f16cbb8c2f1bb678c098e0288db425bb49387d2c20e379e265766b8d31ac07": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a7d6d9b97ad301aa0965208e0d8cfef9daa81f1c04b6052e2201280f5d4bd08f": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4553f2c7cc55909d601e38a8c49fb2e63b14e9079a58fe8644f9db6ac3f7f704": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8fda741e702b7495164092843e787ad3a452d9b8946641c8bc7b5a2836c6f8ed": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "943e95480ec74a3739a395034e6eb0c23f67e12b00694e7d254b6d2cad89b996": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a9ddbe55f7143b1b5e9fe31f287fa70dc00f4857ff5eef1864158e0e24653ce8": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "451f4beb89894e68edaf682f7310d90c7fa680f9394807a722491a9ea51680ba": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "15616c5786cae27f6d58c7089ace5db724b5ed3392a08d96cca5f648348bb1aa": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "27764dbcfe5bca57f76c8f88a199c47e8abe2e6f96b6919aa614f41e5b5be171": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "deeca3cbcc0e514ae320cf358fbb22fafa57deceb3bf20a773bf5b1518fc3c25": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "aa76047995c593af79e367b7a367252624ca8d0e1b44e526ee00c3a24a002b96": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dccf84c5cbc72382bc93690294ef554467cda7f9a7e45db170cd7994a7a3f96c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e075e1b408e53582553682d4312f00f50061144ba5e2b7578906a9bc16334db0": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a73e0226cfc5e06bb76dce610ab079ce6aa817a9a917db0cc215bdb515156e7b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2787138b2d8a6968bc7bf95bc0953d59052b7b8b72c9bb3d475c217c04e44490": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b782163d4ee2f6875228bad51129daccde18b5bd37407a0f8e7e4911e149e198": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "41351c4acf9e7bec569792c7a802a8637252ae6a07f8dd6a1c8463dc896bf2ea": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "1164ac34f12b61ec79c25b5dd547394d98d5f8d9e4258cdcea8f18125ba740e4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "12b87971b62310375e69906be54080d41ca59f2f9915dc0750211275cd05c0a2": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2f176bfcfe59b6f6b919f2becb258f070bbd990bbc73cc9942075bd258304d6e": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ea90e32a4fde6900f7c5c2562b2a7c8eee1664835b2cdca0118096d0bfe58034": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "57f371ec6e744a80d8c7c65c874eb2192dd294d146ffe70399085cec735a80b6": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "06946abb2ee8e8f98664cb8f0a527c95aaaebed618e36d38f74b0aa8ff859e55": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b65f65a8602c9595196249593c3aac9d6185889468acd5d2278de3b7973c71c2": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "744eff2ca48cd16b3397ccb6fac82c70af5a1b4baca0c794356c7434bb5a0866": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "eff7d03dbc8a96e231ece77cef3f67fa99c5332003f6067a9b86e3df3c726aaa": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "fd454762774abf2392b009766610314a347acecddb2a43d5c6b355405a2ef156": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8f6d665c58a453d79252eafc8eefa4c57ff54f2d058c7100c014b107fcbb0797": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "d6047124084aecf215a5e1eb331cfb8cdaaff17e934800b67ef6451bc80337c7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5ca1c9010dbd5fedea4d61ebbc90f173ce6bee5a7cf4a00b3a419019286756be": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c6fe380b9b8a8f4722da727e888e4bb717bce01edfab3e44b731e90f17293854": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f3ef6928e98689f0d754102b0c06a03b7a402627c3568a2e9b3e0490365e6acd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b2eb5471ea4297eb10ea4c93fe9f3017afac287cd48e07e6c83e55f9486e43cc": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "863aaa1650f2a670956951df678edaf1213def752b22c0f212bfe1cc9b884773": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "edd6540d2bebc109d0257b7afdcd6f595d26f0186f7ecc6af6854ac8bd059317": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "716d24e8c93db14960818065a49ba11bc7f986cf056f822e0ec64d13c228ef02": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7196705968fe1c674d8ef44d5cec092e742cc41a73799d57f2c9609d0395e69b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9c3afec7bbd315ecc06ccc4670be542bcbe3337c3fbd0b6e46dfa6386c778603": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "382ea93d6a7ad3bfa9ea7ea2cf76d9fabfc4dc8e9fe58a12f32cc9728fea6b4c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "03289122b0c43a2c76ca2dda27754bfd62925fa13f9a3bb2536e4934748ae863": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "c1838c8a4548d3cd515c3fd4f388674dfb60cb72d596665b7dc83008f4fd9542": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "6708393bf45d461fc851ffc8a51630b41b8e301ccc5de40ef1dbf70c528bab7f": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "33f121d5fa882355a37897c52da786b304851613bdea742c7f8764f710f48410": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "be98b4bf666d2bcedbc3ccc2ba0cbc938284ac9d1b23319fb07423beb6af58d7": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "4cb0aaff799bfa11fa63d5bd8ecb18a26ed587d0a67960137a7366fa8d02473b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5e914eda0e3bcf672752d0ca8c6a51d61c8c194832998c875c5defbc4bdcdfcf": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "84e050aeb1ac6ff013eb89ae19a16c72f81a41574f5f68aec10451448b96a59d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "09d61b942673c185d4182d409c7cf55fe46f41d6c212e1c71d97d5841f9aa4e1": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "10471b494506d2a43e44196b032a914fe8b845c6ffd98795b54555d477a08126": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "67eb2c6960eff1e9bb842d1d1f9b0ad62bfd8cfd753caf60058a6727afcf29ed": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "8332b6d34c05f3d848942f177a0677b0b3d30241e90cd94ae4a690e640c83667": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f6f85cc296952b5240117e5de56d3816ff8cd0f88ff7600ee43d30d7b2182221": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5ef79e043950898478b740fd273612e2534e92784b3b9ca7a7c5ec3177cf8f46": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5521e10729f8b47ca8eda4f43da92f5eb459320190e0ab9f0b732b25b8105e32": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "2101b161d33e9fe6901a00e7ba83be6674439172ec524b9481035e2bb18fedc5": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7919328a588862e04ef05b04eb93946ee51a6da0369d9bcd90db1a2048e75367": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "f7df4300eabf253a428758fc817ee2bec9ccb4ba11cfc322528fa5ec8323170d": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ad2316a07a440d85a9b07c0d2e6da1e2a4eb707a5943b62b163309d5f012e323": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "754509fba760843557b8746b954f34e4282c183ca1fd4afe13d614df9f3837ab": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "03d324b913da05b364247a3768045e741e0b64426f5ee69aef242d542202557a": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "90eff339bfda0f8726b9d5f5f7770ab0c12332179a0982397ecb743215cd53b9": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "194d6d2d36a3d4a63479350d923f7c3dbe150246bd23e2ef8fe4cacb4fd4d894": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e58770cb181de93fb0918a4398a7bf0c0be5e63f62d2b1152856c7acf3b67ce2": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "28dbcb9026a3585bab9d6df68d3bb4461ab06ea32a9af19a1a7386a772751f5e": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dcb1f65074eeca5e64eccd783df6d78f74da2bd5339a17ed2b95844923c6dde0": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7e5061b1a256c9aa5059e6dd979ed22e61b24408f2c03c26c764ffe42a996ab4": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "7c7e3f065d6b443516180577dbd337c32871f9f78dd25943dc4d6656757f4c06": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "98c446d87f061271ebe38d5a3ed7e8553602dc7f4456dfc5f821f3af26d23086": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "dcfee1856609fd4af87951ba00fa9c331c9c4a8b54ec0e784fe06bd826599f59": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "3b060f24d7629da51212d1d298a691a939b039c9db6842f0fd1e31516e3386cd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "d69d153d43e96d54e88577b170e061ba29b5ac98740cd2919f3ecfbc3fa2fa8a": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "48099d1c2c4a6d165233e0d1829664b296140961113d16b2e6fbbb698f32d589": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "82083be3679fbc963face4ae1e640efc5a1dccf914357b89eaf96aadc6ae5972": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "0fdd7594d20bb4be9d85fa678cfc065381554d11a90cb9c8a53843be3da36ba3": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "b46cfb2e2cb9f878d13c89f80cde9622fbcca079d8093a362295f1b5c95c10ed": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "75f00e5aa583f297d2d38eb0d4fc8fc0ab3e4802c15cba63fe5ab8e02dcb8d21": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9eac51db90e49f8229b823b7273cfe09cc6797e11fdc2bdefa451609bac3e4a9": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "a50102cea2c5df0cc6ffe1404087a3d65cad30a3fede2407ca2370e420e30d57": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "aa37fbc2a4568af948483b4562dc64eb40d4ecd19222a27ba243626699cce7fd": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "ecd44852ecd8a65d2ba94bbe680b917e80a2f30bf6c283be7a598507a2faed71": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "88a08853df9d2ad39e0b6d95bd0f9e46d00a6b5d9138bdbc33073f07c2032845": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "aa164c618a18fab0acdf036b61b99eb96b6cf63f75078961c44b1af9ae6c0f3c": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9c6da5f5cae49b0d22b755e1c0dbab3534af8094dabcf6b4f4fde826cf69a693": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "e1b1ef3890e343c4a7bfd27f07c897442a64ce0c043a98dd7a126c2a3ea9a7ca": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "5961e44bcc2412134b90c080df00ec68264ecaa90b69bd323c71b5a5cf48aabe": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "618bdb847f5da5c8b940424e878a4283d331ff95f55176b57bdb5704bc89db4b": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "edb72a28fb5c21fd2babea75bab52b04eaedaded026c71ab1685c2be499f1a83": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)",
+    "9a017ad40aa7fbdb528dde853324d2bf41d7a97ca0c9749cfa008c6cb7bdb462": "Bundled third-party zod v4 locale entry captured verbatim inside an archived server execution receipt (data, not first-party prose)"
+  },
+  "docs/parity-workstreams/receipts/row3249-catalog/candidate.patch": {
+    "c5ff14275a19db10dfc95598975974331d2f5b12c900b644aec196a3eaa6172e": "Verbatim upstream MLX-Serve README language link captured in a managed-engine catalog receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-catalog/upstream.json": {
+    "c7d7c679cfd699346d8081fbea0e0b33d1992326d5c16f4fc20d325b8acbfffd": "Verbatim upstream MLX-Serve README language link captured in a managed-engine catalog receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mlxserve/candidate.patch": {
+    "2734be6aa4e3a33eab55f30d960a7b5324e2d100fcea1765d10636e377202a8e": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "1825bf191aa383d59fb267edfecf755a63ccebe70bf8e7356924df9ce11b47f4": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "4180057a60cba023dd944c00e5c774e30762590bbaa5397d61edce6a4acf5742": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "0df42e054f1cff274d608aa6b46063bd58daaa08e1168e319afb5e583e6e93cf": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "c21feda3646037041d3d1da8302d3672a0f00d3939c627b52ee5e5b97377512c": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "9bf54153e36ec43c599a852e2d503268ed4a93f31e4e7a02708e8f9dab3116d5": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "adef5d2a81f8472a5b7b67426390e6ffe48bd07dcd8d31d9187f25c53fe75f2c": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "989311b9f7ff1cb632cf29fb3ca9be271600263248ac90b3eb506c01361aec8d": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mlxserve/releases.json": {
+    "6394e667e24ef416c2da5088e12872910aacced26ed9bc84f8508b94db85f8f2": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "521b258c2e191dd01dea4e6f9de16279169c6b46a76141f4803e1a67d6a28774": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mlxserve/reviewed-source.json": {
+    "077becbc95fc91a431733f107fc8f09f8a4d3077dd82320acd22f5d86aff7d0d": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "9457d95f522bdb85715356cff37f78d121840694f926997e245c70dffaef9fcb": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "f87ef9da9b21c87fe2cbbfca8b8d64d0d616e644af9511233421327697e71e84": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "818dbf2a1f3128ba2648c12867927d71d6e6b31e0e627ff80cfd5fbc1c426c6d": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "01d4f36ce5dfc5fff393a2a1ebd63355b6681e75ce4eba5fc8f93b73c0fdc76c": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt",
+    "bdd1aa40938b8b018ff6e3b5ec9970f62191c7f12ce54587561edf2c6e7355a1": "Verbatim upstream MLX-Serve release note or README/docs language link captured in a managed-engine review receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mtplx/candidate.patch": {
+    "3b286a4fb71c1bee7cbc59b844079aad2ba7afc26df3610f572a0989515a9a36": "Verbatim upstream MTPLX multilingual tokenizer fixture captured in a managed-engine review receipt",
+    "8e0200b8aae22d5ccdec0412375e95c38ccf47c839556c95a10e9ba930ff4c9f": "Verbatim upstream MTPLX multilingual tokenizer fixture captured in a managed-engine review receipt",
+    "fbecb34e9a8802b1ccac0e73aad938535bc427d05aa182b412fdbf1703e11946": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "48eccb41c452b4d0165382aa51fcfe8795ee7ca90755316ab6ad1c3cce69d21a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "54f754355817ae276dda925fca2cca3c2eacbea745a4d029cc3bf09b76afede0": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "7c8fe32a4c540aed4e44f1da18ad95b5b615bae5d6a9df9d3a84aef1ed546c57": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mtplx/reviewed-source.json": {
+    "ca1081b8f5f7c7f410c0042a260d0ff9f963ef906084b17038e1ffb029e3ed67": "Verbatim upstream MTPLX multilingual tokenizer fixture captured in a managed-engine review receipt",
+    "d82cd0a8235a7cfaee540798dbbca686ca99ea787e586bc54e977221aec2a004": "Verbatim upstream MTPLX multilingual tokenizer fixture captured in a managed-engine review receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mtplx/source-electron/build-proofs/15c8afd88913637952a36e61c8542e7856e053d6/pip-report.json": {
+    "7dfd19f3dd4bc77e160a19aaf9ca45ceae5e7445ee337e3471022ba24f4bc967": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-mtplx/source-electron/build-proofs/9882703f3105363ddc37eca9f97aa09a1d387112/pip-report.json": {
+    "7dfd19f3dd4bc77e160a19aaf9ca45ceae5e7445ee337e3471022ba24f4bc967": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-omlx/pip-report-v0.7.2.json": {
+    "31a220e7467b5c91fe2a9a8bec73444503d23237a9942275a972272ce37e46db": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "7dfd19f3dd4bc77e160a19aaf9ca45ceae5e7445ee337e3471022ba24f4bc967": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-omlx/pip-report-v0.7.3.json": {
+    "0e44fadbd530a5a9f255cb10a093bea2344770c51abd498dc28421d397999888": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "4d937a3a8741eaa1ef4865f9f732292d89f77b73377a1a1dbf891e42c7d2e6e8": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-omlx/source-electron-attempt3/pip-report-v0.7.2.json": {
+    "31a220e7467b5c91fe2a9a8bec73444503d23237a9942275a972272ce37e46db": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "7dfd19f3dd4bc77e160a19aaf9ca45ceae5e7445ee337e3471022ba24f4bc967": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-omlx/source-electron-attempt3/pip-report-v0.7.3.json": {
+    "0e44fadbd530a5a9f255cb10a093bea2344770c51abd498dc28421d397999888": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "4d937a3a8741eaa1ef4865f9f732292d89f77b73377a1a1dbf891e42c7d2e6e8": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/candidate.patch": {
+    "9fdeaf1078781900c3120a2b22fbd4fcf8201f009f25bf42e35a6d2b4a41bc2e": "Verbatim upstream MLX-Serve README language link captured in a managed-engine review receipt",
+    "c5ff14275a19db10dfc95598975974331d2f5b12c900b644aec196a3eaa6172e": "Verbatim upstream MLX-Serve README language link captured in a managed-engine review receipt",
+    "48eccb41c452b4d0165382aa51fcfe8795ee7ca90755316ab6ad1c3cce69d21a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "54f754355817ae276dda925fca2cca3c2eacbea745a4d029cc3bf09b76afede0": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "7c8fe32a4c540aed4e44f1da18ad95b5b615bae5d6a9df9d3a84aef1ed546c57": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "4e08f5c6ed5098257f89a5968e386b7f9bd7db0457b8bdac014bd276b4164578": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "d1e964d8f6e29b87edcb1f63fd454e0a08c2104f7db59147f99ce7bc81630f56": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/source-electron-attempt2/build-proofs/2420894078c4414324990cf732f0a4dbd9223ba3/pip-report.json": {
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "c96326fc5a722db0dee4a731a801243b22420518cc25fd105876ebedf779b626": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "51916e307599b46fb7608aaf63ac986ace1586d8513a8b97dc4fae5d6f349b27": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/source-electron-attempt4/build-proofs/2420894078c4414324990cf732f0a4dbd9223ba3/pip-report.json": {
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "c96326fc5a722db0dee4a731a801243b22420518cc25fd105876ebedf779b626": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "51916e307599b46fb7608aaf63ac986ace1586d8513a8b97dc4fae5d6f349b27": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/source-electron-final-renderer-attempt1/build-proofs/2420894078c4414324990cf732f0a4dbd9223ba3/pip-report.json": {
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "c96326fc5a722db0dee4a731a801243b22420518cc25fd105876ebedf779b626": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "51916e307599b46fb7608aaf63ac986ace1586d8513a8b97dc4fae5d6f349b27": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/source-electron-final-renderer/build-proofs/2420894078c4414324990cf732f0a4dbd9223ba3/pip-report.json": {
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "c96326fc5a722db0dee4a731a801243b22420518cc25fd105876ebedf779b626": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "51916e307599b46fb7608aaf63ac986ace1586d8513a8b97dc4fae5d6f349b27": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/source-electron/build-proofs/2420894078c4414324990cf732f0a4dbd9223ba3/pip-report.json": {
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "c96326fc5a722db0dee4a731a801243b22420518cc25fd105876ebedf779b626": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "51916e307599b46fb7608aaf63ac986ace1586d8513a8b97dc4fae5d6f349b27": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/row3249-rapid/source-electron/build-proofs/52642bde6c59e3e8fb011560ae7c2c9886ecc870/pip-report.json": {
+    "6ca8f346e94c014eba23a31d608b99f31989d863606c18d9af79ffc9c22a646d": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "33a146a9cadb21c66f95ab6b7482ab5f2ea402b174a2ba914591fe5724e91a11": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "68ec725c9d7d8dac9e08d4153e45cf61b6f60d3b72627a2dfd8cca894c246f9a": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "c96326fc5a722db0dee4a731a801243b22420518cc25fd105876ebedf779b626": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt",
+    "51916e307599b46fb7608aaf63ac986ace1586d8513a8b97dc4fae5d6f349b27": "Verbatim upstream PyPI package metadata captured in a pip-report build proof receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/06cbb7df67f8900eac1e3aa7fa97e623fecf6e900f7d6b3f74f2e40c80683b6b.json": {
+    "0b8a386e87d4b718fb365585d534304b11b6642d98e54c134dfa7aae1111d81d": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/0785b7acb19d45cfb2ba73b536f4d47e652155b436c23678739fd56ce12bde49.json": {
+    "d04063bcf9b323d0dd91dde0012ab0180c04ce80d76fc7d03aac91e7cc554557": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/085500dba84075563bc18a140055a8df9236d194588c709c4c21f78995d681c8.json": {
+    "7861da0507c6f75741fd2636e775305b80a7f9293db064fec0ecc5de1f502c58": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/08c2d6cd28f26b248b34f6a97b5088a84550fbca6e18ffe6c55439b18bdd745f.json": {
+    "ca4776de7d359d54b38f7cb6500f6375663c0a8a94dcb475ecff05fbf32becdc": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/1007737918cd72ea99547c3ba3000c8fd8846a1ca49f189d3166d2a6a7235cb8.json": {
+    "b7f27ec1786ff495045f4e27e9a4c2e894ece9b16aa08c83be2813f8817fa3ba": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/28d3ed37b885734515f8cec72163d27ee52966e59ab5cba24121aca831485b2e.json": {
+    "c98ae98e25b69d75b0c20b1ec12a7ca771de12909b8ae02071ee8a2a8c7762e0": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/3a96820312265bb88f0773927c0b55b5bd27e10e33cfb44ca540986977dbc5bb.json": {
+    "40f68957bbd0a13670d25725e6d6fd5c8991e8508095d40ecfd0c293e9f16bce": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/53126fba52a8f2c17214e48b250547049184bfbe7f38a25ca8cdd0519634b85c.json": {
+    "1d343e19da600381c8b656bb2c43eca74d54feb183f684f2a64c3e9d2572698b": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/62bb5dcaa60a385f71ab74ea8a4e341cfa0e795cf84fad616fadca33a5ea5be9.json": {
+    "0c6d3c01041117d793075a6304e446813aa239759cc1abdc6f5247d65cc7f04f": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/652302a0b5efac24531a4061c232b24a652d5040ed963e5b599570b9f232f6de.json": {
+    "9eb4e9583fca82b9a11240c3b541d74db40f61ce282d6e61e2e6051ef97d2896": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/697156d9438ed3561fd2b022e86d9f5ad56dc00f7a1ba991ebfabf8942debc34.json": {
+    "a6d0b0bc02800477b1910e5a76c3915c97b1b6ea91877cf9f4cdbef6a9a392e5": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/8737f314bed355231f1de3530f7d9897dc0726d4b5b62773b9c4157a1bacbb10.json": {
+    "f1c998da9d64ece349c289c8bc719a4030591c814d04177365a0d52fd3314c21": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/99b0cfdfa3fabf61dc05e1c97dfbc8b10e6a3beee6826f18778feab0684e7d08.json": {
+    "72dc888c7d07311b868c8afaa3266d8ca2b8c1f5c8493e23341b8e8f176e5bf7": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/b1f5165d49ec3b9cbc0bdb63e46578d07dc8601859629e1f489af3a22ab9cdb3.json": {
+    "e6cd6e12c53cdf5923b2634d4900f8bf7767f2d3b74aac23147087f95b2bd177": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/b37f522e8b77527953579f2c9ef62576db77f00e99cfe9b2f249df993781d739.json": {
+    "bf9fe8b7b24d1b7f28be5b47d8ef75dcdc1817b19b6eb7556b876c5f402e4a67": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/c3b34a91d0b362071e58ced186429d0fa3939ed49f08abffbcf2bf71b58352f8.json": {
+    "d09c47bd2a5444a3bf3b8b4e8e6ca3c583f64aacbcf70e080fd431babd1ff7df": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/d57caca148f9a3238307b0952c709ac439ddd8eda31924082ca7ea32daf1d065.json": {
+    "237fb21d1e3c001324c51f7544573ff390b3ad7ce2fd0ba1525ec96956c8972f": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/hf-cache/f7715cea52e0b12c6215904cc010f305678f1f4b3b552b6bf8551c8c0a119952.json": {
+    "f88f6352f54b1c9edc5e1ae430a2b40947539d0740a36a0a3aed82fc5049b20d": "Verbatim Hugging Face API response (upstream chat template tokens or model-card metadata) captured in a prefix-metadata receipt"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/Models/Gemma4.swift",
+  "beforeSha256": "cc2567321563682f0ddccc8891ed66970f9ecc042580a12a8c606f91fc802fa0",
+  "afterSha256": "b9d9fc35173136aab00d4ffb5153b6bc1d410e2b2f7bec8371f848615c6bc7d2",
+  "patch": "mlx-swift-lm-gemma4-v153-row-1041-586-1205.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "cc2567321563682f0ddccc8891ed66970f9ecc042580a12a8c606f91fc802fa0",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gemma4-v153-row-1041-586-1205.patch",
+          "afterSha256": "7acc4bfe190e2a733798059d81ec84f94d28ecbbf9dca43b0a726e7aef2ac7f0"
+        },
+        {
+          "patch": "mlx-swift-lm-gemma4-vlm-compiled-decode.patch",
+          "afterSha256": "b9d9fc35173136aab00d4ffb5153b6bc1d410e2b2f7bec8371f848615c6bc7d2"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "7acc4bfe190e2a733798059d81ec84f94d28ecbbf9dca43b0a726e7aef2ac7f0",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gemma4-vlm-compiled-decode.patch",
+          "afterSha256": "b9d9fc35173136aab00d4ffb5153b6bc1d410e2b2f7bec8371f848615c6bc7d2"
+        }
+      ]
+    }
+  ]
+}

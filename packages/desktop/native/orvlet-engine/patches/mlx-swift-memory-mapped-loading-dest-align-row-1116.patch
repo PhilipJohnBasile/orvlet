@@ -1,0 +1,11 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -668,6 +668,8 @@
+           } scratch;
+           const auto& first_slice = work.slices[span.slice_begin];
+           const bool read_direct = span.slice_count == 1 &&
++              reinterpret_cast<uintptr_t>(first_slice.destination) %
++                      work.page_size == 0 &&
+               first_slice.file_offset % work.page_size == 0 &&
+               first_slice.file_offset == span.start &&
+               first_slice.length == span_length &&

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Orvlet for Office</title>
+    <link rel="stylesheet" href="/taskpane.css" />
+    <script src="https://officeapis.public.onecdn.static.microsoft/1/office.js" type="text/javascript"></script>
+    <script src="/taskpane.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <h1>Orvlet</h1>
+      <p id="office-status" role="status">Connecting to Office…</p>
+      <section aria-labelledby="context-heading">
+        <h2 id="context-heading">Document selection</h2>
+        <p>Read or change only the selection when you press a button.</p>
+        <button id="read-selection" type="button" disabled>Read selection</button>
+        <label for="selection">Selected text</label>
+        <textarea id="selection" rows="8" maxlength="18000"></textarea>
+      </section>
+      <section aria-labelledby="ask-heading">
+        <h2 id="ask-heading">Ask Orvlet</h2>
+        <label for="workspace">Open Orvlet workspace</label>
+        <select id="workspace" disabled>
+          <option value="">Open a project in Orvlet first</option>
+        </select>
+        <label for="request">What should Orvlet do?</label>
+        <textarea id="request" rows="3" maxlength="3000" placeholder="For example, summarize the selection."></textarea>
+        <button id="ask-orvlet" type="button" disabled>Ask Orvlet</button>
+        <p>Orvlet asks you to confirm before it starts a task.</p>
+      </section>
+      <section aria-labelledby="insert-heading">
+        <h2 id="insert-heading">Insert an answer</h2>
+        <p>Paste an Orvlet answer here, then choose where to insert it by selecting text in Office.</p>
+        <label for="insert-text">Text to insert</label>
+        <textarea id="insert-text" rows="5" maxlength="100000"></textarea>
+        <button id="replace-selection" type="button" disabled>Replace selection</button>
+      </section>
+      <p id="task-identity" role="status" aria-live="polite"></p>
+      <p id="result" role="status" aria-live="polite"></p>
+    </main>
+  </body>
+</html>

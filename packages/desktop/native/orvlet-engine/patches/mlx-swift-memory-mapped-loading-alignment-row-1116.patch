@@ -1,0 +1,113 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -3,6 +3,7 @@
+ #include <json.hpp>
+ #include <array>
+ #include <cstdint>
++#include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+ #include <filesystem>
+@@ -398,6 +399,12 @@
+   const size_t data_size = file_size - data_start;
+   std::unordered_map<std::string, array> result;
+   std::unordered_map<std::string, std::string> metadata_map;
++  // Alignment-aware load accounting (row 1116): tensors that map zero-copy
++  // versus tensors copied on their own into an aligned allocation.
++  size_t mapped_bytes = 0;
++  size_t mapped_tensors = 0;
++  size_t copied_bytes = 0;
++  size_t copied_tensors = 0;
+   bool has_max_buffer_length = false;
+   size_t max_buffer_length = 0;
+   for (const auto& item : metadata.items()) {
+@@ -436,12 +443,32 @@
+           "[load_safetensors] Tensor byte count differs from its shape for " +
+           item.key());
+     }
+-    if (element_count == 0) {
+-      throw MMapUnavailable{};
+-    }
+-
+     const size_t tensor_start = data_start + data_offsets[0];
+     const size_t tensor_end = data_start + data_offsets[1];
++    const size_t tensor_bytes = data_offsets[1] - data_offsets[0];
++    // Per-tensor copy path (row 1116): a tensor that cannot be exposed
++    // zero-copy is copied alone into a fresh aligned allocation; the rest of
++    // the file keeps mapping. A realigned copy of the whole checkpoint is
++    // never written.
++    auto copy_tensor = [&]() {
++      auto copy_buffer = allocator::malloc(tensor_bytes);
++      if (tensor_bytes > 0 && copy_buffer.ptr() == nullptr) {
++        throw MMapUnavailable{};
++      }
++      array copied(copy_buffer, shape, type);
++      if (tensor_bytes > 0) {
++        // Buffer::ptr() is the MTLBuffer on Metal; the CPU-visible bytes are
++        // array::data (the same access Load::eval_cpu uses after malloc).
++        std::memcpy(copied.data<char>(), file_bytes + tensor_start, tensor_bytes);
++      }
++      result.insert({item.key(), std::move(copied)});
++      copied_bytes += tensor_bytes;
++      copied_tensors += 1;
++    };
++    if (element_count == 0) {
++      copy_tensor();
++      continue;
++    }
+     const size_t aligned_start = tensor_start - tensor_start % page_size;
+     if (tensor_end > std::numeric_limits<size_t>::max() - (page_size - 1)) {
+       throw MMapUnavailable{};
+@@ -451,9 +478,12 @@
+     const size_t aligned_length = aligned_end - aligned_start;
+     if (aligned_end > mapping_size || aligned_length == 0 ||
+         aligned_length >
+-            static_cast<size_t>(std::numeric_limits<ShapeElem>::max()) ||
+-        (tensor_start - aligned_start) % item_size != 0) {
++            static_cast<size_t>(std::numeric_limits<ShapeElem>::max())) {
+       throw MMapUnavailable{};
++    }
++    if ((tensor_start - aligned_start) % item_size != 0) {
++      copy_tensor();
++      continue;
+     }
+     if (!has_max_buffer_length) {
+       try {
+@@ -468,13 +498,15 @@
+       }
+     }
+     if (aligned_length > max_buffer_length) {
+-      throw MMapUnavailable{};
++      copy_tensor();
++      continue;
+     }
+ 
+     auto buffer = allocator::make_buffer(
+         const_cast<uint8_t*>(file_bytes + aligned_start), aligned_length);
+     if (buffer.ptr() == nullptr) {
+-      throw MMapUnavailable{};
++      copy_tensor();
++      continue;
+     }
+     PendingMetalBuffer pending_buffer{buffer};
+     array mapped_storage(
+@@ -495,7 +527,18 @@
+         tensor.data_size(),
+         static_cast<int64_t>((tensor_start - aligned_start) / item_size));
+     result.insert({item.key(), std::move(tensor)});
+-  }
++    mapped_bytes += tensor_bytes;
++    mapped_tensors += 1;
++  }
++  std::fprintf(
++      stderr,
++      "orvlet-engine: safetensors alignment-aware load: mapped %zu bytes in "
++      "%zu tensors, copied %zu bytes in %zu tensors (%s)\n",
++      mapped_bytes,
++      mapped_tensors,
++      copied_bytes,
++      copied_tensors,
++      file.c_str());
+   return {result, metadata_map};
+ }
+ } // namespace

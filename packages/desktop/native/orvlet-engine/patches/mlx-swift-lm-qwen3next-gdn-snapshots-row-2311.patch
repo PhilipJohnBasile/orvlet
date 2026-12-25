@@ -1,0 +1,11 @@
+--- a/Libraries/MLXLLM/Models/Qwen3Next.swift
++++ b/Libraries/MLXLLM/Models/Qwen3Next.swift
+@@ -314,7 +314,7 @@
+             MLXArray(invScale).asType(dtype)
+             * MLXFast.rmsNorm(kOut, weight: MLXArray.mlxNone, eps: 1e-6)
+ 
+-        let (out, newState) = gatedDeltaUpdate(
++        let (out, newState, _) = gatedDeltaUpdate(
+             q: qOut,
+             k: kOut,
+             v: vOut,

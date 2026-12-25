@@ -1,0 +1,88 @@
+--- a/Libraries/MLXVLM/Models/Idefics3.swift
++++ b/Libraries/MLXVLM/Models/Idefics3.swift
+@@ -622,17 +622,55 @@
+             return sanitizedWeights
+         }
+     }
++}
++
++// MARK: - Projected image-feature store hook (Orvlet local patch)
++
++/// Present only in Orvlet's exact-hash patched checkout, so the engine cannot compile against an
++/// unpatched MLXVLM (specs/orvlet-engine-vlm-feature-cache-v153-row-1041.md).
++public let orvletImageFeatureCacheRevision = 3
++
++/// An owner-provided store of projected image features. `compute` runs the vision encoder and
++/// projector for `pixels`; a store may return stored arrays for identical input instead.
++/// `context` names the call site and anything besides the pixel tensor that shapes the result.
++public protocol VLMImageFeatureStore: AnyObject, Sendable {
++    func featureArrays(
++        pixels: MLXArray, context: String, featureDType: DType, compute: () throws -> [MLXArray]
++    ) rethrows -> [MLXArray]
++}
++
++extension VLMImageFeatureStore {
++    /// One feature array, stored as a one-array entry.
++    public func features(
++        pixels: MLXArray, context: String, featureDType: DType, compute: () throws -> MLXArray
++    ) rethrows -> MLXArray {
++        try featureArrays(pixels: pixels, context: context, featureDType: featureDType) {
++            [try compute()]
++        }[0]
++    }
++}
++
++/// A vision model whose encoder/projector call site consults an attached ``VLMImageFeatureStore``.
++public protocol VLMImageFeatureStoreAttaching: AnyObject {
++    var imageFeatureStore: (any VLMImageFeatureStore)? { get set }
++}
++
++/// A store context naming the family and every media grid.
++public func vlmImageFeatureContext(_ family: String, frames: [THW]) -> String {
++    family + ":" + frames.map { "\($0.t)x\($0.h)x\($0.w)" }.joined(separator: ",")
+ }
+ 
+ // MARK: - Model
+ 
+-public class Idefics3: Module, VLMModel, KVCacheDimensionProvider {
++public class Idefics3: Module, VLMModel, KVCacheDimensionProvider, VLMImageFeatureStoreAttaching {
+     @ModuleInfo(key: "vision_model") private var visionModel: Vision.VisionModel
+     @ModuleInfo(
+         key: "language_model"
+     ) private var languageModel: Language.LanguageModel
+     @ModuleInfo(key: "connector") private var connector: Idefics3Connector
+     public let config: Idefics3Configuration
++    /// Attached by the model's owner; nil computes every image.
++    public var imageFeatureStore: (any VLMImageFeatureStore)?
+ 
+     public var vocabularySize: Int { config.vocabSize }
+     public var kvHeads: [Int] { languageModel.kvHeads }
+@@ -665,14 +703,20 @@
+         }
+ 
+         let inputs_embeds = languageModel.getEmbeddings(for: inputIds)
+-        let (pooler_output, _, _) = visionModel(
+-            pixelValues,
+-            outputHiddenStates: true
+-        )
+-        // Match dtype with inputs_embeds
+-        let image_features = connector(
+-            pooler_output.asType(inputs_embeds.dtype)
+-        )
++        let encode: () -> MLXArray = {
++            let (pooler_output, _, _) = self.visionModel(
++                pixelValues,
++                outputHiddenStates: true
++            )
++            // Match dtype with inputs_embeds
++            return self.connector(
++                pooler_output.asType(inputs_embeds.dtype)
++            )
++        }
++        let image_features =
++            imageFeatureStore?.features(
++                pixels: pixelValues, context: "idefics3", featureDType: inputs_embeds.dtype,
++                compute: encode) ?? encode()
+ 
+         let final = prepareInputsForMultimodal(
+             imageFeatures: image_features,

@@ -1,0 +1,73 @@
+--- a/Libraries/MLXLLM/Models/OlmoE.swift
++++ b/Libraries/MLXLLM/Models/OlmoE.swift
+@@ -128,8 +128,12 @@
+             scores = selected
+         }
+ 
++        // Orvlet: measured forward stages (row 1591); nothing changes unless a probe is armed.
++        OrvletForwardStageProbe.mark(.router, inds, scores)
+         let y = switchMLP(x, inds)
+-        return weightedExpertSum(y, scores)
++        let out = weightedExpertSum(y, scores)
++        OrvletForwardStageProbe.mark(.expertCompute, out)
++        return out
+     }
+ }
+ 
+@@ -154,8 +158,16 @@
+     func callAsFunction(
+         _ x: MLXArray, mask: MLXFast.ScaledDotProductAttentionMaskMode, cache: KVCache?
+     ) -> MLXArray {
+-        var x = x + attention(inputLayerNorm(x), mask: mask, cache: cache)
+-        x = x + mlp(postAttentionLayerNorm(x))
++        let normed = inputLayerNorm(x)
++        OrvletForwardStageProbe.mark(.normalization, normed)
++        let attended = attention(normed, mask: mask, cache: cache)
++        OrvletForwardStageProbe.mark(.attention, attended)
++        var x = x + attended
++        OrvletForwardStageProbe.mark(.normalization, x)
++        let postNormed = postAttentionLayerNorm(x)
++        OrvletForwardStageProbe.mark(.normalization, postNormed)
++        x = x + mlp(postNormed)
++        OrvletForwardStageProbe.mark(.normalization, x)
+         return x
+     }
+ }
+@@ -180,14 +192,19 @@
+ 
+     func callAsFunction(_ inputs: MLXArray, cache: [KVCache]? = nil) -> MLXArray {
+         var h = embedTokens(inputs)
++        OrvletForwardStageProbe.mark(.embedding, h)
+ 
+         let mask = createAttentionMask(h: h, cache: cache?.first)
+ 
+         for (i, layer) in layers.enumerated() {
++            OrvletForwardStageProbe.layer(i)
+             h = layer(h, mask: mask, cache: cache?[i])
+         }
++        OrvletForwardStageProbe.layer(nil)
+ 
+-        return norm(h)
++        let out = norm(h)
++        OrvletForwardStageProbe.mark(.normalization, out)
++        return out
+     }
+ }
+ 
+@@ -211,11 +228,11 @@
+     }
+ 
+     public func callAsFunction(_ inputs: MLXArray, cache: [KVCache]?) -> MLXArray {
+-        let out = model(inputs, cache: cache)
+-        if let lmHead {
+-            return lmHead(out)
+-        } else {
+-            return model.embedTokens.asLinear(out)
++        OrvletForwardStageProbe.forward(self, inputs, cacheOffset: cache?.first?.offset) {
++            let out = model(inputs, cache: cache)
++            let logits = lmHead.map { $0(out) } ?? model.embedTokens.asLinear(out)
++            OrvletForwardStageProbe.mark(.outputHead, logits)
++            return logits
+         }
+     }
+ 

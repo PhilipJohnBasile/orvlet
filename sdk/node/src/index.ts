@@ -1,0 +1,200 @@
+// Copyright 2026 The Orvlet contributors
+// SPDX-License-Identifier: Apache-2.0
+export {
+  allowOnceIf,
+  DEFER_PERMISSION,
+  denyAll,
+  OrvletAcpClient,
+  OrvletAcpError,
+  OrvletUnsupportedMethodError,
+  activeTraceContext,
+  parseServerCapabilities,
+  resolveOrvletCommand,
+  validateInlineDefinitions,
+  type ApprovalAnswer,
+  type ApprovalHandler,
+  type PermissionDecision,
+  type PermissionRequestHints,
+  type PermissionRequestSubagent,
+  type OrvletInlineAgent,
+  type OrvletInlineDefinitions,
+  type OrvletInlineSkill,
+  type OrvletAcpClientOptions,
+  type OrvletSessionOptions,
+  type OrvletCommandSource,
+  type ResolvedOrvletCommand,
+  type ResolveOrvletCommandOptions,
+  type PermissionOption,
+  type PermissionRequest,
+  type ClientProtocolApi,
+  type CommandExecResult,
+  type CommandOutput,
+  type ConfigWriteEdit,
+  type FsEntry,
+  type OrvletServerCapabilities,
+  type OrvletTraceContext,
+  type PluginReloadResult,
+  type PromptContent,
+  type PromptOptions,
+  type PromptResult,
+  type ResourceAttachment,
+  type ResourceReference,
+  type TurnPage,
+  type TurnPageView,
+  type SessionUpdate,
+} from "./acp-client.js";
+export {
+  OrvletClientCapabilityHub,
+  OrvletCapabilityUnavailableError,
+  type CapabilityHubClient,
+  type ClientCapabilityHandler,
+} from "./client-capabilities.js";
+export {
+  PrewarmedOrvletAgent,
+  closeUnclaimedSpares,
+  prewarmAgent,
+  unclaimedSpareCount,
+  type OrvletClaimInput,
+  type OrvletClaimedAgent,
+  type OrvletPrewarmOptions,
+} from "./prewarm.js";
+export type { AppendContextItem, ForkSessionInput, ForkSessionResult, SessionTurn } from "./acp-session-extras.js";
+export {
+  promptMeta,
+  readRunSummary,
+  toolDisplayOf,
+  TERMINAL_REASONS,
+  type PromptCaps,
+  type PromptRunOptions,
+  type RunSummary,
+  type RunTimings,
+  type RunUsage,
+  type TerminalReason,
+  type ToolDisplay,
+  type ToolFileReference,
+  type ToolIcon,
+  type ToolOutcome,
+} from "./host-results.js";
+export { OrvletTurnHandle, type TurnResult } from "./turn-handle.js";
+export {
+  type McpControlServer,
+  type McpControlTool,
+  type McpToolCallResult,
+  type McpToolPolicy,
+  type OrvletMcpServerInput,
+} from "./host-mcp.js";
+export {
+  taskForest,
+  type TaskEvent,
+  type TaskEventOptions,
+  type TaskNode,
+  type TaskSnapshot,
+  type TaskStatus,
+  type TaskTextChunk,
+} from "./host-tasks.js";
+export {
+  hookAnswer,
+  HOOK_EVENTS,
+  type DeferredToolCall,
+  type OrvletHookCallback,
+  type OrvletHookContext,
+  type OrvletHookEvent,
+  type OrvletHookInput,
+  type OrvletHookOutput,
+  type OrvletHookRegistration,
+  type OrvletHookRunEvent,
+  type OrvletHooks,
+} from "./host-hooks.js";
+export type {
+  ContextDetailItem,
+  ContextRowId,
+  ContextUsageReport,
+  ContextUsageRow,
+  EffectiveConfiguration,
+  EffectiveSettings,
+  OrvletIsolation,
+  SessionCapabilities,
+} from "./host-introspection.js";
+export {
+  OrvletSessionCatalog,
+  OrvletSessionCatalogError,
+  type CatalogMessage,
+  type CatalogSession,
+  type CatalogSubagent,
+  type ListSessionsQuery,
+  type OrvletSessionCatalogOptions,
+  type SessionSource,
+} from "./session-catalog.js";
+export {
+  OrvletEmbedHost,
+  type EmbedAgentClient,
+  type OrvletEmbedHostOptions,
+  type OrvletEmbedPolicy,
+} from "./embed-host.js";
+export {
+  EMBED_PROTOCOL_VERSION,
+  type EmbedAttachmentPolicy,
+  type EmbedErrorCode,
+  type EmbedEvent,
+  type EmbedRequest,
+  type EmbedResponse,
+} from "./embed-protocol.js";
+export {
+  fileEmbedSessionStore,
+  memoryEmbedSessionStore,
+  type EmbedSessionRecord,
+  type EmbedSessionStore,
+} from "./embed-session-store.js";
+export {
+  jsonFileSessionStore,
+  memorySessionStore,
+  type OrvletSessionSnapshot,
+  type OrvletSessionStore,
+} from "./session-store.js";
+export { EMBED_FRAME_CSP, EMBED_FRAME_CSS, EMBED_SCRIPT_HEADERS, embedFrameDocument } from "./embed-frame.js";
+export {
+  OrvletServeClient,
+  OrvletServeError,
+  OrvletServeStream,
+  type ServeEvent,
+  type ServeMessageState,
+  type ServeRun,
+  type ServeSendOptions,
+} from "./serve-client.js";
+export { OrvletSystemOneClient } from "./system-one-client.js";
+export {
+  choice,
+  noul,
+  score,
+  OrvletSystemOneError,
+  type ChoiceQuestion,
+  type NoulQuestion,
+  type ScoreQuestion,
+  type ChoiceAnswer,
+  type NoulAnswer,
+  type ScoreAnswer,
+  type SystemOneQuestion,
+  type SystemOneQuestions,
+  type SystemOneRequest,
+  type SystemOneImage,
+  type SystemOneAnswer,
+  type SystemOneAnswers,
+  type SystemOneResult,
+  type SystemOneCompute,
+  type SystemOneMetadata,
+  type SystemOneComputePrecision,
+} from "./system-one.js";
+
+export {
+  fitDecisionCalibration,
+  verifyDecisionCalibration,
+  applyDecisionCalibration,
+  systemOneCriteriaHash,
+  systemOneTaskHash,
+  type DecisionCalibrationBinding,
+  type DecisionLabelSource,
+  type LabelledDecisionExample,
+  type DecisionCalibrationArtifact,
+  type DecisionCalibrationMetrics,
+  type DecisionReliabilityBin,
+} from "./system-one-calibration.js";

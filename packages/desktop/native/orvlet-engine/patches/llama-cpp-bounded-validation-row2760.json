@@ -1,0 +1,9 @@
+{
+  "revision": "e50c254a22c590c9d2a60db86690d48d42497e2b",
+  "file": "src/llama-model-loader.cpp",
+  "patch": "llama-cpp-bounded-validation-row2760.patch",
+  "beforeSha256": "8764cb2ba9b435dca83b02d72b39db08344b06bad5d1fbe2fa58b670ad073dac",
+  "afterSha256": "4baa46bb6b496a4c2ec633253bed7694092d2ddf8e9c5db9cc890af1cd69130d",
+  "patchSha256": "faa8459963a8e9e2a20094cac131ad66262ab41201b3987a44163245361f3940",
+  "previousSha256": "86af8d3cb076de82c48e30a5e525748dd17db14cf0d58d77944950171cd6adf5"
+}

@@ -1,0 +1,123 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/Qwen35.swift",
+  "beforeSha256": "22a89a78ba8114b436c585555c77d4e068b971b820e46bacae966ad1c223cda3",
+  "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672",
+  "patch": "mlx-swift-lm-qwen35-tree-gdn-row-2225.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "22a89a78ba8114b436c585555c77d4e068b971b820e46bacae966ad1c223cda3",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-qwen35-hybrid-rewind-row-504.patch",
+          "afterSha256": "13d22a837b874e51f06f5c8a1dc19500003c39696864bc37e4fc1325dc6e19be"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-gdn-verify-snapshots-row-2311.patch",
+          "afterSha256": "49f6c3e3f3af4aa14e0bd5359a8e6f356b78feff35149cb5933622db2a966a54"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-tree-gdn-row-2225.patch",
+          "afterSha256": "ecb5fc338d2d29b5b426c465af42d38736d0dc0fd4545e089e41b91111bf2104"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-mtp-plain-forward-row-2311.patch",
+          "afterSha256": "45a8c6852dd3b2da4af26f1cf5b36ed51c8317a8f9764360b3c7a2998580c3e7"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-dflash-capture-row-2014.patch",
+          "afterSha256": "83c3fc71c4455004781c156c37d8544a148e52a4d29801a033487db5b5bc0b3a"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-prepared-projection-sources-row-2014.patch",
+          "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "13d22a837b874e51f06f5c8a1dc19500003c39696864bc37e4fc1325dc6e19be",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-qwen35-gdn-verify-snapshots-row-2311.patch",
+          "afterSha256": "49f6c3e3f3af4aa14e0bd5359a8e6f356b78feff35149cb5933622db2a966a54"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-tree-gdn-row-2225.patch",
+          "afterSha256": "ecb5fc338d2d29b5b426c465af42d38736d0dc0fd4545e089e41b91111bf2104"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-mtp-plain-forward-row-2311.patch",
+          "afterSha256": "45a8c6852dd3b2da4af26f1cf5b36ed51c8317a8f9764360b3c7a2998580c3e7"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-dflash-capture-row-2014.patch",
+          "afterSha256": "83c3fc71c4455004781c156c37d8544a148e52a4d29801a033487db5b5bc0b3a"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-prepared-projection-sources-row-2014.patch",
+          "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "49f6c3e3f3af4aa14e0bd5359a8e6f356b78feff35149cb5933622db2a966a54",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-qwen35-tree-gdn-row-2225.patch",
+          "afterSha256": "ecb5fc338d2d29b5b426c465af42d38736d0dc0fd4545e089e41b91111bf2104"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-mtp-plain-forward-row-2311.patch",
+          "afterSha256": "45a8c6852dd3b2da4af26f1cf5b36ed51c8317a8f9764360b3c7a2998580c3e7"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-dflash-capture-row-2014.patch",
+          "afterSha256": "83c3fc71c4455004781c156c37d8544a148e52a4d29801a033487db5b5bc0b3a"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-prepared-projection-sources-row-2014.patch",
+          "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "ecb5fc338d2d29b5b426c465af42d38736d0dc0fd4545e089e41b91111bf2104",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-qwen35-mtp-plain-forward-row-2311.patch",
+          "afterSha256": "45a8c6852dd3b2da4af26f1cf5b36ed51c8317a8f9764360b3c7a2998580c3e7"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-dflash-capture-row-2014.patch",
+          "afterSha256": "83c3fc71c4455004781c156c37d8544a148e52a4d29801a033487db5b5bc0b3a"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-prepared-projection-sources-row-2014.patch",
+          "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "45a8c6852dd3b2da4af26f1cf5b36ed51c8317a8f9764360b3c7a2998580c3e7",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-qwen35-dflash-capture-row-2014.patch",
+          "afterSha256": "83c3fc71c4455004781c156c37d8544a148e52a4d29801a033487db5b5bc0b3a"
+        },
+        {
+          "patch": "mlx-swift-lm-qwen35-prepared-projection-sources-row-2014.patch",
+          "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "83c3fc71c4455004781c156c37d8544a148e52a4d29801a033487db5b5bc0b3a",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-qwen35-prepared-projection-sources-row-2014.patch",
+          "afterSha256": "0d12abf4e8fd279d8398bb3dc94f97c6c19205441c9ad97524b160d193c40672"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+BEGIN:VCARD
+VERSION:4.0
+UID:urn:uuid:11111111-2222-3333-4444-555555555555
+FN:Zoë Ångström, Jr.
+N:Ångström;Zoë;;Jr.;
+ORG:Northwind Traders;Research, Europe
+TITLE:Principal Engineer
+EMAIL;TYPE=work:zoe@example.test
+EMAIL;TYPE=home;PREF=1:zoe.angstrom@example.test
+TEL;TYPE=cell,voice:+1 555 0100
+TEL;TYPE=work:+46 8 555 0101
+NOTE:Line one\nLine two\, with a comma\; and a semicolon. A very long note that
+  needs folding across a physical line boundary so the parser must unfold it.
+END:VCARD
+BEGIN:VCARD
+VERSION:3.0
+UID:urn:uuid:aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+FN:李 明
+N:李;明;;;
+EMAIL:liming@example.test
+TEL;TYPE=HOME:555-0199
+NOTE:Metadata=1 is a value, never a formula.
+END:VCARD

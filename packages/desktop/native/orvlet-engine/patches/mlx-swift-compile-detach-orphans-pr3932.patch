@@ -1,0 +1,20 @@
+--- a/Source/Cmlx/mlx/mlx/compile.cpp
++++ b/Source/Cmlx/mlx/mlx/compile.cpp
+@@ -553,6 +553,17 @@
+       }
+     }
+   }
++  // Detach replaced multi-output sibling trace nodes so their sibling cycle
++  // cannot pin captured input buffers after compile_dfs finishes (PR #3932).
++  for (auto& arr : tape) {
++    if (arr.siblings().empty()) {
++      continue;
++    }
++    if (auto it = old_to_new.find(arr.id());
++        it != old_to_new.end() && it->second.id() != arr.id()) {
++      arr.detach();
++    }
++  }
+   tape = std::move(new_tape);
+ 
+   std::unordered_map<std::uintptr_t, std::vector<std::pair<array, int>>>

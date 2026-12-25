@@ -1,0 +1,9 @@
+# oxfmt Read by default .gitignore and .prettierignore (see oxfmt --help of --ignore-path The explanation).
+# apps/orvlet-cli with self oxfmt (The higher version and format/format:check Screenshots; the roofs oxfmt
+# You should not rewrite their files across the directory, otherwise the two-sided formaters will fight each other.
+apps/orvlet-cli/
+
+# The two fixture is dynamic-workflow The bag of the graph test input, intentionally used for await The illegal TS The language,
+# oxfmt The analysis will report errors; only exclude these two documents, the rest graphs fixture Participate in the format inspection.
+apps/orvlet-cli/packages/dynamic-workflow/tests/graphs/control-flow-for-await.ts
+apps/orvlet-cli/packages/dynamic-workflow/tests/graphs/async-promise-for-await-of.ts

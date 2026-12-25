@@ -1,0 +1,13 @@
+--- a/Libraries/MLXLMCommon/Registries/ModelTypeRegistry.swift
++++ b/Libraries/MLXLMCommon/Registries/ModelTypeRegistry.swift
+@@ -59,4 +59,10 @@
+         creators[modelType] != nil
+     }
+ 
++    /// Every `modelType` registered with this registry, sorted. Lets a caller
++    /// report the architectures a runtime admits without attempting a load.
++    public func registeredTypes() -> [String] {
++        creators.keys.sorted()
++    }
++
+ }

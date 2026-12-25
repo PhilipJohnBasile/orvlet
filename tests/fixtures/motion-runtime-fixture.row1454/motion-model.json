@@ -1,0 +1,14 @@
+{
+  "format": "orvlet-motion-runtime-v1",
+  "name": "Fixture Motion Runtime (tests only)",
+  "license": "Test fixture: a scripted double with no learned weights, shipped for verification only",
+  "fps": 20,
+  "joints": [
+    { "name": "Hips", "parent": null, "offset": [0, 96, 0] },
+    { "name": "Spine", "parent": "Hips", "offset": [0, 12, 0] },
+    { "name": "Head", "parent": "Spine", "offset": [0, 28, 0] },
+    { "name": "LeftLeg", "parent": "Hips", "offset": [9, -4, 0] },
+    { "name": "RightLeg", "parent": "Hips", "offset": [-9, -4, 0] }
+  ],
+  "runtime": { "command": "run.mjs", "args": ["--mode", "ok"] }
+}

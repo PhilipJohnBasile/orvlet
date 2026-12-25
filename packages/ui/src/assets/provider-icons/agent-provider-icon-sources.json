@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-13",
+  "source": {
+    "name": "T3 Code",
+    "commit": "935818e422f9b58c46e14d70f4ef386fa3575105",
+    "license": "MIT",
+    "copyright": "Copyright (c) 2026 T3 Tools Inc.",
+    "licenseFile": "LICENSE",
+    "note": "Geometry copied unchanged from the pinned T3 checkout; each mark remains the property of its brand."
+  },
+  "marks": [
+    {
+      "brand": "Claude",
+      "agentIds": [
+        "claude-code",
+        "claude",
+        "claude-agent",
+        "claude-acp"
+      ],
+      "sourceFile": "apps/web/src/components/Icons.tsx",
+      "sourceSymbol": "ClaudeAI",
+      "normalization": "Path and 0 0 256 257 viewBox unchanged. T3 draws it with fill-[#d97757] in both themes; recorded as the light and dark fill."
+    },
+    {
+      "brand": "OpenAI",
+      "agentIds": [
+        "codex",
+        "codex-acp"
+      ],
+      "sourceFile": "apps/web/src/components/Icons.tsx",
+      "sourceSymbol": "OpenAI",
+      "normalization": "Path, evenodd fill rule and 100 100 411 411 viewBox unchanged. T3 colors it with text-black dark:text-white; recorded as black light and white dark."
+    },
+    {
+      "brand": "OpenCode",
+      "agentIds": [
+        "opencode",
+        "opencode-v2"
+      ],
+      "sourceFile": "packages/provider-opencode/src/client.ts",
+      "sourceSymbol": "openCodeClient.icon",
+      "normalization": "ViewBox, fills and per-path inner-square fill unchanged."
+    },
+    {
+      "brand": "Cursor",
+      "agentIds": [
+        "cursor",
+        "cursor-agent"
+      ],
+      "sourceFile": "packages/provider-cursor/src/client.ts",
+      "sourceSymbol": "cursorClient.icon",
+      "normalization": "ViewBox, fills and path unchanged."
+    },
+    {
+      "brand": "Grok",
+      "agentIds": [
+        "grok",
+        "grok-build"
+      ],
+      "sourceFile": "packages/provider-grok/src/client.ts",
+      "sourceSymbol": "grokClient.icon",
+      "normalization": "ViewBox, fills and both paths unchanged."
+    },
+    {
+      "brand": "Kiro",
+      "agentIds": [
+        "kiro"
+      ],
+      "sourceFile": "packages/provider-kiro/src/client.ts",
+      "sourceSymbol": "kiroClient.icon",
+      "normalization": "The TILE, GHOST, LEFT_EYE and RIGHT_EYE path constants are concatenated exactly as the source composes them; the ghost, eye and tile fills and the evenodd hole are unchanged."
+    },
+    {
+      "brand": "fx",
+      "agentIds": [
+        "fx"
+      ],
+      "sourceFile": "packages/provider-fx/src/client.ts",
+      "sourceSymbol": "fxClient.icon",
+      "normalization": "ViewBox, fills and path unchanged."
+    },
+    {
+      "brand": "Muse Code",
+      "agentIds": [
+        "muse",
+        "muse-code"
+      ],
+      "sourceFile": "packages/provider-muse/src/client.ts",
+      "sourceSymbol": "museClient.icon",
+      "normalization": "ViewBox, fills, gradients (coordinates, gradientUnits and stops) and all three paths unchanged."
+    },
+    {
+      "brand": "Pi",
+      "agentIds": [
+        "pi",
+        "pi-acp"
+      ],
+      "sourceFile": "packages/provider-pi/src/client.ts",
+      "sourceSymbol": "piClient.icon",
+      "normalization": "ViewBox, fills, evenodd fill rule and both paths unchanged."
+    },
+    {
+      "brand": "Agent Client Protocol",
+      "agentIds": [
+        "acp-registry"
+      ],
+      "sourceFile": "packages/provider-acp-registry/src/client.ts",
+      "sourceSymbol": "acpRegistryClient.icon",
+      "normalization": "ViewBox, black/white fills and path unchanged."
+    },
+    {
+      "brand": "Orvlet",
+      "agentIds": [
+        "orvlet",
+        "orvlet-acp"
+      ],
+      "sourceFile": "packages/ui/src/components/ui/OrvletLogo.tsx",
+      "sourceSymbol": "OrvletLogo",
+      "normalization": "The app's own mark, drawn in currentColor by AgentMonochromeIcon; not part of the T3 set."
+    }
+  ],
+  "removed": [
+    {
+      "brand": "Antigravity",
+      "agentIds": [
+        "antigravity"
+      ],
+      "formerAsset": "agent-antigravity.png",
+      "removedAt": "2026-12-13",
+      "reason": "The PNG was byte-identical to the base64 image in T3's apps/web/src/components/Icons.tsx (AntigravityIcon) at the pinned commit, but T3 records no source or license for that raster artwork, so its origin is untraced. The agent now draws Orvlet's neutral BrandMonogram."
+    }
+  ]
+}

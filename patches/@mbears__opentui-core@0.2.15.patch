@@ -1,0 +1,79 @@
+diff --git a/index-ba782b4w.js b/index-ba782b4w.js
+--- a/index-ba782b4w.js
++++ b/index-ba782b4w.js
+@@ -9633,11 +9633,43 @@ function createNode22Backend(modules = loadNode22Modules()) {
+     toArrayBuffer: unsafeArrayBufferAt
+   };
+ }
++function createKoffiPointerFallback(koffi) {
++  const clib = koffi.load(process.platform === "win32" ? "msvcrt.dll" : null);
++  const rawIdentity = clib.func("void *memmove(void *dst, const void *src, size_t n)");
++  return {
++    unsafePointerOf(buffer) {
++      if (isArrayBufferView(buffer) && isArrayBuffer(buffer.buffer)) {
++        const base = toSafeNumberPointer(koffi.address(rawIdentity(buffer.buffer, buffer.buffer, 0)));
++        return base === 0 ? 0 : offsetPointer(base, buffer.byteOffset);
++      }
++      if (isAnyArrayBuffer(buffer)) {
++        return toSafeNumberPointer(koffi.address(rawIdentity(buffer, buffer, 0)));
++      }
++      throw new TypeError(NODE_PTR_VALUE);
++    },
++    unsafeArrayBufferAt(pointer, offset = 0, byteLength) {
++      const addr = (typeof pointer === "bigint" ? pointer : BigInt(pointer)) + BigInt(offset ?? 0);
++      if (addr < 0n) {
++        throw new Error(POINTER_NEGATIVE);
++      }
++      if (!((offset ?? 0) >= 0) || !(byteLength > 0)) {
++        throw new RangeError("unsafeArrayBufferAt needs offset >= 0 and byteLength > 0");
++      }
++      return koffi.view(rawIdentity(addr, addr, 0), byteLength);
++    }
++  };
++}
+ function loadNode22Modules() {
+   const koffiModule = requireModule("koffi");
+-  const unsafePointerModule = requireModule("unsafe-pointer");
++  const koffi = koffiModule.default ?? koffiModule;
++  let unsafePointerModule;
++  try {
++    unsafePointerModule = requireModule("unsafe-pointer");
++  } catch {
++    unsafePointerModule = createKoffiPointerFallback(koffi);
++  }
+   return {
+-    koffi: koffiModule.default ?? koffiModule,
++    koffi,
+     unsafePointerOf: unsafePointerModule.unsafePointerOf,
+     unsafeArrayBufferAt: unsafePointerModule.unsafeArrayBufferAt
+   };
+@@ -9802,14 +9834,16 @@ function loadBackend() {
+   if (isBun) {
+     return createBunBackend(requireModule2("bun:ffi"));
+   }
++  // Orvlet patch (specs/tui.md, "Native renderer binding"): bind through koffi first. Node 26's
++  // experimental node:ffi backend rejects usize, which the renderer's symbols use.
+   try {
+-    const nodeFfi = requireModule2("node:ffi");
+-    return createNodeBackend(nodeFfi.default ?? nodeFfi);
++    return createNode22Backend();
+   } catch (error) {
+     try {
+-      return createNode22Backend();
++      const nodeFfi = requireModule2("node:ffi");
++      return createNodeBackend(nodeFfi.default ?? nodeFfi);
+     } catch (fallbackError) {
+-      return createUnsupportedBackend(fallbackError ?? error);
++      return createUnsupportedBackend(error ?? fallbackError);
+     }
+   }
+ }
+@@ -10051,7 +10085,7 @@ function toNodeFFIType(type, position) {
+     case FFIType.callback:
+       return "pointer";
+     case FFIType.usize:
+-      throw new Error(NODE_USIZE_UNSUPPORTED);
++      return process.arch === "ia32" || process.arch === "arm" ? "u32" : "u64";
+     case FFIType.napi_env:
+     case FFIType.napi_value:
+       throw new Error(NODE_NAPI_UNSUPPORTED);

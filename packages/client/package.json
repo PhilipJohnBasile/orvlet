@@ -1,0 +1,36 @@
+{
+  "name": "@orvlet/client",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./globals": "./src/globals.d.ts",
+    "./conversation/SessionDataLayer": "./src/conversation/SessionDataLayer.ts",
+    "./conversation/ackActivationBarrier": "./src/conversation/ackActivationBarrier.ts",
+    "./conversation/agentConversationTransport": "./src/conversation/agentConversationTransport.ts",
+    "./conversation/agentConversationTransportWorkflowRuns": "./src/conversation/agentConversationTransportWorkflowRuns.ts",
+    "./conversation/agentV4ConnectionHandshake": "./src/conversation/agentV4ConnectionHandshake.ts",
+    "./conversation/attachmentUploadTransaction": "./src/conversation/attachmentUploadTransaction.ts",
+    "./conversation/commandFactory": "./src/conversation/commandFactory.ts",
+    "./conversation/conversationProjectionStore": "./src/conversation/conversationProjectionStore.ts",
+    "./conversation/conversationTransportDelayE2E": "./src/conversation/conversationTransportDelayE2E.ts",
+    "./conversation/focusRankedSnapshotCoalescer": "./src/conversation/focusRankedSnapshotCoalescer.ts",
+    "./conversation/topicWireDecoder": "./src/conversation/topicWireDecoder.ts",
+    "./conversation/transport": "./src/conversation/transport.ts",
+    "./conversation/logger": "./src/conversation/logger.ts",
+    "./conversation/remoteControlLocalHost": "./src/conversation/remoteControlLocalHost.ts"
+  },
+  "scripts": {
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "dependencies": {
+    "@orvlet/rpc": "workspace:*",
+    "@orvlet/services": "workspace:*",
+    "@orvlet/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.2"
+  }
+}

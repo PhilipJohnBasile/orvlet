@@ -1,0 +1,48 @@
+{
+  "manifest_version": "0.3",
+  "name": "orvlet-fixture-word-stats",
+  "display_name": "Word Stats (Orvlet test fixture)",
+  "version": "1.0.0",
+  "description": "Counts words and characters. A dependency-free MCP bundle used to test Orvlet's .mcpb installation.",
+  "author": { "name": "Orvlet contributors" },
+  "license": "Apache-2.0",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "FIXTURE_GREETING": "${user_config.greeting}",
+        "FIXTURE_TOKEN": "${user_config.token}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "orvlet_fixture_word_stats",
+      "description": "Count the words and characters in a text"
+    }
+  ],
+  "keywords": ["test", "fixture"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": { "node": ">=18.0.0" }
+  },
+  "user_config": {
+    "greeting": {
+      "type": "string",
+      "title": "Greeting",
+      "description": "Word the tool starts its answer with",
+      "default": "Hello",
+      "required": true
+    },
+    "token": {
+      "type": "string",
+      "title": "Access token",
+      "description": "Example secret; Orvlet stores it in the system credential store",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

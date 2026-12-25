@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:type="TaskPaneApp">
+  <Id>A8A5C3E2-3477-4D6B-AD89-6AC39E98B019</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Orvlet</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Orvlet" />
+  <Description DefaultValue="Send selected Office text to an Orvlet task and insert text when you choose." />
+  <IconUrl DefaultValue="https://localhost:47361/icon.png" />
+  <HighResolutionIconUrl DefaultValue="https://localhost:47361/icon.png" />
+  <SupportUrl DefaultValue="https://github.com/PhilipJohnBasile/orvlet/issues" />
+  <Hosts>
+    <Host Name="Document" />
+    <Host Name="Workbook" />
+    <Host Name="Presentation" />
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="https://localhost:47361/taskpane.html" />
+  </DefaultSettings>
+  <Permissions>ReadWriteDocument</Permissions>
+</OfficeApp>

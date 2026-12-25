@@ -1,0 +1,193 @@
+--- a/Libraries/MLXLMCommon/Evaluate.swift
++++ b/Libraries/MLXLMCommon/Evaluate.swift
+@@ -989,6 +989,9 @@
+ ///
+ /// Port of `speculative_generate_step()` from https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/generate.py
+ public struct SpeculativeTokenIterator: TokenIteratorProtocol {
++
++    /// Orvlet repository patch marker; see native/orvlet-engine/patches.
++    public static let orvletPreparedLogitsRevision = 2
+ 
+     var y: LMInput.Text
+     var draftY: LMInput.Text
+@@ -1024,6 +1027,12 @@
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+     let numDraftTokens: Int
++
++    // Raw prepared rows participate in the first ordinary speculation round. Preparation
++    // must not consume sampler draws before the draft proposals.
++    private var preparedMainLogits: MLXArray?
++    private var preparedDraftLogits: MLXArray?
++    private var preparedDraftState: LMOutput.State?
+ 
+     // Buffer of accepted tokens from the current speculation round
+     private var pendingTokens = [Int]()
+@@ -1129,59 +1138,55 @@
+         }
+     }
+ 
+-    /// Prefill both main and draft models with the prompt, priming caches for generation
++    /// Prefill both models without changing the first speculation round's sampler order.
+     mutating func prepare(input: LMInput, prefill: PrefillParameters = .init()) throws {
+         processor?.prompt(input.text.tokens)
+         let inputLength = input.text.cacheSequenceLength
+-
+-        // Prefill main model
+-        switch try mainModel.prepare(
+-            input, cache: mainCache, state: state, prefill: prefill)
+-        {
+-        case .tokens(let tokens):
+-            let remainingLength = tokens.cacheSequenceLength
+-            precondition(
+-                remainingLength <= inputLength,
+-                "Main model prepare returned more tokens than it received")
+-            mainCacheStorage.commitProcessedTokens(inputLength - remainingLength)
+-            y = tokens
+-            // the remaining tokens are consumed by the first verify pass; the
+-            // prompt is as processed as prefill will make it
+-            let total = input.text.tokens.size
+-            prefill.progress?(total, total)
+-        case .logits(let result):
+-            mainCacheStorage.commitProcessedTokens(inputLength)
+-            var logits = result.logits[0..., -1, 0...]
+-            logits = processor?.process(logits: logits) ?? logits
+-            let token = sampler.sample(logits: logits)
+-            processor?.didSample(token: token)
+-            y = .init(tokens: token)
+-            state = result.state
+-        }
+-
+-        // Prefill draft model, don't call didSample here -- processor tracks main model's accepted sequence only
+-        // The draft prefill gets no progress callback: the main model's prefill
+-        // already reported the prompt, and a second pass would double-count it.
++        let mainPrepared = try mainModel.prepare(
++            input, cache: mainCache, state: state, prefill: prefill)
+         var draftPrefill = prefill
+         draftPrefill.progress = nil
+-        switch try draftModel.prepare(input, cache: draftCache, state: nil, prefill: draftPrefill)
+-        {
+-        case .tokens(let tokens):
+-            let remainingLength = tokens.cacheSequenceLength
+-            precondition(
+-                remainingLength <= inputLength,
+-                "Draft model prepare returned more tokens than it received")
+-            draftCacheStorage.commitProcessedTokens(inputLength - remainingLength)
+-            draftY = tokens
+-        case .logits(let result):
+-            draftCacheStorage.commitProcessedTokens(inputLength)
+-            var logits = result.logits[0..., -1, 0...]
+-            logits = processor?.process(logits: logits) ?? logits
+-            let token = sampler.sample(logits: logits)
+-            draftY = .init(tokens: token)
+-            asyncEval(draftY.tokens)
+-        }
++        let draftPrepared = try draftModel.prepare(
++            input, cache: draftCache, state: nil, prefill: draftPrefill)
+ 
++        switch (mainPrepared, draftPrepared) {
++        case (.tokens(let mainTokens), .tokens(let draftTokens)):
++            precondition(mainTokens.cacheSequenceLength <= inputLength)
++            precondition(draftTokens.cacheSequenceLength <= inputLength)
++            mainCacheStorage.commitProcessedTokens(inputLength - mainTokens.cacheSequenceLength)
++            draftCacheStorage.commitProcessedTokens(inputLength - draftTokens.cacheSequenceLength)
++            y = mainTokens
++            draftY = draftTokens
++        default:
++            // Normalize mixed prepare modes to complete prompt caches. Retain raw rows,
++            // not sampled tokens: draft-first sampling happens in speculateRound.
++            let mainResult: LMOutput
++            switch mainPrepared {
++            case .logits(let result):
++                mainResult = result
++            case .tokens(let tokens):
++                precondition(tokens.cacheSequenceLength <= inputLength)
++                mainResult = mainModel(tokens[text: .newAxis], cache: mainCache, state: state)
++            }
++            mainCacheStorage.commitProcessedTokens(inputLength)
++            let draftResult: LMOutput
++            switch draftPrepared {
++            case .logits(let result):
++                draftResult = result
++            case .tokens(let tokens):
++                precondition(tokens.cacheSequenceLength <= inputLength)
++                draftResult = draftModel(tokens[text: .newAxis], cache: draftCache, state: nil)
++            }
++            draftCacheStorage.commitProcessedTokens(inputLength)
++            state = mainResult.state
++            preparedMainLogits = mainResult.logits[0..., (-1)..., 0...]
++            preparedDraftLogits = draftResult.logits[0..., -1, 0...]
++            preparedDraftState = draftResult.state
++            y = .init(tokens: MLXArray([Int32]()))
++            draftY = y
++        }
++        let total = input.text.tokens.size
++        prefill.progress?(total, total)
+         try kvCachePlan.applyAndValidate(to: mainCacheStorage)
+         try kvCachePlan.applyAndValidate(to: draftCacheStorage)
+     }
+@@ -1197,13 +1202,20 @@
+         // Draft generation: autoregressive loop with draft model
+         var draftProcessor = processor?.copy()  // Copy to discard later
+         var draftTokens = [MLXArray]()
+-        var draftState: LMOutput.State?
++        var draftState = preparedDraftState
++        preparedDraftState = nil
+         for _ in 0 ..< numDraft {
+-            let draftResult = draftModel(
+-                draftY[text: .newAxis], cache: draftCache, state: draftState)
+-            draftCacheStorage.commitProcessedTokens(draftY.cacheSequenceLength)
+-            draftState = draftResult.state
+-            var draftLogits = draftResult.logits[0..., -1, 0...]
++            var draftLogits: MLXArray
++            if let prepared = preparedDraftLogits {
++                preparedDraftLogits = nil
++                draftLogits = prepared
++            } else {
++                let draftResult = draftModel(
++                    draftY[text: .newAxis], cache: draftCache, state: draftState)
++                draftCacheStorage.commitProcessedTokens(draftY.cacheSequenceLength)
++                draftState = draftResult.state
++                draftLogits = draftResult.logits[0..., -1, 0...]
++            }
+             draftLogits = draftProcessor?.process(logits: draftLogits) ?? draftLogits
+             let draftToken = sampler.sample(logits: draftLogits)
+             draftProcessor?.didSample(token: draftToken)
+@@ -1213,12 +1225,20 @@
+         }
+ 
+         // Verification: main model processes proposals in one pass
+-        let verifyTokens = [y.tokens] + draftTokens
++        let verifyTokens = preparedMainLogits == nil ? [y.tokens] + draftTokens : draftTokens
+         let verifyInput = LMInput.Text(tokens: concatenated(verifyTokens))
+-        let verifyStart = verifyInput.tokens.dim(0) - (numDraft + 1)
+         let mainResult = mainModel(verifyInput[text: .newAxis], cache: mainCache, state: state)
+         mainCacheStorage.commitProcessedTokens(verifyInput.cacheSequenceLength)
+-        let mainLogits = mainResult.logits
++        let mainLogits: MLXArray
++        let verifyStart: Int
++        if let prepared = preparedMainLogits {
++            preparedMainLogits = nil
++            mainLogits = concatenated([prepared, mainResult.logits], axis: 1)
++            verifyStart = 0
++        } else {
++            mainLogits = mainResult.logits
++            verifyStart = verifyInput.tokens.dim(0) - (numDraft + 1)
++        }
+         state = mainResult.state
+ 
+         let mainTokens: MLXArray
+@@ -2262,11 +2282,11 @@
+ ///     concurrent tasks. This is opt-in and only applied on GPU devices that support wired
+ ///     memory control (macOS 15 / iOS 18 / tvOS 18 or newer).
+ /// - Returns: An `AsyncStream` that emits token IDs and a final `.info`, plus a `Task`.
+-public func generateTokenTask(
++public func generateTokenTask<TOKEN: TokenIteratorProtocol>(
+     promptTokenCount: Int,
+     modelConfiguration: ModelConfiguration,
+     tokenizer: Tokenizer,
+-    iterator: consuming TokenIterator,
++    iterator: consuming TOKEN,
+     includeStopToken: Bool = false,
+     wiredMemoryTicket: WiredMemoryTicket? = nil
+ ) -> (AsyncStream<TokenGeneration>, Task<Void, Never>) {

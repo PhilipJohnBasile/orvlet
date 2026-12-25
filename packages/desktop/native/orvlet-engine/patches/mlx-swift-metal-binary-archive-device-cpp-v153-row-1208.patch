@@ -1,0 +1,413 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
+@@ -1,7 +1,15 @@
+ // Copyright © 2023-2024 Apple Inc.
+ 
++#include <cerrno>
+ #include <cstdlib>
++#include <cstdio>
++#include <filesystem>
+ #include <sstream>
++#include <signal.h>
++#include <sys/stat.h>
++#include <sys/statvfs.h>
++#include <sys/sysctl.h>
++#include <unistd.h>
+ 
+ #include <fmt/format.h>
+ 
+@@ -33,7 +41,94 @@
+ namespace {
+ 
+ constexpr const char* default_mtllib_path = METAL_PATH;
++// Large mixture-of-experts packs with custom kernels serialize to more than 512 MiB of
++// pipeline binaries; 2 GiB leaves headroom while the free-space floor below protects the disk.
++constexpr std::uintmax_t max_binary_archive_bytes = 2048ULL * 1024 * 1024;
++// A save is skipped (and retried at the next save point) unless the volume keeps at least this
++// much free space after writing a temporary as large as the cap.
++constexpr std::uintmax_t min_free_bytes_after_archive_save = 8ULL * 1024 * 1024 * 1024;
+ 
++// Keeps only path-safe characters from a cache key component.
++std::string binary_archive_key_component(const std::string& raw) {
++  std::string safe;
++  for (const unsigned char ch : raw) {
++    safe.push_back((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
++            (ch >= '0' && ch <= '9') || ch == '-' || ch == '_'
++        ? static_cast<char>(ch)
++        : '_');
++  }
++  return safe;
++}
++
++// The macOS build identifies the system Metal compiler that produced archived
++// pipeline binaries, so an OS update starts a fresh archive.
++std::string binary_archive_os_build() {
++  char build[64] = {};
++  size_t size = sizeof(build) - 1;
++  if (::sysctlbyname("kern.osversion", build, &size, nullptr, 0) != 0 ||
++      build[0] == '\0') {
++    return "";
++  }
++  return binary_archive_key_component(build);
++}
++
++bool is_uuid_metallib_name(const std::string& name) {
++  if (name.size() != 36 + 9 || name.compare(36, 9, ".metallib") != 0) {
++    return false;
++  }
++  for (size_t i = 0; i < 36; ++i) {
++    const char ch = name[i];
++    const bool dash = i == 8 || i == 13 || i == 18 || i == 23;
++    if (dash ? ch != '-'
++             : !((ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'F') ||
++                 (ch >= 'a' && ch <= 'f'))) {
++      return false;
++    }
++  }
++  return true;
++}
++
++// Removes this device's archives from other OS builds or the legacy unversioned
++// key, temporaries left by exited Engine processes, and serialization
++// temporaries older than an hour. Other devices' archives and unrelated files
++// are left alone.
++void prune_binary_archive_directory(
++    const std::filesystem::path& directory,
++    const std::string& device_prefix,
++    const std::string& current_name) {
++  std::error_code error;
++  const auto now = std::filesystem::file_time_type::clock::now();
++  for (std::filesystem::directory_iterator it(directory, error), end;
++       !error && it != end;
++       it.increment(error)) {
++    std::error_code entry_error;
++    if (it->is_symlink(entry_error) || !it->is_regular_file(entry_error)) {
++      continue;
++    }
++    const auto name = it->path().filename().string();
++    bool remove = false;
++    const auto temporary_marker = name.find(".metalarc.tmp-");
++    if (temporary_marker != std::string::npos) {
++      const auto pid = std::strtol(name.c_str() + temporary_marker + 14, nullptr, 10);
++      remove = pid > 0 && ::kill(static_cast<pid_t>(pid), 0) != 0 &&
++          errno == ESRCH;
++    } else if (name != current_name &&
++               (name == device_prefix + ".metalarc" ||
++                (name.size() > device_prefix.size() + 10 &&
++                 name.compare(0, device_prefix.size() + 1, device_prefix + "-") == 0 &&
++                 name.compare(name.size() - 9, 9, ".metalarc") == 0))) {
++      remove = true;
++    } else if (is_uuid_metallib_name(name)) {
++      const auto modified = it->last_write_time(entry_error);
++      remove = !entry_error && now - modified > std::chrono::hours(1);
++    }
++    if (remove) {
++      std::filesystem::remove(it->path(), entry_error);
++    }
++  }
++}
++
++
+ void set_compile_options(
+     MTL::CompileOptions* mtl_options,
+     const CompileOptions& compile_options) {
+@@ -441,6 +536,175 @@
+   get_command_encoder()->memoryBarrier(MTL::BarrierScopeBuffers);
+ }
+ 
++void Device::initialize_binary_archive_() {
++  if (!device_->supportsFamily(MTL::GPUFamilyMac2) &&
++      !device_->supportsFamily(MTL::GPUFamilyApple3)) {
++    return;
++  }
++
++  const char* home = std::getenv("HOME");
++  if (home == nullptr || home[0] == '\0') {
++    return;
++  }
++  const char* raw_arch = device_->architecture()->name()->utf8String();
++  if (raw_arch == nullptr || raw_arch[0] == '\0') {
++    return;
++  }
++  const auto gpu_arch = binary_archive_key_component(raw_arch);
++  const auto os_build = binary_archive_os_build();
++  if (os_build.empty()) {
++    return;
++  }
++
++  const auto directory = std::filesystem::path(home) / "Library" / "Caches" /
++      "com.orvlet.engine" / "mlx-swift-0.32.4" / "metal-binary-archives";
++  std::error_code filesystem_error;
++  std::filesystem::create_directories(directory, filesystem_error);
++  if (filesystem_error) {
++    return;
++  }
++  struct stat directory_status {};
++  if (::lstat(directory.c_str(), &directory_status) != 0 ||
++      !S_ISDIR(directory_status.st_mode) ||
++      ::chmod(directory.c_str(), S_IRWXU) != 0) {
++    return;
++  }
++
++  // Key: GPU architecture, device registry ID, and macOS build.
++  const auto device_prefix =
++      gpu_arch + "-" + std::to_string(device_->registryID());
++  const auto archive_name = device_prefix + "-" + os_build + ".metalarc";
++  prune_binary_archive_directory(directory, device_prefix, archive_name);
++  pipeline_archive_path_ = (directory / archive_name).string();
++  struct stat archive_status {};
++  bool has_archive = false;
++  if (::lstat(pipeline_archive_path_.c_str(), &archive_status) == 0) {
++    if (!S_ISREG(archive_status.st_mode)) {
++      pipeline_archive_path_.clear();
++      return;
++    }
++    if (static_cast<std::uintmax_t>(archive_status.st_size) >
++        max_binary_archive_bytes) {
++      pipeline_archive_path_.clear();
++      return;
++    }
++    has_archive = true;
++  } else if (errno != ENOENT) {
++    pipeline_archive_path_.clear();
++    return;
++  }
++
++  auto descriptor = MTL::BinaryArchiveDescriptor::alloc()->init();
++  if (has_archive) {
++    auto path = NS::String::string(
++        pipeline_archive_path_.c_str(), NS::UTF8StringEncoding);
++    descriptor->setUrl(NS::URL::fileURLWithPath(path));
++  }
++  NS::Error* error = nullptr;
++  pipeline_archive_ = device_->newBinaryArchive(descriptor, &error);
++  if (pipeline_archive_ == nullptr && has_archive) {
++    // A stale or damaged cache must never prevent normal Metal compilation.
++    std::filesystem::remove(pipeline_archive_path_, filesystem_error);
++    descriptor->setUrl(nullptr);
++    error = nullptr;
++    pipeline_archive_ = device_->newBinaryArchive(descriptor, &error);
++  }
++  descriptor->release();
++  if (pipeline_archive_ == nullptr) {
++    pipeline_archive_path_.clear();
++    return;
++  }
++  pipeline_archive_->setLabel(NS::String::string(
++      "Orvlet MLX Metal pipeline archive", NS::UTF8StringEncoding));
++}
++
++void Device::attach_binary_archive_(
++    MTL::ComputePipelineDescriptor* descriptor) {
++  if (pipeline_archive_ == nullptr) {
++    return;
++  }
++  NS::Object* archive_objects[] = {pipeline_archive_};
++  auto archives = NS::Array::alloc()->init(archive_objects, 1);
++  descriptor->setBinaryArchives(archives);
++  archives->release();
++}
++
++void Device::archive_pipeline_(MTL::ComputePipelineDescriptor* descriptor) {
++  if (pipeline_archive_ == nullptr) {
++    return;
++  }
++  NS::Error* error = nullptr;
++  if (!pipeline_archive_->addComputePipelineFunctions(descriptor, &error)) {
++    return;
++  }
++  pipeline_archive_dirty_ = true;
++  ++pipeline_archive_additions_;
++  // Persist the first newly specialized kernel promptly, then batch further writes.
++  if (pipeline_archive_additions_ == 1 || pipeline_archive_additions_ % 16 == 0) {
++    save_binary_archive_();
++  }
++}
++
++void Device::save_binary_archive_() {
++  if (pipeline_archive_ == nullptr || pipeline_archive_path_.empty() ||
++      pipeline_archive_storage_full_ || !pipeline_archive_dirty_) {
++    return;
++  }
++  struct statvfs volume {};
++  if (::statvfs(pipeline_archive_path_.c_str(), &volume) != 0 &&
++      ::statvfs(std::filesystem::path(pipeline_archive_path_).parent_path().c_str(), &volume) != 0) {
++    return;
++  }
++  const auto free_bytes =
++      static_cast<std::uintmax_t>(volume.f_bavail) * static_cast<std::uintmax_t>(volume.f_frsize);
++  if (free_bytes < max_binary_archive_bytes + min_free_bytes_after_archive_save) {
++    return;
++  }
++  const auto temporary_path = pipeline_archive_path_ + ".tmp-" +
++      std::to_string(::getpid()) + "-" +
++      std::to_string(++pipeline_archive_save_count_);
++  std::error_code filesystem_error;
++  std::filesystem::remove(temporary_path, filesystem_error);
++  auto path = NS::String::string(temporary_path.c_str(), NS::UTF8StringEncoding);
++  auto url = NS::URL::fileURLWithPath(path);
++  NS::Error* error = nullptr;
++  if (!pipeline_archive_->serializeToURL(url, &error)) {
++    std::filesystem::remove(temporary_path, filesystem_error);
++    return;
++  }
++  const auto archive_bytes =
++      std::filesystem::file_size(temporary_path, filesystem_error);
++  if (filesystem_error) {
++    std::filesystem::remove(temporary_path, filesystem_error);
++    return;
++  }
++  if (archive_bytes > max_binary_archive_bytes) {
++    std::filesystem::remove(temporary_path, filesystem_error);
++    pipeline_archive_storage_full_ = true;
++    pipeline_archive_dirty_ = false;
++    return;
++  }
++  if (::chmod(temporary_path.c_str(), S_IRUSR | S_IWUSR) != 0 ||
++      ::rename(temporary_path.c_str(), pipeline_archive_path_.c_str()) != 0) {
++    std::filesystem::remove(temporary_path, filesystem_error);
++    return;
++  }
++  pipeline_archive_dirty_ = false;
++}
++
++void Device::disable_binary_archive_() {
++  if (pipeline_archive_ != nullptr) {
++    pipeline_archive_->release();
++    pipeline_archive_ = nullptr;
++  }
++  if (!pipeline_archive_path_.empty()) {
++    std::error_code filesystem_error;
++    std::filesystem::remove(pipeline_archive_path_, filesystem_error);
++  }
++  pipeline_archive_path_.clear();
++  pipeline_archive_dirty_ = false;
++}
++
+ void CommandEncoder::end_encoding(bool wait_in_flight) {
+   // Each command encoder has a unique fence. We also store a map of
+   // all previous outputs of command encoders to their corresponding fence.
+@@ -547,6 +811,7 @@
+       [&error_ = error_,
+        wait_events = std::move(wait_events_),
+        signal_events = std::move(signal_events_),
++       retained = std::move(retained_buffers_),
+        completion = std::move(completion)](MTL::CommandBuffer* cbuf) mutable {
+         if (completion) {
+           completion();
+@@ -585,6 +850,8 @@
+   buffer_ = NS::RetainPtr(queue_->commandBufferWithUnretainedReferences());
+   buffer_ops_ = 0;
+   buffer_sizes_ = 0;
++  retained_buffers_.clear();
++  retained_ptrs_.clear();
+ }
+ 
+ void CommandEncoder::synchronize() {
+@@ -650,9 +917,17 @@
+   }
+   max_ops_per_buffer_ = env::max_ops_per_buffer(max_ops_per_buffer_);
+   max_mb_per_buffer_ = env::max_mb_per_buffer(max_mb_per_buffer_);
++  initialize_binary_archive_();
+ }
+ 
+-Device::~Device() = default;
++Device::~Device() {
++  auto pool = new_scoped_memory_pool();
++  save_binary_archive_();
++  if (pipeline_archive_ != nullptr) {
++    pipeline_archive_->release();
++    pipeline_archive_ = nullptr;
++  }
++}
+ 
+ MTL::Library* Device::get_library(
+     const std::string& name,
+@@ -761,25 +1036,39 @@
+ NS::SharedPtr<MTL::ComputePipelineState> Device::get_kernel_(
+     const std::string& name,
+     const MTL::Function* mtl_function) {
+-  // Compile kernel to compute pipeline
++  if (!mtl_function) {
++    throw std::runtime_error("[metal::Device] Unable to load kernel " + name);
++  }
++  auto descriptor = MTL::ComputePipelineDescriptor::alloc()->init();
++  descriptor->setComputeFunction(mtl_function);
++  attach_binary_archive_(descriptor);
+   NS::Error* error = nullptr;
+-  NS::SharedPtr<MTL::ComputePipelineState> kernel;
+-
+-  if (mtl_function) {
+-    kernel =
+-        NS::TransferPtr(device_->newComputePipelineState(mtl_function, &error));
++  auto kernel = NS::TransferPtr(device_->newComputePipelineState(
++      descriptor, MTL::PipelineOptionNone, nullptr, &error));
++  bool archive_fallback = false;
++  if (!kernel && pipeline_archive_ != nullptr) {
++    descriptor->setBinaryArchives(nullptr);
++    error = nullptr;
++    kernel = NS::TransferPtr(device_->newComputePipelineState(
++        descriptor, MTL::PipelineOptionNone, nullptr, &error));
++    archive_fallback = static_cast<bool>(kernel);
+   }
+-
+-  // Throw error if unable to compile metal function
+-  if (!mtl_function || !kernel) {
++  if (!kernel) {
+     std::ostringstream msg;
+     msg << "[metal::Device] Unable to load kernel " << name << "\n";
+     if (error) {
+       msg << error->localizedDescription()->utf8String() << "\n";
+     }
++    descriptor->release();
+     throw std::runtime_error(msg.str());
+   }
+-
++  if (archive_fallback) {
++    // The archive rejected a pipeline that ordinary MLX compilation accepts.
++    disable_binary_archive_();
++    initialize_binary_archive_();
++  }
++  archive_pipeline_(descriptor);
++  descriptor->release();
+   return kernel;
+ }
+ 
+@@ -804,13 +1093,21 @@
+   auto desc = MTL::ComputePipelineDescriptor::alloc()->init()->autorelease();
+   desc->setComputeFunction(mtl_function);
+   desc->setLinkedFunctions(linked_functions);
++  attach_binary_archive_(desc);
+ 
+-  // Compile kernel to compute pipeline
++  // Compile kernel to compute pipeline, reusing a matching persisted archive if available.
+   NS::Error* error = nullptr;
+   auto kernel = NS::TransferPtr(device_->newComputePipelineState(
+       desc, MTL::PipelineOptionNone, nullptr, &error));
++  bool archive_fallback = false;
++  if (!kernel && pipeline_archive_ != nullptr) {
++    desc->setBinaryArchives(nullptr);
++    error = nullptr;
++    kernel = NS::TransferPtr(device_->newComputePipelineState(
++        desc, MTL::PipelineOptionNone, nullptr, &error));
++    archive_fallback = static_cast<bool>(kernel);
++  }
+ 
+-  // Throw error if unable to compile metal function
+   if (!kernel) {
+     std::ostringstream msg;
+     msg << "[metal::Device] Unable to load kernel " << name << "\n";
+@@ -819,7 +1116,12 @@
+     }
+     throw std::runtime_error(msg.str());
+   }
+-
++  if (archive_fallback) {
++    // The archive rejected a pipeline that ordinary MLX compilation accepts.
++    disable_binary_archive_();
++    initialize_binary_archive_();
++  }
++  archive_pipeline_(desc);
+   return kernel;
+ }
+ 

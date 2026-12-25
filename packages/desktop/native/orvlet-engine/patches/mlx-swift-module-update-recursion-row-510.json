@@ -1,0 +1,7 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/MLXNN/Module.swift",
+  "beforeSha256": "830e8892b7dd3cbaeaa74747f391d803613ca0c35580e886e0d4eebd92fc1b1e",
+  "afterSha256": "3c1168dcb75fe62eaa2b43a0ffbfc4ff6952516403158cba512de540fddb9d72",
+  "patch": "mlx-swift-module-update-recursion-row-510.patch"
+}

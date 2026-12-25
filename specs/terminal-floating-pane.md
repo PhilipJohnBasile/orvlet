@@ -1,0 +1,3 @@
+# Floating terminal pane (row 2492)
+
+**Float terminal** in the terminal panel's menu lifts the shown terminal out of the panel into a box above the window (bottom right, 36 rem by 20 rem, resizable, draggable by its header). It stays on top while the user works in another pane, keeps the same shell and scrollback (the session component keeps its place in the tree; only its box changes), and **Dock** in the box header, or **Dock terminal** in the menu, puts it back. One terminal floats at a time; the choice is not persisted across a restart. The floating box lives with the terminal panel, so it is visible while that panel is shown.

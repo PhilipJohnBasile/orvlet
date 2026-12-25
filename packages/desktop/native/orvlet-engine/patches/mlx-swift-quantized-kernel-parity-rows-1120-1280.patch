@@ -1,0 +1,28 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/quantized.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/quantized.cpp
+@@ -544,7 +544,10 @@
+ 
+ // affine qmv_wide only beats qmv on gen-15+; fp benefits on every gen.
+ inline bool use_qmv_wide(const std::string& mode, metal::Device& d) {
+-  return mode != "affine" || d.get_architecture_gen() >= 15;
++  // Orvlet: qmv_wide rounds differently from the M=1 qmv kernel, which breaks
++  // the engine's batched-vs-serial greedy parity contract (row 1120 spec).
++  // Keep every row on the same kernel MLX uses for a single row.
++  return false;
+ }
+ 
+ // Dispatches qmv_wide (fp modes -> fp_qmv_wide, affine -> affine_qmv_wide):
+@@ -1908,8 +1911,12 @@
+   // It is a matrix matrix product.
+   if (M >= vector_limit) {
+     // Use split-K qmm for small M with transposed weights (non-batched only)
++    // Orvlet: qmm_splitk's split-K partial sums round differently from the
++    // plain qmm/qmv kernels, so a prefill row's result depends on the chunk
++    // length it was computed in; that breaks prefix-cache reuse parity
++    // (row 1280). Keep the pre-0.32 plain qmm route for every M.
+     int B = out.size() / M / N;
+-    if (transpose_ && B == 1) {
++    if (false && transpose_ && B == 1) {
+       qmm_splitk(
+           x, w, scales, biases, out, group_size_, bits_, M, N, K, d, s, mode);
+       return;

@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/CompiledTrace.swift",
+  "beforeSha256": "0617fabc1ef9dd9214b41e0af399a6df3b568d46e95de71d6657fad20b867be1",
+  "afterSha256": "4e275bcfe282a5a06a1144c7ab3f1e3dfdca7610f767592fab78b7a16d70184d",
+  "patch": "mlx-swift-lm-compiled-trace-sendable.patch"
+}

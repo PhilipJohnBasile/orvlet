@@ -1,0 +1,171 @@
+--- a/Libraries/MLXLMCommon/KVCache.swift
++++ b/Libraries/MLXLMCommon/KVCache.swift
+@@ -1585,7 +1585,12 @@
+         var lengths: MLXArray?
+     }
+ 
+-    private var speculativeCheckpoint: SpeculativeCheckpoint?
++    /// Recurrent states captured inside one speculative verification pass, keyed by how many of
++    /// the pass's input tokens each one has absorbed (1 ... depth). `speculativeRoundLength` is the
++    /// number of input tokens the live state has absorbed since the pass started; `nil` marks the
++    /// single-checkpoint contract, which rewinds exactly one token.
++    private var speculativeCheckpoints: [Int: SpeculativeCheckpoint] = [:]
++    private var speculativeRoundLength: Int?
++
++    /// Orvlet row-batched verification (rows 2020/2126/2133/2298): the checkpoints a batched
++    /// verify pass captured, keyed by the verified prefix each one describes. A single-row pass
++    /// and its row inside a batched pass therefore expose the same prefixes.
++    public func orvletSpeculativeCheckpoints() -> [(
++        prefix: Int, conv: MLXArray, recurrent: MLXArray
++    )] {
++        speculativeCheckpoints.compactMap { prefix, checkpoint in
++            guard checkpoint.state.count == 2, let conv = checkpoint.state[0],
++                let recurrent = checkpoint.state[1]
++            else { return nil }
++            return (prefix: prefix, conv: conv, recurrent: recurrent)
++        }.sorted { $0.prefix < $1.prefix }
++    }
++
++    /// Install the checkpoints one row of a batched verify pass captured. The row cache keeps the
++    /// same checkpoint contract the single-row pass would have written: states by verified prefix,
++    /// and the round length the caller verified.
++    public func orvletSaveSpeculativeCheckpoints(
++        _ checkpoints: [(prefix: Int, conv: MLXArray, recurrent: MLXArray)],
++        advancedBy roundLength: Int?
++    ) {
++        saveSpeculativeCheckpoints(
++            checkpoints.map {
++                (convState: $0.conv, recurrentState: $0.recurrent, prefixLength: $0.prefix)
++            },
++            advancedBy: roundLength)
++    }
+ 
+     public init(leftPadding: [Int]? = nil) {
+         super.init(size: 2, leftPadding: leftPadding)
+@@ -1598,30 +1603,82 @@
+         recurrentState: MLXArray,
+         advancedBy tokenCount: Int
+     ) {
+-        speculativeCheckpoint = SpeculativeCheckpoint(
+-            state: [convState, recurrentState],
+-            offset: offset,
+-            leftPadding: leftPadding.map { $0 - tokenCount },
+-            lengths: lengths.map { $0 - tokenCount })
++        saveSpeculativeCheckpoints(
++            [(convState: convState, recurrentState: recurrentState, prefixLength: tokenCount)],
++            advancedBy: nil)
+     }
+ 
++    /// Save one recurrent state per verified-prefix length inside a speculative verification pass
++    /// of `roundLength` input tokens. Called before ``advance(_:)`` for the pass, so each saved
++    /// metadata value is shifted by its prefix length relative to the pre-pass metadata.
++    package func saveSpeculativeCheckpoints(
++        _ checkpoints: [(convState: MLXArray, recurrentState: MLXArray, prefixLength: Int)],
++        advancedBy roundLength: Int?
++    ) {
++        speculativeCheckpoints = [:]
++        for checkpoint in checkpoints {
++            speculativeCheckpoints[checkpoint.prefixLength] = SpeculativeCheckpoint(
++                state: [checkpoint.convState, checkpoint.recurrentState],
++                offset: offset,
++                leftPadding: leftPadding.map { $0 - checkpoint.prefixLength },
++                lengths: lengths.map { $0 - checkpoint.prefixLength })
++        }
++        speculativeRoundLength = roundLength
++    }
++
+     package var hasSpeculativeCheckpoint: Bool {
+-        speculativeCheckpoint != nil
++        !speculativeCheckpoints.isEmpty
+     }
+ 
++    /// Whether the state after rewinding `numTokens` of this pass's input tokens is available.
++    package func canRewindSpeculative(_ numTokens: Int) -> Bool {
++        checkpointPrefix(rewinding: numTokens) != nil
++    }
++
++    private func checkpointPrefix(rewinding numTokens: Int) -> Int? {
++        guard numTokens > 0 else { return nil }
++        guard let roundLength = speculativeRoundLength else {
++            // Single-checkpoint contract: the one saved state is exactly one token back.
++            return numTokens == 1 ? speculativeCheckpoints.keys.first : nil
++        }
++        let prefix = roundLength - numTokens
++        return speculativeCheckpoints[prefix] == nil ? nil : prefix
++    }
++
++    /// Restore the single saved checkpoint (the depth-1 contract).
+     @discardableResult
+     package func restoreSpeculativeCheckpoint() -> Bool {
+-        guard let checkpoint = speculativeCheckpoint else { return false }
++        guard speculativeCheckpoints.count == 1, let prefix = speculativeCheckpoints.keys.first
++        else { return false }
++        if let roundLength = speculativeRoundLength {
++            return restoreSpeculativeCheckpoint(rewinding: roundLength - prefix)
++        }
++        return restoreSpeculativeCheckpoint(rewinding: 1)
++    }
++
++    /// Restore the state captured `numTokens` input tokens before the live state. Checkpoints for
++    /// shorter prefixes stay available, so a later rewind of committed lookahead remains exact.
++    @discardableResult
++    package func restoreSpeculativeCheckpoint(rewinding numTokens: Int) -> Bool {
++        guard let prefix = checkpointPrefix(rewinding: numTokens),
++            let checkpoint = speculativeCheckpoints[prefix]
++        else { return false }
+         cache = checkpoint.state
+         offset = checkpoint.offset
+         leftPadding = checkpoint.leftPadding
+         lengths = checkpoint.lengths
+-        speculativeCheckpoint = nil
++        if speculativeRoundLength == nil {
++            speculativeCheckpoints = [:]
++        } else {
++            speculativeCheckpoints = speculativeCheckpoints.filter { $0.key < prefix }
++            speculativeRoundLength = prefix
++        }
+         return true
+     }
+ 
+     package func discardSpeculativeCheckpoint() {
+-        speculativeCheckpoint = nil
++        speculativeCheckpoints = [:]
++        speculativeRoundLength = nil
+     }
+ 
+     public override func copy() -> any KVCache {
+@@ -2502,19 +2559,20 @@
+     return cache.first?.trim(numTokens) ?? 0
+ }
+ 
+-/// Rewind a one-token speculative tail in a hybrid attention/recurrent cache.
++/// Rewind a speculative tail in a hybrid attention/recurrent cache.
+ /// Attention entries trim normally; Mamba entries restore the checkpoint the
+-/// model captured after the round's committed bonus token.
++/// model captured after the verified prefix that remains. Nothing changes
++/// unless every entry can rewind exactly `numTokens`.
+ @discardableResult
+ package func rewindSpeculativePromptCache(
+     _ cache: [KVCache], numTokens: Int
+ ) -> Int {
+-    guard numTokens == 1,
++    guard numTokens > 0,
+         cache.allSatisfy({ entry in
+             if entry.isTrimmable {
+                 return entry.offset >= numTokens
+             }
+-            return (entry as? MambaCache)?.hasSpeculativeCheckpoint == true
++            return (entry as? MambaCache)?.canRewindSpeculative(numTokens) == true
+         })
+     else { return 0 }
+ 
+@@ -2524,7 +2582,8 @@
+                 preconditionFailure("Speculative cache validation and rewind diverged")
+             }
+         } else {
+-            guard (entry as? MambaCache)?.restoreSpeculativeCheckpoint() == true else {
++            guard (entry as? MambaCache)?.restoreSpeculativeCheckpoint(rewinding: numTokens) == true
++            else {
+                 preconditionFailure("Missing recurrent speculative checkpoint")
+             }
+         }

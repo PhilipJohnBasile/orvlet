@@ -1,0 +1,30 @@
+import type { HookEvent } from "@orvlet/shared";
+
+/** Every hook event Settings → Hooks can configure, in the order the event menu shows them (specs/hooks.md). */
+export const HOOK_EVENTS: HookEvent[] = [
+  "SessionStart",
+  "UserPromptSubmit",
+  "PreToolUse",
+  "PermissionRequest",
+  "PostToolUse",
+  "PostToolUseFailure",
+  "Stop",
+  "SubagentStop",
+  "PreCompact",
+  "SessionEnd",
+  "Notification",
+  "PreModelSwitch",
+  "PostModelSwitch",
+  "Interrupt",
+  "PostCompact",
+  "CwdChanged",
+  "FileChanged",
+  "InstructionsLoaded",
+  "ConfigChange",
+  "WorkspaceFolderAdded",
+  "StopFailure",
+  "TaskCreated",
+  "ElicitationResult",
+  "PermissionDenied",
+  "AssistantDisplay",
+];

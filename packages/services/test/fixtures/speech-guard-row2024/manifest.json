@@ -1,0 +1,27 @@
+{
+  "row": 2024,
+  "purpose": "Real 16-bit mono WAV fixtures for the local speech output guards; generated locally with ffmpeg, no downloads. The short and ends-in-silence fixtures are pathological takes under the defaults pinned 2026-11-04 by measuring real Kokoro takes (clear takes pad 500-780 ms and voice 0.40-0.60 of expected seconds; the earlier 0.7 s short and 0.8 s trailing fixtures sat inside that clear-take envelope).",
+  "generator": {
+    "tool": "ffmpeg",
+    "version": "9.0.2",
+    "sampleRate": 24000,
+    "channels": 1,
+    "codec": "pcm_s16le"
+  },
+  "commands": [
+    "ffmpeg -hide_banner -loglevel error -y -f lavfi -i \"sine=frequency=220:sample_rate=24000:duration=2\" -af \"volume=0.3\" -ac 1 -ar 24000 -c:a pcm_s16le clear-tone-220hz-2s.wav",
+    "ffmpeg -hide_banner -loglevel error -y -f lavfi -i \"anullsrc=r=24000:cl=mono\" -t 1.5 -ac 1 -ar 24000 -c:a pcm_s16le silent-1.5s.wav",
+    "ffmpeg -hide_banner -loglevel error -y -f lavfi -i \"sine=frequency=220:sample_rate=24000:duration=0.4\" -af \"volume=0.3\" -ac 1 -ar 24000 -c:a pcm_s16le short-220hz-0.4s.wav",
+    "ffmpeg -hide_banner -loglevel error -y -f lavfi -i \"sine=frequency=440:sample_rate=24000:duration=2\" -af \"volume=0.3\" -ac 1 -ar 24000 -c:a pcm_s16le high-tone-440hz-2s.wav",
+    "ffmpeg -hide_banner -loglevel error -y -f lavfi -i \"sine=frequency=220:sample_rate=24000:duration=0.8\" -f lavfi -i \"anullsrc=r=24000:cl=mono\" -filter_complex \"[0:a]volume=0.3[a];[1:a]atrim=duration=2[b];[a][b]concat=n=2:v=0:a=1[out]\" -map \"[out]\" -ac 1 -ar 24000 -c:a pcm_s16le ends-in-silence-220hz-0.8s-plus-2s.wav",
+    "ffmpeg -hide_banner -loglevel error -y -f lavfi -i \"sine=frequency=220:sample_rate=24000:duration=1\" -f lavfi -i \"sine=frequency=440:sample_rate=24000:duration=1\" -filter_complex \"[0:a]volume=0.3[a];[1:a]volume=0.3[b];[a][b]concat=n=2:v=0:a=1[out]\" -map \"[out]\" -ac 1 -ar 24000 -c:a pcm_s16le octave-jump-220hz-then-440hz-2s.wav"
+  ],
+  "measured": {
+    "clear-tone-220hz-2s.wav": { "durationSeconds": 2, "rmsDbfs": -31.53, "voicedSeconds": 2, "medianPitchHz": 220.95, "expectedSeconds": 2.143, "decision": "accept", "reason": "clear" },
+    "silent-1.5s.wav": { "durationSeconds": 1.5, "rmsDbfs": -120, "voicedSeconds": 0, "medianPitchHz": null, "expectedSeconds": 2.143, "decision": "stop", "reason": "silent-take" },
+    "short-220hz-0.4s.wav": { "durationSeconds": 0.4, "rmsDbfs": -31.53, "voicedSeconds": 0.4, "medianPitchHz": 220.95, "expectedSeconds": 2.143, "decision": "redraw", "reason": "short-reply" },
+    "high-tone-440hz-2s.wav": { "durationSeconds": 2, "rmsDbfs": -31.53, "voicedSeconds": 2, "medianPitchHz": 440.47, "expectedSeconds": 2.143, "decision": "accept", "reason": "clear" },
+    "ends-in-silence-220hz-0.8s-plus-2s.wav": { "durationSeconds": 2.8, "rmsDbfs": -36.97, "voicedSeconds": 0.8, "trailingSilenceSeconds": 2, "medianPitchHz": 220.95, "expectedSeconds": 2.143, "decision": "redraw", "reason": "ended-in-silence" },
+    "octave-jump-220hz-then-440hz-2s.wav": { "durationSeconds": 2, "rmsDbfs": -31.53, "voicedSeconds": 2, "medianPitchHz": 220.95, "startPitchHz": 220.95, "endPitchHz": 440.47, "pitchJumpSemitones": 11.94, "expectedSeconds": 2.143, "decision": "redraw", "reason": "pitch-register-jump" }
+  }
+}

@@ -1,0 +1,437 @@
+/*
+ * Work chat styles (specs/bot-rooms.md, slice 1e). Original skins evoking chat eras — palette,
+ * font stack and message geometry only; no logos or copied assets. Scoped under
+ * [data-chat-theme] on the Work chat root so app chrome and every other view keep the app
+ * theme. "modern" is the default look: variables reference the app tokens, so nothing changes
+ * until the owner picks another style.
+ */
+.wc-root {
+  --wc-bg: var(--color-background);
+  --wc-panel: transparent;
+  --wc-panel-text: var(--color-foreground);
+  --wc-panel-muted: var(--color-foreground-subtle, var(--color-foreground));
+  --wc-text: var(--color-foreground);
+  --wc-muted: var(--color-foreground-subtle, var(--color-foreground));
+  --wc-faint: var(--color-foreground-subtlest, var(--color-foreground));
+  --wc-accent: var(--color-accent, var(--color-foreground));
+  --wc-border: var(--color-border);
+  --wc-self-bg: var(--color-selected);
+  --wc-bot-bg: var(--color-hover);
+  --wc-selected: var(--color-selected, var(--color-hover));
+  --wc-hover: var(--color-hover);
+  --wc-font: inherit;
+  --wc-radius: 1rem;
+  --wc-avatar-radius: 9999px;
+  background: var(--wc-bg);
+  color: var(--wc-text);
+  font-family: var(--wc-font);
+}
+.wc-root .wc-page { background: var(--wc-bg); }
+.wc-root .wc-nav { background: var(--wc-panel); color: var(--wc-panel-text); border-color: var(--wc-border); }
+.wc-root .wc-nav-title { color: var(--wc-panel-muted); }
+.wc-root .wc-channel { color: var(--wc-panel-text); }
+.wc-root .wc-channel:hover { background: var(--wc-hover); }
+.wc-root .wc-channel[aria-pressed="true"] { background: var(--wc-selected); }
+.wc-root .wc-pane-tab { color: var(--wc-muted); }
+.wc-root .wc-pane-tab:hover { background: var(--wc-hover); color: var(--wc-text); }
+.wc-root .wc-pane-tab[aria-pressed="true"] { background: var(--wc-selected); color: var(--wc-text); }
+.wc-root .wc-main { background: var(--wc-bg); color: var(--wc-text); }
+.wc-root .wc-room-title { color: var(--wc-text); }
+.wc-root .wc-name { color: var(--wc-text); }
+.wc-root .wc-time { color: var(--wc-faint); }
+.wc-root .wc-body { color: var(--wc-text); }
+.wc-root .wc-system { color: var(--wc-faint); }
+.wc-root .wc-transcript { font-family: var(--wc-font); }
+/* The channel grows up from the composer: short transcripts sit at the bottom. A thread reads
+   from its first message down, right under the thread header. */
+.wc-root .wc-transcript:not([data-wc-thread]) > :first-child { margin-top: auto; }
+.wc-root .wc-transcript:not([data-wc-thread]) > [data-testid="team-room-empty"]:first-child { margin-top: 0; }
+.wc-root .wc-day {
+  align-self: center; margin: 0.75rem 0 0.25rem; padding: 0.125rem 0.625rem;
+  border-radius: 9999px; background: var(--wc-hover); color: var(--wc-muted);
+  font-size: 0.75rem; line-height: 1.25rem;
+}
+/* Typing dots on the working line. */
+.wc-root .wc-typing { display: inline-flex; gap: 3px; margin-left: 6px; vertical-align: middle; }
+.wc-root .wc-typing i {
+  width: 5px; height: 5px; border-radius: 9999px; background: var(--wc-muted);
+  animation: wc-typing 1.2s infinite ease-in-out;
+}
+.wc-root .wc-typing i:nth-child(2) { animation-delay: 0.15s; }
+.wc-root .wc-typing i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes wc-typing { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .wc-root .wc-typing i { animation: none; } }
+/* Bubbles (Modern, Teams, Skype, MSN): bots left, the owner's messages right. */
+:is([data-chat-theme="modern"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"]) .wc-body {
+  display: inline-block; max-width: 78%; padding: 0.5rem 0.75rem;
+  border-radius: var(--wc-radius); background: var(--wc-bot-bg);
+}
+:is([data-chat-theme="modern"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"]) .wc-msg[data-wc-sender="you"] {
+  flex-direction: row-reverse;
+}
+:is([data-chat-theme="modern"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"]) .wc-msg[data-wc-sender="you"] .wc-msg-main {
+  display: flex; flex-direction: column; align-items: flex-end;
+}
+:is([data-chat-theme="modern"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"]) .wc-msg[data-wc-sender="you"] .wc-body {
+  background: var(--wc-self-bg);
+}
+:is([data-chat-theme="modern"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"]) .wc-msg[data-wc-sender="bot"] .wc-msg-main {
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+.wc-root [data-slot="avatar"], .wc-root [data-slot="avatar-fallback"] { border-radius: var(--wc-avatar-radius); }
+.wc-root input, .wc-root textarea, .wc-root select {
+  font-family: var(--wc-font);
+}
+
+/* Message text (RoomMessageBody): code, lists, mentions, the bot badge. */
+.wc-root .wc-para + .wc-para, .wc-root .wc-para + .wc-list, .wc-root .wc-list + .wc-para,
+.wc-root .wc-codeblock + .wc-para, .wc-root .wc-para + .wc-codeblock { margin-top: 0.375rem; }
+.wc-root .wc-list { margin: 0.25rem 0 0; padding-left: 1.25rem; list-style: disc; }
+.wc-root .wc-code {
+  padding: 0.0625rem 0.3125rem; border-radius: 0.25rem; border: 1px solid var(--wc-border);
+  background: var(--wc-code-bg, var(--wc-hover)); color: var(--wc-code-text, inherit);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em;
+}
+.wc-root .wc-codeblock {
+  margin: 0.375rem 0 0; padding: 0.5rem 0.625rem; overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  border-radius: 0.375rem; border: 1px solid var(--wc-border); background: var(--wc-code-bg, var(--wc-hover));
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem; line-height: 1.45;
+}
+.wc-root .wc-mention {
+  padding: 0 0.125rem; border-radius: 0.1875rem;
+  background: var(--wc-mention-bg, var(--wc-selected)); color: var(--wc-mention-text, var(--wc-accent));
+}
+.wc-root .wc-avatar-you { background: var(--wc-you-bg, var(--wc-selected)); color: var(--wc-you-text, var(--wc-text)); font-weight: 600; }
+.wc-root .wc-avatar-icon { width: 60%; height: 60%; }
+/* Light skins sit on a white surface even in a dark app: bot tiles use the light palette there. */
+.wc-root .wc-avatars [data-slot="avatar"] { width: 1.375rem; height: 1.375rem; }
+.wc-root .wc-avatars [data-slot="avatar-fallback"] { font-size: 0.625rem; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="blue"] { background: #7dd3fc; color: #0c4a6e; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="cyan"] { background: #67e8f9; color: #164e63; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="green"] { background: #6ee7b7; color: #064e3b; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="orange"] { background: #fdba74; color: #7c2d12; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="pink"] { background: #f9a8d4; color: #831843; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="purple"] { background: #c4b5fd; color: #4c1d95; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="red"] { background: #fda4af; color: #881337; }
+:is([data-chat-theme="slack"], [data-chat-theme="teams"], [data-chat-theme="skype"], [data-chat-theme="msn"], [data-chat-theme="aim"], [data-chat-theme="aol"]) [data-tile-color="yellow"] { background: #fcd34d; color: #78350f; }
+/* Message hover toolbar: reply in thread, pin to room context. */
+.wc-root .wc-msg-actions {
+  position: absolute; top: -0.625rem; right: 0.5rem; z-index: 1; display: none; gap: 0.125rem; padding: 0.125rem;
+  border: 1px solid var(--wc-border); border-radius: 0.375rem; background: var(--wc-bg); box-shadow: 0 1px 3px rgb(0 0 0 / 0.08);
+}
+.wc-root .wc-msg:hover .wc-msg-actions, .wc-root .wc-msg-actions:focus-within { display: flex; }
+.wc-root .wc-msg-actions button {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem;
+  border-radius: 0.25rem; color: var(--wc-muted);
+}
+.wc-root .wc-msg-actions button:hover { background: var(--wc-hover); color: var(--wc-text); }
+.wc-root .wc-msg-actions button:disabled { opacity: 0.5; }
+.wc-root .wc-msg-actions svg { width: 1rem; height: 1rem; }
+
+/* Threads (specs/bot-rooms.md, "Threads"): the chip under a message that started work, the
+   thread header, the replies divider, the live row and the bar for requests waiting on the owner. */
+.wc-root { --wc-live: #2bac76; --wc-warn: #e8912d; }
+.wc-root .wc-thread-chip {
+  display: flex; align-items: center; gap: 0.5rem; width: fit-content; max-width: 100%; margin: 0.25rem 0 0.125rem -0.25rem;
+  padding: 0.1875rem 0.5rem 0.1875rem 0.25rem; border: 1px solid transparent; border-radius: 0.375rem;
+  color: var(--wc-muted); font-size: 0.8125rem; line-height: 1.25rem; text-align: left;
+}
+.wc-root .wc-thread-chip:hover, .wc-root .wc-thread-chip:focus-visible { border-color: var(--wc-border); background: var(--wc-bg); }
+.wc-root .wc-thread-avatars { display: inline-flex; gap: 0.125rem; }
+.wc-root .wc-msg .wc-thread-avatars [data-slot="avatar"], .wc-root .wc-note-row .wc-thread-avatars [data-slot="avatar"] { width: 1.25rem; height: 1.25rem; }
+.wc-root .wc-thread-avatars [data-slot="avatar-fallback"] { font-size: 0.5625rem; }
+.wc-root .wc-thread-count { color: var(--wc-accent); font-weight: 700; white-space: nowrap; }
+.wc-root .wc-thread-meta { display: inline-flex; align-items: center; gap: 0.375rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wc-root .wc-thread-chip[data-tone="waiting"] .wc-thread-meta { color: var(--wc-warn); font-weight: 600; }
+.wc-root .wc-thread-chip[data-tone="alert"] .wc-thread-meta { color: var(--wc-alert, #e01e5a); }
+.wc-root .wc-note-alert { color: var(--wc-alert, #e01e5a); }
+.wc-root .wc-thread-open { display: none; color: var(--wc-faint); white-space: nowrap; }
+.wc-root .wc-thread-chip:hover .wc-thread-open, .wc-root .wc-thread-chip:focus-visible .wc-thread-open { display: inline; }
+.wc-root .wc-live-dot, .wc-root .wc-waiting-dot {
+  flex: none; width: 0.5rem; height: 0.5rem; border-radius: 9999px; background: var(--wc-live);
+  animation: wc-pulse 1.6s infinite ease-in-out;
+}
+.wc-root .wc-waiting-dot { background: var(--wc-warn); }
+@keyframes wc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { .wc-root .wc-live-dot, .wc-root .wc-waiting-dot { animation: none; } }
+.wc-root .wc-thread-head { color: var(--wc-text); }
+.wc-root .wc-thread-back {
+  display: inline-flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem;
+  border-radius: 0.375rem; color: var(--wc-muted);
+}
+.wc-root .wc-thread-back:hover, .wc-root .wc-thread-back:focus-visible { background: var(--wc-hover); color: var(--wc-text); }
+.wc-root .wc-thread-back svg { width: 1rem; height: 1rem; }
+.wc-root .wc-replies {
+  display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0 0.25rem; padding: 0 0.5rem;
+  color: var(--wc-muted); font-size: 0.8125rem;
+}
+.wc-root .wc-replies::after { content: ""; flex: 1; border-top: 1px solid var(--wc-border); }
+.wc-root .wc-caption { margin: 0.0625rem 0 0.125rem; color: var(--wc-faint); font-size: 0.75rem; line-height: 1rem; }
+.wc-root .wc-note { color: var(--wc-faint); }
+.wc-root .wc-note-handoff { justify-content: center; margin: 0.375rem 0; }
+.wc-root .wc-note-handoff::before, .wc-root .wc-note-handoff::after { content: ""; flex: 1; border-top: 1px dashed var(--wc-border); }
+.wc-root .wc-working { color: var(--wc-muted); font-style: italic; }
+.wc-root .wc-live-step { color: var(--wc-muted); }
+.wc-root .wc-live-text .wc-typing { margin-left: 0; margin-top: 0.25rem; }
+.wc-root:not([data-chat-theme="modern"]) .wc-mention-menu {
+  background: var(--wc-input-bg, var(--wc-bg));
+  border-color: var(--wc-border);
+  color: var(--wc-text);
+}
+.wc-root:not([data-chat-theme="modern"]) .wc-mention-option { color: var(--wc-text); }
+.wc-root:not([data-chat-theme="modern"]) .wc-mention-option:hover { background: var(--wc-hover); }
+.wc-root:not([data-chat-theme="modern"]) .wc-mention-option[data-active="true"] { background: var(--wc-selected); }
+.wc-root .wc-waiting-bar {
+  display: flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.625rem; border-radius: 0.375rem;
+  border: 1px solid color-mix(in srgb, var(--wc-warn) 45%, transparent);
+  background: color-mix(in srgb, var(--wc-warn) 12%, var(--wc-bg)); color: var(--wc-text);
+  font-size: 0.8125rem; line-height: 1.25rem; text-align: left;
+}
+.wc-root .wc-waiting-bar:hover { background: color-mix(in srgb, var(--wc-warn) 20%, var(--wc-bg)); }
+.wc-root .wc-badge {
+  padding: 0 0.25rem; border-radius: 0.1875rem; background: var(--wc-hover); color: var(--wc-muted);
+  font-size: 0.625rem; font-weight: 700; letter-spacing: 0.02em; line-height: 1rem; align-self: center;
+}
+/* Approvals answered in the room (slice 1h). */
+.wc-root .wc-approval { border-color: var(--wc-border); background: var(--wc-approval-bg, var(--wc-hover)); color: var(--wc-text); }
+.wc-root .wc-approval-command {
+  background: var(--wc-code-bg, var(--wc-bg)); border: 1px solid var(--wc-border); color: var(--wc-text);
+}
+.wc-root .wc-approval-cd { color: var(--wc-faint); }
+.wc-root .wc-approve-allow { background: var(--wc-allow, #007a5a); color: #ffffff; border-color: transparent; }
+.wc-root .wc-approve-allow:hover { filter: brightness(1.1); background: var(--wc-allow, #007a5a); color: #ffffff; }
+.wc-root .wc-approve-deny { background: var(--wc-deny, #e01e5a); color: #ffffff; border-color: transparent; }
+.wc-root .wc-approve-deny:hover { filter: brightness(1.1); background: var(--wc-deny, #e01e5a); color: #ffffff; }
+.wc-root .wc-approve-other { background: var(--wc-bg); color: var(--wc-text); border: 1px solid var(--wc-border); }
+
+/*
+ * Skin plumbing: inside a non-Modern skin the app's semantic utilities read the skin's
+ * tokens instead of the app theme's, so labels, inputs and borders stay readable when a
+ * light skin sits in a dark app (or the reverse). Modern is untouched.
+ */
+.wc-root:not([data-chat-theme="modern"]) .text-foreground { color: var(--wc-text); }
+.wc-root:not([data-chat-theme="modern"]) .text-foreground-subtle { color: var(--wc-muted); }
+.wc-root:not([data-chat-theme="modern"]) .text-foreground-subtlest { color: var(--wc-faint); }
+.wc-root:not([data-chat-theme="modern"]) .border-border { border-color: var(--wc-border); }
+.wc-root:not([data-chat-theme="modern"]) .bg-background { background-color: var(--wc-bg); }
+.wc-root:not([data-chat-theme="modern"]) input,
+.wc-root:not([data-chat-theme="modern"]) textarea,
+.wc-root:not([data-chat-theme="modern"]) select {
+  background-color: var(--wc-input-bg, var(--wc-bg));
+  color: var(--wc-text);
+  border-color: var(--wc-border);
+}
+.wc-root:not([data-chat-theme="modern"]) input::placeholder,
+.wc-root:not([data-chat-theme="modern"]) textarea::placeholder { color: var(--wc-faint); }
+
+/* Slack — aubergine rail, white log, square-ish avatars. */
+[data-chat-theme="slack"] {
+  --wc-bg: #ffffff;
+  --wc-panel: #3f0e40;
+  --wc-panel-text: #e8d5e8;
+  --wc-panel-muted: #c5a3c7;
+  --wc-text: #1d1c1d;
+  --wc-muted: #616061;
+  --wc-faint: #868686;
+  --wc-accent: #1264a3;
+  --wc-border: #dddddd;
+  --wc-selected: #1164a3;
+  --wc-hover: rgb(255 255 255 / 0.08);
+  --wc-font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --wc-avatar-radius: 4px;
+  --wc-input-bg: #ffffff;
+  color-scheme: light;
+}
+[data-chat-theme="slack"] .wc-channel[aria-pressed="true"] { color: #ffffff; }
+[data-chat-theme="slack"] .wc-name { font-weight: 700; }
+[data-chat-theme="slack"] .wc-nav input, [data-chat-theme="slack"] .wc-nav select {
+  background: #522653; color: #ffffff; border-color: #6d3a6e;
+}
+/* Slack thread look (the owner's picture of Work chat): flush-left rows, 36px rounded-square
+   avatars, bold names with a BOT badge, red inline code, blue mention chips. */
+[data-chat-theme="slack"] {
+  --wc-code-bg: #f8f8f8;
+  --wc-code-text: #e01e5a;
+  --wc-mention-bg: #e8f5fa;
+  --wc-mention-text: #1264a3;
+  --wc-approval-bg: #ffffff;
+  --wc-allow: #007a5a;
+  --wc-deny: #e01e5a;
+}
+[data-chat-theme="slack"] { --wc-you-bg: #4a154b; --wc-you-text: #ffffff; }
+[data-chat-theme="slack"] .wc-pane-tab:hover { background: #f1f1f1; }
+[data-chat-theme="slack"] .wc-pane-tab[aria-pressed="true"] { background: #e8e8e8; color: #1d1c1d; }
+[data-chat-theme="slack"] .wc-page select:hover, [data-chat-theme="slack"] .wc-page button:hover { background-color: #f1f1f1; }
+[data-chat-theme="slack"] .wc-msg { padding-left: 0.5rem; padding-right: 0.5rem; border-radius: 0; }
+[data-chat-theme="slack"] .wc-msg:hover { background: #f8f8f8; }
+[data-chat-theme="slack"] .wc-msg [data-slot="avatar"] { width: 36px; height: 36px; }
+[data-chat-theme="slack"] .wc-msg > span[aria-hidden] { width: 36px; }
+[data-chat-theme="slack"] .wc-name { font-size: 15px; }
+[data-chat-theme="slack"] .wc-time { font-size: 12px; color: #616061; }
+[data-chat-theme="slack"] .wc-body { font-size: 15px; line-height: 1.46668; }
+[data-chat-theme="slack"] .wc-badge { background: #e8e8e8; color: #616061; }
+[data-chat-theme="slack"] .wc-day { background: #ffffff; border: 1px solid #dddddd; color: #1d1c1d; font-weight: 700; }
+[data-chat-theme="slack"] .wc-approval { box-shadow: 0 1px 3px rgb(0 0 0 / 0.08); }
+[data-chat-theme="slack"] .wc-composer { border-radius: 0.5rem; border-color: #bbbbbb; }
+
+/* Discord — dark panels, blurple accent, round avatars, compact log. */
+[data-chat-theme="discord"] {
+  --wc-bg: #313338;
+  --wc-panel: #2b2d31;
+  --wc-panel-text: #dbdee1;
+  --wc-panel-muted: #949ba4;
+  --wc-text: #dbdee1;
+  --wc-muted: #b5bac1;
+  --wc-faint: #80848e;
+  --wc-accent: #5865f2;
+  --wc-border: #1f2124;
+  --wc-selected: #404249;
+  --wc-hover: #35373c;
+  --wc-font: "gg sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --wc-radius: 0.5rem;
+  --wc-input-bg: #383a40;
+  color-scheme: dark;
+}
+[data-chat-theme="discord"] .wc-name { font-weight: 600; }
+[data-chat-theme="discord"] .wc-msg:hover { background: #2e3035; }
+
+/* Teams — light surface, message cards, purple accent. */
+[data-chat-theme="teams"] {
+  --wc-bg: #f5f5f5;
+  --wc-panel: #ebebeb;
+  --wc-panel-text: #242424;
+  --wc-panel-muted: #616161;
+  --wc-text: #242424;
+  --wc-muted: #616161;
+  --wc-faint: #8a8886;
+  --wc-accent: #5b5fc7;
+  --wc-border: #e0e0e0;
+  --wc-self-bg: #e8eaf6;
+  --wc-bot-bg: #ffffff;
+  --wc-selected: #c7c9e8;
+  --wc-hover: #e0e0e0;
+  --wc-font: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --wc-radius: 0.375rem;
+  --wc-input-bg: #ffffff;
+  color-scheme: light;
+}
+[data-chat-theme="teams"] .wc-body { border: 1px solid var(--wc-border); }
+[data-chat-theme="teams"] .wc-name { color: var(--wc-accent); font-weight: 600; }
+
+/* Skype — sky-blue bubbles; yours on the right. */
+[data-chat-theme="skype"] {
+  --wc-bg: #f4f8fb;
+  --wc-panel: #eaf4fb;
+  --wc-panel-text: #1b2a38;
+  --wc-panel-muted: #5b7a90;
+  --wc-text: #1b2a38;
+  --wc-muted: #5b7a90;
+  --wc-faint: #8fa9bb;
+  --wc-accent: #00aff0;
+  --wc-border: #cfe7f5;
+  --wc-self-bg: #c7edfc;
+  --wc-bot-bg: #ffffff;
+  --wc-selected: #bde6fa;
+  --wc-hover: #d9f0fc;
+  --wc-font: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --wc-radius: 1.25rem;
+  --wc-input-bg: #ffffff;
+  color-scheme: light;
+}
+
+/* MSN Messenger — pale blue window, Tahoma, friendly bubbles. */
+[data-chat-theme="msn"] {
+  --wc-bg: #eef4fb;
+  --wc-panel: #dbe9f7;
+  --wc-panel-text: #173a5e;
+  --wc-panel-muted: #4d7298;
+  --wc-text: #173a5e;
+  --wc-muted: #4d7298;
+  --wc-faint: #87a8c6;
+  --wc-accent: #2b7cd3;
+  --wc-border: #a9c6e8;
+  --wc-self-bg: #d6ebff;
+  --wc-bot-bg: #ffffff;
+  --wc-selected: #b9d7f5;
+  --wc-hover: #cfe4fa;
+  --wc-font: Tahoma, Verdana, Geneva, sans-serif;
+  --wc-radius: 0.625rem;
+  --wc-avatar-radius: 0.375rem;
+  --wc-input-bg: #ffffff;
+  color-scheme: light;
+}
+[data-chat-theme="msn"] .wc-body { border: 1px solid var(--wc-border); }
+[data-chat-theme="msn"] .wc-name { color: var(--wc-accent); font-weight: 700; }
+[data-chat-theme="msn"] .wc-room-title { color: var(--wc-accent); }
+
+/* AIM — classic one-to-one IM log: blue you, red buddy, buddy-list roster. */
+[data-chat-theme="aim"] {
+  --wc-bg: #ffffff;
+  --wc-panel: #fdfdf5;
+  --wc-panel-text: #00006a;
+  --wc-panel-muted: #55559a;
+  --wc-text: #000000;
+  --wc-muted: #444444;
+  --wc-faint: #888888;
+  --wc-accent: #0000cc;
+  --wc-border: #c8c8a0;
+  --wc-selected: #fff3a0;
+  --wc-hover: #fdf6c0;
+  --wc-font: Arial, Helvetica, sans-serif;
+  --wc-avatar-radius: 2px;
+  --wc-input-bg: #ffffff;
+  color-scheme: light;
+}
+[data-chat-theme="aim"] .wc-name { font-weight: 700; }
+[data-chat-theme="aim"] .wc-msg[data-wc-sender="you"] .wc-name { color: #0000ff; }
+[data-chat-theme="aim"] .wc-msg[data-wc-sender="bot"] .wc-name { color: #e00000; }
+[data-chat-theme="aim"] .wc-room-title { color: #00006a; }
+[data-chat-theme="aim"] .wc-nav { border-right: 2px solid #ffd21f; }
+
+/* AOL Chat Rooms — room-first log, people list up front, navy screen names. */
+[data-chat-theme="aol"] {
+  --wc-bg: #ffffee;
+  --wc-panel: #f2f2d8;
+  --wc-panel-text: #000080;
+  --wc-panel-muted: #55558c;
+  --wc-text: #111111;
+  --wc-muted: #555555;
+  --wc-faint: #99997a;
+  --wc-accent: #000080;
+  --wc-border: #d8d8a8;
+  --wc-selected: #ffe97a;
+  --wc-hover: #faf3c0;
+  --wc-font: Arial, Helvetica, sans-serif;
+  --wc-avatar-radius: 2px;
+  --wc-input-bg: #ffffff;
+  color-scheme: light;
+}
+[data-chat-theme="aol"] .wc-room-title { color: #000080; text-transform: capitalize; }
+[data-chat-theme="aol"] .wc-name { color: #000080; font-weight: 700; }
+[data-chat-theme="aol"] .wc-msg[data-wc-sender="you"] .wc-name { color: #c00000; }
+[data-chat-theme="aol"] .wc-roster { background: #ffffff; border: 1px solid var(--wc-border); border-radius: 0.25rem; padding: 0.5rem; }
+[data-chat-theme="aol"] .wc-system { color: #000080; font-style: italic; }
+
+/* Terminal — green monospace on black, plain lines. */
+[data-chat-theme="terminal"] {
+  --wc-bg: #000000;
+  --wc-panel: #050505;
+  --wc-panel-text: #33ff66;
+  --wc-panel-muted: #1d9e44;
+  --wc-text: #33ff66;
+  --wc-muted: #2bc455;
+  --wc-faint: #177a35;
+  --wc-accent: #66ff99;
+  --wc-border: #14532d;
+  --wc-selected: #14532d;
+  --wc-hover: #0a2e18;
+  --wc-font: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --wc-radius: 0;
+  --wc-avatar-radius: 0;
+  --wc-input-bg: #000000;
+  color-scheme: dark;
+}
+[data-chat-theme="terminal"] .wc-name::after { content: ":"; }
+[data-chat-theme="terminal"] input, [data-chat-theme="terminal"] textarea, [data-chat-theme="terminal"] select {
+  caret-color: #33ff66;
+}

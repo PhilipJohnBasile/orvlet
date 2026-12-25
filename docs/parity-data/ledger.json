@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Orvlet feature ledger",
+  "subtitle": "What works today and what is left, one row per feature",
+  "description": "Public snapshot of the ledger the maintainers use to track Orvlet's features. Generated on every source export; edit the canonical ledger, not this copy.",
+  "ownerLabel": "Maintainers",
+  "createdUTC": "2026-03-01T00:00:00.000Z",
+  "updatedUTC": "2026-12-18T00:00:00.000Z",
+  "groups": {
+    "group1": "Codex · Claude · Antigravity",
+    "group2": "OpenCode · Pi · OMP · Hermes",
+    "group3": "Goose · Osaurus · Orchestrator · Harness · Fork baseline",
+    "group4": "Model runtimes",
+    "group5": "Editors and knowledge workbenches",
+    "group6": "Git clients",
+    "group7": "File transfer and terminals"
+  },
+  "appAliases": {},
+  "appDisplayNames": {
+    "AO": "Agent Orchestrator",
+    "DSH": "DeepSeek Harness"
+  }
+}

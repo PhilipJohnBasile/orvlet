@@ -1,0 +1,25 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -449,12 +449,16 @@
+ 
+ SafetensorsLoad load_safetensors(const std::string& file, StreamOrDevice s) {
+ #if defined(__APPLE__)
+-  try {
+-    return load_mapped_safetensors(file);
+-  } catch (const MMapUnavailable&) {
+-    // Keep the pinned buffered reader as the whole-file fallback when Metal or
+-    // the file system cannot expose every tensor through a bounded no-copy
+-    // buffer.
++  const auto stream =
++      cu::is_available() ? to_stream(s) : to_stream(s, Device::cpu);
++  if (stream.device == Device::gpu) {
++    try {
++      return load_mapped_safetensors(file);
++    } catch (const MMapUnavailable&) {
++      // Keep the pinned buffered reader as the whole-file fallback when Metal
++      // or the file system cannot expose every tensor through a bounded
++      // no-copy buffer.
++    }
+   }
+ #endif
+   return load_safetensors(std::make_shared<io::ParallelFileReader>(file), s);

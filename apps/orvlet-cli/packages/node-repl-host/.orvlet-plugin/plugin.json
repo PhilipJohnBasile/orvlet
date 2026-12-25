@@ -1,0 +1,7 @@
+{
+  "name": "node-repl-host",
+  "version": "0.6.0",
+  "description": "Shared node_repl runtime host for Orvlet official capabilities. Not user-facing: it carries no skill and appears in no marketplace listing; Browser Use enables it and contributes its own skills, docs and runtime assets.",
+  "author": { "name": "Orvlet", "url": "https://github.com/PhilipJohnBasile/Orvlet" },
+  "license": "MIT"
+}

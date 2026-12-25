@@ -1,0 +1,69 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/Qwen3.swift",
+  "beforeSha256": "37f1fe4812d4858348618128fdaac593651844d7d0f61f4dc6fbf648ba99c6c7",
+  "afterSha256": "55f222b2feff39fb2d34fe4f38949e2f3a1ebf9d2106b98837391bef1873cbb2",
+  "patch": "mlx-swift-lm-layer-devices-qwen3-row-1194.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "37f1fe4812d4858348618128fdaac593651844d7d0f61f4dc6fbf648ba99c6c7",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-layer-devices-qwen3-row-1194.patch",
+          "afterSha256": "805a58438dab76b2aa18437e2c83b0d89fb545c5bc50d6f6cb03b5ea9daee4de"
+        },
+        {
+          "patch": "mlx-swift-lm-forward-stage-probe-qwen3-row-1591.patch",
+          "afterSha256": "2a8c9203b067118d31ea16adad18a1994f4f7a548a27677c4ae77f3b21772d90"
+        },
+        {
+          "patch": "mlx-swift-lm-eagle3-features-qwen3-row-603.patch",
+          "afterSha256": "f12f7181dc6e9d529a7c6e116019a70859540a353320cb790c69a13e814d1c54"
+        },
+        {
+          "patch": "mlx-swift-lm-tree-positions-qwen3-draft-trees.patch",
+          "afterSha256": "55f222b2feff39fb2d34fe4f38949e2f3a1ebf9d2106b98837391bef1873cbb2"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "805a58438dab76b2aa18437e2c83b0d89fb545c5bc50d6f6cb03b5ea9daee4de",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-forward-stage-probe-qwen3-row-1591.patch",
+          "afterSha256": "2a8c9203b067118d31ea16adad18a1994f4f7a548a27677c4ae77f3b21772d90"
+        },
+        {
+          "patch": "mlx-swift-lm-eagle3-features-qwen3-row-603.patch",
+          "afterSha256": "f12f7181dc6e9d529a7c6e116019a70859540a353320cb790c69a13e814d1c54"
+        },
+        {
+          "patch": "mlx-swift-lm-tree-positions-qwen3-draft-trees.patch",
+          "afterSha256": "55f222b2feff39fb2d34fe4f38949e2f3a1ebf9d2106b98837391bef1873cbb2"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "2a8c9203b067118d31ea16adad18a1994f4f7a548a27677c4ae77f3b21772d90",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-eagle3-features-qwen3-row-603.patch",
+          "afterSha256": "f12f7181dc6e9d529a7c6e116019a70859540a353320cb790c69a13e814d1c54"
+        },
+        {
+          "patch": "mlx-swift-lm-tree-positions-qwen3-draft-trees.patch",
+          "afterSha256": "55f222b2feff39fb2d34fe4f38949e2f3a1ebf9d2106b98837391bef1873cbb2"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "f12f7181dc6e9d529a7c6e116019a70859540a353320cb790c69a13e814d1c54",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-tree-positions-qwen3-draft-trees.patch",
+          "afterSha256": "55f222b2feff39fb2d34fe4f38949e2f3a1ebf9d2106b98837391bef1873cbb2"
+        }
+      ]
+    }
+  ]
+}

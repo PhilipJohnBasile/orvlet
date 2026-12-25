@@ -1,0 +1,5 @@
+{
+  "name": "host-api-demo",
+  "version": "1.0.0",
+  "description": "Synthetic plugin for the plugin host API acceptance (row 340): a counter panel that keeps its count and lists notes from the plugin database, a view for the plugin's notes tool, and a loopback route that stores notes."
+}

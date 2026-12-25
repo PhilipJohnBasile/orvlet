@@ -1,0 +1,30 @@
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -1521,7 +1521,8 @@
+                 }
+             }
+ 
+-            const size_t prefetch_size = prefetch && use_mmap ? -1 : 0;
++            // Explicit lazy mode must not prefetch an entire SSD-backed expert file.
++            const size_t prefetch_size = prefetch && use_mmap && lazy.mode != LLAMA_LAZY_MODE_ON ? -1 : 0;
+ 
+             std::unique_ptr<llama_mmap> mapping = std::make_unique<llama_mmap>(file.get(), prefetch_size, is_numa,
+                     lazy.for_file(idx));
+@@ -1810,7 +1811,7 @@
+             }
+ 
+             if (check_tensors) {
+-                validation_result.emplace_back(std::async(std::launch::async, [cur, data, n_size] {
++                validation_result.emplace_back(std::async(std::launch::deferred, [cur, data, n_size] {
+                     return std::make_pair(cur, ggml_validate_row_data(cur->type, data, n_size));
+                 }));
+             }
+@@ -1838,7 +1839,7 @@
+                 file->seek(weight->offs, SEEK_SET);
+                 file->read_raw(cur->data, n_size);
+                 if (check_tensors) {
+-                    validation_result.emplace_back(std::async(std::launch::async, [cur, n_size] {
++                    validation_result.emplace_back(std::async(std::launch::deferred, [cur, n_size] {
+                         return std::make_pair(cur, ggml_validate_row_data(cur->type, cur->data, n_size));
+                     }));
+                 }

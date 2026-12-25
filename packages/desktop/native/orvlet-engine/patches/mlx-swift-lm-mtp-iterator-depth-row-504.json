@@ -1,0 +1,192 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift",
+  "beforeSha256": "57d5dba97caf4356a7e3520d68eb9e8df8c6acb38c083b71b40706082505a9d2",
+  "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66",
+  "patch": "mlx-swift-lm-mtp-iterator-depth-row-504.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "57d5dba97caf4356a7e3520d68eb9e8df8c6acb38c083b71b40706082505a9d2",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-depth-row-504.patch",
+          "afterSha256": "e1bdbfee15dad5175cfbefa7c5420b0a1682a14dec89770cf9643ac8904c1fc9"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-sharedkv-row-603.patch",
+          "afterSha256": "c0a8e668fb547a733c72c3f2bed2f48f1feda73d5d5758777253928a800d47cb"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-seeded-sequential-row-504.patch",
+          "afterSha256": "e6fbc6a97dc851287a72ce0a6383c699a23b95adcefc91ee15583610cbdf72f8"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-async-eval-row-2311.patch",
+          "afterSha256": "7943399d97d8b74776f0cd7825ee7300b74bd205c292de1841844f280b54c296"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-depth-row-2310.patch",
+          "afterSha256": "4c80d71ee0dff0b0c0ba784c0d81eadfbb81b07744b45ef26d352cecc85b35f5"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-profile-row-2311.patch",
+          "afterSha256": "afa8a2fd8f7a44ee2a4a2e7231458266953c3fef8b13b465bac6372b3de95e17"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-prepared-round-row-2231.patch",
+          "afterSha256": "31609ade4a3384eb08df74d0ddaa174425cbd3022425f8cd518886347d2022a4"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-round-row-2436.patch",
+          "afterSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "e1bdbfee15dad5175cfbefa7c5420b0a1682a14dec89770cf9643ac8904c1fc9",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-sharedkv-row-603.patch",
+          "afterSha256": "c0a8e668fb547a733c72c3f2bed2f48f1feda73d5d5758777253928a800d47cb"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-seeded-sequential-row-504.patch",
+          "afterSha256": "e6fbc6a97dc851287a72ce0a6383c699a23b95adcefc91ee15583610cbdf72f8"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-async-eval-row-2311.patch",
+          "afterSha256": "7943399d97d8b74776f0cd7825ee7300b74bd205c292de1841844f280b54c296"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-depth-row-2310.patch",
+          "afterSha256": "4c80d71ee0dff0b0c0ba784c0d81eadfbb81b07744b45ef26d352cecc85b35f5"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-profile-row-2311.patch",
+          "afterSha256": "afa8a2fd8f7a44ee2a4a2e7231458266953c3fef8b13b465bac6372b3de95e17"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-prepared-round-row-2231.patch",
+          "afterSha256": "31609ade4a3384eb08df74d0ddaa174425cbd3022425f8cd518886347d2022a4"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-round-row-2436.patch",
+          "afterSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "c0a8e668fb547a733c72c3f2bed2f48f1feda73d5d5758777253928a800d47cb",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-seeded-sequential-row-504.patch",
+          "afterSha256": "e6fbc6a97dc851287a72ce0a6383c699a23b95adcefc91ee15583610cbdf72f8"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-async-eval-row-2311.patch",
+          "afterSha256": "7943399d97d8b74776f0cd7825ee7300b74bd205c292de1841844f280b54c296"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-depth-row-2310.patch",
+          "afterSha256": "4c80d71ee0dff0b0c0ba784c0d81eadfbb81b07744b45ef26d352cecc85b35f5"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-profile-row-2311.patch",
+          "afterSha256": "afa8a2fd8f7a44ee2a4a2e7231458266953c3fef8b13b465bac6372b3de95e17"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-prepared-round-row-2231.patch",
+          "afterSha256": "31609ade4a3384eb08df74d0ddaa174425cbd3022425f8cd518886347d2022a4"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-round-row-2436.patch",
+          "afterSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "e6fbc6a97dc851287a72ce0a6383c699a23b95adcefc91ee15583610cbdf72f8",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-iterator-async-eval-row-2311.patch",
+          "afterSha256": "7943399d97d8b74776f0cd7825ee7300b74bd205c292de1841844f280b54c296"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-depth-row-2310.patch",
+          "afterSha256": "4c80d71ee0dff0b0c0ba784c0d81eadfbb81b07744b45ef26d352cecc85b35f5"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-round-profile-row-2311.patch",
+          "afterSha256": "afa8a2fd8f7a44ee2a4a2e7231458266953c3fef8b13b465bac6372b3de95e17"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-prepared-round-row-2231.patch",
+          "afterSha256": "31609ade4a3384eb08df74d0ddaa174425cbd3022425f8cd518886347d2022a4"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-round-row-2436.patch",
+          "afterSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "4c80d71ee0dff0b0c0ba784c0d81eadfbb81b07744b45ef26d352cecc85b35f5",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-round-profile-row-2311.patch",
+          "afterSha256": "afa8a2fd8f7a44ee2a4a2e7231458266953c3fef8b13b465bac6372b3de95e17"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-prepared-round-row-2231.patch",
+          "afterSha256": "31609ade4a3384eb08df74d0ddaa174425cbd3022425f8cd518886347d2022a4"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-round-row-2436.patch",
+          "afterSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "31609ade4a3384eb08df74d0ddaa174425cbd3022425f8cd518886347d2022a4",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-plain-round-row-2436.patch",
+          "afterSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "1661f1cebddc850ace1d806057a063dfde3b4cae84524aa22df6cf1f1a0c9804",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-plain-schedule-prefill-row-2311.patch",
+          "afterSha256": "4c7ac5d7c7d125b4f5af31fd5e3b37e4eb2c980978be2734c4c7a02233a14a66"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+#!/bin/bash
+# Test shim for tests/remote-files-live-daemons-v153-row-1049.test.ts (ORVLET_TEST_VSFTPD_PATH): runs
+# the real vsftpd daemon (Ubuntu 24.04 package, image from runner.Dockerfile, ORVLET_TEST_RUNNER_IMAGE)
+# in Docker from the test's config.
+# Host paths and the host account do not exist in the container, so they are mapped:
+# anon_root -> /srv/ftp-root (with a world-writable incoming/), ftp_username -> ftp,
+# nopriv_user -> nobody, secure_chroot_dir -> /var/run/vsftpd/empty, listen_address -> 0.0.0.0.
+export DOCKER_HOST="${DOCKER_HOST:-unix://$HOME/.colima/default/docker.sock}"
+conf="$1"; port=$(sed -n 's/^listen_port=//p' "$conf"); pmin=$(sed -n 's/^pasv_min_port=//p' "$conf"); pmax=$(sed -n 's/^pasv_max_port=//p' "$conf")
+mapped=$(sed -e 's#^listen_address=.*#listen_address=0.0.0.0#' -e 's#^anon_root=.*#anon_root=/srv/ftp-root#' \
+  -e 's#^ftp_username=.*#ftp_username=ftp#' -e 's#^nopriv_user=.*#nopriv_user=nobody#' \
+  -e 's#^secure_chroot_dir=.*#secure_chroot_dir=/var/run/vsftpd/empty#' "$conf")
+name="orvlet-test-ftp-$port"
+exec docker run --rm --init -i --name "$name" -p "127.0.0.1:$port:$port" -p "127.0.0.1:$pmin-$pmax:$pmin-$pmax" \
+  -e VSFTPD_CONF="$mapped" ${ORVLET_TEST_RUNNER_IMAGE:-orvlet-test-runner} bash -c 'mkdir -p /srv/ftp-root/incoming && chmod 755 /srv/ftp-root && chmod 777 /srv/ftp-root/incoming && printf "%s\n" "$VSFTPD_CONF" > /etc/vsftpd-test.conf && exec vsftpd /etc/vsftpd-test.conf'

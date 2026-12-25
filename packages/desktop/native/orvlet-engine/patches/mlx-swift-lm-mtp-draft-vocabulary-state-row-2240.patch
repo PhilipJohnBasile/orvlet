@@ -1,0 +1,31 @@
+--- a/Libraries/MLXLMCommon/MTPDrafterModel.swift
++++ b/Libraries/MLXLMCommon/MTPDrafterModel.swift
+@@ -118,19 +118,27 @@
+ 
+     /// Number of tentative cache entries appended by the current proposal.
+     public var proposalAppended: Int
++
++    /// Orvlet row 2240: ids outside the draft head's static reduced vocabulary that already appear
++    /// in this stream, in order of first appearance and capped by the drafter (8192 rows on Qwen).
++    /// A head that scores a reduced vocabulary adds these rows so identifiers copied from the
++    /// prompt stay proposable. Draft-side only: the target verifies every candidate.
++    public var draftConversationIDs: [Int32]
+ 
+     public init(
+         cache: [KVCache],
+         nextPosition: Int = 0,
+         seedToken: MLXArray? = nil,
+         seedHidden: MLXArray? = nil,
+-        proposalAppended: Int = 0
++        proposalAppended: Int = 0,
++        draftConversationIDs: [Int32] = []
+     ) {
+         self.cache = cache
+         self.nextPosition = nextPosition
+         self.seedToken = seedToken
+         self.seedHidden = seedHidden
+         self.proposalAppended = proposalAppended
++        self.draftConversationIDs = draftConversationIDs
+     }
+ }
+ 

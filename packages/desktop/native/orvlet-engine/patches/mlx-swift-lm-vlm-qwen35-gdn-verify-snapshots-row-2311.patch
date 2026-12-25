@@ -1,0 +1,115 @@
+--- a/Libraries/MLXVLM/Models/Qwen35.swift
++++ b/Libraries/MLXVLM/Models/Qwen35.swift
+@@ -641,49 +641,66 @@
+ 
+             let out: MLXArray
+             if let requested = checkpointAfter, requested > 0, requested < S {
+-                // Orvlet row 504: one recurrent update per checkpointed position (after each of
+-                // the first `requested` tokens), then the suffix. The update is sequential over
+-                // time, so splitting it changes no arithmetic.
+-                var boundaries = Array(0 ... requested)
+-                boundaries.append(S)
+-                var outputs = [MLXArray]()
+-                var checkpoints = [(convState: MLXArray, recurrentState: MLXArray, prefixLength: Int)]()
+-                for index in 0 ..< (boundaries.count - 1) {
+-                    let start = boundaries[index]
+-                    let end = boundaries[index + 1]
+-                    let (chunkOut, chunkState) = gatedDeltaUpdate(
+-                        q: qNormed[0..., start ..< end, 0..., 0...],
+-                        k: kNormed[0..., start ..< end, 0..., 0...],
+-                        v: v[0..., start ..< end, 0..., 0...],
+-                        a: a[0..., start ..< end, 0...],
+-                        b: b[0..., start ..< end, 0...],
+-                        aLog: aLog,
+-                        dtBias: dtBias,
+-                        state: state,
+-                        mask: mask.map { $0[0..., start ..< end] },
+-                        useKernel: !training)
+-                    outputs.append(chunkOut)
+-                    state = chunkState
+-                    if cache != nil, end <= requested {
+-                        let checkpointConv: MLXArray
+-                        if convKernelSize > 1 {
+-                            checkpointConv = contiguous(
+-                                convInput[0..., end ..< (end + convKernelSize - 1), 0...])
+-                        } else {
+-                            checkpointConv = MLXArray.zeros(
+-                                [B, 0, convDim], dtype: mixedQKV.dtype)
+-                        }
+-                        checkpoints.append(
+-                            (convState: checkpointConv, recurrentState: chunkState,
+-                             prefixLength: end))
++                // Orvlet row 2311: one recurrence over the whole verify block, writing the state
++                // after each of the first `requested` tokens from inside the kernel. Same
++                // arithmetic as splitting, one launch and one state read instead of n + 1.
++                var checkpoints = [
++                    (convState: MLXArray, recurrentState: MLXArray, prefixLength: Int)
++                ]()
++                func convCheckpoint(after prefix: Int) -> MLXArray {
++                    if convKernelSize > 1 {
++                        return contiguous(
++                            convInput[0..., prefix ..< (prefix + convKernelSize - 1), 0...])
+                     }
++                    return MLXArray.zeros([B, 0, convDim], dtype: mixedQKV.dtype)
+                 }
+-                out = concatenated(outputs, axis: 1)
++                let snapped = gatedDeltaUpdate(
++                    q: qNormed, k: kNormed, v: v, a: a, b: b, aLog: aLog, dtBias: dtBias,
++                    state: state, mask: mask, useKernel: !training, snapshots: requested)
++                if let snapshotStates = snapped.2 {
++                    out = snapped.0
++                    state = snapped.1
++                    if cache != nil {
++                        for index in 0 ..< requested {
++                            let prefix = index + 1
++                            checkpoints.append((
++                                convState: convCheckpoint(after: prefix),
++                                recurrentState: snapshotStates[index], prefixLength: prefix))
++                        }
++                    }
++                } else {
++                    var boundaries = Array(0 ... requested)
++                    boundaries.append(S)
++                    var outputs = [MLXArray]()
++                    for index in 0 ..< (boundaries.count - 1) {
++                        let start = boundaries[index]
++                        let end = boundaries[index + 1]
++                        let (chunkOut, chunkState, _) = gatedDeltaUpdate(
++                            q: qNormed[0..., start ..< end, 0..., 0...],
++                            k: kNormed[0..., start ..< end, 0..., 0...],
++                            v: v[0..., start ..< end, 0..., 0...],
++                            a: a[0..., start ..< end, 0...],
++                            b: b[0..., start ..< end, 0...],
++                            aLog: aLog,
++                            dtBias: dtBias,
++                            state: state,
++                            mask: mask.map { $0[0..., start ..< end] },
++                            useKernel: !training)
++                        outputs.append(chunkOut)
++                        state = chunkState
++                        if cache != nil, end <= requested {
++                            checkpoints.append((
++                                convState: convCheckpoint(after: end),
++                                recurrentState: chunkState, prefixLength: end))
++                        }
++                    }
++                    out = concatenated(outputs, axis: 1)
++                }
+                 if let cache {
+                     cache.saveSpeculativeCheckpoints(checkpoints, advancedBy: S)
+                 }
+             } else {
+-                (out, state) = gatedDeltaUpdate(
++                let (chunkOut, chunkState, _) = gatedDeltaUpdate(
+                     q: qNormed,
+                     k: kNormed,
+                     v: v,
+@@ -694,6 +711,8 @@
+                     state: state,
+                     mask: mask,
+                     useKernel: !training)
++                out = chunkOut
++                state = chunkState
+             }
+ 
+             if let cache {

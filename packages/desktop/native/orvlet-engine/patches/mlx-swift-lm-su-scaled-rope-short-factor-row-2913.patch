@@ -1,0 +1,87 @@
+LongRoPE short factors (row 2913, specs/model-family-phi-row2913.md). Phi-3 / Phi-3.5 / Phi-4-mini / Phi-3.5-MoE
+checkpoints ship rope_scaling type longrope with a short_factor and a long_factor table. Hugging Face transformers
+(the reference implementation) rotates a forward whose sequence (cached offset plus new tokens) fits within
+original_max_position_embeddings with the short factors and a longer one with the long factors; the attention scale
+applies to both. The pinned SuScaledRoPE builds only the long table, so every short prompt was rotated with the wrong
+frequencies. This adds the short table and the same choice, and orvletShortFactorRevision so an unpatched checkout
+fails to compile. The per-row-offset form applies both tables and selects on the device (no read-back). The engine sets the request's prompt length for the whole generation (SuScaledRoPE.orvletRequestSequence) because a chunked prefill sees only part of the sequence per forward, and keys its kept prompt cache by the table in use. The upstream
+copyright and MIT license stay intact.
+--- a/Libraries/MLXLMCommon/SuScaledRoPE.swift
++++ b/Libraries/MLXLMCommon/SuScaledRoPE.swift
+@@ -9,8 +9,24 @@
+     let dimensions: Int
+     let originalMaxPositionEmbeddings: Int
+     let _freqs: MLXArray
++    let _shortFreqs: MLXArray
+     let _scale: Float
++    /// Orvlet LongRoPE correction (row 2913): short factors while the sequence stays within the original context.
++    public static let orvletShortFactorRevision = 2
+ 
++    /// The prompt length of the request being generated, set by the engine for the whole generation (0: unset). A chunked
++    /// prefill sees only part of the sequence per forward, so the table is chosen from the longer of this and the
++    /// forward's own offset plus length; every chunk of one request then rotates with the same table.
++    public final class RequestSequence: @unchecked Sendable {
++        private let lock = NSLock()
++        private var stored = 0
++        public var value: Int {
++            get { lock.lock(); defer { lock.unlock() }; return stored }
++            set { lock.lock(); stored = newValue; lock.unlock() }
++        }
++    }
++    public static let orvletRequestSequence = RequestSequence()
++
+     public init(
+         dimensions: Int,
+         base: Float = 10000.0,
+@@ -31,6 +47,10 @@
+ 
+         let freqs = pow(base, (arange(0, dimensions, step: 2, dtype: .float32) / dimensions))
+         self._freqs = MLXArray(longFactor) * freqs
++        // Hugging Face LongRoPE: a forward whose sequence (cached offset plus new tokens) stays within
++        // original_max_position_embeddings uses the short factors; a longer one uses the long factors.
++        // The attention scale applies to both.
++        self._shortFreqs = MLXArray(shortFactor) * freqs
+ 
+         func defaultScale(_ factor: Float) -> Float {
+             sqrt(1 + log(factor) / log(Float(originalMaxPositionEmbeddings)))
+@@ -46,6 +66,7 @@
+         // https://github.com/ml-explore/mlx-swift/issues/364
+         let x = x[0..., .ellipsis]
+         x[.ellipsis, 0 ..< dimensions] *= _scale
++        let sequence = max(offset + x.dim(-2), Self.orvletRequestSequence.value)
+         return MLXFast.RoPE(
+             x,
+             dimensions: dimensions,
+@@ -53,22 +74,22 @@
+             base: nil,
+             scale: 1.0,
+             offset: offset,
+-            freqs: _freqs
++            freqs: sequence <= originalMaxPositionEmbeddings ? _shortFreqs : _freqs
+         )
+     }
+ 
+     public func callAsFunction(_ x: MLXArray, offset: MLXArray) -> MLXArray {
+         let x = x[0..., .ellipsis]
+         x[.ellipsis, 0 ..< dimensions] *= _scale
+-        return MLXFast.RoPE(
+-            x,
+-            dimensions: dimensions,
+-            traditional: false,
+-            base: nil,
+-            scale: 1.0,
+-            offset: offset,
+-            freqs: _freqs
+-        )
++        // Per-row offsets: both tables are applied and the sequence-wide choice is made on the device, so
++        // no value is read back. The longest row decides, as the Hugging Face forward does for a batch.
++        let useShort =
++            (maximum(offset.max() + x.dim(-2), Self.orvletRequestSequence.value)) .<= originalMaxPositionEmbeddings
++        let short = MLXFast.RoPE(
++            x, dimensions: dimensions, traditional: false, base: nil, scale: 1.0, offset: offset, freqs: _shortFreqs)
++        let long = MLXFast.RoPE(
++            x, dimensions: dimensions, traditional: false, base: nil, scale: 1.0, offset: offset, freqs: _freqs)
++        return MLX.where(useShort, short, long)
+     }
+ }
+ 

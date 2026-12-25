@@ -1,0 +1,58 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/io/safetensors.cpp",
+  "beforeSha256": "5216678d4e64f37afc65d931a03708dbcdf206a24083ec734fddf8c299373b9d",
+  "afterSha256": "4f692913c3dfdaccccd16ac9f6758901b98e57301b2cfc070c743184ac966115",
+  "patch": "mlx-swift-memory-mapped-loading.patch",
+  "version": "0.32.4",
+  "upgrades": [
+    {
+      "beforeSha256": "5216678d4e64f37afc65d931a03708dbcdf206a24083ec734fddf8c299373b9d",
+      "patches": [
+        {
+          "patch": "mlx-swift-memory-mapped-loading.patch",
+          "afterSha256": "7cccb386a6ade4024eb82a0d3662100d5267c3f2ba3359a032b4c4f721a0dfc3"
+        },
+        {
+          "patch": "mlx-swift-memory-mapped-loading-parallel-copy-row-1116.patch",
+          "afterSha256": "5de671cf95bf754e363c01f228a2467cdc73cb1363a08ecc80a2648399a1b26d"
+        },
+        {
+          "patch": "mlx-swift-memory-mapped-loading-coalesced-copy-row-1116.patch",
+          "afterSha256": "4f692913c3dfdaccccd16ac9f6758901b98e57301b2cfc070c743184ac966115"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "7cccb386a6ade4024eb82a0d3662100d5267c3f2ba3359a032b4c4f721a0dfc3",
+      "patches": [
+        {
+          "patch": "mlx-swift-memory-mapped-loading-parallel-copy-row-1116.patch",
+          "afterSha256": "5de671cf95bf754e363c01f228a2467cdc73cb1363a08ecc80a2648399a1b26d"
+        },
+        {
+          "patch": "mlx-swift-memory-mapped-loading-coalesced-copy-row-1116.patch",
+          "afterSha256": "4f692913c3dfdaccccd16ac9f6758901b98e57301b2cfc070c743184ac966115"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "5de671cf95bf754e363c01f228a2467cdc73cb1363a08ecc80a2648399a1b26d",
+      "patches": [
+        {
+          "patch": "mlx-swift-memory-mapped-loading-coalesced-copy-row-1116.patch",
+          "afterSha256": "4f692913c3dfdaccccd16ac9f6758901b98e57301b2cfc070c743184ac966115"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "834c4cc6e0a47d9e44fd82caa42154997ffb45a9a27723438c0a2278521b96e8",
+      "patches": [
+        {
+          "patch": "mlx-swift-memory-mapped-loading-dest-align-row-1116.patch",
+          "afterSha256": "4f692913c3dfdaccccd16ac9f6758901b98e57301b2cfc070c743184ac966115"
+        }
+      ]
+    }
+  ]
+}

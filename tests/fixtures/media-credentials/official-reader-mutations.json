@@ -1,0 +1,1980 @@
+{
+ "oracle": "c2pa-python 0.38.0 (c2pa-rs 0.91.0)",
+ "source": "upstream-c2pa-python-C.jpg",
+ "mutations": [
+  {
+   "edit": {
+    "offset": 104,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 105,
+    "xor": 2
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 106,
+    "xor": 4
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 107,
+    "xor": 8
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 108,
+    "xor": 16
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 109,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 110,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 112,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 113,
+    "xor": 2
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 114,
+    "xor": 4
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 115,
+    "xor": 8
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 116,
+    "xor": 16
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 117,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 118,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 120,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 121,
+    "xor": 2
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 122,
+    "xor": 4
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 123,
+    "xor": 8
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 124,
+    "xor": 16
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 125,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 126,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 128,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 129,
+    "xor": 2
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 130,
+    "xor": 4
+   },
+   "official": {
+    "state": "Other",
+    "error": "Other: C2PA provenance not found in XMP"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 131,
+    "xor": 8
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 132,
+    "xor": 16
+   },
+   "official": {
+    "state": "Other",
+    "error": "Other: C2PA provenance not found in XMP"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 133,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 134,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 136,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 137,
+    "xor": 2
+   },
+   "official": {
+    "state": "Other",
+    "error": "Other: C2PA provenance not found in XMP"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 138,
+    "xor": 4
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 139,
+    "xor": 8
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 140,
+    "xor": 16
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 141,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 142,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 144,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 145,
+    "xor": 2
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 146,
+    "xor": 4
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 147,
+    "xor": 8
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 148,
+    "xor": 16
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 149,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 150,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 152,
+    "xor": 1
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 153,
+    "xor": 2
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 154,
+    "xor": 4
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 155,
+    "xor": 8
+   },
+   "official": {
+    "state": "Other",
+    "error": "Other: C2PA provenance not found in XMP"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 156,
+    "xor": 16
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 157,
+    "xor": 32
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 158,
+    "xor": 64
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "manifest label edit the official reader accepts"
+  },
+  {
+   "edit": {
+    "offset": 39224,
+    "xor": 1
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39228,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39234,
+    "xor": 4
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39235,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39236,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39238,
+    "xor": 64
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39259,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39261,
+    "xor": 32
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39262,
+    "xor": 64
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39273,
+    "xor": 2
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39474,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.expired",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39481,
+    "xor": 2
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39490,
+    "xor": 4
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39491,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39498,
+    "xor": 4
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39632,
+    "xor": 1
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39636,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39638,
+    "xor": 64
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "claimSignature.mismatch",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39649,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "claimSignature.mismatch",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 39650,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "claimSignature.mismatch",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40234,
+    "xor": 4
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40236,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40237,
+    "xor": 32
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40239,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40241,
+    "xor": 2
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40242,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40243,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40244,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40246,
+    "xor": 64
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40248,
+    "xor": 1
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40249,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40250,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40251,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40252,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40253,
+    "xor": 32
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40255,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40256,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40257,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40258,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40259,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40260,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40263,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40268,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40269,
+    "xor": 32
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40270,
+    "xor": 64
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40271,
+    "xor": 128
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40272,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40273,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40274,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40275,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40276,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40277,
+    "xor": 32
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40279,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40280,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40281,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40282,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40283,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40284,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40287,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40288,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40289,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40291,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40292,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40293,
+    "xor": 32
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40295,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40299,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40323,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40324,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40325,
+    "xor": 32
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40326,
+    "xor": 64
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40327,
+    "xor": 128
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40328,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40329,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40330,
+    "xor": 4
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40331,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40332,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40333,
+    "xor": 32
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40356,
+    "xor": 16
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40359,
+    "xor": 128
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40360,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40361,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40362,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40363,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40364,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40365,
+    "xor": 32
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40366,
+    "xor": 64
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40367,
+    "xor": 128
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40377,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40378,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40379,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40380,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40381,
+    "xor": 32
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40382,
+    "xor": 64
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40383,
+    "xor": 128
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40384,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40385,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40407,
+    "xor": 128
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40408,
+    "xor": 1
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40409,
+    "xor": 2
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40410,
+    "xor": 4
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40411,
+    "xor": 8
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40412,
+    "xor": 16
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40413,
+    "xor": 32
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40414,
+    "xor": 64
+   },
+   "official": {
+    "state": "Invalid",
+    "failures": [
+     "signingCredential.invalid",
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "offset": 40427,
+    "xor": 8
+   },
+   "official": {
+    "state": "Signature",
+    "error": "Signature: COSE error parsing certificate"
+   },
+   "reason": "pre-repair false valid"
+  },
+  {
+   "edit": {
+    "replace": "43325041205369676e6572",
+    "with": "4f70656e414920496e632e"
+   },
+   "official": {
+    "state": "Valid",
+    "failures": [
+     "signingCredential.untrusted"
+    ]
+   },
+   "reason": "signer common name replaced in the unprotected certificate (official Valid; Orvlet stricter)"
+  }
+ ]
+}

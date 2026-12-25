@@ -1,0 +1,29 @@
+--- a/Libraries/MLXLMCommon/BaseConfiguration.swift
++++ b/Libraries/MLXLMCommon/BaseConfiguration.swift
+@@ -159,6 +159,13 @@
+                         if !f {
+                             perLayerQuantization[key.stringValue] = .skip
+                         }
++                    } else if let probe = try? container.decode(JANGHOwnedEntry.self, forKey: key),
++                        probe.mode == "jangtq2"
++                    {
++                        // Orvlet JANGH2 codebook banks are owned by the architecture
++                        // adapter and never convert through the affine quantizer
++                        // (specs/naive-n05-flash-architecture.md).
++                        perLayerQuantization[key.stringValue] = .skip
+                     } else {
+                         // Otherwise, try to decode a specific Quantization object for this layer
+                         perLayerQuantization[key.stringValue] = .quantize(
+@@ -225,3 +232,12 @@
+         case eosTokenIds = "eos_token_id"
+     }
+ }
++
++/// JANGH2 codebook quantization entries (`mode: "jangtq2"`) name packed banks
++/// the architecture adapter owns; see native/orvlet-engine/patches.
++struct JANGHOwnedEntry: Decodable {
++    let mode: String?
++}
++
++/// Orvlet repository patch marker; see native/orvlet-engine/patches.
++public let orvletJANGHOwnedQuantizationRevision = 1

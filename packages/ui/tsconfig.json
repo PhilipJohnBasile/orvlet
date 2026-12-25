@@ -1,0 +1,28 @@
+{
+  "extends": "../../tsconfig.base.json",
+  // ui Package along NodeNext of ESM The analysis rule, package imports must be able to fall directly to the real file path.
+  // beforehand ai-elements From the inside of the package @orvlet/ui/..., A lot of insight inside .js and afterward,
+  // Going on at the same time package exports Limitations and NodeNext The path analysis failed.
+  // Here you keep the existing configuration, bring the package into the unified set to the belt .js The relative path of the backpacking, to avoid the development, construction and type examination results are incompatible.
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "lib": ["es2025", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  // Under certain tsserver/incremental project states, directory includes ("src") can fail to pick up newly added files
+  // even if CLI `tsc --showConfig` includes them, causing editors to report "File is not in project file list".
+  // Explicit glob patterns ensure all ui package ts/tsx/d.ts source files are reliably included in the project.
+  // Also includes src/**/*.json (such as provider-icons data) so resolveJsonModule imports are properly included.
+  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.d.ts", "src/**/*.json"],
+  // ui directly references types from dependencies; project references prevent re-checking external source code.
+  "references": [{ "path": "../client" },
+    { "path": "../provider" },
+    { "path": "../shared" },
+    { "path": "../services" },
+    { "path": "../rpc" }
+  ]
+}

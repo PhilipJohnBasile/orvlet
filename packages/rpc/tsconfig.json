@@ -1,0 +1,22 @@
+{
+  // Change here composite project, Because before consumers will follow package export Directly take rpc The source code is drawn to repeat the check.
+  // can be changed project references After the independent consumption, typecheck Priority will be reused rpc Self-generated declaration products, avoiding the same set of errors being enlarged printing.
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "composite": true,
+    // Reasons for repair: rrweb The old dependency @types/css-font-loading-module and the new version TypeScript Inbounded DOM The statement is repeated.
+    // rpc No inheritance tsconfig, Not passed the third-party statement check before, resulting in bootstrap Failure in dependency type conflict.
+    "skipLibCheck": true,
+    "lib": ["ES2022", "DOM"]
+  },
+  "include": ["src/**/*.ts"]
+}

@@ -1,0 +1,17 @@
+{
+  "merchant": "City Running",
+  "products": [
+    {
+      "offerId": "CR-5",
+      "title": "Ridge Runner",
+      "brand": "Synthetic Co",
+      "mpn": "RR-1",
+      "price": { "value": "84.50", "currency": "USD" },
+      "availability": "in_stock",
+      "shipping": [{ "country": "US", "service": "Free", "price": { "value": "0", "currency": "USD" } }],
+      "link": "https://city.example/cr-5",
+      "color": "Black",
+      "size": "10"
+    }
+  ]
+}

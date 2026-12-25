@@ -1,0 +1,67 @@
+--- a/Source/Cmlx/mlx/mlx/random.cpp
++++ b/Source/Cmlx/mlx/mlx/random.cpp
+@@ -283,13 +283,57 @@
+     throw std::invalid_argument(
+         "[randint] randint only accepts integer dtypes and bool.");
+   }
+-  auto u = uniform(low, high, shape, float32, key, s);
+-  // astype truncates decimal parts so -1.7 becomes -1, use floor.
+-  auto out = astype(floor(u, s), dtype, s);
+-  // low/high may not be representable in float32 so actual range of uniform
+-  // may be larger than [low, high) and we have to clamp to [low, high - 1].
+-  auto hi = astype(subtract(high, array(1, high.dtype()), s), dtype, s);
+-  return maximum(minimum(out, hi, s), astype(low, dtype, s), s);
++  // Sample directly in 64-bit integer space instead of routing bounds through
++  // float32 uniform(), avoiding 24-bit mantissa truncation above 2^24 (PR #3955).
++  auto stream = to_stream(s);
++  auto lo = astype(low, int64, stream);
++  auto hi = astype(high, int64, stream);
++  auto range = subtract(hi, lo, stream);
++  auto out_shape = broadcast_shapes(shape, range.shape());
++  if (out_shape != shape) {
++    std::ostringstream msg;
++    msg << "[randint] Cannot generate random values of shape " << shape
++        << " from broadcasted shape " << out_shape << ".";
++    throw std::invalid_argument(msg.str());
++  }
++  auto low_negative = less(low, array(0, low.dtype()), stream);
++  auto high_negative = less(high, array(0, high.dtype()), stream);
++  auto empty = where(
++      not_equal(low_negative, high_negative, stream),
++      high_negative,
++      where(
++          low_negative,
++          less_equal(hi, lo, stream),
++          less_equal(
++              astype(high, uint64, stream),
++              astype(low, uint64, stream),
++              stream),
++          stream),
++      stream);
++  auto safe_range = maximum(
++      where(
++          empty,
++          array(uint64_t(1), uint64),
++          astype(range, uint64, stream),
++          stream),
++      array(uint64_t(1), uint64),
++      stream);
++  array lo_bits(0), hi_bits(0);
++  if (key) {
++    auto [k1, k2] = split(*key, stream);
++    lo_bits = bits(shape, 4, k1, stream);
++    hi_bits = bits(shape, 4, k2, stream);
++  } else {
++    lo_bits = bits(shape, 4, std::nullopt, stream);
++    hi_bits = bits(shape, 4, std::nullopt, stream);
++  }
++  auto raw = bitwise_or(
++      left_shift(
++          astype(hi_bits, uint64, stream), array(uint64_t(32), uint64), stream),
++      astype(lo_bits, uint64, stream),
++      stream);
++  auto offset = remainder(raw, safe_range, stream);
++  return astype(add(astype(lo, uint64, stream), offset, stream), dtype, stream);
+ }
+ 
+ array bernoulli(

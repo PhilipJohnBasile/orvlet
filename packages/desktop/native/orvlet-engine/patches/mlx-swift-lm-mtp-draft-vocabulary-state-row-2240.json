@@ -1,0 +1,31 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/MTPDrafterModel.swift",
+  "beforeSha256": "b012a8b31126ac8a6c98dd2e1fc004e3d65a6540350cec3177abc4ac7cbc0e35",
+  "afterSha256": "cb8a3ee0f77faafefd7d5378dafc0a4ce8b561643ad284f9a0b1a6f81f3446b7",
+  "patch": "mlx-swift-lm-mtp-draft-vocabulary-state-row-2240.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "b012a8b31126ac8a6c98dd2e1fc004e3d65a6540350cec3177abc4ac7cbc0e35",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-draft-vocabulary-state-row-2240.patch",
+          "afterSha256": "4f9ea06a3404f3a68617958fb446a1e9068bb45d70b44562c40a0c4d00b9080f"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-qwen-target-source-row-2978.patch",
+          "afterSha256": "cb8a3ee0f77faafefd7d5378dafc0a4ce8b561643ad284f9a0b1a6f81f3446b7"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "4f9ea06a3404f3a68617958fb446a1e9068bb45d70b44562c40a0c4d00b9080f",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-qwen-target-source-row-2978.patch",
+          "afterSha256": "cb8a3ee0f77faafefd7d5378dafc0a4ce8b561643ad284f9a0b1a6f81f3446b7"
+        }
+      ]
+    }
+  ]
+}

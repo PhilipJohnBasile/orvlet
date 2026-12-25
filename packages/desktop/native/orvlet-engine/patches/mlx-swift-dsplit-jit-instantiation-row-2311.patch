@@ -1,0 +1,52 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/jit_kernels.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/jit_kernels.cpp
+@@ -1421,18 +1421,37 @@
+     concatenate(
+         kernel_source,
+         metal::utils(),
+-        metal::steel_attention_nax(),
+-        get_template_definition(
+-            lib_name,
+-            split_d ? "attention_nax_dsplit" : "attention_nax",
+-            get_type_string(q.dtype()),
+-            bq,
+-            bk,
+-            bd,
+-            bv,
+-            wm,
+-            wn,
+-            get_type_string(m.dtype())));
++        metal::steel_attention_nax());
++    if (split_d) {
++      // The head-dim-split template is
++      // (T, BQ, BK, BD, WM, WN, MaskType, AccumType) with no separate BV, so the shared
++      // instantiation helper below produced a declaration that cannot resolve and the library
++      // failed to build at runtime. Emit this kernel's own argument list.
++      kernel_source += fmt::format(
++          "\ntemplate [[host_name(\"{0}\")]] [[kernel]] "
++          "decltype(attention_nax_dsplit<{1}, {2}, {3}, {4}, {5}, {6}, {7}, float>) "
++          "attention_nax_dsplit<{1}, {2}, {3}, {4}, {5}, {6}, {7}, float>;\n",
++          lib_name,
++          get_type_string(q.dtype()),
++          bq,
++          bk,
++          bd,
++          wm,
++          wn,
++          get_type_string(m.dtype()));
++    } else {
++      kernel_source += get_template_definition(
++          lib_name,
++          "attention_nax",
++          get_type_string(q.dtype()),
++          bq,
++          bk,
++          bd,
++          bv,
++          wm,
++          wn,
++          get_type_string(m.dtype()));
++    }
+     return kernel_source;
+   });
+   return d.get_kernel(kernel_name, lib, hash_name, func_consts);

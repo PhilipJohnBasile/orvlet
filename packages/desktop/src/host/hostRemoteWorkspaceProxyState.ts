@@ -1,0 +1,110 @@
+import type { IDisposable } from "@orvlet/rpc";
+import { resolveWorkspaceKey } from "@orvlet/shared/workspace-key";
+
+interface HostRemoteTaskMeta {
+  taskId: string;
+  traceId: string;
+  workspacePath: string;
+  workspaceIdentity?: string;
+}
+
+interface HostRemoteWorkspaceContext {
+  workspacePath: string;
+  workspaceIdentity?: string;
+}
+
+/**
+ * Caches the shared remote Host agent's held workspace and resources.
+ *
+ * A dedicated Host exits along with the tab, so history task meta and event listeners can be recovered across processes;
+ * the WSL Host pool reuses workspaces, so workspaces must be cleaned up, otherwise the Host keeps referencing them and the lifetime keeps growing.
+ */
+export function createHostRemoteWorkspaceProxyState(): {
+  rememberTaskMeta: (meta: HostRemoteTaskMeta) => void;
+  getTaskMeta: (taskId: string) => HostRemoteTaskMeta | undefined;
+  ensureWorkspaceSubscription: (
+    context: HostRemoteWorkspaceContext,
+    subscribe: () => IDisposable,
+  ) => boolean;
+  trackTaskReady: (
+    taskId: string,
+    context: HostRemoteWorkspaceContext,
+    subscribe: (listener: () => void) => IDisposable,
+    onReady: () => void,
+  ) => void;
+  disposeTaskReadySubscription: (taskId: string) => void;
+  clearWorkspace: (context: HostRemoteWorkspaceContext) => void;
+} {
+  const taskMetaById = new Map<string, HostRemoteTaskMeta>();
+  const workspaceSubscriptions = new Map<string, IDisposable>();
+  const taskReadySubscriptions = new Map<
+    string,
+    { workspaceKey: string; disposable: IDisposable }
+  >();
+
+  function disposeTaskReadySubscription(taskId: string): void {
+    const entry = taskReadySubscriptions.get(taskId);
+    if (!entry) {
+      return;
+    }
+    taskReadySubscriptions.delete(taskId);
+    entry.disposable.dispose();
+  }
+
+  return {
+    rememberTaskMeta(meta) {
+      taskMetaById.set(meta.taskId, meta);
+    },
+
+    getTaskMeta(taskId) {
+      return taskMetaById.get(taskId);
+    },
+
+    ensureWorkspaceSubscription(context, subscribe) {
+      const workspaceKey = resolveWorkspaceKey(context);
+      if (workspaceSubscriptions.has(workspaceKey)) {
+        return false;
+      }
+      workspaceSubscriptions.set(workspaceKey, subscribe());
+      return true;
+    },
+
+    trackTaskReady(taskId, context, subscribe, onReady) {
+      let readyBeforeRegistration = false;
+      const disposable = subscribe(() => {
+        readyBeforeRegistration = true;
+        disposeTaskReadySubscription(taskId);
+        onReady();
+      });
+      if (readyBeforeRegistration) {
+        // Dynamic RPC events are usually not replayed on sync; this is a synchronization procedure, so avoid registering the listener again after ready has finished.
+        disposable.dispose();
+        return;
+      }
+      disposeTaskReadySubscription(taskId);
+      taskReadySubscriptions.set(taskId, {
+        workspaceKey: resolveWorkspaceKey(context),
+        disposable,
+      });
+    },
+
+    disposeTaskReadySubscription,
+
+    clearWorkspace(context) {
+      const workspaceKey = resolveWorkspaceKey(context);
+      workspaceSubscriptions.get(workspaceKey)?.dispose();
+      workspaceSubscriptions.delete(workspaceKey);
+
+      for (const [taskId, meta] of taskMetaById) {
+        if (resolveWorkspaceKey(meta) === workspaceKey) {
+          taskMetaById.delete(taskId);
+        }
+      }
+      for (const [taskId, entry] of taskReadySubscriptions) {
+        if (entry.workspaceKey === workspaceKey) {
+          disposeTaskReadySubscription(taskId);
+        }
+      }
+    },
+  };
+}

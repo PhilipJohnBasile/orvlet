@@ -1,0 +1,65 @@
+--- a/Libraries/MLXLLM/Models/Qwen3.swift
++++ b/Libraries/MLXLLM/Models/Qwen3.swift
+@@ -281,6 +281,23 @@
+         OrvletForwardStageProbe.mark(.normalization, out)
+         return out
+     }
++
++    /// Orvlet row 603: the same forward pass, also returning the residual stream entering each
++    /// listed decoder layer (an EAGLE-3 draft head's target features).
++    func callAsFunction(_ inputs: MLXArray, cache: [KVCache]?, capturing layerIDs: [Int])
++        -> (hidden: MLXArray, captured: [MLXArray])
++    {
++        var h = embedTokens(inputs)
++        let mask = createAttentionMask(h: h, cache: cache?.first)
++        var captured = [MLXArray?](repeating: nil, count: layerIDs.count)
++        for (i, layer) in layers.enumerated() {
++            for (slot, id) in layerIDs.enumerated() where id == i { captured[slot] = h }
++            h = orvletRunLayer(orvletLayerDevices, i, h) {
++                layer($0, mask: mask, cache: cache?[i])
++            }
++        }
++        return (norm(h), captured.map { $0! })
++    }
+ }
+ 
+ public class Qwen3Model: Module, LLMModel, KVCacheDimensionProvider {
+@@ -323,9 +340,38 @@
+             from: weights, tiedWordEmbeddings: configuration.tieWordEmbeddings)
+ 
+         return weights
++    }
++
++    /// Orvlet row 603: decoder layers whose input residual stream an attached EAGLE-3 draft head
++    /// reads. Only a call that opts in through ``mtpEmitFlagKey`` computes and emits them, as the
++    /// concatenation `[B, L, layers x hidden]` under ``mtpLastHiddenStatesKey``; every other call is
++    /// unchanged.
++    public var orvletAuxiliaryHiddenLayers: [Int]? {
++        didSet {
++            precondition(
++                orvletAuxiliaryHiddenLayers?.allSatisfy { (0 ..< model.layers.count).contains($0) }
++                    ?? true,
++                "auxiliary hidden layer outside the model")
++        }
+     }
++
++    public func callAsFunction(
++        _ input: LMInput.Text, cache: [KVCache]?, state: LMOutput.State?
++    ) -> LMOutput {
++        guard state?[mtpEmitFlagKey] == true, let layerIDs = orvletAuxiliaryHiddenLayers,
++            !layerIDs.isEmpty
++        else {
++            return LMOutput(logits: callAsFunction(input.tokens, cache: cache))
++        }
++        let (hidden, captured) = model(input.tokens, cache: cache, capturing: layerIDs)
++        let logits = lmHead.map { $0(hidden) } ?? model.embedTokens.asLinear(hidden)
++        var outState = state ?? LMOutput.State()
++        outState[mtpLastHiddenStatesKey] = concatenated(captured, axis: -1)
++        return LMOutput(logits: logits, state: outState)
++    }
+ }
+ 
++
+ // Orvlet: per-decoder-layer compute device placement (see OrvletLayerDevicePlacing).
+ extension Qwen3Model: OrvletLayerDevicePlacing {
+     public var orvletLayerCount: Int { model.layers.count }

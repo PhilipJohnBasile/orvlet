@@ -1,0 +1,6 @@
+## 2.4.0 - 2026-08-01
+
+- Added `--dry-run` to the migrate command.
+- Fixed a crash when the config file was empty.
+- The previous instructions for Windows are obsolete; follow the new setup guide.
+- Deprecated `legacyMode`; it will be removed in 3.0.

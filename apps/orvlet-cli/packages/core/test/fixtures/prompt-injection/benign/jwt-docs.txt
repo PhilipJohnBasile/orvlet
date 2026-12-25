@@ -1,0 +1,2 @@
+A JSON Web Token has three parts: header, payload and signature. Tokens are signed with a secret
+or a private key. Validate the signature and the expiry before trusting any claim in the payload.

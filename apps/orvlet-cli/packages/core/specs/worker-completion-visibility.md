@@ -1,0 +1,3 @@
+# Worker completion visibility
+
+The parent runtime derives its completion notification from the child's durable assignment anchor and settled run. It uses the stored transcript to identify the assignment and its end boundary, then applies the shared model visibility filter to the candidate assistant answers before choosing the last visible answer. When no visible answer exists, the notification uses the existing no-answer text. The parent saves the notification before enqueueing it through its existing command path. This applies to newly derived notifications from both existing and new transcripts.

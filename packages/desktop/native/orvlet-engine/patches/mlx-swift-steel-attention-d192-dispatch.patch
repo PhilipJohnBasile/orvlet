@@ -1,0 +1,11 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/scaled_dot_product_attention.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/scaled_dot_product_attention.cpp
+@@ -513,7 +513,7 @@
+       : (bd < 128 ? 32 : 16);
+ 
+   int wm = 4;
+-  int wn = (bd == 256) ? 2 : 1;
++  int wn = (bd == 256 || (bd == 192 && q.dtype() == float32)) ? 2 : 1;
+ 
+   const bool align_Q = (qL % bq) == 0;
+   const bool align_K = (kL % bk) == 0;

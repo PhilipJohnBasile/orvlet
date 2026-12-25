@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/Tool/ToolCallProcessor.swift",
+  "beforeSha256": "418edb8affb7ab41a6c6896aaf31d27ea729750ba0ac40bfca3e943560cb2274",
+  "afterSha256": "09df6e171fa44b5e45005bfbac48acdf268290def0413c602044c84f2249aa68",
+  "patch": "mlx-swift-lm-mistral-legacy-tool-list-row-2911.patch"
+}

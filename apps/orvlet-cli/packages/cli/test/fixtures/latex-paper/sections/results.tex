@@ -1,0 +1,27 @@
+\section{Results}\label{sec:results}
+Table~\ref{tab:results} lists the fitted exponents. Figure~\ref{fig:acuracy} plots
+accuracy against compute, following~\cite{hoffman2022training}.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lcc}
+    \hline
+    Model & $\alpha$ & $L_\infty$ \\
+    \hline
+    Small & 0.050 & 1.69 \\
+    Large & 0.076 & 1.61 \\
+    \hline
+  \end{tabular}
+  \caption{Fitted power-law exponents.}
+  \label{tab:results}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.6\linewidth]{figures/accuracy}
+  \caption{Accuracy against compute (synthetic).}
+  \label{fig:accuracy}
+\end{figure}
+
+\subsection{Discussion}
+The results agree with Equation~\eqref{eq:loss} and \cref{eq:compute}.

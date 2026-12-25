@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none" data-drawn-for-sha256="fb6bdc81ace1a55f9f62ea4b9e8168187827ceeb90e10ea957de3635a6c5634a">
+  <!--
+    Pixel-grid rendition of icon-source.svg for 16-32 px outputs (favicon, small ICO/ICNS entries, menu-bar
+    template). Same structure as icon-source.svg. data-drawn-for-sha256 is the SHA-256 of the icon-source.svg
+    it was drawn for; the generator refuses a mismatch, so redraw or delete this file when the logo changes.
+  -->
+  <rect id="orvlet-tile" width="16" height="16" rx="3.625" fill="#0C0D10"/>
+  <g id="orvlet-mark">
+    <path d="M7.82 2.75 A5.25 5.25 0 1 0 12.55 5.38" stroke="#F5F6F8" stroke-width="1.5" stroke-linecap="round"/>
+    <circle cx="10.55" cy="3.41" r="1.35" fill="#F5F6F8"/>
+    <path d="M6 5.5 L8.5 8 L6 10.5" stroke="#F5F6F8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,5 @@
+id	title	brand	gtin	mpn	price	sale_price	sale_price_effective_date	availability	shipping	free_shipping_threshold	min_handling_time	max_handling_time	color	size	link	checkout_link_template	condition
+TO-100	Trailmaster Mid GTX	Synthetic Co	00012345678905	TM-MID	149.00 USD	129.00 USD	2026-10-10T00:00-0700/2026-10-20T23:59-0700	in_stock	US:::7.95 USD	US:100.00 USD	1	2	Brown	10	https://trail.example/p/to-100	https://trail.example/checkout?item={id}	new
+TO-200	Ridge Runner	Synthetic Co		RR-1	89.00 USD	79.00 USD	2026-09-01/2026-09-30	in_stock	US:::7.95 USD		1	2	Black	10	https://trail.example/p/to-200		new
+TO-300	Canyon Sock 3-pack	Woolly		CS-3	18.00 USD			out_of_stock	US:::3.00 USD		1	1	Grey	M	https://trail.example/p/to-300		new
+TO-400	Broken Row	Synthetic Co			abc USD			in_stock									

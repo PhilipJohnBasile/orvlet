@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/VLMModelFactory.swift",
+  "beforeSha256": "94d47487fc65aae9d27f2efcb5c3abb309060ef95729ceea5afc8a8aaea46a03",
+  "afterSha256": "467cae0713acde7be3c7b8c3e7925991db7363b62245ca5ae35cdc1af339e7ff",
+  "patch": "mlx-swift-lm-pixtral-split-processor-row-2911.patch"
+}

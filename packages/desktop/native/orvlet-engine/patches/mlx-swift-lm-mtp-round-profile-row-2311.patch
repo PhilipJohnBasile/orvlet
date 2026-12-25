@@ -1,0 +1,286 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -2,6 +2,75 @@
+ 
+ import Foundation
+ import MLX
++
++/// Orvlet row 2311: opt-in phase timing for batched MTP rounds.
++///
++/// `ORVLET_MTP_PROFILE=1` in the process environment enables it. The profile records wall-clock
++/// time between a round's own synchronization points and the accepted-length histogram, then
++/// prints cumulative averages to standard error every 32 rounds. Counts and times only: no
++/// prompt, token or text ever reaches it.
++public final class MTPRoundProfile: @unchecked Sendable {
++    public static let isEnabled =
++        ProcessInfo.processInfo.environment["ORVLET_MTP_PROFILE"] == "1"
++    public static let shared = MTPRoundProfile()
++
++    private let lock = NSLock()
++    private var seconds: [String: Double] = [:]
++    private var accepted: [Int: Int] = [:]
++    private var rounds = 0
++
++    private init() {}
++
++    public static func now() -> Double { Date.timeIntervalSinceReferenceDate }
++
++    public func add(_ phase: String, since start: Double) {
++        add(phase, Self.now() - start)
++    }
++
++    public func add(_ phase: String, _ elapsed: Double) {
++        lock.withLock { seconds[phase, default: 0] += elapsed }
++    }
++
++    public func round(accepted count: Int) {
++        let summary: String? = lock.withLock {
++            rounds += 1
++            accepted[count, default: 0] += 1
++            guard rounds == 1 || rounds % 32 == 0 else { return nil }
++            let phases = seconds.keys.sorted()
++                .map { String(format: "%@=%.1f", $0, seconds[$0]! * 1000 / Double(rounds)) }
++            let histogram = accepted.keys.sorted().map { "\($0):\(accepted[$0]!)" }
++                .joined(separator: ",")
++            return "rounds=\(rounds) " + phases.joined(separator: " ") + " accepted={\(histogram)}"
++        }
++        if let summary {
++            FileHandle.standardError.write(Data("[MTPProfile] \(summary)\n".utf8))
++        }
++    }
++}
++
++/// Orvlet row 2311: an external point-mass candidate source for speculative rounds.
++///
++/// Prompt-copy (PLD) is the first provider; a persistent lookaside store can plug in behind the
++/// same three closures. `propose` returns up to `limit` tokens for one round, `record` receives
++/// what the verifier accepted and which tokens were emitted, and `isActive` lets the provider turn
++/// itself off after measuring a poor acceptance rate. Candidates are verified exactly like the
++/// head's: the target's own sample at each position decides, and a rejected candidate costs one
++/// verify row, never an emitted token.
++public struct MTPDraftCandidateSource: Sendable {
++    public var propose: @Sendable (_ limit: Int) -> [Int]
++    public var record: @Sendable (_ proposed: Int, _ accepted: Int, _ emitted: [Int]) -> Void
++    public var isActive: @Sendable () -> Bool
++
++    public init(
++        propose: @escaping @Sendable (_ limit: Int) -> [Int],
++        record: @escaping @Sendable (_ proposed: Int, _ accepted: Int, _ emitted: [Int]) -> Void,
++        isActive: @escaping @Sendable () -> Bool
++    ) {
++        self.propose = propose
++        self.record = record
++        self.isActive = isActive
++    }
++}
+ 
+ /// Generator of tokens using MTP (Multi-Token Prediction) speculative
+ /// decoding.
+@@ -168,6 +237,8 @@
+ 
+     var processor: LogitProcessor?
+     let sampler: LogitSampler
++    /// Prompt-copy or lookaside candidates for unseeded rounds; nil keeps the head alone.
++    var candidateSource: MTPDraftCandidateSource?
+ 
+     /// Orvlet row 504: a request carrying a seed is a reproducibility request, so its rounds
+     /// verify with single-token forwards (see `sequentialVerifyRound`) and reproduce plain
+@@ -186,6 +257,10 @@
+     /// widest draft whose expected accepted tokens still pay for the extra verify row.
+     public static let orvletMTPRoundDepthPolicyRevision = 1
+ 
++    /// Orvlet row 2311 marker: an external candidate source (prompt copy today) may supply a
++    /// round's candidates instead of the head.
++    public static let orvletMTPCandidateSourceRevision = 1
++
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+     /// Total tokens proposed per round (`blockSize - 1` drafted, plus the
+@@ -224,6 +299,8 @@
+     /// produces tokens, but they're conditioned on the wrong slot → less
+     /// coherent drafts → lower acceptance, especially at higher blockSize.
+     private var lastRoundAccepted: Int? = nil
++    /// Orvlet row 2311 profiling: end of the previous round, to measure the caller's drain gap.
++    private var lastRoundEnd: Double = 0
+ 
+     public var promptPrefillTime: TimeInterval = 0.0
+     private var telemetry = SpeculativeDecodingTelemetry()
+@@ -255,6 +332,7 @@
+         parameters: GenerateParameters,
+         blockSize: Int,
+         depthPolicy: MTPRoundDepthPolicy? = nil,
++        candidateSource: MTPDraftCandidateSource? = nil,
+         components: GenerationComponents = .init()
+     ) throws {
+         precondition(
+@@ -279,6 +357,7 @@
+ 
+         self.maxTokens = parameters.maxTokens
+         self.depthPolicy = depthPolicy
++        self.candidateSource = candidateSource
+         // A round presents `blockSize` positions at once, and a sliding layer can only show a
+         // query the `maxSize` entries before it. Past that the extra drafts still decode
+         // correctly -- masks are position-relative and the staged view is clamped -- but the
+@@ -509,6 +588,12 @@
+     /// the longest matching prefix, emit the bonus correction.
+     mutating func speculateRound() {
+         guard !passthrough else { return }
++        let profile = MTPRoundProfile.isEnabled ? MTPRoundProfile.shared : nil
++        let roundStart = MTPRoundProfile.now()
++        var mark = roundStart
++        if lastRoundEnd > 0 {
++            profile?.add("gap", roundStart - lastRoundEnd)
++        }
+         // A prior all-accepted round may keep one recurrent checkpoint until
+         // its pending output is drained so early finalization can rewind it.
+         discardSpeculativePromptCacheCheckpoints(mainCache)
+@@ -613,8 +698,23 @@
+         )
+ 
+         let bonusToken = y.tokens
++        // Orvlet row 2311: a prompt-copy source may fill this round instead of the head. Its
++        // candidates are host token ids, verified by the same target pass; the head's state is
++        // committed afterwards exactly as for a head round. Seeded rounds never take them.
++        var externalCandidates: [Int] = []
++        if !sequentialSeededVerify, let source = candidateSource, source.isActive() {
++            // The source fills at most the round width the policy just chose, so a copy round
++            // never verifies more rows than a head round would have: the source changes which
++            // token is proposed, not what the round costs.
++            externalCandidates = Array(source.propose(numDraft).prefix(numDraft))
++        }
++        let roundDraftCount = externalCandidates.isEmpty ? numDraft : externalCandidates.count
+         let draftTokens: MLXArray
+-        if let statefulDrafter = drafter as? any StatefulMTPDrafterModel,
++        if !externalCandidates.isEmpty {
++            draftTokens = MLXArray(externalCandidates.map { Int32($0) }).reshaped([
++                1, externalCandidates.count,
++            ])
++        } else if let statefulDrafter = drafter as? any StatefulMTPDrafterModel,
+             var currentDrafterState = drafterState
+         {
+             draftTokens = statefulDrafter.draftBlock(
+@@ -641,12 +741,16 @@
+                 sampler: sampler
+             )
+         }
+-        // draftTokens shape [B, numDraft] -> flatten to [numDraft].
++        // draftTokens shape [B, roundDraftCount] -> flatten to [roundDraftCount].
+         let flatDraftTokens = draftTokens.flattened()
++        profile?.add("draftBlock", since: mark)
++        mark = MTPRoundProfile.now()
+         // Orvlet row 2311: start the draft (and the previous round's commit) on the GPU
+         // now; the verify graph builds on the CPU below while it runs. Values are read
+         // later, exactly as before.
+         asyncEval(flatDraftTokens)
++        profile?.add("draft", since: mark)
++        mark = MTPRoundProfile.now()
+ 
+         if sequentialSeededVerify {
+             sequentialVerifyRound(
+@@ -661,26 +765,38 @@
+         verifyState[mtpEmitFlagKey] = true
+         let verifyTokens = concatenated([bonusToken, flatDraftTokens])
+         let verifyInput = LMInput.Text(tokens: verifyTokens)
+-        let verifyStart = verifyInput.tokens.dim(0) - (numDraft + 1)
++        let verifyStart = verifyInput.tokens.dim(0) - (roundDraftCount + 1)
+         // Orvlet row 504: one recurrent checkpoint after each verified candidate prefix
+         // (1 ... numDraft input tokens), so every possible accepted count rewinds in place.
+-        verifyState[mtpCacheCheckpointIndexKey] = nativeHybridRewind ? numDraft : nil
++        verifyState[mtpCacheCheckpointIndexKey] = nativeHybridRewind ? roundDraftCount : nil
+         let verifyCache = nativeHybridRewind ? mainCache : round!.caches
+         let mainResult = mainModel(
+             verifyInput[text: .newAxis], cache: verifyCache, state: verifyState)
+         let mainLogits = mainResult.logits
+         mainState = mainResult.state
++        profile?.add("verifyBuild", since: mark)
++        mark = MTPRoundProfile.now()
+ 
+         eval(flatDraftTokens)
+         let draftTokensList = flatDraftTokens.asArray(Int.self)
++        profile?.add("draftWait", since: mark)
++        mark = MTPRoundProfile.now()
+ 
+         var accepted = 0
+         var finalToken: MLXArray?
+-        for i in 0 ..< numDraft {
++        var firstRow = true
++        for i in 0 ..< roundDraftCount {
+             var logits = mainLogits[0..., verifyStart + i, 0...]
+             logits = processor?.process(logits: logits) ?? logits
+             let targetToken = sampler.sample(logits: logits)
+             eval(targetToken)
++            if firstRow {
++                profile?.add("verifyFirstRow", since: mark)
++                firstRow = false
++            } else {
++                profile?.add("verifyRow", since: mark)
++            }
++            mark = MTPRoundProfile.now()
+             let targetTokenValue = targetToken.item(Int.self)
+             processor?.didSample(token: targetToken)
+             pendingTokens.append(targetTokenValue)
+@@ -698,6 +814,8 @@
+             logits = processor?.process(logits: logits) ?? logits
+             let bonus = sampler.sample(logits: logits)
+             eval(bonus)
++            profile?.add("verifyBonusRow", since: mark)
++            mark = MTPRoundProfile.now()
+             processor?.didSample(token: bonus)
+             pendingTokens.append(bonus.item(Int.self))
+             finalToken = bonus
+@@ -705,16 +823,17 @@
+         let emittedFinalToken = finalToken!
+         committedPendingTokenCount = accepted
+ 
+-        proposedCount += numDraft
++        proposedCount += roundDraftCount
+         acceptedCount += accepted
+         lastRoundAccepted = accepted
+         telemetry.recordRound(
+-            drafted: numDraft,
+-            accepted: accepted,
+-            targetVerified: numDraft + 1,
+-            draftModelCalls: 1
++            drafted: roundDraftCount,
++            accepted: accepted,
++            targetVerified: roundDraftCount + 1,
++            draftModelCalls: externalCandidates.isEmpty ? 1 : 0
+         )
+-        if var policy = depthPolicy {
++        candidateSource?.record(roundDraftCount, accepted, Array(pendingTokens[pendingIndex...]))
++        if var policy = depthPolicy, externalCandidates.isEmpty {
+             let elapsed = depthPolicyClock.duration(to: ContinuousClock.now)
+             let parts = elapsed.components
+             policy.observe(
+@@ -738,8 +857,10 @@
+                 sampler: sampler)
+             drafterState = currentDrafterState
+         }
++        profile?.add("commitBuild", since: mark)
++        mark = MTPRoundProfile.now()
+ 
+-        let rejected = numDraft - accepted
++        let rejected = roundDraftCount - accepted
+         let snapshotPlaced: Bool
+         if nativeHybridRewind {
+             if rejected == 0 {
+@@ -778,6 +899,8 @@
+         // at which point the target's emit-hook cannot provide full_attention
+         // shared K/V and the next round transitions to passthrough.
+         kvCachePlan.apply(to: mainCacheStorage)
++        profile?.add("rewind", since: mark)
++        mark = MTPRoundProfile.now()
+ 
+         y = .init(tokens: emittedFinalToken)
+         // Orvlet row 2311: the commit above seeded the next round's first candidate;
+@@ -785,6 +908,10 @@
+         if let seed = drafterState?.seedToken {
+             asyncEval(seed)
+         }
++        profile?.add("seed", since: mark)
++        lastRoundEnd = MTPRoundProfile.now()
++        profile?.add("round", lastRoundEnd - roundStart)
++        profile?.round(accepted: accepted)
+     }
+ 
+     /// Orvlet row 504: seeded verification. Feeds `[bonus, draft_1, ...]` to the target one

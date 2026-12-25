@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/SpeculativeDecoding.swift",
+  "beforeSha256": "05ef81dcef677657f9ea0d91fdf7498b12bced9e78103e4c7a4108dcc325ceae",
+  "afterSha256": "7347cc5bd5100dbbb054483c2bcff8d4ff68343d1f5da40055c13fd1845e13a8",
+  "patch": "mlx-swift-lm-speculative-telemetry-calls-row-504.patch"
+}

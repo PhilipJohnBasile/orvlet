@@ -1,0 +1,63 @@
+--- a/Libraries/MLXLMCommon/KVCache.swift
++++ b/Libraries/MLXLMCommon/KVCache.swift
+@@ -1880,6 +1880,30 @@
+     metadata: [String: String] = [:],
+     state: LMOutput.State? = nil
+ ) throws {
++    let (flattenedData, flattenedMetadata) = try flattenPromptCache(
++        cache: cache, metadata: metadata, state: state)
++    try save(arrays: flattenedData, metadata: flattenedMetadata, url: url)
++}
++
++/// Serialize a prompt cache to `.safetensors` bytes in memory, with exactly the layout of
++/// ``savePromptCache(url:cache:metadata:state:)``. Orvlet local patch: sealed cold-tier snapshots
++/// are encrypted before any byte reaches the disk.
++public func savePromptCacheData(
++    cache: [KVCache],
++    metadata: [String: String] = [:],
++    state: LMOutput.State? = nil
++) throws -> Data {
++    let (flattenedData, flattenedMetadata) = try flattenPromptCache(
++        cache: cache, metadata: metadata, state: state)
++    return try saveToData(arrays: flattenedData, metadata: flattenedMetadata)
++}
++
++/// Marks a checkout that carries Orvlet's in-memory prompt cache serialization patch.
++public let orvletPromptCacheDataRevision = 1
++
++private func flattenPromptCache(
++    cache: [KVCache], metadata: [String: String], state: LMOutput.State?
++) throws -> ([String: MLXArray], [String: String]) {
+     let stateArrays = try promptCacheStateArrays(state, userMetadata: metadata)
+     guard stateArrays.isEmpty || !cache.isEmpty else {
+         throw KVCacheError(message: "Model state requires at least one prompt cache")
+@@ -1922,7 +1946,7 @@
+     addPromptCacheState(
+         stateArrays, flattenedData: &flattenedData, flattenedMetadata: &flattenedMetadata)
+ 
+-    try save(arrays: flattenedData, metadata: flattenedMetadata, url: url)
++    return (flattenedData, flattenedMetadata)
+ }
+ 
+ /// Load a prompt cache from a file, without model state.
+@@ -1952,7 +1976,20 @@
+ /// Load a prompt cache and its associated model state from a file.
+ public func loadPromptCacheSnapshot(url: URL) throws -> PromptCacheSnapshot {
+     var (arrays, metadata) = try loadArraysAndMetadata(url: url)
++    return try promptCacheSnapshot(arrays: &arrays, metadata: metadata)
++}
+ 
++/// Load a prompt cache and its associated model state from `.safetensors` bytes in memory, as
++/// ``loadPromptCacheSnapshot(url:)`` loads a file. Orvlet local patch for sealed cold-tier
++/// snapshots. The returned arrays read lazily from `data`; evaluate them before releasing it.
++public func loadPromptCacheSnapshot(data: Data) throws -> PromptCacheSnapshot {
++    var (arrays, metadata) = try loadArraysAndMetadata(data: data)
++    return try promptCacheSnapshot(arrays: &arrays, metadata: metadata)
++}
++
++private func promptCacheSnapshot(
++    arrays: inout [String: MLXArray], metadata: [String: String]
++) throws -> PromptCacheSnapshot {
+     // Unflatten metadata using tree_unflatten compatible logic
+     let unflattenedMetadata = unflattenMetadata(metadata)
+ 

@@ -1,0 +1,986 @@
+[
+  {
+    "id": "shadcn Tailwind build stylesheet",
+    "importRevision": "npm:shadcn@4.1.1",
+    "source": "https://registry.npmjs.org/shadcn/-/shadcn-4.1.1.tgz#package/LICENSE.md",
+    "file": "third-party/upstream/1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f.txt",
+    "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+    "roots": [
+      "node_modules/shadcn/dist/tailwind.css"
+    ],
+    "license": "MIT",
+    "scope": "Tailwind utilities compiled into the UI stylesheet. The shadcn CLI and its dependency tree are build tools, not application runtime modules.",
+    "provenance": "On 2026-09-24 the installed LICENSE.md and dist/tailwind.css were byte-compared with the exact npm archive after verifying its published SHA-512 integrity. The stylesheet SHA-256 is 146941ac3ff65496fdf1cb306e697255328e4dadc7c105d66e36bb031b00f6d6.",
+    "npmArchiveSha256": "3cb4a4b2801e4c4a8bae3d1b4474302bfbf3459c688aa32d774b153826ac7085",
+    "npmIntegrity": "sha512-nBj+7LYC9kzV9v9QmRPpoOhfW4KctJVQejywdAt/K+K+z4RYlJOcO2a4AaF7elrRWkfCbgXeGK02liV0KB9HvQ=="
+  },
+  {
+    "id": "shadcn",
+    "referenceRevision": "a87a63b2ca25143d26c8bd0903e4e9bc77b3f824",
+    "source": "https://raw.githubusercontent.com/shadcn-ui/ui/a87a63b2ca25143d26c8bd0903e4e9bc77b3f824/LICENSE.md",
+    "file": "third-party/upstream/1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f.txt",
+    "sha256": "1564074e13439397221ffd522e2e504d56561994a23d371aa5e3ad43e4f5423f",
+    "importRevision": null,
+    "provenance": "The original copy revision is not recorded in the current checkout; this pinned license reference is not asserted to be the original import version.",
+    "roots": [
+      "packages/ui/src/components/ui",
+      "packages/ui/src/styles.css"
+    ],
+    "scope": "Upstream-derived portions only; Orvlet-specific files in the same directory are not attributed to the upstream project.",
+    "license": "MIT"
+  },
+  {
+    "id": "ai-elements",
+    "referenceRevision": "6a9d5b1822ffb10bba4bd97175f01edd7d8651cd",
+    "source": "https://raw.githubusercontent.com/vercel/ai-elements/6a9d5b1822ffb10bba4bd97175f01edd7d8651cd/LICENSE",
+    "file": "third-party/upstream/b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529.txt",
+    "sha256": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529",
+    "importRevision": null,
+    "provenance": "The original copy revision is not recorded in the current checkout; this pinned license reference is not asserted to be the original import version.",
+    "roots": [
+      "packages/ui/src/components/ai-elements",
+      ".agents/skills/ai-elements"
+    ],
+    "scope": "Upstream-derived UI components, skill instructions, reference documentation and example scripts only; locally adapted for Orvlet imports, styling and agent workflow. Original import revision not recorded.",
+    "license": "Apache-2.0",
+    "modifiedFiles": [
+      "packages/ui/src/components/ai-elements/agent.tsx",
+      "packages/ui/src/components/ai-elements/artifact.tsx",
+      "packages/ui/src/components/ai-elements/attachments.tsx",
+      "packages/ui/src/components/ai-elements/checkpoint.tsx",
+      "packages/ui/src/components/ai-elements/code-block.tsx",
+      "packages/ui/src/components/ai-elements/commit.tsx",
+      "packages/ui/src/components/ai-elements/confirmation.tsx",
+      "packages/ui/src/components/ai-elements/connection.tsx",
+      "packages/ui/src/components/ai-elements/context.tsx",
+      "packages/ui/src/components/ai-elements/controls.tsx",
+      "packages/ui/src/components/ai-elements/conversation.tsx",
+      "packages/ui/src/components/ai-elements/edge.tsx",
+      "packages/ui/src/components/ai-elements/image.tsx",
+      "packages/ui/src/components/ai-elements/message.tsx",
+      "packages/ui/src/components/ai-elements/node.tsx",
+      "packages/ui/src/components/ai-elements/panel.tsx",
+      "packages/ui/src/components/ai-elements/plan.tsx",
+      "packages/ui/src/components/ai-elements/prompt-input.tsx",
+      "packages/ui/src/components/ai-elements/queue.tsx",
+      "packages/ui/src/components/ai-elements/reasoning.tsx",
+      "packages/ui/src/components/ai-elements/sandbox.tsx",
+      "packages/ui/src/components/ai-elements/shimmer.tsx",
+      "packages/ui/src/components/ai-elements/snippet.tsx",
+      "packages/ui/src/components/ai-elements/sources.tsx",
+      "packages/ui/src/components/ai-elements/suggestion.tsx",
+      "packages/ui/src/components/ai-elements/task.tsx",
+      "packages/ui/src/components/ai-elements/terminal.tsx",
+      "packages/ui/src/components/ai-elements/test-results.tsx",
+      "packages/ui/src/components/ai-elements/tool.tsx",
+      "packages/ui/src/components/ai-elements/toolbar.tsx",
+      ".agents/skills/ai-elements/SKILL.md",
+      ".agents/skills/ai-elements/references/agent.md",
+      ".agents/skills/ai-elements/references/artifact.md",
+      ".agents/skills/ai-elements/references/attachments.md",
+      ".agents/skills/ai-elements/references/audio-player.md",
+      ".agents/skills/ai-elements/references/canvas.md",
+      ".agents/skills/ai-elements/references/chain-of-thought.md",
+      ".agents/skills/ai-elements/references/checkpoint.md",
+      ".agents/skills/ai-elements/references/code-block.md",
+      ".agents/skills/ai-elements/references/commit.md",
+      ".agents/skills/ai-elements/references/confirmation.md",
+      ".agents/skills/ai-elements/references/connection.md",
+      ".agents/skills/ai-elements/references/context.md",
+      ".agents/skills/ai-elements/references/controls.md",
+      ".agents/skills/ai-elements/references/conversation.md",
+      ".agents/skills/ai-elements/references/edge.md",
+      ".agents/skills/ai-elements/references/environment-variables.md",
+      ".agents/skills/ai-elements/references/file-tree.md",
+      ".agents/skills/ai-elements/references/image.md",
+      ".agents/skills/ai-elements/references/inline-citation.md",
+      ".agents/skills/ai-elements/references/jsx-preview.md",
+      ".agents/skills/ai-elements/references/message.md",
+      ".agents/skills/ai-elements/references/mic-selector.md",
+      ".agents/skills/ai-elements/references/model-selector.md",
+      ".agents/skills/ai-elements/references/node.md",
+      ".agents/skills/ai-elements/references/open-in-chat.md",
+      ".agents/skills/ai-elements/references/package-info.md",
+      ".agents/skills/ai-elements/references/panel.md",
+      ".agents/skills/ai-elements/references/persona.md",
+      ".agents/skills/ai-elements/references/plan.md",
+      ".agents/skills/ai-elements/references/prompt-input.md",
+      ".agents/skills/ai-elements/references/queue.md",
+      ".agents/skills/ai-elements/references/reasoning.md",
+      ".agents/skills/ai-elements/references/sandbox.md",
+      ".agents/skills/ai-elements/references/schema-display.md",
+      ".agents/skills/ai-elements/references/shimmer.md",
+      ".agents/skills/ai-elements/references/snippet.md",
+      ".agents/skills/ai-elements/references/sources.md",
+      ".agents/skills/ai-elements/references/speech-input.md",
+      ".agents/skills/ai-elements/references/stack-trace.md",
+      ".agents/skills/ai-elements/references/suggestion.md",
+      ".agents/skills/ai-elements/references/task.md",
+      ".agents/skills/ai-elements/references/terminal.md",
+      ".agents/skills/ai-elements/references/test-results.md",
+      ".agents/skills/ai-elements/references/tool.md",
+      ".agents/skills/ai-elements/references/toolbar.md",
+      ".agents/skills/ai-elements/references/transcription.md",
+      ".agents/skills/ai-elements/references/voice-selector.md",
+      ".agents/skills/ai-elements/references/web-preview.md",
+      ".agents/skills/ai-elements/scripts/agent.tsx",
+      ".agents/skills/ai-elements/scripts/artifact.tsx",
+      ".agents/skills/ai-elements/scripts/attachments-inline.tsx",
+      ".agents/skills/ai-elements/scripts/attachments-list.tsx",
+      ".agents/skills/ai-elements/scripts/attachments.tsx",
+      ".agents/skills/ai-elements/scripts/audio-player.tsx",
+      ".agents/skills/ai-elements/scripts/chain-of-thought.tsx",
+      ".agents/skills/ai-elements/scripts/checkpoint.tsx",
+      ".agents/skills/ai-elements/scripts/code-block.tsx",
+      ".agents/skills/ai-elements/scripts/confirmation-accepted.tsx",
+      ".agents/skills/ai-elements/scripts/confirmation-rejected.tsx",
+      ".agents/skills/ai-elements/scripts/confirmation.tsx",
+      ".agents/skills/ai-elements/scripts/conversation.tsx",
+      ".agents/skills/ai-elements/scripts/environment-variables.tsx",
+      ".agents/skills/ai-elements/scripts/file-tree-basic.tsx",
+      ".agents/skills/ai-elements/scripts/file-tree-expanded.tsx",
+      ".agents/skills/ai-elements/scripts/file-tree-selection.tsx",
+      ".agents/skills/ai-elements/scripts/file-tree.tsx",
+      ".agents/skills/ai-elements/scripts/inline-citation.tsx",
+      ".agents/skills/ai-elements/scripts/jsx-preview.tsx",
+      ".agents/skills/ai-elements/scripts/message.tsx",
+      ".agents/skills/ai-elements/scripts/mic-selector.tsx",
+      ".agents/skills/ai-elements/scripts/model-selector.tsx",
+      ".agents/skills/ai-elements/scripts/package-info.tsx",
+      ".agents/skills/ai-elements/scripts/persona-command.tsx",
+      ".agents/skills/ai-elements/scripts/persona-glint.tsx",
+      ".agents/skills/ai-elements/scripts/persona-halo.tsx",
+      ".agents/skills/ai-elements/scripts/persona-mana.tsx",
+      ".agents/skills/ai-elements/scripts/persona-obsidian.tsx",
+      ".agents/skills/ai-elements/scripts/persona-opal.tsx",
+      ".agents/skills/ai-elements/scripts/plan.tsx",
+      ".agents/skills/ai-elements/scripts/prompt-input-cursor.tsx",
+      ".agents/skills/ai-elements/scripts/prompt-input-tooltip.tsx",
+      ".agents/skills/ai-elements/scripts/prompt-input.tsx",
+      ".agents/skills/ai-elements/scripts/queue-prompt-input.tsx",
+      ".agents/skills/ai-elements/scripts/queue.tsx",
+      ".agents/skills/ai-elements/scripts/reasoning.tsx",
+      ".agents/skills/ai-elements/scripts/sandbox.tsx",
+      ".agents/skills/ai-elements/scripts/schema-display-basic.tsx",
+      ".agents/skills/ai-elements/scripts/shimmer-duration.tsx",
+      ".agents/skills/ai-elements/scripts/shimmer-elements.tsx",
+      ".agents/skills/ai-elements/scripts/sources-custom.tsx",
+      ".agents/skills/ai-elements/scripts/sources.tsx",
+      ".agents/skills/ai-elements/scripts/speech-input.tsx",
+      ".agents/skills/ai-elements/scripts/stack-trace.tsx",
+      ".agents/skills/ai-elements/scripts/suggestion-input.tsx",
+      ".agents/skills/ai-elements/scripts/suggestion.tsx",
+      ".agents/skills/ai-elements/scripts/terminal.tsx",
+      ".agents/skills/ai-elements/scripts/test-results.tsx",
+      ".agents/skills/ai-elements/scripts/tool-output-available.tsx",
+      ".agents/skills/ai-elements/scripts/tool-output-error.tsx",
+      ".agents/skills/ai-elements/scripts/tool.tsx",
+      ".agents/skills/ai-elements/scripts/transcription.tsx",
+      ".agents/skills/ai-elements/scripts/voice-selector.tsx",
+      ".agents/skills/ai-elements/scripts/web-preview.tsx",
+      "packages/ui/src/components/ai-elements/prompt-input-actions.tsx",
+      "packages/ui/src/components/ai-elements/prompt-input-buttons.tsx",
+      "packages/ui/src/components/ai-elements/prompt-input-primitives.tsx",
+      "packages/ui/src/components/ai-elements/prompt-input-textarea.tsx"
+    ]
+  },
+  {
+    "id": "Fig autocomplete registry",
+    "roots": [
+      "apps/orvlet-cli/packages/core/src/tool/handlers/generated/bash-command-registry.ts"
+    ],
+    "license": "MIT",
+    "source": "https://raw.githubusercontent.com/withfig/autocomplete/aef52acff84c45edde61ae610cc2c964802b9a38/LICENSE",
+    "file": "third-party/upstream/5129f8779dca579cfcb235570688a2f15822b270575e04f27ef906aabbcc0355.txt",
+    "sha256": "5129f8779dca579cfcb235570688a2f15822b270575e04f27ef906aabbcc0355",
+    "referenceRevision": "aef52acff84c45edde61ae610cc2c964802b9a38",
+    "importRevision": null
+  },
+  {
+    "id": "Material Icon Theme",
+    "roots": [
+      "packages/desktop/src/renderer/public/material-icons",
+      "packages/web/public/material-icons"
+    ],
+    "license": "MIT",
+    "source": "https://raw.githubusercontent.com/material-extensions/vscode-material-icon-theme/cb1dfb6d9cb73b15681a93939983d75dbba7bf5b/LICENSE",
+    "file": "third-party/upstream/cdab3014d4f69b49dde2b85e81792208c72de613aa6aed7f7a9b5c6609b89670.txt",
+    "sha256": "cdab3014d4f69b49dde2b85e81792208c72de613aa6aed7f7a9b5c6609b89670",
+    "referenceRevision": "cb1dfb6d9cb73b15681a93939983d75dbba7bf5b",
+    "importRevision": null
+  },
+  {
+    "id": "agent-browser skills (including dogfood and electron)",
+    "referenceRevision": "99c732c18810494593ead9dd96ab6f5f0c78b729",
+    "source": "https://raw.githubusercontent.com/vercel-labs/agent-browser/99c732c18810494593ead9dd96ab6f5f0c78b729/LICENSE",
+    "file": "third-party/upstream/014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff.txt",
+    "sha256": "014bb31e83d5c2e76aea1cc6e82217346ab41362f32cb355ad0f5c10aa0aeaff",
+    "importRevision": null,
+    "provenance": "Original import revision is not recorded. This pinned upstream license/source reference is not asserted to be the original import version.",
+    "roots": [
+      ".agents/skills/agent-browser",
+      ".agents/skills/dogfood",
+      ".agents/skills/electron"
+    ],
+    "scope": "Upstream-derived instructions, reference documents and shell templates; locally adapted for the Orvlet workspace. Reference release v0.20.0 contains all three skills.",
+    "license": "Apache-2.0",
+    "modifiedFiles": [
+      ".agents/skills/agent-browser/SKILL.md",
+      ".agents/skills/agent-browser/references/authentication.md",
+      ".agents/skills/agent-browser/references/commands.md",
+      ".agents/skills/agent-browser/references/session-management.md",
+      ".agents/skills/agent-browser/references/snapshot-refs.md",
+      ".agents/skills/dogfood/SKILL.md",
+      ".agents/skills/dogfood/references/issue-taxonomy.md",
+      ".agents/skills/dogfood/templates/dogfood-report-template.md",
+      ".agents/skills/electron/SKILL.md"
+    ]
+  },
+  {
+    "id": "Visual Studio Code IPC and common utilities",
+    "referenceRevision": "44825207bf4389c3bd17c92d3ec28cf784c324cc",
+    "source": "https://raw.githubusercontent.com/microsoft/vscode/44825207bf4389c3bd17c92d3ec28cf784c324cc/LICENSE.txt",
+    "file": "third-party/upstream/9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9.txt",
+    "sha256": "9480271317925265e806a9a196aaa33410a962fa9d4d1e248a4a5187bc8c9df9",
+    "importRevision": null,
+    "provenance": "Original import revision is not recorded. This pinned upstream license/source reference is not asserted to be the original import version.",
+    "roots": [
+      "packages/rpc/src",
+      "packages/rpc/examples",
+      "packages/shared/src/orvlet-protocol-v4/wire-codec.ts"
+    ],
+    "scope": "Upstream-derived IPC, serialization, buffer, lifecycle and event portions only. Local RPC extensions, transports and envelope measurement are Orvlet adaptations; inclusion does not attribute all local code to Microsoft.",
+    "license": "MIT"
+  },
+  {
+    "id": "Superpowers skill description adaptations",
+    "referenceRevision": "f2cbfbefebbfef77321e4c9abc9e949826bea9d7",
+    "source": "https://raw.githubusercontent.com/obra/superpowers/f2cbfbefebbfef77321e4c9abc9e949826bea9d7/LICENSE",
+    "file": "third-party/upstream/a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400.txt",
+    "sha256": "a37e0e9697144819e1d965176ac4ae5bc3fa02d11e7812036bbcadf6dafe2400",
+    "importRevision": null,
+    "provenance": "Original import revision is not recorded. This pinned upstream license/source reference is not asserted to be the original import version.",
+    "roots": [
+      "packages/ui/src/lib/builtinSkillI18n.ts",
+      "apps/orvlet-cli/packages/superpowers-plugin/LICENSE"
+    ],
+    "scope": "Superpowers-derived skill descriptions and their translations only; unrelated descriptions from other projects in this file are not covered. The former bundled plugin implementation has been removed; only its retained license remains.",
+    "license": "MIT"
+  },
+  {
+    "id": "herdr agent detection manifests and engine",
+    "importRevision": "git:github.com/herdrdev/herdr@d6b40d4edd550ccea081f089605a64314f8c8b27",
+    "source": "https://github.com/herdrdev/herdr/blob/d6b40d4edd550ccea081f089605a64314f8c8b27/LICENSE",
+    "file": "third-party/upstream/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "roots": [
+      "packages/services/src/herd/manifests/herdr",
+      "packages/services/src/herd/domain/bundledManifests.generated.ts",
+      "packages/services/src/herd/domain/agentDetection.ts"
+    ],
+    "license": "Apache-2.0",
+    "scope": "The 22 agent detection manifests (TOML, copied unchanged) and a TypeScript port of herdr's manifest rule engine and process-name table (src/detect/manifest.rs, src/detect/mod.rs) used by Orvlet's Herd runtime to classify terminal agent panes (specs/herd.md).",
+    "provenance": "On 2026-10-01 the manifests were copied from a shallow clone of github.com/herdrdev/herdr at d6b40d4edd550ccea081f089605a64314f8c8b27; the repository's LICENSE is Apache-2.0 and it ships no NOTICE file. The engine port follows the same revision's sources."
+  },
+  {
+    "id": "Hugging Face Transformers MPNet native adapter",
+    "license": "Apache-2.0",
+    "importRevision": "pypi:transformers@5.17.0",
+    "source": "https://github.com/huggingface/transformers/blob/v5.17.0/src/transformers/models/mpnet/modeling_mpnet.py",
+    "file": "third-party/upstream/f7311eea2e0d659429370a8296f9a33df70feebfb6883d207e0841ebfd383065.txt",
+    "sha256": "f7311eea2e0d659429370a8296f9a33df70feebfb6883d207e0841ebfd383065",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeMPNetEmbedding.swift"
+    ],
+    "modifiedFiles": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeMPNetEmbedding.swift"
+    ],
+    "scope": "MPNet encoder graph and bidirectional distance buckets adapted to public MLX operations; strict admission and selected model lifecycle are Orvlet contributions. No model weights are redistributed.",
+    "provenance": "Independent reference uses cached Transformers 5.17.0. Original modeling_mpnet.py SHA-256: a1edeb16205f0ffe60d2d14ff6ecb1c286c4e1beb23f13e895f44acf6da1b81d. Original wheel LICENSE SHA-256: 77fd4710def9ec3c0f6225800e0235f15a425abd4a8b03559127fcd782612049. Upstream copyright header and full license retained byte-for-byte."
+  },
+  {
+    "id": "Hugging Face Transformers original T5 conditional-generation adapter",
+    "license": "Apache-2.0",
+    "importRevision": "pypi:transformers@4.53.3",
+    "source": "https://github.com/huggingface/transformers/blob/v4.53.3/src/transformers/models/t5/modeling_t5.py",
+    "file": "third-party/upstream/89e6aa572a421bb841bb4c097fb7f1706263081970b13b36785c652a96210a87.txt",
+    "sha256": "89e6aa572a421bb841bb4c097fb7f1706263081970b13b36785c652a96210a87",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/HF2000T5Geometry.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/HF2000T5Core.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Generation.swift"
+    ],
+    "modifiedFiles": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/HF2000T5Geometry.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/HF2000T5Core.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Generation.swift"
+    ],
+    "scope": "Original conditional encoder/decoder/LM projection and greedy/four-beam policy adapted to Swift/MLX. Existing Orvlet image T5 encoder is reused. No model weights or Python runtime redistributed.",
+    "provenance": "Inspected installed original-reference package source; three upstream copyright/license headers and complete wheel LICENSE are preserved verbatim in the referenced notice bundle. Exact source/license hashes are in third-party/t5-adapter-NOTICE.md."
+  },
+  {
+    "id": "spm_precompiled exact native T5 character map",
+    "license": "Apache-2.0",
+    "importRevision": "crate:spm_precompiled@0.1.4;git:effe52a6d6f5d8312b1d096ab712cf4cc20b59b6",
+    "source": "https://github.com/huggingface/spm_precompiled/blob/effe52a6d6f5d8312b1d096ab712cf4cc20b59b6/src/lib.rs",
+    "file": "third-party/upstream/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Normalizer.swift"
+    ],
+    "modifiedFiles": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Normalizer.swift"
+    ],
+    "scope": "Darts precompiled character-map parsing/lookup and grapheme/scalar normalization adapted to bounded throwing Swift. Authored by Nicolas Patry; original crate is Apache-2.0.",
+    "provenance": "Inspected local Cargo registry source and .cargo_vcs_info.json. Complete original LICENSE retained byte-for-byte. No NOTICE file exists in the inspected crate package; this makes no assertion about files outside that package."
+  },
+  {
+    "id": "Hugging Face tokenizers native T5 Unigram and Metaspace adapter",
+    "license": "Apache-2.0",
+    "importRevision": "crate:tokenizers@0.22.2;git:6573f2c56172bac56f211e77934be3215adef2c2",
+    "source": "https://github.com/huggingface/tokenizers/blob/6573f2c56172bac56f211e77934be3215adef2c2/tokenizers/src/models/unigram/model.rs",
+    "file": "third-party/upstream/c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4.txt",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Normalizer.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Unigram.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Tokenizer.swift"
+    ],
+    "modifiedFiles": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Normalizer.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Unigram.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeT5Tokenizer.swift"
+    ],
+    "scope": "Original Unigram Float64 Viterbi, precompiled-normalizer behavior and Metaspace tokenization/decoding adapted to bounded Swift original T5 JSON. Strict admission and input refusal are Orvlet additions.",
+    "provenance": "Inspected local Cargo registry source and .cargo_vcs_info.json. Complete original LICENSE retained byte-for-byte. No NOTICE file exists in the inspected crate package. Frozen original fast-tokenizer fixtures, rather than version equivalence alone, define acceptance."
+  },
+  {
+    "id": "Osaurus vmlx-swift Naive-N0.5-Flash/JANGH2 and DeepSeek V4 native adapters",
+    "license": "MIT",
+    "importRevision": "git:osaurus-ai/vmlx-swift@a428d30f64cf38ac9ee19a65c5c7cace8752b053",
+    "source": "https://github.com/osaurus-ai/vmlx-swift/blob/a428d30f64cf38ac9ee19a65c5c7cace8752b053/Libraries/MLXLLM/Models/NaiveN05Flash.swift",
+    "file": "third-party/upstream/44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057.txt",
+    "sha256": "44326a4ea062241ae6fc26ee2ec90bdc81af7eb7b9d3966181b733fa69d42057",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeNaiveN05Contract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeNaiveN05Math.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeNaiveN05FlashModel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGHFormat.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGHKernels.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGHExperts.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Contract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Math.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Compressor.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Model.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGTQ.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeQwen4ExpContract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeQwen4ExpModel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeGlm5NextContract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeGlm5NextModel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeQwen4ExpVision.swift"
+    ],
+    "modifiedFiles": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeNaiveN05Contract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeNaiveN05Math.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeNaiveN05FlashModel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGHFormat.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGHKernels.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGHExperts.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Contract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Math.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Compressor.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeDeepseekV4Model.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeJANGTQ.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeQwen4ExpContract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeQwen4ExpModel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeGlm5NextContract.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeGlm5NextModel.swift"
+    ],
+    "scope": "Naive-N0.5-Flash graph (hybrid sparse/sliding attention, sigmoid MoE router, DSA indexer), JANGH2 format contract and codebook decode kernel math, plus the DeepSeek V4 graph (MLA latent KV, sqrtsoftplus MoE with hash layers, manifold hyper-connections, compressor/indexer pools), the GLM 5.x glm5_next text graph (KDA linear attention, rotary-free absorbed MLA with a pooled sparse indexer, noaux_tc MoE, manifold hyper-connections), and the legacy JANGTQ routed-expert kernels (signed Hadamard, fused gate/up SwiGLU, gather and scored down; Metal bodies byte-identical) adapted to public MLX Swift operations and MLXFast.metalKernel; mapped-bank storage replaced by strict-loaded module parameters. No model weights redistributed. NativeQwen4ExpVision.swift is the Qwen4Exp media vision prefill adapted from the same vmlx-swift source.",
+    "provenance": "Cloned osaurus-ai/vmlx-swift at the pinned revision on 2026-10-09. Repository LICENSE (MIT, Copyright (c) 2023 ml-explore) retained byte-for-byte as the referenced upstream file. Per-file upstream SHA-256 values and the file-header copyright claims are recorded in third-party/naive-n05-jangh-adapter-NOTICE.md."
+  },
+  {
+    "id": "OpenAI Whisper native model, log-mel front end and word timing",
+    "license": "MIT",
+    "importRevision": "pypi:openai-whisper@20250625",
+    "source": "https://github.com/openai/whisper/blob/v20250625/LICENSE",
+    "file": "third-party/upstream/b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d.txt",
+    "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/WhisperModel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/WhisperFeatures.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/WhisperForcedAlignment.swift"
+    ],
+    "scope": "Swift/MLX reimplementations following OpenAI Whisper's encoder-decoder architecture (model.py), log_mel_spectrogram front end (audio.py) and cross-attention dynamic-time-warping word timing (timing.py). No upstream source text or model weights are redistributed; checkpoint loading, admission, signal refinement and transcript verification are Orvlet contributions.",
+    "provenance": "Reference: installed openai-whisper 20250625 wheel. Wheel LICENSE SHA-256 b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d (retained byte-for-byte); whisper/timing.py SHA-256 bb091c973c428697012f0f8d1b4f5f3a605cd93c5d1c129957f712a6a878a59c; whisper/audio.py SHA-256 36ed287b2de3eaf40207cd2a44a8d45d57ea5c212a39df07401d4fcb4d5a5a1a; whisper/model.py SHA-256 473491a97554ad1d0beaaef6fe91d965f12785b466b93ebb61024307b50ad683."
+  },
+  {
+    "id": "MLX affine quantized matrix-vector and Hadamard transform kernel arithmetic",
+    "license": "MIT",
+    "importRevision": "git:ml-explore/mlx@ce45c52505c8158ea48d2a54e8caae05efd86bfe",
+    "source": "https://github.com/ml-explore/mlx/blob/ce45c52505c8158ea48d2a54e8caae05efd86bfe/LICENSE",
+    "file": "third-party/upstream/ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01.txt",
+    "sha256": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativePrismHadamardKernels.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/MLXRowExactQuantizedMatvec.swift"
+    ],
+    "scope": "Metal kernel bodies whose per-element arithmetic follows MLX's affine qmv_fast (load_vector and qdot for 2-bit, group 128), hadamard_n butterfly order (radix_func) and Sigmoid, so the Prism Hadamard projections stay bit-identical to MLX's own float32 results. Launch geometry, float16-constant reads, multi-row weight reuse, derived biases, fused sign/SwiGLU producers and output conversion are Orvlet contributions. No model weights are redistributed. MLXRowExactQuantizedMatvec.swift carries the same copied quantized.h helpers into the row-exact matvec path.",
+    "provenance": "Reference: MLX core pinned by mlx-swift 0.31.6 (0bb916c67f4b9e5c682cbe02a42c701c93ab5021, submodule ml-explore/mlx ce45c52505c8158ea48d2a54e8caae05efd86bfe). LICENSE SHA-256 ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01 (retained byte-for-byte); mlx/backend/metal/kernels/quantized.h SHA-256 344780f5b159669219f993f9705b5f28504196d3fd2c7ab8756119c72e4e267f; kernels/hadamard.h SHA-256 9c4b749b4d2985203416c2da42dbdf7d59070c6c49c81f6112907b6ce407edc5; kernels/unary_ops.h SHA-256 95aeaba511fd32cfc89803366ac30f9e152ab02e2ac3c2aaecfc660d1f6b7463."
+  },
+  {
+    "id": "CallSieve stack-trace frame parser",
+    "license": "MIT",
+    "importRevision": "git:PhilipJohnBasile/callsieve@d2da27118076563569d491cfc97823a535016c4c",
+    "source": "https://github.com/PhilipJohnBasile/callsieve/blob/d2da27118076563569d491cfc97823a535016c4c/LICENSE",
+    "file": "third-party/upstream/5c06b5ed88c1098c52b99a2038f573120446339fa88ef106f0d0b3960e54b2b9.txt",
+    "sha256": "5c06b5ed88c1098c52b99a2038f573120446339fa88ef106f0d0b3960e54b2b9",
+    "roots": [
+      "packages/services/src/code-map/codeMapStackTrace.ts"
+    ],
+    "scope": "TypeScript port of parse_stack_trace, match_frames and their helpers (Python and path:line frame shapes, the file-name test, suffix matching with basename fallback and longest-suffix preference). Java package paths, file:// URLs, node: internals, workspace-root and library-folder classification and the unmatched report are Orvlet contributions.",
+    "provenance": "Owner's own repository (row 1711, docs/parity-workstreams/receipts/github-survey-20261024.md). src/query/stacktrace.rs SHA-256 1b905fd0cb4fb30d41af107240ea0e74d19e7bed58eb443e591c53534751ebbb; LICENSE retained byte-for-byte."
+  },
+  {
+    "id": "racecontrol escalation classifier trainer",
+    "license": "MIT",
+    "importRevision": "git:PhilipJohnBasile/racecontrol@b83e97e292042858691ff4d5aa154cf2e78bc30a",
+    "source": "https://github.com/PhilipJohnBasile/racecontrol/blob/b83e97e292042858691ff4d5aa154cf2e78bc30a/LICENSE",
+    "file": "third-party/upstream/dda39aacf987068ad94a33c2d67dc2a0ed3aebcfc18de93765159a930520e73f.txt",
+    "sha256": "dda39aacf987068ad94a33c2d67dc2a0ed3aebcfc18de93765159a930520e73f",
+    "roots": [
+      "packages/shared/src/escalation-classifier.ts",
+      "tests/fixtures/row1717-racecontrol-escalation-eval"
+    ],
+    "scope": "TypeScript port of train() and predict() of bench/escalation_eval/train_classifier.py (standardized logistic regression by gradient descent, 800 epochs, rate 0.05, L2 1e-3, deterministic zero start; the example weights were dropped), and the repository's labeled held-out prompts eval-easy/hard/adversarial.jsonl copied unchanged as the row 1717 acceptance fixture. Features, labels, registration, split, shadow evaluation and promotion gate are Orvlet contributions.",
+    "provenance": "Owner's own repository (row 1717, docs/parity-workstreams/receipts/github-survey-20261024.md). train_classifier.py SHA-256 3a4bb005d7d5e7755ac412f2982fbdb95b3a642ded1037241cebc5f1e29017b0; eval-easy.jsonl 58e8e1b4082a218c779668b86646b24af2b9a0562ff7aa85037b88a3a2190c0f; eval-hard.jsonl 35231fc3c63c7b81981fd10afb99358ef0906ec06fa583570e3de92ffe3867d7; eval-adversarial.jsonl 74fbe5abbacec1ba1d597e299c68d4eff50b305e038b12015dd543ddf69aa4b1; LICENSE retained byte-for-byte."
+  },
+  {
+    "id": "canonical-Huffman nibble row codec and row decode kernel",
+    "license": "MIT",
+    "importRevision": "unpublished repository by the same author, commit a0d96f2ab459b6ff6483f1da84ce2f0a62d8a157",
+    "source": "unpublished repository by the same author (MIT, Copyright (c) 2026 Philip John Basile); the full license text is retained in this repository",
+    "file": "third-party/upstream/dda39aacf987068ad94a33c2d67dc2a0ed3aebcfc18de93765159a930520e73f.txt",
+    "sha256": "dda39aacf987068ad94a33c2d67dc2a0ed3aebcfc18de93765159a930520e73f",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/EngineExpertEntropyStudy.swift"
+    ],
+    "scope": "Huffman code-length choice, canonical bit-reversed code assignment, the one-byte LUT slot format and the one-thread-per-row LUT-in-threadgroup decode loop (its _format.py and entropy_decode.metal), rewritten in Swift and as an MLX custom kernel body. The pack scan, per-token accounting, storage timing and verdict are Orvlet contributions. The codec follows the one the same author validated in iliria's c/codec_row_huff.h (Apache-2.0, git:PhilipJohnBasile/iliria@fdfed38a713412db7e8bd714d71ee61f8d5b2e8a); no colibri-derived iliria code is used.",
+    "provenance": "Sole author Philip John Basile, the Orvlet owner, who authorized reuse of his solely authored repositories in Orvlet under Apache-2.0 on 2026-10-24 (row 1718 receipt). The upstream MIT notice is retained byte-for-byte."
+  },
+  {
+    "id": "JetBrains ThinkRail spec-graph core and skill",
+    "license": "Apache-2.0",
+    "referenceRevision": "ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "importRevision": "git:github.com/JetBrains/thinkrail@ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "source": "https://raw.githubusercontent.com/JetBrains/thinkrail/ebf5b9611c02aafb43cca936fe4e8d05d7f8997f/LICENSE",
+    "file": "third-party/upstream/8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579.txt",
+    "sha256": "8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579",
+    "roots": [
+      "packages/shared/src/spec-graph",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/spec-graph"
+    ],
+    "modifiedFiles": [
+      "packages/shared/src/spec-graph/parse.ts",
+      "packages/shared/src/spec-graph/graph.ts",
+      "packages/shared/src/spec-graph/query.ts",
+      "packages/shared/src/spec-graph/validate.ts",
+      "packages/shared/src/spec-graph/store.ts",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/spec-graph/SKILL.md"
+    ],
+    "scope": "Frontmatter parsing, graph, query and validation modules and the spec-graph skill text adapted for Orvlet (specs/spec-graph.md). The store was rewritten as an asynchronous index over an injected file system, and implicit nodes, the agent tools and the Specs tree are Orvlet-authored. No telemetry, PostHog code or translations were taken.",
+    "provenance": "On 2026-10-26 packages/spec-graph/core/{parse,graph,query,validate,store}.ts and skills/spec-graph/SKILL.md were read from a clone of github.com/JetBrains/thinkrail at ebf5b9611c02aafb43cca936fe4e8d05d7f8997f; its LICENSE is Apache-2.0 (Copyright 2026 JetBrains s.r.o. in file headers) and the clone has no NOTICE file. Each adapted file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "JetBrains ThinkRail shipping-a-pr skill",
+    "license": "Apache-2.0",
+    "referenceRevision": "ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "importRevision": "git:github.com/JetBrains/thinkrail@ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "source": "https://raw.githubusercontent.com/JetBrains/thinkrail/ebf5b9611c02aafb43cca936fe4e8d05d7f8997f/LICENSE",
+    "file": "third-party/upstream/8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579.txt",
+    "sha256": "8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579",
+    "roots": [
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/shipping-a-pr"
+    ],
+    "modifiedFiles": [
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/shipping-a-pr/SKILL.md"
+    ],
+    "scope": "The pre-PR gates and PR creation guidance of the shipping-a-pr skill (SKILL.md, creating.md), reduced and adapted for Orvlet (specs/shipping-a-pr-skill.md). The other phases and ThinkRail plan tooling were not taken. No telemetry, PostHog code or translations were taken.",
+    "provenance": "On 2026-10-26 packages/pi-thinkrail-workflow/skills/shipping-a-pr/{SKILL.md,creating.md} were read from a clone of github.com/JetBrains/thinkrail at ebf5b9611c02aafb43cca936fe4e8d05d7f8997f; its LICENSE is Apache-2.0 (Copyright 2026 JetBrains s.r.o.) and the clone has no NOTICE file. The adapted file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "JetBrains ThinkRail PR follow-up, merge preference and status cache modules",
+    "license": "Apache-2.0",
+    "referenceRevision": "ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "importRevision": "git:github.com/JetBrains/thinkrail@ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "source": "https://raw.githubusercontent.com/JetBrains/thinkrail/ebf5b9611c02aafb43cca936fe4e8d05d7f8997f/LICENSE",
+    "file": "third-party/upstream/8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579.txt",
+    "sha256": "8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579",
+    "roots": [
+      "packages/ui/src/git-action-menu/pullRequestFollowUps.ts",
+      "packages/ui/src/git-action-menu/mergePrefs.ts",
+      "packages/ui/src/git-action-menu/gitStatusCache.ts"
+    ],
+    "modifiedFiles": [
+      "packages/ui/src/git-action-menu/pullRequestFollowUps.ts",
+      "packages/ui/src/git-action-menu/mergePrefs.ts",
+      "packages/ui/src/git-action-menu/gitStatusCache.ts"
+    ],
+    "scope": "Pure derivation of PR follow-up actions, merge-method preferences and a bounded review-scope status cache adapted from apps/web/src/panels/{shipActions,mergePrefs,gitStatusCache}.ts and rewritten over Orvlet types (specs/pr-follow-up-actions.md). No transport, store, translator, telemetry or translations were taken.",
+    "provenance": "On 2026-10-26 apps/web/src/panels/{shipActions,mergePrefs,gitStatusCache}.ts were read from a clone of github.com/JetBrains/thinkrail at ebf5b9611c02aafb43cca936fe4e8d05d7f8997f; its LICENSE is Apache-2.0 (Copyright 2026 JetBrains s.r.o.) and the clone has no NOTICE file. Each adapted file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "JetBrains ThinkRail prompt template slots",
+    "license": "Apache-2.0",
+    "referenceRevision": "ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "importRevision": "git:github.com/JetBrains/thinkrail@ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "source": "https://raw.githubusercontent.com/JetBrains/thinkrail/ebf5b9611c02aafb43cca936fe4e8d05d7f8997f/LICENSE",
+    "file": "third-party/upstream/8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579.txt",
+    "sha256": "8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579",
+    "roots": [
+      "packages/shared/src/prompt-template-slots.ts",
+      "packages/shared/src/prompt-template-text.ts"
+    ],
+    "modifiedFiles": [
+      "packages/shared/src/prompt-template-slots.ts",
+      "packages/shared/src/prompt-template-text.ts"
+    ],
+    "scope": "Pure placeholder parser, slot session and frontmatter helpers adapted from ThinkRail apps/web/src/prompt/slotSession.ts and templateText.ts (specs/prompt-template-slots.md). The Lexical composer integration, the picker and the highlight painting are Orvlet-authored. No telemetry, PostHog code or translations were taken.",
+    "provenance": "On 2026-10-26 apps/web/src/prompt/slotSession.ts and templateText.ts were read from a clone of github.com/JetBrains/thinkrail at ebf5b9611c02aafb43cca936fe4e8d05d7f8997f; its LICENSE is Apache-2.0 (the upstream LICENSE stored under third-party/upstream) and the clone has no NOTICE file. Each adapted file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "JetBrains ThinkRail design gate workflow skills",
+    "license": "Apache-2.0",
+    "referenceRevision": "ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "importRevision": "git:github.com/JetBrains/thinkrail@ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "source": "https://raw.githubusercontent.com/JetBrains/thinkrail/ebf5b9611c02aafb43cca936fe4e8d05d7f8997f/LICENSE",
+    "file": "third-party/upstream/8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579.txt",
+    "sha256": "8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579",
+    "roots": [
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/choosing-a-workflow",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/brainstorming",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/asking-user-questions",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/starting-a-new-project",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/writing-specs",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/importing-a-codebase",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/setting-up-a-project"
+    ],
+    "modifiedFiles": [
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/choosing-a-workflow/SKILL.md",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/brainstorming/SKILL.md",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/brainstorming/fixing-a-bug.md",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/asking-user-questions/SKILL.md",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/starting-a-new-project/SKILL.md",
+      "apps/orvlet-cli/packages/orvlet-guide-plugin/skills/writing-specs/SKILL.md"
+    ],
+    "scope": "The design-gate workflow skill text (brainstorming and its bug branch, the question-round norms, the router, the new-project interview and the spec quality bar) adapted for Orvlet's tool names (AskUserQuestion, SpecCreate), the temporary design file path (.orvlet/context) and the Orvlet skill set (specs/design-gate.md). The system-prompt rule, the default-on setting and the Settings switch are Orvlet-authored. No telemetry, PostHog code or translations were taken. The importing-a-codebase and setting-up-a-project skills (SKILL.md) are the same ThinkRail workflow set, adapted for Orvlet tool names.",
+    "provenance": "On 2026-10-26 packages/pi-thinkrail-workflow/skills/{brainstorming/SKILL.md,brainstorming/fixing-a-bug.md,asking-user-questions/SKILL.md,choosing-a-workflow/SKILL.md,starting-a-new-project/SKILL.md,writing-specs/SKILL.md} were read from a clone of github.com/JetBrains/thinkrail at ebf5b9611c02aafb43cca936fe4e8d05d7f8997f; its LICENSE is Apache-2.0 and the clone has no NOTICE file. Each adapted file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "Recursive rec Flint MLX architecture (Swift port)",
+    "license": "Apache-2.0",
+    "referenceRevision": "497c9035923e6886fbaa6f9bc557b30eb3857a42",
+    "importRevision": "git:github.com/recursive-oss/rec@497c9035923e6886fbaa6f9bc557b30eb3857a42",
+    "source": "https://raw.githubusercontent.com/recursive-oss/rec/497c9035923e6886fbaa6f9bc557b30eb3857a42/LICENSE",
+    "file": "third-party/upstream/cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintModel.swift",
+      "packages/desktop/native/orvlet-engine/Tests/scripts/make_flint_reference.py",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintMixedKVCache.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintMegakernel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintMegakernelSource.swift"
+    ],
+    "modifiedFiles": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintModel.swift",
+      "packages/desktop/native/orvlet-engine/Tests/scripts/make_flint_reference.py",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintMixedKVCache.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintMegakernel.swift",
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeFlintMegakernelSource.swift"
+    ],
+    "scope": "The Flint layer layout, attention-sink attention, sigmoid expert routing with normalized top-k, shared expert, checkpoint sanitizer and sliding/full cache split and MixedQuantizedKVCache of rec_mlx/model.py, rewritten for MLX Swift (specs/orvlet-engine-flint-architecture-row-2036.md), and a script that records greedy reference tokens by calling rec_mlx.model. rec's Metal kernels, scheduler, grammar and CLI were not taken. The resident decode kernel text (as rec renders it for the M5 Max) and its host-side bank layout, descriptors and KV bank storage are also taken (NativeFlintMegakernel*.swift); the Python host was rewritten in Swift.",
+    "provenance": "On 2026-10-26 engine/src/rec_mlx/model.py, checkpoint.py and quantized.py were read from the rec 0.1.0 runtime installed at ~/.local/share/rec; the repository LICENSE at the revision above is the unmodified Apache-2.0 text (no copyright line filled in) and the repository has no NOTICE file. The Swift file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "JetBrains ThinkRail quiet scroll area",
+    "license": "Apache-2.0",
+    "referenceRevision": "ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "importRevision": "git:github.com/JetBrains/thinkrail@ebf5b9611c02aafb43cca936fe4e8d05d7f8997f",
+    "source": "https://raw.githubusercontent.com/JetBrains/thinkrail/ebf5b9611c02aafb43cca936fe4e8d05d7f8997f/LICENSE",
+    "file": "third-party/upstream/8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579.txt",
+    "sha256": "8634c6a81dfa39860c8a9e508b3dcd8255b242a2c080f3ce59e29afd5f300579",
+    "roots": [
+      "packages/ui/src/components/ui/quiet-scroll-area.tsx"
+    ],
+    "modifiedFiles": [
+      "packages/ui/src/components/ui/quiet-scroll-area.tsx"
+    ],
+    "scope": "The QuietScrollArea component (scroll-intent tracking, edge-curtain measurement, the area and frame wrappers) adapted for Orvlet: Orvlet class helper and color tokens, an added background surface, an exported useScrollIntent and a ref-based hook. The scrollbar CSS, the sidebar adoption and the spec are Orvlet-authored. No telemetry, PostHog code or translations were taken.",
+    "provenance": "On 2026-10-26 apps/web/src/components/QuietScrollArea.tsx was read from a clone of github.com/JetBrains/thinkrail at ebf5b9611c02aafb43cca936fe4e8d05d7f8997f; its LICENSE is Apache-2.0 (Copyright 2026 JetBrains s.r.o.) and the clone has no NOTICE file. The adapted file keeps an Apache-2.0 header and a modification notice."
+  },
+  {
+    "id": "JetBrains Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/files/jetbrains-mono-latin-wght-normal.woff2 (SHA-256 18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e)",
+    "importRevision": "npm:@fontsource-variable/jetbrains-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-jetbrains-mono.txt",
+    "sha256": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+    "roots": [
+      "packages/ui/src/assets/fonts/jetbrains-mono-latin-wght-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-jetbrains-mono.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/jetbrains-mono@5.3.0/files/jetbrains-mono-latin-wght-normal.woff2 (SHA-256 18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e)"
+  },
+  {
+    "id": "IBM Plex Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/files/ibm-plex-mono-latin-400-normal.woff2 (SHA-256 08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7); https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/files/ibm-plex-mono-latin-500-normal.woff2 (SHA-256 01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22); https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/files/ibm-plex-mono-latin-600-normal.woff2 (SHA-256 0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83)",
+    "importRevision": "npm:@fontsource/ibm-plex-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-ibm-plex-mono.txt",
+    "sha256": "23b0a9d0c6d3f140a0b77e483c5cfa6bba574325ef5cb189ed9f2fec4884533f",
+    "roots": [
+      "packages/ui/src/assets/fonts/ibm-plex-mono-latin-400-normal.woff2",
+      "packages/ui/src/assets/fonts/ibm-plex-mono-latin-500-normal.woff2",
+      "packages/ui/src/assets/fonts/ibm-plex-mono-latin-600-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-ibm-plex-mono.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/files/ibm-plex-mono-latin-400-normal.woff2 (SHA-256 08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7); https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/files/ibm-plex-mono-latin-500-normal.woff2 (SHA-256 01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22); https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5.3.0/files/ibm-plex-mono-latin-600-normal.woff2 (SHA-256 0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83)"
+  },
+  {
+    "id": "Space Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.0/files/space-mono-latin-400-normal.woff2 (SHA-256 fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b); https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.0/files/space-mono-latin-700-normal.woff2 (SHA-256 2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c)",
+    "importRevision": "npm:@fontsource/space-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-space-mono.txt",
+    "sha256": "761663b7fb7667764f42243f9b1b2bcfccf41b158a7ab508bed4961dcf377eab",
+    "roots": [
+      "packages/ui/src/assets/fonts/space-mono-latin-400-normal.woff2",
+      "packages/ui/src/assets/fonts/space-mono-latin-700-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-space-mono.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.0/files/space-mono-latin-400-normal.woff2 (SHA-256 fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b); https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5.3.0/files/space-mono-latin-700-normal.woff2 (SHA-256 2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c)"
+  },
+  {
+    "id": "Geist Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/files/geist-mono-latin-wght-normal.woff2 (SHA-256 684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc)",
+    "importRevision": "npm:@fontsource-variable/geist-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-geist-mono.txt",
+    "sha256": "cc815ed4fc045f0e991abb10395b7932bd028c6a067deb13316d6002105074e6",
+    "roots": [
+      "packages/ui/src/assets/fonts/geist-mono-latin-wght-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-geist-mono.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/geist-mono@5.3.0/files/geist-mono-latin-wght-normal.woff2 (SHA-256 684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc)"
+  },
+  {
+    "id": "Fira Code font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/fira-code@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/fira-code@5.3.0/files/fira-code-latin-wght-normal.woff2 (SHA-256 771bf4b79a97fc005d12866168bd39d868a9dd3d5903008fe8b796723c8a56f4)",
+    "importRevision": "npm:@fontsource-variable/fira-code@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-fira-code.txt",
+    "sha256": "126cd7bf732b86f42885f1fbf682e6aeea456672c7fdb99f2d557ec44e468a28",
+    "roots": [
+      "packages/ui/src/assets/fonts/fira-code-latin-wght-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-fira-code.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/fira-code@5.3.0/files/fira-code-latin-wght-normal.woff2 (SHA-256 771bf4b79a97fc005d12866168bd39d868a9dd3d5903008fe8b796723c8a56f4)"
+  },
+  {
+    "id": "Space Grotesk font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5.3.0/files/space-grotesk-latin-wght-normal.woff2 (SHA-256 0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d)",
+    "importRevision": "npm:@fontsource-variable/space-grotesk@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-space-grotesk.txt",
+    "sha256": "18a4de52385f6b988782639d5d0cc1326e5a8c2de9a7f01d7b20d9aedcc60943",
+    "roots": [
+      "packages/ui/src/assets/fonts/space-grotesk-latin-wght-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-space-grotesk.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk@5.3.0/files/space-grotesk-latin-wght-normal.woff2 (SHA-256 0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d)"
+  },
+  {
+    "id": "Inter font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/files/inter-latin-wght-normal.woff2 (SHA-256 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62)",
+    "importRevision": "npm:@fontsource-variable/inter@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-inter.txt",
+    "sha256": "3b0a5fca3d17942cde889069889dedbbbd075e9b599968c82a95f4d944e9b345",
+    "roots": [
+      "packages/ui/src/assets/fonts/inter-latin-wght-normal.woff2",
+      "packages/ui/src/assets/fonts/OFL-inter.txt"
+    ],
+    "scope": "Unmodified normal Latin WOFF2 faces bundled in Orvlet.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/inter@5.3.0/files/inter-latin-wght-normal.woff2 (SHA-256 3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62)"
+  },
+  {
+    "id": "Commit Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.3.0/LICENSE and https://github.com/eigilnikolajsen/commit-mono/blob/v1.143/src/txt/license.txt; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.3.0/files/commit-mono-latin-400-normal.woff2 (SHA-256 86132abb57fc615f2ab900cde4cd9d5796e9791daf1f85d79fc933aa50b3b15c)",
+    "importRevision": "npm:@fontsource/commit-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-commit-mono.txt",
+    "sha256": "716a8de947ba2ced13174612a1ade32ec6992b93c4367b05424cc1e0ec95ec9e",
+    "roots": [
+      "packages/ui/src/assets/fonts/commit-mono-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-commit-mono.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource/commit-mono@5.3.0/files/commit-mono-latin-400-normal.woff2 (SHA-256 86132abb57fc615f2ab900cde4cd9d5796e9791daf1f85d79fc933aa50b3b15c)"
+  },
+  {
+    "id": "Maple Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-400-normal.woff2 (SHA-256 0f900ecac7020d4251bd5b7c963570d998f3dc1cd195e468f7c9d9902e5556a1)",
+    "importRevision": "npm:@fontsource/maple-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-maple-mono.txt",
+    "sha256": "cdb01cb2c0ac2d618ad3fc082275cf3cbe6145a58d558709ec083ce69c702cf0",
+    "roots": [
+      "packages/ui/src/assets/fonts/maple-mono-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-maple-mono.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource/maple-mono@5.3.0/files/maple-mono-latin-400-normal.woff2 (SHA-256 0f900ecac7020d4251bd5b7c963570d998f3dc1cd195e468f7c9d9902e5556a1)"
+  },
+  {
+    "id": "Intel One Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/intel-one-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource/intel-one-mono@5.3.0/files/intel-one-mono-latin-400-normal.woff2 (SHA-256 974971a1d9ff2370ec919acf3e7970649c09138fdf501d394a9a7eea0fe28936)",
+    "importRevision": "npm:@fontsource/intel-one-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-intel-one-mono.txt",
+    "sha256": "3a9cbbb9eb7ae866ff2d9f0a029ee41085758d58217f492e081e15d7e09d7696",
+    "roots": [
+      "packages/ui/src/assets/fonts/intel-one-mono-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-intel-one-mono.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource/intel-one-mono@5.3.0/files/intel-one-mono-latin-400-normal.woff2 (SHA-256 974971a1d9ff2370ec919acf3e7970649c09138fdf501d394a9a7eea0fe28936)"
+  },
+  {
+    "id": "Victor Mono font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/victor-mono@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/victor-mono@5.3.0/files/victor-mono-latin-wght-normal.woff2 (SHA-256 a3bf150f107ecf305583fc09f629f1b9e94268e07cb66c2718385be6b5215f57)",
+    "importRevision": "npm:@fontsource-variable/victor-mono@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-victor-mono.txt",
+    "sha256": "3572d1865e9aad67cb0c06b2c3b25dcc6cef0000e40a3a45d9f7c182665c1c77",
+    "roots": [
+      "packages/ui/src/assets/fonts/victor-mono-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-victor-mono.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/victor-mono@5.3.0/files/victor-mono-latin-wght-normal.woff2 (SHA-256 a3bf150f107ecf305583fc09f629f1b9e94268e07cb66c2718385be6b5215f57)"
+  },
+  {
+    "id": "Cascadia Code font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code@5.3.0/LICENSE and https://github.com/microsoft/cascadia-code/blob/v2407.24/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code@5.3.0/files/cascadia-code-latin-wght-normal.woff2 (SHA-256 a3018c0c6b4ed21b123349cc6c8d4d35d32cb11f91fe5e960aa4886eb27a9209)",
+    "importRevision": "npm:@fontsource-variable/cascadia-code@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-cascadia-code.txt",
+    "sha256": "44834b4e3467e2aff8cb3e52c701c5222dd8ab71886df8c74f86eb594a77f21d",
+    "roots": [
+      "packages/ui/src/assets/fonts/cascadia-code-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-cascadia-code.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/cascadia-code@5.3.0/files/cascadia-code-latin-wght-normal.woff2 (SHA-256 a3018c0c6b4ed21b123349cc6c8d4d35d32cb11f91fe5e960aa4886eb27a9209)"
+  },
+  {
+    "id": "Source Code Pro font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/source-code-pro@5.3.1/LICENSE and https://github.com/adobe-fonts/source-code-pro/blob/2.042R-u/1.062R-i/1.026R-vf/LICENSE.md; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/source-code-pro@5.3.1/files/source-code-pro-latin-wght-normal.woff2 (SHA-256 8b774aaa5137a38ef40f4ac9d36db9a5eee152b2f66589dfdc82ff007fc87135)",
+    "importRevision": "npm:@fontsource-variable/source-code-pro@5.3.1",
+    "file": "packages/ui/src/assets/fonts/OFL-source-code-pro.txt",
+    "sha256": "5cee7ba79f741a7aa3dc0c1f298a1cbcd708ce3726902384709f106300bb8345",
+    "roots": [
+      "packages/ui/src/assets/fonts/source-code-pro-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-source-code-pro.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/source-code-pro@5.3.1/files/source-code-pro-latin-wght-normal.woff2 (SHA-256 8b774aaa5137a38ef40f4ac9d36db9a5eee152b2f66589dfdc82ff007fc87135)"
+  },
+  {
+    "id": "Iosevka font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.3.0/files/iosevka-latin-400-normal.woff2 (SHA-256 edd37efeaa39d005a13b7e1770f42a474cfd7dc22e4b7091c5783cec9dcdc794)",
+    "importRevision": "npm:@fontsource/iosevka@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-iosevka.txt",
+    "sha256": "7484961b97b41985d54c21700e53f7142a7007d72401acbd32c0b9c6a5a0b558",
+    "roots": [
+      "packages/ui/src/assets/fonts/iosevka-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-iosevka.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource/iosevka@5.3.0/files/iosevka-latin-400-normal.woff2 (SHA-256 edd37efeaa39d005a13b7e1770f42a474cfd7dc22e4b7091c5783cec9dcdc794)"
+  },
+  {
+    "id": "IBM Plex Sans font family",
+    "license": "OFL-1.1",
+    "source": "https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.3.0/LICENSE; pinned font asset(s): https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.3.0/files/ibm-plex-sans-latin-wght-normal.woff2 (SHA-256 e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470)",
+    "importRevision": "npm:@fontsource-variable/ibm-plex-sans@5.3.0",
+    "file": "packages/ui/src/assets/fonts/OFL-ibm-plex-sans.txt",
+    "sha256": "d0283623ef57e722fd0eb688a8041589670c608ab780cd3612d06ba6f153d3fd",
+    "roots": [
+      "packages/ui/src/assets/fonts/ibm-plex-sans-specimen.woff2",
+      "packages/ui/src/assets/fonts/OFL-ibm-plex-sans.txt"
+    ],
+    "scope": "The on-demand normal Latin face and its separate offline specimen subset. The specimen is generated with FontTools from the pinned face and renamed internally to Orvlet Specimen.",
+    "provenance": "https://cdn.jsdelivr.net/npm/@fontsource-variable/ibm-plex-sans@5.3.0/files/ibm-plex-sans-latin-wght-normal.woff2 (SHA-256 e2291e842cf5af167122a22881a740c7f2dda7716f1e8cd76680264f4a859470)"
+  },
+  {
+    "id": "Jost font family",
+    "license": "OFL-1.1",
+    "source": "https://github.com/indestructible-type/Jost (SIL Open Font License 1.1, Copyright 2020 The Jost Project Authors)",
+    "file": "third-party/upstream/1af3438a4d5f0ed2bdbc5751a5a67ebf6d537334161184b7fbb68503ef0ea0c5.txt",
+    "sha256": "1af3438a4d5f0ed2bdbc5751a5a67ebf6d537334161184b7fbb68503ef0ea0c5",
+    "roots": [
+      "packages/ui/src/assets/fonts/jost-400-italic.woff2",
+      "packages/ui/src/assets/fonts/jost-var.woff2",
+      "packages/ui/src/assets/fonts/OFL-Jost.txt",
+      "website/src/assets/fonts/jost-400-italic.woff2",
+      "website/src/assets/fonts/jost-var.woff2",
+      "website/src/assets/fonts/OFL-Jost.txt"
+    ],
+    "scope": "The bundled Jost webfonts and their verbatim SIL Open Font License 1.1 text, shipped unchanged in the app and the website.",
+    "provenance": "The OFL text is copied byte-for-byte from the bundled file (SHA-256 1af3438a4d5f0ed2bdbc5751a5a67ebf6d537334161184b7fbb68503ef0ea0c5); no glyph was modified."
+  },
+  {
+    "id": "Newsreader font family",
+    "license": "OFL-1.1",
+    "source": "https://github.com/productiontype/Newsreader (SIL Open Font License 1.1, Copyright 2020 The Newsreader Project Authors)",
+    "file": "third-party/upstream/fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8.txt",
+    "sha256": "fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8",
+    "roots": [
+      "packages/ui/src/assets/fonts/newsreader-italic-var.woff2",
+      "packages/ui/src/assets/fonts/OFL-Newsreader.txt",
+      "website/src/assets/fonts/newsreader-italic-var.woff2",
+      "website/src/assets/fonts/OFL-Newsreader.txt"
+    ],
+    "scope": "The bundled Newsreader webfont and its verbatim SIL Open Font License 1.1 text, shipped unchanged in the app and the website.",
+    "provenance": "The OFL text is copied byte-for-byte from the bundled file (SHA-256 fdfad38143ec470553cae82a1e45320bdd1b9ec70415d37bd0171051d8a4ded8); no glyph was modified."
+  },
+  {
+    "id": "Madrid Messages typedstream decoder (Swift adaptation)",
+    "license": "MIT",
+    "source": "Madrid (MIT), Copyright 2025 Mattt (https://mat.tt); license text retained verbatim from the adapted file",
+    "file": "third-party/upstream/a13b8fd4c674e164603a6dc57626d04140356676c7fc1ff8cbf80ffeabf67629.txt",
+    "sha256": "a13b8fd4c674e164603a6dc57626d04140356676c7fc1ff8cbf80ffeabf67629",
+    "roots": [
+      "packages/desktop/native/apple-data/MessagesAttributedBodyDecoder.swift",
+      "packages/desktop/native/apple-data/MessagesAttributedBodyDecoder-LICENSE.txt"
+    ],
+    "scope": "The typedstream parsing algorithm of Madrid, adapted to a bounded Swift parser that never instantiates classes from chat.db.",
+    "provenance": "LICENSE SHA-256 a13b8fd4c674e164603a6dc57626d04140356676c7fc1ff8cbf80ffeabf67629; the Swift file names the source and carries the required notice."
+  },
+  {
+    "id": "experimental single-sort MoE packing",
+    "license": "MIT",
+    "importRevision": "unpublished experimental repository, commit 32e45d197aa6676d87d09e97793d5b0cd1597ce1",
+    "source": "experimental single-sort prototype (MIT, Copyright © 2023 Apple Inc.); its LICENSE is byte-identical to MLX's",
+    "file": "third-party/upstream/ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01.txt",
+    "sha256": "ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeMoEPrefillPacking.swift",
+      "packages/desktop/native/orvlet-engine/SingleSortMoE-LICENSE.txt"
+    ],
+    "scope": "Single-sort routed-expert packing for prefill, adapted to bounded Swift admission, explicit training/residency and per-call instrumentation.",
+    "provenance": "workbench/single-sort/LICENSE SHA-256 ccfab7ccb2ea306f71531c8ca77bb55507606cd90768b1e32b8b52ab5b48cf01 (identical to the retained MLX license text); the Swift file names the revision and the license."
+  },
+  {
+    "id": "T3 Code provider icon geometry",
+    "license": "MIT",
+    "importRevision": "git:github.com/pingdotgg/t3code@935818e422f9b58c46e14d70f4ef386fa3575105",
+    "referenceRevision": "935818e422f9b58c46e14d70f4ef386fa3575105",
+    "source": "https://raw.githubusercontent.com/pingdotgg/t3code/935818e422f9b58c46e14d70f4ef386fa3575105/LICENSE",
+    "file": "third-party/upstream/935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43.txt",
+    "sha256": "935d8f2af0c703f9c39517ee57cc4930b19d02d533be930b63f0e82f93614b43",
+    "roots": [
+      "packages/ui/src/assets/provider-icons/agent-provider-icon-sources.json",
+      "packages/ui/src/components/ui/agentProviderMarks.ts"
+    ],
+    "scope": "Agent provider icon path geometry (Claude, OpenAI, OpenCode, Cursor, Grok, Kiro, fx, Muse Code, Pi, Agent Client Protocol) copied unchanged from the pinned T3 Code checkout into agentProviderMarks.ts; each mark remains the property of its brand. The former Antigravity raster was removed on 2026-12-13 because T3 records no source for it.",
+    "provenance": "The sources file records the T3 commit, each source file and symbol, and the normalization applied; the MIT license text was fetched from that commit on 2026-11-09."
+  },
+  {
+    "id": "Vercel AI SDK recorded Responses fixtures",
+    "license": "Apache-2.0",
+    "referenceRevision": "55cd1a40625f1ea6eda228cb413234328c215537",
+    "source": "https://github.com/vercel/ai at 55cd1a40625f1ea6eda228cb413234328c215537 (Apache-2.0, Copyright 2023 Vercel, Inc.)",
+    "file": "third-party/upstream/b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529.txt",
+    "sha256": "b4f9adb7c568904834d0dd6cc98d16c390d21ca32fc17ae7a267715269bd5529",
+    "roots": [
+      "apps/orvlet-cli/packages/adapters/test/fixtures/openai-responses-reasoning"
+    ],
+    "scope": "A recorded OpenAI Responses stream (reasoning summary, encrypted content, function call) used only by adapter tests.",
+    "provenance": "The .sse file names its upstream source file and commit; the retained license text is the Apache-2.0 short form from the same Vercel license."
+  },
+  {
+    "id": "DeepSeek V4.1 Flash encoding test fixtures",
+    "license": "MIT",
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash (MIT, Copyright (c) 2023 DeepSeek)",
+    "file": "third-party/upstream/f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040.txt",
+    "sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Tests/OrvletEngineTests/Fixtures/deepseek-v41-encoding"
+    ],
+    "scope": "Four encoding inputs and their expected outputs used by the engine encoding tests, copied verbatim with the upstream LICENSE and README.",
+    "provenance": "LICENSE SHA-256 f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040; the README in the fixture names the upstream repository and the MIT license."
+  },
+  {
+    "id": "Pillow bicubic resampling coefficients and rounding",
+    "license": "MIT-CMU",
+    "importRevision": "pypi:pillow@12.3.0",
+    "source": "https://github.com/python-pillow/Pillow/blob/12.3.0/LICENSE (MIT-CMU / HPND, Copyright © 1997-2011 Secret Labs AB, Copyright © 1995-2011 Fredrik Lundh and contributors, Copyright © 2010 Jeffrey 'Alex' Clark and contributors)",
+    "file": "third-party/upstream/15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b.txt",
+    "sha256": "15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b",
+    "roots": [
+      "packages/desktop/native/orvlet-engine/Sources/OrvletEngine/NativeCLIPImagePreprocessor.swift"
+    ],
+    "scope": "Bicubic resampling coefficients and UInt8 rounding derived from Pillow 12.3.0 src/libImaging/Resample.c in Swift; no Pillow or Python runtime is redistributed. The Swift file retains the full MIT-CMU license header verbatim.",
+    "provenance": "Pillow 12.3.0 wheel LICENSE SHA-256 15181e7363dca9aed78b79bebebc7fde7f1814b8bd311ea3b87ae8ccadfc185b, retained byte-for-byte."
+  },
+  {
+    "id": "c2pa-python signed JPEG test fixture",
+    "license": "MIT",
+    "importRevision": "pypi:c2pa-python@0.8.3",
+    "referenceRevision": "192023c3edc1cd74962650e0fa0f1ec431304e9c",
+    "source": "https://raw.githubusercontent.com/contentauth/c2pa-python/192023c3edc1cd74962650e0fa0f1ec431304e9c/LICENSE-MIT (dual-licensed MIT OR Apache-2.0; selected under MIT)",
+    "file": "third-party/upstream/89375a50de90d2dcaa04406086da832ad452ebcaf6ab402ef3d51b8401a67c71.txt",
+    "sha256": "89375a50de90d2dcaa04406086da832ad452ebcaf6ab402ef3d51b8401a67c71",
+    "roots": [
+      "tests/fixtures/media-credentials/upstream-c2pa-python-C.jpg"
+    ],
+    "scope": "Upstream C2PA test-signed JPEG fixture (`tests/fixtures/C.jpg`) used exclusively by media content-credential verifier tests.",
+    "provenance": "Fixture SHA-256 29e89ebbe0ef659af67f271a7ac0489119442e658698549fc74a3f7a9d249c8a documented in tests/fixtures/media-credentials/README.md; MIT license text from contentauth/c2pa-python retained byte-for-byte."
+  },
+  {
+    "id": "edgartools SEC filing test fixture",
+    "license": "MIT",
+    "referenceRevision": "d9727544fe7fcfeddf68f70346a54e6639f0bd0f",
+    "source": "https://raw.githubusercontent.com/dgunning/edgartools/d9727544fe7fcfeddf68f70346a54e6639f0bd0f/LICENSE.txt",
+    "file": "third-party/upstream/249fb5021f07689c5fb17925c4d8bcd04fd9e2cee4b4b789499fb80b1e9dfe0c.txt",
+    "sha256": "249fb5021f07689c5fb17925c4d8bcd04fd9e2cee4b4b789499fb80b1e9dfe0c",
+    "roots": [
+      "tests/fixtures/rescope/filings/aapl-20240928.htm.gz"
+    ],
+    "scope": "Gzipped public SEC EDGAR FY2024 Form 10-K filing obtained from the edgartools MIT test-data mirror (`data/html/Apple.10-K.html`), used exclusively by offline filings parser tests.",
+    "provenance": "Documented in tests/fixtures/rescope/README.md (uncompressed SHA-256 ba4222c4fbd8ddfbd63982bcef63ffefba232bf079a89d628418be5f10935af0); edgartools MIT license retained byte-for-byte."
+  },
+  {
+    "id": "python-pptx default template package in synthetic test deck",
+    "license": "MIT",
+    "referenceRevision": "278b47b1dedd5b46ee84c286e77cdfb0bf4594be",
+    "source": "https://raw.githubusercontent.com/scanny/python-pptx/278b47b1dedd5b46ee84c286e77cdfb0bf4594be/LICENSE",
+    "file": "third-party/upstream/7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132.txt",
+    "sha256": "7652f271e46d0d533e9dc463f3b5fcbdcacf4d6a9c8d6b554d15efd0f37f6132",
+    "roots": [
+      "tests/fixtures/pptx/multi-master-reference.row1527.pptx"
+    ],
+    "scope": "Synthetic three-slide test fixture generated with python-pptx (retaining its MIT-licensed default slide-master/layout XML boilerplate).",
+    "provenance": "python-pptx MIT license retained byte-for-byte."
+  }
+]

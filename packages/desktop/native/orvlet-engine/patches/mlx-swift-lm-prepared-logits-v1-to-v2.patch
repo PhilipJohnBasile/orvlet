@@ -1,0 +1,127 @@
+--- a/Libraries/MLXLMCommon/Evaluate.swift
++++ b/Libraries/MLXLMCommon/Evaluate.swift
+@@ -991,7 +991,7 @@
+ public struct SpeculativeTokenIterator: TokenIteratorProtocol {
+ 
+     /// Orvlet repository patch marker; see native/orvlet-engine/patches.
+-    public static let orvletPreparedLogitsRevision = 1
++    public static let orvletPreparedLogitsRevision = 2
+ 
+     var y: LMInput.Text
+     var draftY: LMInput.Text
+@@ -1027,6 +1027,12 @@
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+     let numDraftTokens: Int
++
++    // Raw prepared rows participate in the first ordinary speculation round. Preparation
++    // must not consume sampler draws before the draft proposals.
++    private var preparedMainLogits: MLXArray?
++    private var preparedDraftLogits: MLXArray?
++    private var preparedDraftState: LMOutput.State?
+ 
+     // Buffer of accepted tokens from the current speculation round
+     private var pendingTokens = [Int]()
+@@ -1132,7 +1138,7 @@
+         }
+     }
+ 
+-    /// Prefill both models; a prepared target logit row emits its first token exactly once.
++    /// Prefill both models without changing the first speculation round's sampler order.
+     mutating func prepare(input: LMInput, prefill: PrefillParameters = .init()) throws {
+         processor?.prompt(input.text.tokens)
+         let inputLength = input.text.cacheSequenceLength
+@@ -1152,8 +1158,8 @@
+             y = mainTokens
+             draftY = draftTokens
+         default:
+-            // Normalize mixed prepare modes to complete prompt caches. The first target token
+-            // has not entered either cache; the draft must consume that same token next.
++            // Normalize mixed prepare modes to complete prompt caches. Retain raw rows,
++            // not sampled tokens: draft-first sampling happens in speculateRound.
+             let mainResult: LMOutput
+             switch mainPrepared {
+             case .logits(let result):
+@@ -1163,23 +1169,21 @@
+                 mainResult = mainModel(tokens[text: .newAxis], cache: mainCache, state: state)
+             }
+             mainCacheStorage.commitProcessedTokens(inputLength)
++            let draftResult: LMOutput
+             switch draftPrepared {
+-            case .logits:
+-                break
++            case .logits(let result):
++                draftResult = result
+             case .tokens(let tokens):
+                 precondition(tokens.cacheSequenceLength <= inputLength)
+-                let result = draftModel(tokens[text: .newAxis], cache: draftCache, state: nil)
+-                eval(result.logits)
++                draftResult = draftModel(tokens[text: .newAxis], cache: draftCache, state: nil)
+             }
+             draftCacheStorage.commitProcessedTokens(inputLength)
+             state = mainResult.state
+-            var logits = mainResult.logits[0..., -1, 0...]
+-            logits = processor?.process(logits: logits) ?? logits
+-            let token = sampler.sample(logits: logits)
+-            processor?.didSample(token: token)
+-            y = .init(tokens: token)
++            preparedMainLogits = mainResult.logits[0..., (-1)..., 0...]
++            preparedDraftLogits = draftResult.logits[0..., -1, 0...]
++            preparedDraftState = draftResult.state
++            y = .init(tokens: MLXArray([Int32]()))
+             draftY = y
+-            pendingTokens = [token.item(Int.self)]
+         }
+         let total = input.text.tokens.size
+         prefill.progress?(total, total)
+@@ -1198,13 +1202,20 @@
+         // Draft generation: autoregressive loop with draft model
+         var draftProcessor = processor?.copy()  // Copy to discard later
+         var draftTokens = [MLXArray]()
+-        var draftState: LMOutput.State?
++        var draftState = preparedDraftState
++        preparedDraftState = nil
+         for _ in 0 ..< numDraft {
+-            let draftResult = draftModel(
+-                draftY[text: .newAxis], cache: draftCache, state: draftState)
+-            draftCacheStorage.commitProcessedTokens(draftY.cacheSequenceLength)
+-            draftState = draftResult.state
+-            var draftLogits = draftResult.logits[0..., -1, 0...]
++            var draftLogits: MLXArray
++            if let prepared = preparedDraftLogits {
++                preparedDraftLogits = nil
++                draftLogits = prepared
++            } else {
++                let draftResult = draftModel(
++                    draftY[text: .newAxis], cache: draftCache, state: draftState)
++                draftCacheStorage.commitProcessedTokens(draftY.cacheSequenceLength)
++                draftState = draftResult.state
++                draftLogits = draftResult.logits[0..., -1, 0...]
++            }
+             draftLogits = draftProcessor?.process(logits: draftLogits) ?? draftLogits
+             let draftToken = sampler.sample(logits: draftLogits)
+             draftProcessor?.didSample(token: draftToken)
+@@ -1214,12 +1225,20 @@
+         }
+ 
+         // Verification: main model processes proposals in one pass
+-        let verifyTokens = [y.tokens] + draftTokens
++        let verifyTokens = preparedMainLogits == nil ? [y.tokens] + draftTokens : draftTokens
+         let verifyInput = LMInput.Text(tokens: concatenated(verifyTokens))
+-        let verifyStart = verifyInput.tokens.dim(0) - (numDraft + 1)
+         let mainResult = mainModel(verifyInput[text: .newAxis], cache: mainCache, state: state)
+         mainCacheStorage.commitProcessedTokens(verifyInput.cacheSequenceLength)
+-        let mainLogits = mainResult.logits
++        let mainLogits: MLXArray
++        let verifyStart: Int
++        if let prepared = preparedMainLogits {
++            preparedMainLogits = nil
++            mainLogits = concatenated([prepared, mainResult.logits], axis: 1)
++            verifyStart = 0
++        } else {
++            mainLogits = mainResult.logits
++            verifyStart = verifyInput.tokens.dim(0) - (numDraft + 1)
++        }
+         state = mainResult.state
+ 
+         let mainTokens: MLXArray

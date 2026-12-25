@@ -1,0 +1,96 @@
+--- a/Libraries/MLXLLM/Models/Llama.swift
++++ b/Libraries/MLXLLM/Models/Llama.swift
+@@ -6,7 +6,50 @@
+ import MLXNN
+ 
+ // port of https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/llama.py
++
++// Orvlet: per-decoder-layer compute device placement (Orvlet parity row 1194).
++// Apple Silicon CPU and GPU share unified memory, so a placement only chooses the
++// stream that runs the layer; no weight bytes are copied or moved.
++public protocol OrvletLayerDevicePlacing: AnyObject {
++    var orvletLayerCount: Int { get }
++    /// One entry per decoder layer; nil (or a nil entry) uses the caller's default device.
++    var orvletLayerDevices: [Device?]? { get set }
++}
++
++/// Public revision marker so Orvlet fails to compile against an unpatched checkout.
++public let orvletLayerDevicePlacementRevision = 1
++
++func orvletRunLayer(
++    _ devices: [Device?]?, _ index: Int, _ input: MLXArray, _ body: (MLXArray) -> MLXArray
++) -> MLXArray {
++    guard let devices, index < devices.count, let device = devices[index] else { return body(input) }
++    // Each layer is evaluated on its own device, after its input: no single evaluation mixes
++    // CPU and Metal work, so Metal never spin-waits on a CPU segment (which trips the GPU
++    // watchdog) and the CPU never waits on an uncommitted Metal segment.
++    eval(input)
++    return Device.withDefaultDevice(device) {
++        guard device == .cpu, input.dtype != .float32 else {
++            let output = body(input)
++            eval(output)
++            return output
++        }
++        // MLX's CPU quantized matmul accumulates each dot product in the activation dtype; in
++        // bfloat16 that loses most of the precision over a 2048-wide row. A CPU layer therefore
++        // computes in float32 (its KV cache holds float32) and returns the caller's dtype.
++        let output = body(input.asType(.float32)).asType(input.dtype)
++        eval(output)
++        return output
++    }
++}
+ 
++/// SiLU that stays on the layer's device. MLXNN's `silu` is a compiled function, and MLX core
++/// reuses a compiled trace by its own global default device, not the task-local device set
++/// with `Device.withDefaultDevice`; inside a CPU layer it would replay the Metal trace, and
++/// that Metal kernel spin-waits on the CPU segment until the GPU watchdog aborts the process.
++func orvletSilu(_ x: MLXArray) -> MLXArray {
++    Device.defaultDevice() == .gpu ? silu(x) : x * sigmoid(x)
++}
++
+ class LlamaAttention: Module {
+ 
+     let args: LlamaConfiguration
+@@ -87,7 +130,7 @@
+     }
+ 
+     func callAsFunction(_ x: MLXArray) -> MLXArray {
+-        let activation = silu(gate(x))
++        let activation = orvletSilu(gate(x))
+         return down(activation * up(x))
+     }
+ }
+@@ -125,6 +168,7 @@
+ 
+     let layers: [LlamaTransformerBlock]
+     let norm: RMSNorm
++    var orvletLayerDevices: [Device?]?
+ 
+     init(_ args: LlamaConfiguration) {
+         precondition(args.vocabularySize > 0)
+@@ -142,7 +186,9 @@
+         let mask = createAttentionMask(h: h, cache: cache?.first)
+ 
+         for (i, layer) in layers.enumerated() {
+-            h = layer(h, mask: mask, cache: cache?[i])
++            h = orvletRunLayer(orvletLayerDevices, i, h) {
++                layer($0, mask: mask, cache: cache?[i])
++            }
+         }
+ 
+         return norm(h)
+@@ -351,6 +397,14 @@
+     }
+ }
+ 
++extension LlamaModel: OrvletLayerDevicePlacing {
++    public var orvletLayerCount: Int { model.layers.count }
++    public var orvletLayerDevices: [Device?]? {
++        get { model.orvletLayerDevices }
++        set { model.orvletLayerDevices = newValue }
++    }
++}
++
+ // MARK: - Chat conventions
+ 
+ extension LlamaModel {

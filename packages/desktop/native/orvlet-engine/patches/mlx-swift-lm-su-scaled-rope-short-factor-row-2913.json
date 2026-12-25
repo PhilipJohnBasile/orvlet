@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/SuScaledRoPE.swift",
+  "beforeSha256": "e674ed5c9ba57868b011f2cb3dfa707c46defa19b8aa8ba841b92cbc95ea7963",
+  "afterSha256": "6919cdbb25009803d068758415d8ce84f79a742613191bd2a0eec7b6d73f01d0",
+  "patch": "mlx-swift-lm-su-scaled-rope-short-factor-row-2913.patch"
+}

@@ -1,0 +1,257 @@
+{
+ "oracle": "c2pa-python 0.38.0 (c2pa-rs 0.91.0)",
+ "results": {
+  "README.md": {
+   "state": "KeyError",
+   "error": "'md'"
+  },
+  "altered-pixels.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "assertion.dataHash.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "altered-pixels.png": {
+   "state": "Invalid",
+   "failures": [
+    "assertion.dataHash.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "altered-samples.wav": {
+   "state": "Invalid",
+   "failures": [
+    "assertion.dataHash.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "derived-with-ingredient.jpg": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-claim-label-v3.jpg": {
+   "state": "Verify",
+   "error": "Verify: claim version is too new, not supported"
+  },
+  "mutant-claim-toggles-hash.jpg": {
+   "state": "Verify",
+   "error": "Verify: unexpected end of file"
+  },
+  "mutant-claim-toggles-id.jpg": {
+   "state": "Verify",
+   "error": "Verify: unexpected end of file"
+  },
+  "mutant-cose-payload.jpg": {
+   "state": "Signature",
+   "error": "Signature: could not generate a trusted time stamp"
+  },
+  "mutant-dup-actions.jpg": {
+   "state": "AssertionNotFound",
+   "error": "AssertionNotFound: "
+  },
+  "mutant-dup-hash-data-first.png": {
+   "state": "AssertionNotFound",
+   "error": "AssertionNotFound: "
+  },
+  "mutant-dup-hash-data.png": {
+   "state": "AssertionNotFound",
+   "error": "AssertionNotFound: "
+  },
+  "mutant-duplicate-signature.png": {
+   "state": "Invalid",
+   "failures": [
+    "assertion.dataHash.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-parent-signature-label.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "claim.multiple",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": [
+    "ingredient.manifest.mismatch"
+   ]
+  },
+  "mutant-parent-signature-padding.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": [
+    "ingredient.manifest.mismatch"
+   ]
+  },
+  "mutant-signature-label-bitflip.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "claim.multiple",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-signature-label.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "claim.multiple",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-signature-label.png": {
+   "state": "Invalid",
+   "failures": [
+    "claim.multiple",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-signature-label.wav": {
+   "state": "Invalid",
+   "failures": [
+    "claim.multiple",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-signing-key-bitflip.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "claimSignature.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-transplant-forged.png": {
+   "state": "AssertionNotFound",
+   "error": "AssertionNotFound: "
+  },
+  "mutant-transplant.png": {
+   "state": "Invalid",
+   "failures": [
+    "assertion.dataHash.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "mutant-unreferenced-actions.jpg": {
+   "state": "AssertionNotFound",
+   "error": "AssertionNotFound: "
+  },
+  "official-reader-verdicts.json": {
+   "state": "KeyError",
+   "error": "'json'"
+  },
+  "remote-reference.jpg": {
+   "state": "skipped (would need a network fetch)"
+  },
+  "signed-ed25519.jpg": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-es256-512.png": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-es256.gif": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-es256.jpg": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-es256.png": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-es256.wav": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-es384.jpg": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "signed-ps256.jpg": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "stripped-reencoded.jpg": {
+   "state": "ManifestNotFound",
+   "error": "ManifestNotFound: no JUMBF data found"
+  },
+  "stripped-reencoded.png": {
+   "state": "ManifestNotFound",
+   "error": "ManifestNotFound: no JUMBF data found"
+  },
+  "tampered-assertion.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "assertion.hashedURI.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "tampered-claim.jpg": {
+   "state": "Invalid",
+   "failures": [
+    "claimSignature.mismatch",
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  },
+  "unsigned.jpg": {
+   "state": "ManifestNotFound",
+   "error": "ManifestNotFound: no JUMBF data found"
+  },
+  "unsigned.png": {
+   "state": "ManifestNotFound",
+   "error": "ManifestNotFound: no JUMBF data found"
+  },
+  "unsigned.wav": {
+   "state": "ManifestNotFound",
+   "error": "ManifestNotFound: no JUMBF data found"
+  },
+  "upstream-c2pa-python-C.jpg": {
+   "state": "Valid",
+   "failures": [
+    "signingCredential.untrusted"
+   ],
+   "ingredientFailures": []
+  }
+ }
+}

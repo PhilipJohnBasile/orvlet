@@ -1,0 +1,8 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/random.cpp",
+  "beforeSha256": "1f82a71893294b6409e00c735ae519bd4dbcac5b990a8e4804f64305f91110c2",
+  "afterSha256": "eaa9b786df5ab5d807928542639b8633d4f3ef202714086932ba6394aca98559",
+  "patch": "mlx-swift-randint-integer-domain-pr3955.patch",
+  "version": "0.32.4"
+}

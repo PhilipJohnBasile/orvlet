@@ -1,0 +1,81 @@
+{
+  "jest-failures.log": {
+    "kind": "log",
+    "mustSurvive": [
+      "FAIL src/api/client.test.ts",
+      "  ● ApiClient › retries a 503 once",
+      "      at Object.<anonymous> (src/api/client.test.ts:88:21)",
+      "      at processTicksAndRejections (node:internal/process/task_queues:95:5)",
+      "FAIL src/store/cart.test.ts",
+      "    TypeError: Cannot read properties of undefined (reading 'price')",
+      "      at total (src/store/cart.ts:41:30)",
+      "      at Object.<anonymous> (src/store/cart.test.ts:19:12)",
+      "  ● Cart › totals › rounds to cents",
+      "Test Suites: 2 failed, 598 passed, 600 total",
+      "Tests:       2 failed, 598 passed, 600 total"
+    ]
+  },
+  "pytest-traceback.log": {
+    "kind": "log",
+    "mustSurvive": [
+      "Traceback (most recent call last):",
+      "  File \"/srv/app/jobs/import.py\", line 120, in run",
+      "    rows = parse(payload)",
+      "  File \"/srv/app/jobs/parse.py\", line 33, in parse",
+      "    return json.loads(text)",
+      "json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)",
+      "tests/test_import.py::test_import_bad_payload FAILED                     [ 44%]",
+      "E       AssertionError: assert 3 == 4",
+      "FAILED tests/test_import.py::test_import_bad_payload - AssertionError: assert 3 == 4",
+      "========================= 1 failed, 899 passed in 12.31s ========================="
+    ]
+  },
+  "cargo-errors.log": {
+    "kind": "log",
+    "mustSurvive": [
+      "\u001b[1m\u001b[31merror[E0308]\u001b[0m\u001b[1m: mismatched types\u001b[0m",
+      "  --> src/engine/kv.rs:212:17",
+      "\u001b[1m\u001b[31merror\u001b[0m: could not compile `engine` (lib) due to 1 previous error",
+      "thread 'main' panicked at src/main.rs:14:5:",
+      "stack backtrace:",
+      "   0: rust_begin_unwind",
+      "   1: core::panicking::panic_fmt",
+      "             at /rustc/abc/library/core/src/panicking.rs:72:14"
+    ]
+  },
+  "go-panic.log": {
+    "kind": "log",
+    "mustSurvive": [
+      "--- FAIL: TestHandler/case_513 (0.01s)",
+      "panic: runtime error: index out of range [3] with length 3 [recovered]",
+      "goroutine 37 [running]:",
+      "\t/usr/local/go/src/testing/testing.go:1631 +0x24a",
+      "\t/src/svc/handler/router.go:88 +0x1c4",
+      "FAIL\texample.com/svc/handler\t0.412s"
+    ]
+  },
+  "source-and-lockfile.diff": {
+    "kind": "diff",
+    "mustSurvive": [],
+    "hunkHeaders": 82
+  },
+  "ripgrep-hits.txt": {
+    "kind": "search",
+    "mustSurvive": [],
+    "files": 60
+  },
+  "api-results.json": {
+    "kind": "json-table",
+    "mustSurviveText": [
+      "upstream connect error or disconnect/reset before headers",
+      "TypeError: Cannot read properties of null (reading 'id')",
+      "latencyMs=98000"
+    ]
+  },
+  "malformed.json": {
+    "kind": "log",
+    "mustSurvive": [
+      "  \"error\": \"FATAL: connection terminated unexpectedly\","
+    ]
+  }
+}

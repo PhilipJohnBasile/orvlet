@@ -1,0 +1,27 @@
+{
+  "package": "mlx-swift",
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/backend/metal/scaled_dot_product_attention.cpp",
+  "patch": "mlx-swift-sdpa-d512-nax-threshold.patch",
+  "beforeSha256": "2bf90044647830e24c826ed35797d1cabca83d9270a00161eea5ad419b639a14",
+  "afterSha256": "6d6e81bf100106e2606b7be1644305edbfdb2a9fb75c49fa86d11a9443c3dc3d",
+  "upgrades": [
+    {
+      "beforeSha256": "2bf90044647830e24c826ed35797d1cabca83d9270a00161eea5ad419b639a14",
+      "patches": [
+        {
+          "patch": "mlx-swift-sdpa-d512-nax-threshold.patch",
+          "afterSha256": "ac93aaea8f7c38d9abbb08da0e84fbaacbe16875978d550e58438076af6f28cc"
+        },
+        {
+          "patch": "mlx-swift-steel-attention-d192-dispatch.patch",
+          "afterSha256": "6d6e81bf100106e2606b7be1644305edbfdb2a9fb75c49fa86d11a9443c3dc3d"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "ac93aaea8f7c38d9abbb08da0e84fbaacbe16875978d550e58438076af6f28cc",
+      "patch": "mlx-swift-steel-attention-d192-dispatch.patch"
+    }
+  ]
+}

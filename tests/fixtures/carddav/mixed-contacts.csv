@@ -1,0 +1,5 @@
+Name,Organization,Title,Email,Phone,Note,UID
+"Okafor, Chidi",Lagos Design Guild,Creative Director,chidi@example.test;chidi.okafor@example.test,+234 555 0100;+234 555 0101,"Met at a conference, likes commas, quotes ""and"" newlines.",urn:uuid:12121212-3434-5656-7878-909090909090
+"Zoë Ångström",Northwind Traders,Principal Engineer,zoe@example.test,+46 8 555 0101,"First line
+Second line — Unicode: 李 明",urn:uuid:11111111-2222-3333-4444-555555555555
+=HYPERLINK("https://example.test"),Example Org,Analyst,formula@example.test,+1 555 0199,"=1+1 stays text",urn:uuid:abababab-cdcd-efef-0101-232323232323

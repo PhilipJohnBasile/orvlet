@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/OlmoE.swift",
+  "beforeSha256": "53d8949c9769d37657783b1ecdc26180dfdf6645633f2573eee0c75aa79a36bf",
+  "afterSha256": "557ae33c9e3cb126771c931e48e5177a8bafa4d4941a22bb7b76eba6d8f176a1",
+  "patch": "mlx-swift-lm-forward-stage-probe-olmoe-row-1591.patch"
+}

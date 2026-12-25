@@ -1,0 +1,53 @@
+--- a/Libraries/MLXVLM/VLMModelFactory.swift
++++ b/Libraries/MLXVLM/VLMModelFactory.swift
+@@ -539,6 +539,38 @@
+     let filename: String
+ }
+ 
++/// Orvlet row 2911: older Pixtral and Mistral 3 conversions (Mistral Small 3.1 and 3.2, Magistral Small 2509) split the
++/// processor in two: `processor_config.json` holds the image tokens and the patch geometry, and `preprocessor_config.json`
++/// the flat image processor, with `patch_size` as a height/width pair. The Mistral 3 processor reads one document with a
++/// nested `image_processor`, so rebuild it the way transformers' `ProcessorMixin` pairs the two files. The patch size and
++/// the spatial merge come from the model's own `config.json` when it states them, because the processor files of some
++/// conversions disagree with the weights (Magistral Small 2509 says 16 and 1 beside a 14 and 2 vision tower). Nil, so the
++/// usual reading applies, when the folder is not that layout or either file does not parse.
++private func mergedPixtralProcessorConfig(processor: URL, preprocessor: URL) -> LoadedVLMProcessorConfiguration? {
++    guard FileManager.default.fileExists(atPath: processor.path),
++        let processorData = try? Data(contentsOf: processor),
++        var merged = (try? JSONSerialization.jsonObject(with: processorData)) as? [String: Any],
++        merged["processor_class"] as? String == "PixtralProcessor",
++        merged["image_processor"] == nil,
++        let imageData = try? Data(contentsOf: preprocessor),
++        var image = (try? JSONSerialization.jsonObject(with: imageData)) as? [String: Any]
++    else { return nil }
++    let modelConfig = (try? Data(contentsOf: processor.deletingLastPathComponent().appending(component: "config.json")))
++        .flatMap { (try? JSONSerialization.jsonObject(with: $0)) as? [String: Any] }
++    var patch = merged["patch_size"] as? Int
++    if let pair = image["patch_size"] as? [String: Any], let height = pair["height"] as? Int { patch = height }
++    if let declared = (modelConfig?["vision_config"] as? [String: Any])?["patch_size"] as? Int { patch = declared }
++    if let patch {
++        merged["patch_size"] = patch
++        image["patch_size"] = patch
++    }
++    if let merge = modelConfig?["spatial_merge_size"] as? Int { merged["spatial_merge_size"] = merge }
++    merged["image_processor"] = image
++    guard let data = try? JSONSerialization.data(withJSONObject: merged) else { return nil }
++    return LoadedVLMProcessorConfiguration(
++        data: data, processorType: "PixtralProcessor", filename: processor.lastPathComponent)
++}
++
+ /// Loads processor configuration, preferring preprocessor_config.json over processor_config.json.
+ /// Marked async to enable parallel scheduling via async let, though the underlying I/O is synchronous.
+ /// Throws ProcessorConfigError wrapping any underlying error with the filename.
+@@ -550,6 +582,11 @@
+     let preprocessorConfigURL = modelDirectory.appending(component: "preprocessor_config.json")
+ 
+     if FileManager.default.fileExists(atPath: preprocessorConfigURL.path) {
++        if let merged = mergedPixtralProcessorConfig(
++            processor: processorConfigURL, preprocessor: preprocessorConfigURL)
++        {
++            return merged
++        }
+         return try readProcessorConfig(from: preprocessorConfigURL)
+     }
+     if FileManager.default.fileExists(atPath: processorConfigURL.path) {

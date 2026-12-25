@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 1200" width="3200" height="1200" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF3FB"/>
+      <stop offset="48%" stop-color="#e6edf9"/>
+      <stop offset="86%" stop-color="#d6e2f8"/>
+      <stop offset="100%" stop-color="#a6c1f2"/>
+    </linearGradient>
+    <radialGradient id="sidebarGlass" cx="25%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#2c52d4" stop-opacity="0.24"/>
+      <stop offset="52%" stop-color="#5ea2ff" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#EEF3FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ultrawideLeft" cx="7%" cy="60%" r="28%">
+      <stop offset="0%" stop-color="#5ea2ff" stop-opacity="0.204"/>
+      <stop offset="100%" stop-color="#EEF3FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightRim" cx="84%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#5ea2ff" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#2c52d4" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#EEF3FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="horizonGlow" cx="54%" cy="100%" r="48%">
+      <stop offset="0%" stop-color="#2c52d4" stop-opacity="0.3"/>
+      <stop offset="48%" stop-color="#5ea2ff" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#EEF3FB" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heroCalm" cx="56%" cy="42%" r="34%">
+      <stop offset="0%" stop-color="#EEF3FB" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#EEF3FB" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#EEF3FB" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a4b6ec"/>
+      <stop offset="100%" stop-color="#b6ccf4"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7caffa"/>
+      <stop offset="100%" stop-color="#90aded"/>
+    </linearGradient>
+    <linearGradient id="ribbon3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#89a6eb"/>
+      <stop offset="100%" stop-color="#adc6f3"/>
+    </linearGradient>
+    <linearGradient id="topSafe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EEF3FB" stop-opacity="0.88"/>
+      <stop offset="28%" stop-color="#EEF3FB" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#EEF3FB" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="auroraBand1" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#2c52d4" stop-opacity="0.26"/>
+      <stop offset="45%" stop-color="#5ea2ff" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#2c52d4" stop-opacity="0.22"/>
+    </linearGradient>
+    <linearGradient id="auroraBand2" x1="1" y1="0" x2="0" y2="0.5">
+      <stop offset="0%" stop-color="#5ea2ff" stop-opacity="0.24"/>
+      <stop offset="55%" stop-color="#eef5ff" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#2c52d4" stop-opacity="0.16"/>
+    </linearGradient>
+  </defs>
+  <rect width="3200" height="1200" fill="url(#sky)"/>
+  <rect width="3200" height="1200" fill="url(#sidebarGlass)"/>
+  <rect width="3200" height="1200" fill="url(#ultrawideLeft)"/>
+  <rect width="3200" height="1200" fill="url(#rightRim)"/>
+  <rect width="3200" height="1200" fill="url(#horizonGlow)"/>
+  
+  <path d="M -80 860 C 420 620, 940 780, 1540 900 C 2160 1020, 2680 650, 3280 770 L 3280 1220 L -80 1220 Z" fill="url(#auroraBand1)"/>
+  <path d="M -80 960 C 560 790, 1120 960, 1780 860 C 2360 775, 2820 880, 3280 820 L 3280 1220 L -80 1220 Z" fill="url(#auroraBand2)"/>
+  <path d="M -80 860 C 420 620, 940 780, 1540 900 C 2160 1020, 2680 650, 3280 770" fill="none" stroke="#eef5ff" stroke-width="1.3" opacity="0.45"/>
+  
+  <path d="M -40 1220 L -40 1065 C 73.3 1057.5, 406.7 1018.3, 640 1020 C 873.3 1021.7, 1113.3 1074.2, 1360 1075 C 1606.7 1075.8, 1883.3 1026.7, 2120 1025 C 2356.7 1023.3, 2593.3 1063.3, 2780 1065 C 2966.7 1066.7, 3163.3 1040, 3240 1035 L 3240 1220 Z" fill="url(#ribbon2)" opacity="0.68"/>
+  <path d="M -40 1220 L -40 1125 C 93.3 1120, 493.3 1093.3, 760 1095 C 1026.7 1096.7, 1296.7 1135, 1560 1135 C 1823.3 1135, 2060 1097.5, 2340 1095 C 2620 1092.5, 3090 1115.8, 3240 1120 L 3240 1220 Z" fill="url(#ribbon3)" opacity="0.84"/>
+  <rect width="3200" height="1200" fill="url(#heroCalm)"/>
+  <rect width="3200" height="440" fill="url(#topSafe)"/>
+</svg>

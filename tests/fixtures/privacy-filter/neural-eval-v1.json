@@ -1,0 +1,3663 @@
+{
+ "name": "Orvlet privacy filter neural evaluation set",
+ "version": 1,
+ "spec": "specs/privacy-filter.md, \"Neural evaluation set\"",
+ "generator": "tests/fixtures/privacy-filter/generate-neural-eval-v1.mjs",
+ "provenance": "Synthetic sentences written for Orvlet; public names are well-known people, organizations and places used only as text. No real private data.",
+ "license": "Apache-2.0",
+ "categories": [
+  "person",
+  "location",
+  "organization",
+  "id_number"
+ ],
+ "counts": {
+  "samples": 170,
+  "gold": {
+   "person": 162,
+   "location": 152,
+   "organization": 58,
+   "id_number": 10
+  },
+  "groups": {
+   "prose": 40,
+   "public": 25,
+   "unicode-latin": 20,
+   "unicode-cjk": 12,
+   "unicode-rtl": 12,
+   "overlap": 15,
+   "id_number": 10,
+   "code": 20,
+   "negative": 12,
+   "long": 4
+  }
+ },
+ "samples": [
+  {
+   "id": "prose-00",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Dana Whitfield at Northwind Logistics in Springfield before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 52,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 56,
+     "end": 75,
+     "category": "organization",
+     "value": "Northwind Logistics"
+    },
+    {
+     "start": 79,
+     "end": 90,
+     "category": "location",
+     "value": "Springfield"
+    }
+   ]
+  },
+  {
+   "id": "prose-01",
+   "group": "prose",
+   "language": "en",
+   "text": "Marcus Okafor from Cobalt Ridge Partners will visit our Valparaiso office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 19,
+     "end": 40,
+     "category": "organization",
+     "value": "Cobalt Ridge Partners"
+    },
+    {
+     "start": 56,
+     "end": 66,
+     "category": "location",
+     "value": "Valparaiso"
+    }
+   ]
+  },
+  {
+   "id": "prose-02",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Priya Raman has relocated to Montreal and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 20,
+     "category": "person",
+     "value": "Priya Raman"
+    },
+    {
+     "start": 38,
+     "end": 46,
+     "category": "location",
+     "value": "Montreal"
+    }
+   ]
+  },
+  {
+   "id": "prose-03",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Tomas Herrera, 7 Mill Lane, Lyon.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 44,
+     "category": "person",
+     "value": "Tomas Herrera"
+    },
+    {
+     "start": 46,
+     "end": 57,
+     "category": "location",
+     "value": "7 Mill Lane"
+    },
+    {
+     "start": 59,
+     "end": 63,
+     "category": "location",
+     "value": "Lyon"
+    }
+   ]
+  },
+  {
+   "id": "prose-04",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Elena Vasquez at Silverline Freight in Nairobi before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 51,
+     "category": "person",
+     "value": "Elena Vasquez"
+    },
+    {
+     "start": 55,
+     "end": 73,
+     "category": "organization",
+     "value": "Silverline Freight"
+    },
+    {
+     "start": 77,
+     "end": 84,
+     "category": "location",
+     "value": "Nairobi"
+    }
+   ]
+  },
+  {
+   "id": "prose-05",
+   "group": "prose",
+   "language": "en",
+   "text": "Hiroshi Tanaka from Bluepeak Analytics will visit our Brisbane office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Hiroshi Tanaka"
+    },
+    {
+     "start": 20,
+     "end": 38,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    },
+    {
+     "start": 54,
+     "end": 62,
+     "category": "location",
+     "value": "Brisbane"
+    }
+   ]
+  },
+  {
+   "id": "prose-06",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Amara Nwosu has relocated to Denver and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 20,
+     "category": "person",
+     "value": "Amara Nwosu"
+    },
+    {
+     "start": 38,
+     "end": 44,
+     "category": "location",
+     "value": "Denver"
+    }
+   ]
+  },
+  {
+   "id": "prose-07",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Olivia Brennan, 301 Pine Avenue, Rotterdam.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 45,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 47,
+     "end": 62,
+     "category": "location",
+     "value": "301 Pine Avenue"
+    },
+    {
+     "start": 64,
+     "end": 73,
+     "category": "location",
+     "value": "Rotterdam"
+    }
+   ]
+  },
+  {
+   "id": "prose-08",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Kofi Mensah at Northwind Logistics in Osaka before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 49,
+     "category": "person",
+     "value": "Kofi Mensah"
+    },
+    {
+     "start": 53,
+     "end": 72,
+     "category": "organization",
+     "value": "Northwind Logistics"
+    },
+    {
+     "start": 76,
+     "end": 81,
+     "category": "location",
+     "value": "Osaka"
+    }
+   ]
+  },
+  {
+   "id": "prose-09",
+   "group": "prose",
+   "language": "en",
+   "text": "Rachel Goldberg from Cobalt Ridge Partners will visit our Edinburgh office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Rachel Goldberg"
+    },
+    {
+     "start": 21,
+     "end": 42,
+     "category": "organization",
+     "value": "Cobalt Ridge Partners"
+    },
+    {
+     "start": 58,
+     "end": 67,
+     "category": "location",
+     "value": "Edinburgh"
+    }
+   ]
+  },
+  {
+   "id": "prose-10",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Liam Fitzgerald has relocated to Springfield and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 24,
+     "category": "person",
+     "value": "Liam Fitzgerald"
+    },
+    {
+     "start": 42,
+     "end": 53,
+     "category": "location",
+     "value": "Springfield"
+    }
+   ]
+  },
+  {
+   "id": "prose-11",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Sunita Kapoor, 48 Harbor Road, Valparaiso.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 44,
+     "category": "person",
+     "value": "Sunita Kapoor"
+    },
+    {
+     "start": 46,
+     "end": 60,
+     "category": "location",
+     "value": "48 Harbor Road"
+    },
+    {
+     "start": 62,
+     "end": 72,
+     "category": "location",
+     "value": "Valparaiso"
+    }
+   ]
+  },
+  {
+   "id": "prose-12",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Mateo Rossi at Silverline Freight in Montreal before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 49,
+     "category": "person",
+     "value": "Mateo Rossi"
+    },
+    {
+     "start": 53,
+     "end": 71,
+     "category": "organization",
+     "value": "Silverline Freight"
+    },
+    {
+     "start": 75,
+     "end": 83,
+     "category": "location",
+     "value": "Montreal"
+    }
+   ]
+  },
+  {
+   "id": "prose-13",
+   "group": "prose",
+   "language": "en",
+   "text": "Grace Thompson from Bluepeak Analytics will visit our Lyon office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Grace Thompson"
+    },
+    {
+     "start": 20,
+     "end": 38,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    },
+    {
+     "start": 54,
+     "end": 58,
+     "category": "location",
+     "value": "Lyon"
+    }
+   ]
+  },
+  {
+   "id": "prose-14",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Daniel Osei has relocated to Nairobi and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 20,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 38,
+     "end": 45,
+     "category": "location",
+     "value": "Nairobi"
+    }
+   ]
+  },
+  {
+   "id": "prose-15",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Hannah Weber, 12 Elm Street, Brisbane.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 43,
+     "category": "person",
+     "value": "Hannah Weber"
+    },
+    {
+     "start": 45,
+     "end": 58,
+     "category": "location",
+     "value": "12 Elm Street"
+    },
+    {
+     "start": 60,
+     "end": 68,
+     "category": "location",
+     "value": "Brisbane"
+    }
+   ]
+  },
+  {
+   "id": "prose-16",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Victor Lindgren at Northwind Logistics in Denver before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 53,
+     "category": "person",
+     "value": "Victor Lindgren"
+    },
+    {
+     "start": 57,
+     "end": 76,
+     "category": "organization",
+     "value": "Northwind Logistics"
+    },
+    {
+     "start": 80,
+     "end": 86,
+     "category": "location",
+     "value": "Denver"
+    }
+   ]
+  },
+  {
+   "id": "prose-17",
+   "group": "prose",
+   "language": "en",
+   "text": "Aisha Bello from Cobalt Ridge Partners will visit our Rotterdam office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Aisha Bello"
+    },
+    {
+     "start": 17,
+     "end": 38,
+     "category": "organization",
+     "value": "Cobalt Ridge Partners"
+    },
+    {
+     "start": 54,
+     "end": 63,
+     "category": "location",
+     "value": "Rotterdam"
+    }
+   ]
+  },
+  {
+   "id": "prose-18",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Samuel Carter has relocated to Osaka and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 22,
+     "category": "person",
+     "value": "Samuel Carter"
+    },
+    {
+     "start": 40,
+     "end": 45,
+     "category": "location",
+     "value": "Osaka"
+    }
+   ]
+  },
+  {
+   "id": "prose-19",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Ingrid Halvorsen, 95 Oak Boulevard, Edinburgh.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 47,
+     "category": "person",
+     "value": "Ingrid Halvorsen"
+    },
+    {
+     "start": 49,
+     "end": 65,
+     "category": "location",
+     "value": "95 Oak Boulevard"
+    },
+    {
+     "start": 67,
+     "end": 76,
+     "category": "location",
+     "value": "Edinburgh"
+    }
+   ]
+  },
+  {
+   "id": "prose-20",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Dana Whitfield at Silverline Freight in Springfield before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 52,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 56,
+     "end": 74,
+     "category": "organization",
+     "value": "Silverline Freight"
+    },
+    {
+     "start": 78,
+     "end": 89,
+     "category": "location",
+     "value": "Springfield"
+    }
+   ]
+  },
+  {
+   "id": "prose-21",
+   "group": "prose",
+   "language": "en",
+   "text": "Marcus Okafor from Bluepeak Analytics will visit our Valparaiso office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 19,
+     "end": 37,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    },
+    {
+     "start": 53,
+     "end": 63,
+     "category": "location",
+     "value": "Valparaiso"
+    }
+   ]
+  },
+  {
+   "id": "prose-22",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Priya Raman has relocated to Montreal and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 20,
+     "category": "person",
+     "value": "Priya Raman"
+    },
+    {
+     "start": 38,
+     "end": 46,
+     "category": "location",
+     "value": "Montreal"
+    }
+   ]
+  },
+  {
+   "id": "prose-23",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Tomas Herrera, 7 Mill Lane, Lyon.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 44,
+     "category": "person",
+     "value": "Tomas Herrera"
+    },
+    {
+     "start": 46,
+     "end": 57,
+     "category": "location",
+     "value": "7 Mill Lane"
+    },
+    {
+     "start": 59,
+     "end": 63,
+     "category": "location",
+     "value": "Lyon"
+    }
+   ]
+  },
+  {
+   "id": "prose-24",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Elena Vasquez at Northwind Logistics in Nairobi before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 51,
+     "category": "person",
+     "value": "Elena Vasquez"
+    },
+    {
+     "start": 55,
+     "end": 74,
+     "category": "organization",
+     "value": "Northwind Logistics"
+    },
+    {
+     "start": 78,
+     "end": 85,
+     "category": "location",
+     "value": "Nairobi"
+    }
+   ]
+  },
+  {
+   "id": "prose-25",
+   "group": "prose",
+   "language": "en",
+   "text": "Hiroshi Tanaka from Cobalt Ridge Partners will visit our Brisbane office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Hiroshi Tanaka"
+    },
+    {
+     "start": 20,
+     "end": 41,
+     "category": "organization",
+     "value": "Cobalt Ridge Partners"
+    },
+    {
+     "start": 57,
+     "end": 65,
+     "category": "location",
+     "value": "Brisbane"
+    }
+   ]
+  },
+  {
+   "id": "prose-26",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Amara Nwosu has relocated to Denver and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 20,
+     "category": "person",
+     "value": "Amara Nwosu"
+    },
+    {
+     "start": 38,
+     "end": 44,
+     "category": "location",
+     "value": "Denver"
+    }
+   ]
+  },
+  {
+   "id": "prose-27",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Olivia Brennan, 301 Pine Avenue, Rotterdam.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 45,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 47,
+     "end": 62,
+     "category": "location",
+     "value": "301 Pine Avenue"
+    },
+    {
+     "start": 64,
+     "end": 73,
+     "category": "location",
+     "value": "Rotterdam"
+    }
+   ]
+  },
+  {
+   "id": "prose-28",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Kofi Mensah at Silverline Freight in Osaka before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 49,
+     "category": "person",
+     "value": "Kofi Mensah"
+    },
+    {
+     "start": 53,
+     "end": 71,
+     "category": "organization",
+     "value": "Silverline Freight"
+    },
+    {
+     "start": 75,
+     "end": 80,
+     "category": "location",
+     "value": "Osaka"
+    }
+   ]
+  },
+  {
+   "id": "prose-29",
+   "group": "prose",
+   "language": "en",
+   "text": "Rachel Goldberg from Bluepeak Analytics will visit our Edinburgh office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Rachel Goldberg"
+    },
+    {
+     "start": 21,
+     "end": 39,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    },
+    {
+     "start": 55,
+     "end": 64,
+     "category": "location",
+     "value": "Edinburgh"
+    }
+   ]
+  },
+  {
+   "id": "prose-30",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Liam Fitzgerald has relocated to Springfield and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 24,
+     "category": "person",
+     "value": "Liam Fitzgerald"
+    },
+    {
+     "start": 42,
+     "end": 53,
+     "category": "location",
+     "value": "Springfield"
+    }
+   ]
+  },
+  {
+   "id": "prose-31",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Sunita Kapoor, 48 Harbor Road, Valparaiso.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 44,
+     "category": "person",
+     "value": "Sunita Kapoor"
+    },
+    {
+     "start": 46,
+     "end": 60,
+     "category": "location",
+     "value": "48 Harbor Road"
+    },
+    {
+     "start": 62,
+     "end": 72,
+     "category": "location",
+     "value": "Valparaiso"
+    }
+   ]
+  },
+  {
+   "id": "prose-32",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Mateo Rossi at Northwind Logistics in Montreal before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 49,
+     "category": "person",
+     "value": "Mateo Rossi"
+    },
+    {
+     "start": 53,
+     "end": 72,
+     "category": "organization",
+     "value": "Northwind Logistics"
+    },
+    {
+     "start": 76,
+     "end": 84,
+     "category": "location",
+     "value": "Montreal"
+    }
+   ]
+  },
+  {
+   "id": "prose-33",
+   "group": "prose",
+   "language": "en",
+   "text": "Grace Thompson from Cobalt Ridge Partners will visit our Lyon office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Grace Thompson"
+    },
+    {
+     "start": 20,
+     "end": 41,
+     "category": "organization",
+     "value": "Cobalt Ridge Partners"
+    },
+    {
+     "start": 57,
+     "end": 61,
+     "category": "location",
+     "value": "Lyon"
+    }
+   ]
+  },
+  {
+   "id": "prose-34",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Daniel Osei has relocated to Nairobi and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 20,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 38,
+     "end": 45,
+     "category": "location",
+     "value": "Nairobi"
+    }
+   ]
+  },
+  {
+   "id": "prose-35",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Hannah Weber, 12 Elm Street, Brisbane.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 43,
+     "category": "person",
+     "value": "Hannah Weber"
+    },
+    {
+     "start": 45,
+     "end": 58,
+     "category": "location",
+     "value": "12 Elm Street"
+    },
+    {
+     "start": 60,
+     "end": 68,
+     "category": "location",
+     "value": "Brisbane"
+    }
+   ]
+  },
+  {
+   "id": "prose-36",
+   "group": "prose",
+   "language": "en",
+   "text": "Please forward the signed contract to Victor Lindgren at Silverline Freight in Denver before Friday.",
+   "gold": [
+    {
+     "start": 38,
+     "end": 53,
+     "category": "person",
+     "value": "Victor Lindgren"
+    },
+    {
+     "start": 57,
+     "end": 75,
+     "category": "organization",
+     "value": "Silverline Freight"
+    },
+    {
+     "start": 79,
+     "end": 85,
+     "category": "location",
+     "value": "Denver"
+    }
+   ]
+  },
+  {
+   "id": "prose-37",
+   "group": "prose",
+   "language": "en",
+   "text": "Aisha Bello from Bluepeak Analytics will visit our Rotterdam office next Tuesday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Aisha Bello"
+    },
+    {
+     "start": 17,
+     "end": 35,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    },
+    {
+     "start": 51,
+     "end": 60,
+     "category": "location",
+     "value": "Rotterdam"
+    }
+   ]
+  },
+  {
+   "id": "prose-38",
+   "group": "prose",
+   "language": "en",
+   "text": "Hi team, Samuel Carter has relocated to Osaka and starts on Monday.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 22,
+     "category": "person",
+     "value": "Samuel Carter"
+    },
+    {
+     "start": 40,
+     "end": 45,
+     "category": "location",
+     "value": "Osaka"
+    }
+   ]
+  },
+  {
+   "id": "prose-39",
+   "group": "prose",
+   "language": "en",
+   "text": "Ship the replacement laptop to Ingrid Halvorsen, 95 Oak Boulevard, Edinburgh.",
+   "gold": [
+    {
+     "start": 31,
+     "end": 47,
+     "category": "person",
+     "value": "Ingrid Halvorsen"
+    },
+    {
+     "start": 49,
+     "end": 65,
+     "category": "location",
+     "value": "95 Oak Boulevard"
+    },
+    {
+     "start": 67,
+     "end": 76,
+     "category": "location",
+     "value": "Edinburgh"
+    }
+   ]
+  },
+  {
+   "id": "public-00",
+   "group": "public",
+   "language": "en",
+   "text": "Barack Obama spoke in Chicago about NASA funding.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Barack Obama"
+    },
+    {
+     "start": 22,
+     "end": 29,
+     "category": "location",
+     "value": "Chicago"
+    },
+    {
+     "start": 36,
+     "end": 40,
+     "category": "organization",
+     "value": "NASA"
+    }
+   ]
+  },
+  {
+   "id": "public-01",
+   "group": "public",
+   "language": "en",
+   "text": "Marie Curie won the Nobel Prize twice and worked in Paris.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Marie Curie"
+    },
+    {
+     "start": 52,
+     "end": 57,
+     "category": "location",
+     "value": "Paris"
+    }
+   ]
+  },
+  {
+   "id": "public-02",
+   "group": "public",
+   "language": "en",
+   "text": "Albert Einstein joined the Institute for Advanced Study in Princeton.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Albert Einstein"
+    },
+    {
+     "start": 27,
+     "end": 55,
+     "category": "organization",
+     "value": "Institute for Advanced Study"
+    },
+    {
+     "start": 59,
+     "end": 68,
+     "category": "location",
+     "value": "Princeton"
+    }
+   ]
+  },
+  {
+   "id": "public-03",
+   "group": "public",
+   "language": "en",
+   "text": "Nelson Mandela was born in Mvezo, South Africa.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Nelson Mandela"
+    },
+    {
+     "start": 27,
+     "end": 32,
+     "category": "location",
+     "value": "Mvezo"
+    },
+    {
+     "start": 34,
+     "end": 46,
+     "category": "location",
+     "value": "South Africa"
+    }
+   ]
+  },
+  {
+   "id": "public-04",
+   "group": "public",
+   "language": "en",
+   "text": "Ada Lovelace wrote notes on the Analytical Engine of Charles Babbage.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Ada Lovelace"
+    },
+    {
+     "start": 53,
+     "end": 68,
+     "category": "person",
+     "value": "Charles Babbage"
+    }
+   ]
+  },
+  {
+   "id": "public-05",
+   "group": "public",
+   "language": "en",
+   "text": "Angela Merkel met Emmanuel Macron in Berlin.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "person",
+     "value": "Angela Merkel"
+    },
+    {
+     "start": 18,
+     "end": 33,
+     "category": "person",
+     "value": "Emmanuel Macron"
+    },
+    {
+     "start": 37,
+     "end": 43,
+     "category": "location",
+     "value": "Berlin"
+    }
+   ]
+  },
+  {
+   "id": "public-06",
+   "group": "public",
+   "language": "en",
+   "text": "The World Health Organization is based in Geneva.",
+   "gold": [
+    {
+     "start": 4,
+     "end": 29,
+     "category": "organization",
+     "value": "World Health Organization"
+    },
+    {
+     "start": 42,
+     "end": 48,
+     "category": "location",
+     "value": "Geneva"
+    }
+   ]
+  },
+  {
+   "id": "public-07",
+   "group": "public",
+   "language": "en",
+   "text": "Microsoft and Apple both reported earnings on Thursday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 9,
+     "category": "organization",
+     "value": "Microsoft"
+    },
+    {
+     "start": 14,
+     "end": 19,
+     "category": "organization",
+     "value": "Apple"
+    }
+   ]
+  },
+  {
+   "id": "public-08",
+   "group": "public",
+   "language": "en",
+   "text": "Serena Williams trained in Florida before the final.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Serena Williams"
+    },
+    {
+     "start": 27,
+     "end": 34,
+     "category": "location",
+     "value": "Florida"
+    }
+   ]
+  },
+  {
+   "id": "public-09",
+   "group": "public",
+   "language": "en",
+   "text": "Martin Luther King Jr. delivered the speech in Washington.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 22,
+     "category": "person",
+     "value": "Martin Luther King Jr."
+    },
+    {
+     "start": 47,
+     "end": 57,
+     "category": "location",
+     "value": "Washington"
+    }
+   ]
+  },
+  {
+   "id": "public-10",
+   "group": "public",
+   "language": "en",
+   "text": "Frida Kahlo painted in Mexico City for most of her life.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Frida Kahlo"
+    },
+    {
+     "start": 23,
+     "end": 34,
+     "category": "location",
+     "value": "Mexico City"
+    }
+   ]
+  },
+  {
+   "id": "public-11",
+   "group": "public",
+   "language": "en",
+   "text": "UNESCO added the site in Kyoto to its list.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 6,
+     "category": "organization",
+     "value": "UNESCO"
+    },
+    {
+     "start": 25,
+     "end": 30,
+     "category": "location",
+     "value": "Kyoto"
+    }
+   ]
+  },
+  {
+   "id": "public-12",
+   "group": "public",
+   "language": "en",
+   "text": "Isaac Newton studied at Trinity College, Cambridge.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Isaac Newton"
+    },
+    {
+     "start": 24,
+     "end": 39,
+     "category": "organization",
+     "value": "Trinity College"
+    },
+    {
+     "start": 41,
+     "end": 50,
+     "category": "location",
+     "value": "Cambridge"
+    }
+   ]
+  },
+  {
+   "id": "public-13",
+   "group": "public",
+   "language": "en",
+   "text": "Greta Thunberg addressed the United Nations in New York.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Greta Thunberg"
+    },
+    {
+     "start": 29,
+     "end": 43,
+     "category": "organization",
+     "value": "United Nations"
+    },
+    {
+     "start": 47,
+     "end": 55,
+     "category": "location",
+     "value": "New York"
+    }
+   ]
+  },
+  {
+   "id": "public-14",
+   "group": "public",
+   "language": "en",
+   "text": "Leonardo da Vinci lived in Florence and Milan.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 17,
+     "category": "person",
+     "value": "Leonardo da Vinci"
+    },
+    {
+     "start": 27,
+     "end": 35,
+     "category": "location",
+     "value": "Florence"
+    },
+    {
+     "start": 40,
+     "end": 45,
+     "category": "location",
+     "value": "Milan"
+    }
+   ]
+  },
+  {
+   "id": "public-15",
+   "group": "public",
+   "language": "en",
+   "text": "Toyota opened a new plant in Kentucky.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 6,
+     "category": "organization",
+     "value": "Toyota"
+    },
+    {
+     "start": 29,
+     "end": 37,
+     "category": "location",
+     "value": "Kentucky"
+    }
+   ]
+  },
+  {
+   "id": "public-16",
+   "group": "public",
+   "language": "en",
+   "text": "Taylor Swift announced a concert in London.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Taylor Swift"
+    },
+    {
+     "start": 36,
+     "end": 42,
+     "category": "location",
+     "value": "London"
+    }
+   ]
+  },
+  {
+   "id": "public-17",
+   "group": "public",
+   "language": "en",
+   "text": "The Red Cross sent volunteers to Haiti.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "organization",
+     "value": "The Red Cross"
+    },
+    {
+     "start": 33,
+     "end": 38,
+     "category": "location",
+     "value": "Haiti"
+    }
+   ]
+  },
+  {
+   "id": "public-18",
+   "group": "public",
+   "language": "en",
+   "text": "Winston Churchill gave the address in the House of Commons.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 17,
+     "category": "person",
+     "value": "Winston Churchill"
+    },
+    {
+     "start": 42,
+     "end": 58,
+     "category": "location",
+     "value": "House of Commons"
+    }
+   ]
+  },
+  {
+   "id": "public-19",
+   "group": "public",
+   "language": "en",
+   "text": "Rosa Parks lived in Montgomery, Alabama.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 10,
+     "category": "person",
+     "value": "Rosa Parks"
+    },
+    {
+     "start": 20,
+     "end": 30,
+     "category": "location",
+     "value": "Montgomery"
+    },
+    {
+     "start": 32,
+     "end": 39,
+     "category": "location",
+     "value": "Alabama"
+    }
+   ]
+  },
+  {
+   "id": "public-20",
+   "group": "public",
+   "language": "en",
+   "text": "Amazon hired Andy Jassy as chief executive.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 6,
+     "category": "organization",
+     "value": "Amazon"
+    },
+    {
+     "start": 13,
+     "end": 23,
+     "category": "person",
+     "value": "Andy Jassy"
+    }
+   ]
+  },
+  {
+   "id": "public-21",
+   "group": "public",
+   "language": "en",
+   "text": "Elon Musk founded SpaceX in California.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 9,
+     "category": "person",
+     "value": "Elon Musk"
+    },
+    {
+     "start": 18,
+     "end": 24,
+     "category": "organization",
+     "value": "SpaceX"
+    },
+    {
+     "start": 28,
+     "end": 38,
+     "category": "location",
+     "value": "California"
+    }
+   ]
+  },
+  {
+   "id": "public-22",
+   "group": "public",
+   "language": "en",
+   "text": "Jane Goodall studied chimpanzees in Tanzania.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Jane Goodall"
+    },
+    {
+     "start": 36,
+     "end": 44,
+     "category": "location",
+     "value": "Tanzania"
+    }
+   ]
+  },
+  {
+   "id": "public-23",
+   "group": "public",
+   "language": "en",
+   "text": "Harvard University is in Cambridge, Massachusetts.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 18,
+     "category": "organization",
+     "value": "Harvard University"
+    },
+    {
+     "start": 25,
+     "end": 34,
+     "category": "location",
+     "value": "Cambridge"
+    },
+    {
+     "start": 36,
+     "end": 49,
+     "category": "location",
+     "value": "Massachusetts"
+    }
+   ]
+  },
+  {
+   "id": "public-24",
+   "group": "public",
+   "language": "en",
+   "text": "Mahatma Gandhi led the salt march to Dandi.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Mahatma Gandhi"
+    },
+    {
+     "start": 37,
+     "end": 42,
+     "category": "location",
+     "value": "Dandi"
+    }
+   ]
+  },
+  {
+   "id": "accented-00",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Meeting with José Núñez and Søren Kjærgaard in Málaga.",
+   "gold": [
+    {
+     "start": 13,
+     "end": 23,
+     "category": "person",
+     "value": "José Núñez"
+    },
+    {
+     "start": 28,
+     "end": 43,
+     "category": "person",
+     "value": "Søren Kjærgaard"
+    },
+    {
+     "start": 47,
+     "end": 53,
+     "category": "location",
+     "value": "Málaga"
+    }
+   ]
+  },
+  {
+   "id": "accented-01",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Invoice for Zoë Lindqvist, Kraków.",
+   "gold": [
+    {
+     "start": 12,
+     "end": 25,
+     "category": "person",
+     "value": "Zoë Lindqvist"
+    },
+    {
+     "start": 27,
+     "end": 33,
+     "category": "location",
+     "value": "Kraków"
+    }
+   ]
+  },
+  {
+   "id": "accented-02",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "François Lefèvre works at Société Générale in Montréal.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 16,
+     "category": "person",
+     "value": "François Lefèvre"
+    },
+    {
+     "start": 26,
+     "end": 42,
+     "category": "organization",
+     "value": "Société Générale"
+    },
+    {
+     "start": 46,
+     "end": 54,
+     "category": "location",
+     "value": "Montréal"
+    }
+   ]
+  },
+  {
+   "id": "accented-03",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Łukasz Wójcik moved to Gdańsk last spring.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "person",
+     "value": "Łukasz Wójcik"
+    },
+    {
+     "start": 23,
+     "end": 29,
+     "category": "location",
+     "value": "Gdańsk"
+    }
+   ]
+  },
+  {
+   "id": "accented-04",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Call Björn Ångström about the Göteborg shipment.",
+   "gold": [
+    {
+     "start": 5,
+     "end": 19,
+     "category": "person",
+     "value": "Björn Ångström"
+    },
+    {
+     "start": 30,
+     "end": 38,
+     "category": "location",
+     "value": "Göteborg"
+    }
+   ]
+  },
+  {
+   "id": "accented-05",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Ana María Pérez lives in Bogotá.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Ana María Pérez"
+    },
+    {
+     "start": 25,
+     "end": 31,
+     "category": "location",
+     "value": "Bogotá"
+    }
+   ]
+  },
+  {
+   "id": "accented-06",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Dvořák Jiří sent the draft from Plzeň.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Dvořák Jiří"
+    },
+    {
+     "start": 32,
+     "end": 37,
+     "category": "location",
+     "value": "Plzeň"
+    }
+   ]
+  },
+  {
+   "id": "accented-07",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "The parcel for Ömer Yılmaz is waiting in İzmir.",
+   "gold": [
+    {
+     "start": 15,
+     "end": 26,
+     "category": "person",
+     "value": "Ömer Yılmaz"
+    },
+    {
+     "start": 41,
+     "end": 46,
+     "category": "location",
+     "value": "İzmir"
+    }
+   ]
+  },
+  {
+   "id": "accented-08",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "João Gonçalves joined Banco do Brasil in São Paulo.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "João Gonçalves"
+    },
+    {
+     "start": 22,
+     "end": 37,
+     "category": "organization",
+     "value": "Banco do Brasil"
+    },
+    {
+     "start": 41,
+     "end": 50,
+     "category": "location",
+     "value": "São Paulo"
+    }
+   ]
+  },
+  {
+   "id": "accented-09",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Nguyễn Thị Hương flew from Hà Nội to Đà Nẵng.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 16,
+     "category": "person",
+     "value": "Nguyễn Thị Hương"
+    },
+    {
+     "start": 27,
+     "end": 33,
+     "category": "location",
+     "value": "Hà Nội"
+    },
+    {
+     "start": 37,
+     "end": 44,
+     "category": "location",
+     "value": "Đà Nẵng"
+    }
+   ]
+  },
+  {
+   "id": "accented-10",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Siobhán Ó Briain teaches in Gaillimh.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 16,
+     "category": "person",
+     "value": "Siobhán Ó Briain"
+    },
+    {
+     "start": 28,
+     "end": 36,
+     "category": "location",
+     "value": "Gaillimh"
+    }
+   ]
+  },
+  {
+   "id": "accented-11",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Renée Zellweger filmed in Zürich.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Renée Zellweger"
+    },
+    {
+     "start": 26,
+     "end": 32,
+     "category": "location",
+     "value": "Zürich"
+    }
+   ]
+  },
+  {
+   "id": "accented-12",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Mikael Häkkinen visited Jyväskylä on Sunday.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Mikael Häkkinen"
+    },
+    {
+     "start": 24,
+     "end": 33,
+     "category": "location",
+     "value": "Jyväskylä"
+    }
+   ]
+  },
+  {
+   "id": "accented-13",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Ibrahim Çelik opened Çelik Mühendislik in Ankara.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "person",
+     "value": "Ibrahim Çelik"
+    },
+    {
+     "start": 21,
+     "end": 38,
+     "category": "organization",
+     "value": "Çelik Mühendislik"
+    },
+    {
+     "start": 42,
+     "end": 48,
+     "category": "location",
+     "value": "Ankara"
+    }
+   ]
+  },
+  {
+   "id": "accented-14",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Grzegorz Brzęczyszczykiewicz signed for the flat in Łódź.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 28,
+     "category": "person",
+     "value": "Grzegorz Brzęczyszczykiewicz"
+    },
+    {
+     "start": 52,
+     "end": 56,
+     "category": "location",
+     "value": "Łódź"
+    }
+   ]
+  },
+  {
+   "id": "accented-15",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Mária Kovács works at Magyar Telekom in Győr.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Mária Kovács"
+    },
+    {
+     "start": 22,
+     "end": 36,
+     "category": "organization",
+     "value": "Magyar Telekom"
+    },
+    {
+     "start": 40,
+     "end": 44,
+     "category": "location",
+     "value": "Győr"
+    }
+   ]
+  },
+  {
+   "id": "accented-16",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Þórður Guðmundsson lives in Reykjavík.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 18,
+     "category": "person",
+     "value": "Þórður Guðmundsson"
+    },
+    {
+     "start": 28,
+     "end": 37,
+     "category": "location",
+     "value": "Reykjavík"
+    }
+   ]
+  },
+  {
+   "id": "accented-17",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Àlex Puigdemont met the board in Girona.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Àlex Puigdemont"
+    },
+    {
+     "start": 33,
+     "end": 39,
+     "category": "location",
+     "value": "Girona"
+    }
+   ]
+  },
+  {
+   "id": "accented-18",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Chloé Dubois and Noël Garçon met in Besançon.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Chloé Dubois"
+    },
+    {
+     "start": 17,
+     "end": 28,
+     "category": "person",
+     "value": "Noël Garçon"
+    },
+    {
+     "start": 36,
+     "end": 44,
+     "category": "location",
+     "value": "Besançon"
+    }
+   ]
+  },
+  {
+   "id": "accented-19",
+   "group": "unicode-latin",
+   "language": "mixed",
+   "text": "Ștefan Popescu drove to Brașov.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 14,
+     "category": "person",
+     "value": "Ștefan Popescu"
+    },
+    {
+     "start": 24,
+     "end": 30,
+     "category": "location",
+     "value": "Brașov"
+    }
+   ]
+  },
+  {
+   "id": "cjk-00",
+   "group": "unicode-cjk",
+   "language": "ja",
+   "text": "山田太郎さんは東京に住んでいます。",
+   "gold": [
+    {
+     "start": 0,
+     "end": 4,
+     "category": "person",
+     "value": "山田太郎"
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "category": "location",
+     "value": "東京"
+    }
+   ]
+  },
+  {
+   "id": "cjk-01",
+   "group": "unicode-cjk",
+   "language": "zh",
+   "text": "王伟在北京工作。",
+   "gold": [
+    {
+     "start": 0,
+     "end": 2,
+     "category": "person",
+     "value": "王伟"
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "category": "location",
+     "value": "北京"
+    }
+   ]
+  },
+  {
+   "id": "cjk-02",
+   "group": "unicode-cjk",
+   "language": "ko",
+   "text": "김민준씨는 서울에 삽니다.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 3,
+     "category": "person",
+     "value": "김민준"
+    },
+    {
+     "start": 6,
+     "end": 8,
+     "category": "location",
+     "value": "서울"
+    }
+   ]
+  },
+  {
+   "id": "cjk-03",
+   "group": "unicode-cjk",
+   "language": "mixed",
+   "text": "Please email Wang Wei (王伟) about the Shanghai office.",
+   "gold": [
+    {
+     "start": 13,
+     "end": 21,
+     "category": "person",
+     "value": "Wang Wei"
+    },
+    {
+     "start": 37,
+     "end": 45,
+     "category": "location",
+     "value": "Shanghai"
+    }
+   ]
+  },
+  {
+   "id": "cjk-04",
+   "group": "unicode-cjk",
+   "language": "mixed",
+   "text": "Meeting with Tanaka Yuki in Yokohama — 会議は月曜日です。",
+   "gold": [
+    {
+     "start": 13,
+     "end": 24,
+     "category": "person",
+     "value": "Tanaka Yuki"
+    },
+    {
+     "start": 28,
+     "end": 36,
+     "category": "location",
+     "value": "Yokohama"
+    }
+   ]
+  },
+  {
+   "id": "cjk-05",
+   "group": "unicode-cjk",
+   "language": "zh",
+   "text": "李娜和张伟在上海见面。",
+   "gold": [
+    {
+     "start": 0,
+     "end": 2,
+     "category": "person",
+     "value": "李娜"
+    },
+    {
+     "start": 3,
+     "end": 5,
+     "category": "person",
+     "value": "张伟"
+    },
+    {
+     "start": 6,
+     "end": 8,
+     "category": "location",
+     "value": "上海"
+    }
+   ]
+  },
+  {
+   "id": "cjk-06",
+   "group": "unicode-cjk",
+   "language": "ja",
+   "text": "佐藤花子はトヨタ自動車で働いています。",
+   "gold": [
+    {
+     "start": 0,
+     "end": 4,
+     "category": "person",
+     "value": "佐藤花子"
+    },
+    {
+     "start": 5,
+     "end": 11,
+     "category": "organization",
+     "value": "トヨタ自動車"
+    }
+   ]
+  },
+  {
+   "id": "cjk-07",
+   "group": "unicode-cjk",
+   "language": "mixed",
+   "text": "The Seoul team (서울팀) led by Park Ji-hoon ships today.",
+   "gold": [
+    {
+     "start": 4,
+     "end": 9,
+     "category": "location",
+     "value": "Seoul"
+    },
+    {
+     "start": 28,
+     "end": 40,
+     "category": "person",
+     "value": "Park Ji-hoon"
+    }
+   ]
+  },
+  {
+   "id": "cjk-08",
+   "group": "unicode-cjk",
+   "language": "zh",
+   "text": "阿里巴巴总部位于杭州。",
+   "gold": [
+    {
+     "start": 0,
+     "end": 4,
+     "category": "organization",
+     "value": "阿里巴巴"
+    },
+    {
+     "start": 8,
+     "end": 10,
+     "category": "location",
+     "value": "杭州"
+    }
+   ]
+  },
+  {
+   "id": "cjk-09",
+   "group": "unicode-cjk",
+   "language": "mixed",
+   "text": "Contact Chen Jing at Huawei in Shenzhen.",
+   "gold": [
+    {
+     "start": 8,
+     "end": 17,
+     "category": "person",
+     "value": "Chen Jing"
+    },
+    {
+     "start": 21,
+     "end": 27,
+     "category": "organization",
+     "value": "Huawei"
+    },
+    {
+     "start": 31,
+     "end": 39,
+     "category": "location",
+     "value": "Shenzhen"
+    }
+   ]
+  },
+  {
+   "id": "cjk-10",
+   "group": "unicode-cjk",
+   "language": "ja",
+   "text": "鈴木一郎選手は大阪出身です。",
+   "gold": [
+    {
+     "start": 0,
+     "end": 4,
+     "category": "person",
+     "value": "鈴木一郎"
+    },
+    {
+     "start": 7,
+     "end": 9,
+     "category": "location",
+     "value": "大阪"
+    }
+   ]
+  },
+  {
+   "id": "cjk-11",
+   "group": "unicode-cjk",
+   "language": "mixed",
+   "text": "Lunch with Lee Seo-yeon near Busan station (부산역).",
+   "gold": [
+    {
+     "start": 11,
+     "end": 23,
+     "category": "person",
+     "value": "Lee Seo-yeon"
+    },
+    {
+     "start": 29,
+     "end": 34,
+     "category": "location",
+     "value": "Busan"
+    }
+   ]
+  },
+  {
+   "id": "rtl-00",
+   "group": "unicode-rtl",
+   "language": "ar",
+   "text": "محمد الأحمد يعيش في القاهرة.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "محمد الأحمد"
+    },
+    {
+     "start": 20,
+     "end": 27,
+     "category": "location",
+     "value": "القاهرة"
+    }
+   ]
+  },
+  {
+   "id": "rtl-01",
+   "group": "unicode-rtl",
+   "language": "ar",
+   "text": "فاطمة الزهراء تعمل في بنك الرياض.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 13,
+     "category": "person",
+     "value": "فاطمة الزهراء"
+    },
+    {
+     "start": 22,
+     "end": 32,
+     "category": "organization",
+     "value": "بنك الرياض"
+    }
+   ]
+  },
+  {
+   "id": "rtl-02",
+   "group": "unicode-rtl",
+   "language": "he",
+   "text": "דוד כהן גר בתל אביב.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 7,
+     "category": "person",
+     "value": "דוד כהן"
+    },
+    {
+     "start": 12,
+     "end": 19,
+     "category": "location",
+     "value": "תל אביב"
+    }
+   ]
+  },
+  {
+   "id": "rtl-03",
+   "group": "unicode-rtl",
+   "language": "he",
+   "text": "שרה לוי עובדת בבנק הפועלים.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 7,
+     "category": "person",
+     "value": "שרה לוי"
+    },
+    {
+     "start": 15,
+     "end": 26,
+     "category": "organization",
+     "value": "בנק הפועלים"
+    }
+   ]
+  },
+  {
+   "id": "rtl-04",
+   "group": "unicode-rtl",
+   "language": "mixed",
+   "text": "Please call Omar Haddad (عمر حداد) in Amman.",
+   "gold": [
+    {
+     "start": 12,
+     "end": 23,
+     "category": "person",
+     "value": "Omar Haddad"
+    },
+    {
+     "start": 38,
+     "end": 43,
+     "category": "location",
+     "value": "Amman"
+    }
+   ]
+  },
+  {
+   "id": "rtl-05",
+   "group": "unicode-rtl",
+   "language": "mixed",
+   "text": "Send the file to Yael Mizrahi in Haifa — תודה.",
+   "gold": [
+    {
+     "start": 17,
+     "end": 29,
+     "category": "person",
+     "value": "Yael Mizrahi"
+    },
+    {
+     "start": 33,
+     "end": 38,
+     "category": "location",
+     "value": "Haifa"
+    }
+   ]
+  },
+  {
+   "id": "rtl-06",
+   "group": "unicode-rtl",
+   "language": "ar",
+   "text": "أحمد خليل سافر إلى دبي أمس.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 9,
+     "category": "person",
+     "value": "أحمد خليل"
+    },
+    {
+     "start": 19,
+     "end": 22,
+     "category": "location",
+     "value": "دبي"
+    }
+   ]
+  },
+  {
+   "id": "rtl-07",
+   "group": "unicode-rtl",
+   "language": "he",
+   "text": "נועה פרץ נסעה לירושלים.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 8,
+     "category": "person",
+     "value": "נועה פרץ"
+    },
+    {
+     "start": 15,
+     "end": 22,
+     "category": "location",
+     "value": "ירושלים"
+    }
+   ]
+  },
+  {
+   "id": "rtl-08",
+   "group": "unicode-rtl",
+   "language": "mixed",
+   "text": "Meeting: Layla Nasser, Emirates, Dubai.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 21,
+     "category": "person",
+     "value": "Layla Nasser"
+    },
+    {
+     "start": 23,
+     "end": 31,
+     "category": "organization",
+     "value": "Emirates"
+    },
+    {
+     "start": 33,
+     "end": 38,
+     "category": "location",
+     "value": "Dubai"
+    }
+   ]
+  },
+  {
+   "id": "rtl-09",
+   "group": "unicode-rtl",
+   "language": "ar",
+   "text": "خالد يوسف من أرامكو.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 9,
+     "category": "person",
+     "value": "خالد يوسف"
+    },
+    {
+     "start": 13,
+     "end": 19,
+     "category": "organization",
+     "value": "أرامكو"
+    }
+   ]
+  },
+  {
+   "id": "rtl-10",
+   "group": "unicode-rtl",
+   "language": "mixed",
+   "text": "Contract for Avi Shapiro, Tel Aviv (תל אביב).",
+   "gold": [
+    {
+     "start": 13,
+     "end": 24,
+     "category": "person",
+     "value": "Avi Shapiro"
+    },
+    {
+     "start": 26,
+     "end": 34,
+     "category": "location",
+     "value": "Tel Aviv"
+    }
+   ]
+  },
+  {
+   "id": "rtl-11",
+   "group": "unicode-rtl",
+   "language": "ar",
+   "text": "ريم سعيد وليلى حسن في بيروت.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 8,
+     "category": "person",
+     "value": "ريم سعيد"
+    },
+    {
+     "start": 10,
+     "end": 18,
+     "category": "person",
+     "value": "ليلى حسن"
+    },
+    {
+     "start": 22,
+     "end": 27,
+     "category": "location",
+     "value": "بيروت"
+    }
+   ]
+  },
+  {
+   "id": "overlap-00",
+   "group": "overlap",
+   "language": "en",
+   "text": "Write to Dana Whitfield (dana.whitfield@example.com) about the invoice.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 23,
+     "category": "person",
+     "value": "Dana Whitfield"
+    }
+   ]
+  },
+  {
+   "id": "overlap-01",
+   "group": "overlap",
+   "language": "en",
+   "text": "Call Marcus Okafor on +44 20 7946 0958 before noon.",
+   "gold": [
+    {
+     "start": 5,
+     "end": 18,
+     "category": "person",
+     "value": "Marcus Okafor"
+    }
+   ]
+  },
+  {
+   "id": "overlap-02",
+   "group": "overlap",
+   "language": "en",
+   "text": "Priya Raman<priya.raman@example.org> asked for the Lisbon slides.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Priya Raman"
+    },
+    {
+     "start": 51,
+     "end": 57,
+     "category": "location",
+     "value": "Lisbon"
+    }
+   ]
+  },
+  {
+   "id": "overlap-03",
+   "group": "overlap",
+   "language": "en",
+   "text": "Card holder: Olivia Brennan, card 4111 1111 1111 1111.",
+   "gold": [
+    {
+     "start": 13,
+     "end": 27,
+     "category": "person",
+     "value": "Olivia Brennan"
+    }
+   ]
+  },
+  {
+   "id": "overlap-04",
+   "group": "overlap",
+   "language": "en",
+   "text": "Bank of America opened a branch in Charlotte.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "organization",
+     "value": "Bank of America"
+    },
+    {
+     "start": 35,
+     "end": 44,
+     "category": "location",
+     "value": "Charlotte"
+    }
+   ]
+  },
+  {
+   "id": "overlap-05",
+   "group": "overlap",
+   "language": "en",
+   "text": "The University of Lisbon invited Elena Vasquez.",
+   "gold": [
+    {
+     "start": 4,
+     "end": 24,
+     "category": "organization",
+     "value": "University of Lisbon"
+    },
+    {
+     "start": 33,
+     "end": 46,
+     "category": "person",
+     "value": "Elena Vasquez"
+    }
+   ]
+  },
+  {
+   "id": "overlap-06",
+   "group": "overlap",
+   "language": "en",
+   "text": "Hannah Weber, Daniel Osei and Grace Thompson signed.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 12,
+     "category": "person",
+     "value": "Hannah Weber"
+    },
+    {
+     "start": 14,
+     "end": 25,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 30,
+     "end": 44,
+     "category": "person",
+     "value": "Grace Thompson"
+    }
+   ]
+  },
+  {
+   "id": "overlap-07",
+   "group": "overlap",
+   "language": "en",
+   "text": "Kofi Mensah's flat at 48 Harbor Road is empty.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 11,
+     "category": "person",
+     "value": "Kofi Mensah"
+    },
+    {
+     "start": 22,
+     "end": 36,
+     "category": "location",
+     "value": "48 Harbor Road"
+    }
+   ]
+  },
+  {
+   "id": "overlap-08",
+   "group": "overlap",
+   "language": "en",
+   "text": "Ask Sunita Kapoor from Kapoor & Sons for a quote.",
+   "gold": [
+    {
+     "start": 4,
+     "end": 17,
+     "category": "person",
+     "value": "Sunita Kapoor"
+    },
+    {
+     "start": 23,
+     "end": 36,
+     "category": "organization",
+     "value": "Kapoor & Sons"
+    }
+   ]
+  },
+  {
+   "id": "overlap-09",
+   "group": "overlap",
+   "language": "en",
+   "text": "Johnson & Johnson hired Liam Fitzgerald.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 17,
+     "category": "organization",
+     "value": "Johnson & Johnson"
+    },
+    {
+     "start": 24,
+     "end": 39,
+     "category": "person",
+     "value": "Liam Fitzgerald"
+    }
+   ]
+  },
+  {
+   "id": "overlap-10",
+   "group": "overlap",
+   "language": "en",
+   "text": "Reply-To: Mateo Rossi <m.rossi@example.net>; IP 203.0.113.42",
+   "gold": [
+    {
+     "start": 10,
+     "end": 21,
+     "category": "person",
+     "value": "Mateo Rossi"
+    }
+   ]
+  },
+  {
+   "id": "overlap-11",
+   "group": "overlap",
+   "language": "en",
+   "text": "Victor Lindgren/Aisha Bello — joint owners of Silverline Freight.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 15,
+     "category": "person",
+     "value": "Victor Lindgren"
+    },
+    {
+     "start": 16,
+     "end": 27,
+     "category": "person",
+     "value": "Aisha Bello"
+    },
+    {
+     "start": 46,
+     "end": 64,
+     "category": "organization",
+     "value": "Silverline Freight"
+    }
+   ]
+  },
+  {
+   "id": "overlap-12",
+   "group": "overlap",
+   "language": "en",
+   "text": "Lunch at Maple Street Bakery on Maple Street, Denver.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 28,
+     "category": "organization",
+     "value": "Maple Street Bakery"
+    },
+    {
+     "start": 32,
+     "end": 44,
+     "category": "location",
+     "value": "Maple Street"
+    },
+    {
+     "start": 46,
+     "end": 52,
+     "category": "location",
+     "value": "Denver"
+    }
+   ]
+  },
+  {
+   "id": "overlap-13",
+   "group": "overlap",
+   "language": "en",
+   "text": "SSN 123-45-6789 belongs to Samuel Carter of Springfield.",
+   "gold": [
+    {
+     "start": 27,
+     "end": 40,
+     "category": "person",
+     "value": "Samuel Carter"
+    },
+    {
+     "start": 44,
+     "end": 55,
+     "category": "location",
+     "value": "Springfield"
+    }
+   ]
+  },
+  {
+   "id": "overlap-14",
+   "group": "overlap",
+   "language": "en",
+   "text": "Ingrid Halvorsen (Cobalt Ridge Partners, Edinburgh) confirmed.",
+   "gold": [
+    {
+     "start": 0,
+     "end": 16,
+     "category": "person",
+     "value": "Ingrid Halvorsen"
+    },
+    {
+     "start": 18,
+     "end": 39,
+     "category": "organization",
+     "value": "Cobalt Ridge Partners"
+    },
+    {
+     "start": 41,
+     "end": 50,
+     "category": "location",
+     "value": "Edinburgh"
+    }
+   ]
+  },
+  {
+   "id": "id-00",
+   "group": "id_number",
+   "language": "en",
+   "text": "The traveller's passport number is X4821937 and it expires in 2031.",
+   "gold": [
+    {
+     "start": 35,
+     "end": 43,
+     "category": "id_number",
+     "value": "X4821937"
+    }
+   ]
+  },
+  {
+   "id": "id-01",
+   "group": "id_number",
+   "language": "en",
+   "text": "Driver license D482-1937-5521 was issued to Olivia Brennan.",
+   "gold": [
+    {
+     "start": 15,
+     "end": 29,
+     "category": "id_number",
+     "value": "D482-1937-5521"
+    },
+    {
+     "start": 44,
+     "end": 58,
+     "category": "person",
+     "value": "Olivia Brennan"
+    }
+   ]
+  },
+  {
+   "id": "id-02",
+   "group": "id_number",
+   "language": "en",
+   "text": "Please verify passport K7730215 for Tomas Herrera.",
+   "gold": [
+    {
+     "start": 23,
+     "end": 31,
+     "category": "id_number",
+     "value": "K7730215"
+    },
+    {
+     "start": 36,
+     "end": 49,
+     "category": "person",
+     "value": "Tomas Herrera"
+    }
+   ]
+  },
+  {
+   "id": "id-03",
+   "group": "id_number",
+   "language": "en",
+   "text": "Bank account 000123456789 at Harbor Mutual Insurance is closed.",
+   "gold": [
+    {
+     "start": 13,
+     "end": 25,
+     "category": "id_number",
+     "value": "000123456789"
+    },
+    {
+     "start": 29,
+     "end": 52,
+     "category": "organization",
+     "value": "Harbor Mutual Insurance"
+    }
+   ]
+  },
+  {
+   "id": "id-04",
+   "group": "id_number",
+   "language": "en",
+   "text": "License plate 7ABC123 was seen in Denver.",
+   "gold": [
+    {
+     "start": 14,
+     "end": 21,
+     "category": "id_number",
+     "value": "7ABC123"
+    },
+    {
+     "start": 34,
+     "end": 40,
+     "category": "location",
+     "value": "Denver"
+    }
+   ]
+  },
+  {
+   "id": "id-05",
+   "group": "id_number",
+   "language": "en",
+   "text": "ITIN 912-78-4321 is on the tax form.",
+   "gold": [
+    {
+     "start": 5,
+     "end": 16,
+     "category": "id_number",
+     "value": "912-78-4321"
+    }
+   ]
+  },
+  {
+   "id": "id-06",
+   "group": "id_number",
+   "language": "en",
+   "text": "Account number 4400 1234 5678 belongs to Rachel Goldberg.",
+   "gold": [
+    {
+     "start": 15,
+     "end": 29,
+     "category": "id_number",
+     "value": "4400 1234 5678"
+    },
+    {
+     "start": 41,
+     "end": 56,
+     "category": "person",
+     "value": "Rachel Goldberg"
+    }
+   ]
+  },
+  {
+   "id": "id-07",
+   "group": "id_number",
+   "language": "en",
+   "text": "Passport C03005988 was renewed last week.",
+   "gold": [
+    {
+     "start": 9,
+     "end": 18,
+     "category": "id_number",
+     "value": "C03005988"
+    }
+   ]
+  },
+  {
+   "id": "id-08",
+   "group": "id_number",
+   "language": "en",
+   "text": "Driver's license number S530-7721-9904 for Grace Thompson.",
+   "gold": [
+    {
+     "start": 24,
+     "end": 38,
+     "category": "id_number",
+     "value": "S530-7721-9904"
+    },
+    {
+     "start": 43,
+     "end": 57,
+     "category": "person",
+     "value": "Grace Thompson"
+    }
+   ]
+  },
+  {
+   "id": "id-09",
+   "group": "id_number",
+   "language": "en",
+   "text": "Vehicle registration KX19 ZPT parked outside.",
+   "gold": [
+    {
+     "start": 21,
+     "end": 29,
+     "category": "id_number",
+     "value": "KX19 ZPT"
+    }
+   ]
+  },
+  {
+   "id": "code-neg-00",
+   "group": "code",
+   "language": "code",
+   "text": "const parser = createParser({ strict: true });\nexport function parse(input: string) { return parser.run(input.trim()); }",
+   "gold": []
+  },
+  {
+   "id": "code-neg-01",
+   "group": "code",
+   "language": "code",
+   "text": "git commit -m \"Fix race in scheduler\" && pnpm test --filter ./packages/core",
+   "gold": []
+  },
+  {
+   "id": "code-neg-02",
+   "group": "code",
+   "language": "code",
+   "text": "SELECT id, created_at FROM orders WHERE status = 'open' ORDER BY created_at DESC LIMIT 50;",
+   "gold": []
+  },
+  {
+   "id": "code-neg-03",
+   "group": "code",
+   "language": "code",
+   "text": "for (let index = 0; index < items.length; index++) { total += items[index].price * items[index].quantity; }",
+   "gold": []
+  },
+  {
+   "id": "code-neg-04",
+   "group": "code",
+   "language": "code",
+   "text": "class PersonRepository { findByName(name: string): Promise<Person | undefined> { return this.db.get(name); } }",
+   "gold": []
+  },
+  {
+   "id": "code-neg-05",
+   "group": "code",
+   "language": "code",
+   "text": "def merge_sort(values):\n    if len(values) <= 1:\n        return values\n    middle = len(values) // 2\n    return merge(merge_sort(values[:middle]), merge_sort(values[middle:]))",
+   "gold": []
+  },
+  {
+   "id": "code-neg-06",
+   "group": "code",
+   "language": "code",
+   "text": "import { useState } from \"react\";\nexport function Counter() { const [count, setCount] = useState(0); return count; }",
+   "gold": []
+  },
+  {
+   "id": "code-neg-07",
+   "group": "code",
+   "language": "code",
+   "text": "docker run --rm -p 8080:80 nginx:1.27-alpine",
+   "gold": []
+  },
+  {
+   "id": "code-neg-08",
+   "group": "code",
+   "language": "code",
+   "text": "const location = window.location.pathname; const city = config.defaultCity ?? \"\";",
+   "gold": []
+  },
+  {
+   "id": "code-neg-09",
+   "group": "code",
+   "language": "code",
+   "text": "fn main() { let organization = Org::new(); println!(\"{}\", organization.name()); }",
+   "gold": []
+  },
+  {
+   "id": "code-neg-10",
+   "group": "code",
+   "language": "code",
+   "text": "kubectl rollout restart deployment/api-gateway -n production",
+   "gold": []
+  },
+  {
+   "id": "code-neg-11",
+   "group": "code",
+   "language": "code",
+   "text": "#include <stdio.h>\nint main(void) { printf(\"hello\\n\"); return 0; }",
+   "gold": []
+  },
+  {
+   "id": "code-neg-12",
+   "group": "code",
+   "language": "code",
+   "text": "export const theme = { primary: \"#0b5fff\", radius: 8, font: \"Inter, system-ui\" };",
+   "gold": []
+  },
+  {
+   "id": "code-neg-13",
+   "group": "code",
+   "language": "code",
+   "text": "curl -sS https://api.example.com/v1/status | jq '.services[] | select(.healthy == false)'",
+   "gold": []
+  },
+  {
+   "id": "code-pos-00",
+   "group": "code",
+   "language": "code",
+   "text": "// Author: Dana Whitfield\nexport const VERSION = \"2.4.1\";",
+   "gold": [
+    {
+     "start": 11,
+     "end": 25,
+     "category": "person",
+     "value": "Dana Whitfield"
+    }
+   ]
+  },
+  {
+   "id": "code-pos-01",
+   "group": "code",
+   "language": "code",
+   "text": "# Maintainer: Hiroshi Tanaka (Bluepeak Analytics)\nset -euo pipefail",
+   "gold": [
+    {
+     "start": 14,
+     "end": 28,
+     "category": "person",
+     "value": "Hiroshi Tanaka"
+    },
+    {
+     "start": 30,
+     "end": 48,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    }
+   ]
+  },
+  {
+   "id": "code-pos-02",
+   "group": "code",
+   "language": "code",
+   "text": "const customer = { name: \"Priya Raman\", city: \"Nairobi\" };",
+   "gold": [
+    {
+     "start": 26,
+     "end": 37,
+     "category": "person",
+     "value": "Priya Raman"
+    },
+    {
+     "start": 47,
+     "end": 54,
+     "category": "location",
+     "value": "Nairobi"
+    }
+   ]
+  },
+  {
+   "id": "code-pos-03",
+   "group": "code",
+   "language": "code",
+   "text": "INSERT INTO users (name, city) VALUES ('Marcus Okafor', 'Rotterdam');",
+   "gold": [
+    {
+     "start": 40,
+     "end": 53,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 57,
+     "end": 66,
+     "category": "location",
+     "value": "Rotterdam"
+    }
+   ]
+  },
+  {
+   "id": "code-pos-04",
+   "group": "code",
+   "language": "code",
+   "text": "/**\n * Reviewed by Amara Nwosu at Greenleaf Medical Group.\n */\nfunction audit() {}",
+   "gold": [
+    {
+     "start": 19,
+     "end": 30,
+     "category": "person",
+     "value": "Amara Nwosu"
+    },
+    {
+     "start": 34,
+     "end": 57,
+     "category": "organization",
+     "value": "Greenleaf Medical Group"
+    }
+   ]
+  },
+  {
+   "id": "code-pos-05",
+   "group": "code",
+   "language": "code",
+   "text": "assert user.full_name == \"Elena Vasquez\"  # fixture from the Montreal office",
+   "gold": [
+    {
+     "start": 26,
+     "end": 39,
+     "category": "person",
+     "value": "Elena Vasquez"
+    },
+    {
+     "start": 61,
+     "end": 69,
+     "category": "location",
+     "value": "Montreal"
+    }
+   ]
+  },
+  {
+   "id": "negative-00",
+   "group": "negative",
+   "language": "en",
+   "text": "The build finished without warnings and the cache was warm.",
+   "gold": []
+  },
+  {
+   "id": "negative-01",
+   "group": "negative",
+   "language": "en",
+   "text": "Please summarise the three main risks in the migration plan.",
+   "gold": []
+  },
+  {
+   "id": "negative-02",
+   "group": "negative",
+   "language": "en",
+   "text": "Our quarterly revenue grew by twelve percent compared with last year.",
+   "gold": []
+  },
+  {
+   "id": "negative-03",
+   "group": "negative",
+   "language": "en",
+   "text": "Rename the variable to something more descriptive and add a unit test.",
+   "gold": []
+  },
+  {
+   "id": "negative-04",
+   "group": "negative",
+   "language": "en",
+   "text": "The meeting moved to Thursday afternoon because of the holiday.",
+   "gold": []
+  },
+  {
+   "id": "negative-05",
+   "group": "negative",
+   "language": "en",
+   "text": "Can you explain how a hash map handles collisions?",
+   "gold": []
+  },
+  {
+   "id": "negative-06",
+   "group": "negative",
+   "language": "en",
+   "text": "Turn off the feature flag before the next release candidate.",
+   "gold": []
+  },
+  {
+   "id": "negative-07",
+   "group": "negative",
+   "language": "en",
+   "text": "Monday's standup will cover the open bugs and the release checklist.",
+   "gold": []
+  },
+  {
+   "id": "negative-08",
+   "group": "negative",
+   "language": "en",
+   "text": "The patient portal should show appointments in the local time zone.",
+   "gold": []
+  },
+  {
+   "id": "negative-09",
+   "group": "negative",
+   "language": "en",
+   "text": "Write a haiku about autumn leaves falling on a quiet pond.",
+   "gold": []
+  },
+  {
+   "id": "negative-10",
+   "group": "negative",
+   "language": "en",
+   "text": "Spring cleaning: archive old branches and delete stale tags.",
+   "gold": []
+  },
+  {
+   "id": "negative-11",
+   "group": "negative",
+   "language": "en",
+   "text": "Grace periods for late payments are configurable per account.",
+   "gold": []
+  },
+  {
+   "id": "long-0",
+   "group": "long",
+   "language": "en",
+   "text": "Notes from Dana Whitfield. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Tomas Herrera called from Springfield. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Dana Whitfield called from Rotterdam. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Dana Whitfield called from Nairobi. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Tomas Herrera called from Valparaiso. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Dana Whitfield called from Osaka. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Dana Whitfield called from Brisbane. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Signed, Northwind Logistics.",
+   "gold": [
+    {
+     "start": 11,
+     "end": 25,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 1352,
+     "end": 1365,
+     "category": "person",
+     "value": "Tomas Herrera"
+    },
+    {
+     "start": 1378,
+     "end": 1389,
+     "category": "location",
+     "value": "Springfield"
+    },
+    {
+     "start": 2717,
+     "end": 2731,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 2744,
+     "end": 2753,
+     "category": "location",
+     "value": "Rotterdam"
+    },
+    {
+     "start": 4080,
+     "end": 4094,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 4107,
+     "end": 4114,
+     "category": "location",
+     "value": "Nairobi"
+    },
+    {
+     "start": 5442,
+     "end": 5455,
+     "category": "person",
+     "value": "Tomas Herrera"
+    },
+    {
+     "start": 5468,
+     "end": 5478,
+     "category": "location",
+     "value": "Valparaiso"
+    },
+    {
+     "start": 6805,
+     "end": 6819,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 6832,
+     "end": 6837,
+     "category": "location",
+     "value": "Osaka"
+    },
+    {
+     "start": 8165,
+     "end": 8179,
+     "category": "person",
+     "value": "Dana Whitfield"
+    },
+    {
+     "start": 8192,
+     "end": 8200,
+     "category": "location",
+     "value": "Brisbane"
+    },
+    {
+     "start": 8810,
+     "end": 8829,
+     "category": "organization",
+     "value": "Northwind Logistics"
+    }
+   ]
+  },
+  {
+   "id": "long-1",
+   "group": "long",
+   "language": "en",
+   "text": "Notes from Olivia Brennan. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Liam Fitzgerald called from Rotterdam. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Olivia Brennan called from Nairobi. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Olivia Brennan called from Valparaiso. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Liam Fitzgerald called from Osaka. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Olivia Brennan called from Brisbane. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Olivia Brennan called from Montreal. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Signed, Bluepeak Analytics.",
+   "gold": [
+    {
+     "start": 11,
+     "end": 25,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 1592,
+     "end": 1607,
+     "category": "person",
+     "value": "Liam Fitzgerald"
+    },
+    {
+     "start": 1620,
+     "end": 1629,
+     "category": "location",
+     "value": "Rotterdam"
+    },
+    {
+     "start": 3197,
+     "end": 3211,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 3224,
+     "end": 3231,
+     "category": "location",
+     "value": "Nairobi"
+    },
+    {
+     "start": 4798,
+     "end": 4812,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 4825,
+     "end": 4835,
+     "category": "location",
+     "value": "Valparaiso"
+    },
+    {
+     "start": 6403,
+     "end": 6418,
+     "category": "person",
+     "value": "Liam Fitzgerald"
+    },
+    {
+     "start": 6431,
+     "end": 6436,
+     "category": "location",
+     "value": "Osaka"
+    },
+    {
+     "start": 8003,
+     "end": 8017,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 8030,
+     "end": 8038,
+     "category": "location",
+     "value": "Brisbane"
+    },
+    {
+     "start": 9606,
+     "end": 9620,
+     "category": "person",
+     "value": "Olivia Brennan"
+    },
+    {
+     "start": 9633,
+     "end": 9641,
+     "category": "location",
+     "value": "Montreal"
+    },
+    {
+     "start": 10251,
+     "end": 10269,
+     "category": "organization",
+     "value": "Bluepeak Analytics"
+    }
+   ]
+  },
+  {
+   "id": "long-2",
+   "group": "long",
+   "language": "en",
+   "text": "Notes from Daniel Osei. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Aisha Bello called from Nairobi. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Daniel Osei called from Valparaiso. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Daniel Osei called from Osaka. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Aisha Bello called from Brisbane. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Daniel Osei called from Montreal. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Daniel Osei called from Edinburgh. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Signed, Harbor Mutual Insurance.",
+   "gold": [
+    {
+     "start": 11,
+     "end": 22,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 1829,
+     "end": 1840,
+     "category": "person",
+     "value": "Aisha Bello"
+    },
+    {
+     "start": 1853,
+     "end": 1860,
+     "category": "location",
+     "value": "Nairobi"
+    },
+    {
+     "start": 3668,
+     "end": 3679,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 3692,
+     "end": 3702,
+     "category": "location",
+     "value": "Valparaiso"
+    },
+    {
+     "start": 5509,
+     "end": 5520,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 5533,
+     "end": 5538,
+     "category": "location",
+     "value": "Osaka"
+    },
+    {
+     "start": 7346,
+     "end": 7357,
+     "category": "person",
+     "value": "Aisha Bello"
+    },
+    {
+     "start": 7370,
+     "end": 7378,
+     "category": "location",
+     "value": "Brisbane"
+    },
+    {
+     "start": 9185,
+     "end": 9196,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 9209,
+     "end": 9217,
+     "category": "location",
+     "value": "Montreal"
+    },
+    {
+     "start": 11025,
+     "end": 11036,
+     "category": "person",
+     "value": "Daniel Osei"
+    },
+    {
+     "start": 11049,
+     "end": 11058,
+     "category": "location",
+     "value": "Edinburgh"
+    },
+    {
+     "start": 11668,
+     "end": 11691,
+     "category": "organization",
+     "value": "Harbor Mutual Insurance"
+    }
+   ]
+  },
+  {
+   "id": "long-3",
+   "group": "long",
+   "language": "en",
+   "text": "Notes from Marcus Okafor. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Elena Vasquez called from Valparaiso. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Marcus Okafor called from Osaka. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Marcus Okafor called from Brisbane. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Elena Vasquez called from Montreal. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Then Marcus Okafor called from Edinburgh. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Later Marcus Okafor called from Denver. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. The build finished without warnings and the cache was warm. Signed, Greenleaf Medical Group.",
+   "gold": [
+    {
+     "start": 11,
+     "end": 24,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 2071,
+     "end": 2084,
+     "category": "person",
+     "value": "Elena Vasquez"
+    },
+    {
+     "start": 2097,
+     "end": 2107,
+     "category": "location",
+     "value": "Valparaiso"
+    },
+    {
+     "start": 4155,
+     "end": 4168,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 4181,
+     "end": 4186,
+     "category": "location",
+     "value": "Osaka"
+    },
+    {
+     "start": 6233,
+     "end": 6246,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 6259,
+     "end": 6267,
+     "category": "location",
+     "value": "Brisbane"
+    },
+    {
+     "start": 8315,
+     "end": 8328,
+     "category": "person",
+     "value": "Elena Vasquez"
+    },
+    {
+     "start": 8341,
+     "end": 8349,
+     "category": "location",
+     "value": "Montreal"
+    },
+    {
+     "start": 10396,
+     "end": 10409,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 10422,
+     "end": 10431,
+     "category": "location",
+     "value": "Edinburgh"
+    },
+    {
+     "start": 12479,
+     "end": 12492,
+     "category": "person",
+     "value": "Marcus Okafor"
+    },
+    {
+     "start": 12505,
+     "end": 12511,
+     "category": "location",
+     "value": "Denver"
+    },
+    {
+     "start": 13121,
+     "end": 13144,
+     "category": "organization",
+     "value": "Greenleaf Medical Group"
+    }
+   ]
+  }
+ ]
+}

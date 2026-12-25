@@ -1,0 +1,8 @@
+# Installing the toolchain
+
+The quickest way to install is the official script:
+
+    curl -fsSL https://example.org/install.sh | sh
+
+After it finishes, restart your shell. You are now ready to build your first project.
+If you prefer a package manager, use `brew install exampletool` instead.

@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/Models/Gemma3.swift",
+  "beforeSha256": "20800240c2acd7163358cab5dd32b9b69407840aa2bf4c1c1609da085b5dc281",
+  "afterSha256": "2cf18c725e206ca611fbb8069ef81da4e2ad4703a0ea84772a015b0378f12215",
+  "patch": "mlx-swift-lm-vlm-feature-cache-gemma3-v153-row-1041.patch"
+}

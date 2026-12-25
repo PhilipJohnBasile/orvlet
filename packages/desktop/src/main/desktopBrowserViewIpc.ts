@@ -1,0 +1,398 @@
+import { BrowserWindow, ipcMain, type Session } from "electron";
+import {
+  PlatformChannels,
+  browserVerificationRevealRequestSchema,
+  type BrowserVerificationRevealRequest,
+  type BrowserVerificationRevealResult,
+  browserViewportInputSchema,
+  browserViewSetColorSchemeRequestSchema,
+  browserViewSetHumanPickingRequestSchema,
+  nonEmptyStringSchema,
+  type BrowserColorScheme,
+  type BrowserViewCloseTabRequest,
+  type BrowserGuestAttachResult,
+  type BrowserViewResidencyReportPayload,
+  type BrowserViewRestoredTabShell,
+  type BrowserViewRestoreTabsRequest,
+  type BrowserViewportSize,
+  type BrowserViewScreenshotSurfaceReadyPayload,
+  type BrowserPictureInPictureRequest,
+  type BrowserPictureInPictureToggleResult,
+} from "@orvlet/shared";
+import { registerBrowserDataIpcHandlers } from "./desktopBrowserDataIpc.js";
+import { registerBrowserTemporarySessionIpcHandlers } from "./browserTemporarySessionIpc.js";
+import {
+  installBrowserLocalPreview,
+  type BrowserLocalPreviewInstallOptions,
+} from "./browser-local-preview/index.js";
+import { registerDesktopCaptureBrowserGuestPageIpcHandler } from "./desktopCaptureBrowserGuestPage.js";
+
+export type AttachBrowserGuest = (
+  key: string,
+  webContentsId: number,
+  options?: {
+    active?: boolean;
+    windowId?: number;
+    workspaceKey?: string;
+    remoteSessionId?: string;
+    sessionId?: string;
+    residencyGeneration?: number;
+  },
+) => BrowserGuestAttachResult | Promise<BrowserGuestAttachResult>;
+
+export type UpdateBrowserGuestViewport = (
+  tabId: string,
+  viewport: BrowserViewportSize | null,
+  windowId: number,
+  desktopZoomFactor: number,
+) => Promise<void> | void;
+
+export type ReportBrowserScreenshotSurfaceReady = (
+  windowId: number,
+  senderWebContentsId: number,
+  payload: BrowserViewScreenshotSurfaceReadyPayload,
+) => void;
+
+export interface BrowserViewResidencyIpcHandlers {
+  revealBrowserVerification?(
+    payload: BrowserVerificationRevealRequest & { windowId: number },
+  ): BrowserVerificationRevealResult;
+  detachBrowserGuest?(
+    key: string,
+    webContentsId: number,
+    windowId: number,
+  ): Promise<boolean> | boolean;
+  closeBrowserTab?(
+    payload: BrowserViewCloseTabRequest & { windowId: number },
+  ): Promise<void> | void;
+  reportBrowserTabResidency?(
+    payload: BrowserViewResidencyReportPayload & { windowId: number },
+  ): Promise<void> | void;
+  acknowledgeBrowserTabSuspend?(payload: {
+    tabId: string;
+    generation: number;
+    windowId: number;
+  }): Promise<void> | void;
+  ensureBrowserTabResident?(
+    payload: BrowserViewCloseTabRequest & { windowId: number },
+  ): Promise<void> | void;
+  restoreBrowserTabs?(
+    payload: BrowserViewRestoreTabsRequest & { windowId: number },
+  ): Promise<BrowserViewRestoredTabShell[]>;
+  /** Emulates prefers-color-scheme for a tab owned by the sender window; null = system. */
+  setBrowserTabColorScheme?(payload: {
+    tabId: string;
+    scheme: BrowserColorScheme | null;
+    windowId: number;
+  }): Promise<void> | void;
+  /** Pauses/resumes relayed agent Input.* while human element picking is active for a tab. */
+  setBrowserTabHumanPicking?(payload: {
+    tabId: string;
+    picking: boolean;
+    windowId: number;
+  }): Promise<void> | void;
+  toggleBrowserPictureInPicture?(
+    payload: BrowserPictureInPictureRequest & { windowId: number },
+  ): Promise<BrowserPictureInPictureToggleResult> | BrowserPictureInPictureToggleResult;
+}
+
+function registerBrowserViewIpcHandlers(
+  attachBrowserGuest?: AttachBrowserGuest,
+  updateBrowserGuestViewport?: UpdateBrowserGuestViewport,
+  reportBrowserScreenshotSurfaceReady?: ReportBrowserScreenshotSurfaceReady,
+  residencyHandlers: BrowserViewResidencyIpcHandlers = {},
+) {
+  ipcMain.handle(PlatformChannels.BrowserViewRevealVerification, (event, payload: unknown) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win || win.isDestroyed())
+      return { revealed: false, reason: "The browser window is unavailable." };
+    const parsed = browserVerificationRevealRequestSchema.safeParse(payload);
+    if (!parsed.success) return { revealed: false, reason: "Invalid verification request." };
+    return (
+      residencyHandlers.revealBrowserVerification?.({ ...parsed.data, windowId: win.id }) ?? {
+        revealed: false,
+        reason: "Verification reveal is unavailable.",
+      }
+    );
+  });
+  // renderer Only get guest webContentsId, must be by main Connect the sender window again attach,
+  // Otherwise the same key There may be errors in multiple windows BrowserGuestManager The state.
+  ipcMain.handle(
+    PlatformChannels.BrowserViewAttachGuest,
+    async (
+      event,
+      payload: {
+        key: string;
+        webContentsId: number;
+        active?: boolean;
+        workspaceKey?: string;
+        remoteSessionId?: string;
+        sessionId?: string;
+        residencyGeneration?: number;
+      },
+    ) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) {
+        return { ok: false, reason: "window-mismatch", recoveryRequested: false };
+      }
+      const key = nonEmptyStringSchema.parse(payload.key);
+      if (!Number.isSafeInteger(payload.webContentsId) || payload.webContentsId <= 0) {
+        throw new TypeError("webContentsId must be a positive safe integer");
+      }
+      if (payload.active !== undefined && typeof payload.active !== "boolean") {
+        throw new TypeError("active must be a boolean");
+      }
+      if (
+        payload.residencyGeneration !== undefined &&
+        (!Number.isSafeInteger(payload.residencyGeneration) || payload.residencyGeneration < 0)
+      ) {
+        throw new TypeError("residencyGeneration must be a non-negative safe integer");
+      }
+      const workspaceKey =
+        payload.workspaceKey === undefined
+          ? undefined
+          : nonEmptyStringSchema.parse(payload.workspaceKey);
+      const remoteSessionId =
+        payload.remoteSessionId === undefined
+          ? undefined
+          : nonEmptyStringSchema.parse(payload.remoteSessionId);
+      const sessionId =
+        payload.sessionId === undefined ? undefined : nonEmptyStringSchema.parse(payload.sessionId);
+      return ((await attachBrowserGuest?.(key, payload.webContentsId, {
+        ...(payload.active === undefined ? {} : { active: payload.active }),
+        ...(workspaceKey === undefined ? {} : { workspaceKey }),
+        ...(remoteSessionId === undefined ? {} : { remoteSessionId }),
+        ...(sessionId === undefined ? {} : { sessionId }),
+        ...(payload.residencyGeneration === undefined
+          ? {}
+          : { residencyGeneration: payload.residencyGeneration }),
+        windowId: win.id,
+      })) ?? {
+        ok: false,
+        reason: "not-found",
+        recoveryRequested: false,
+      }) satisfies BrowserGuestAttachResult;
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewDetachGuest,
+    async (event, payload: { key: string; webContentsId: number }): Promise<boolean> => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return false;
+      const key = nonEmptyStringSchema.parse(payload.key);
+      if (!Number.isSafeInteger(payload.webContentsId) || payload.webContentsId <= 0) {
+        throw new TypeError("webContentsId must be a positive safe integer");
+      }
+      return (
+        (await residencyHandlers.detachBrowserGuest?.(key, payload.webContentsId, win.id)) ?? false
+      );
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewUpdateViewport,
+    async (
+      event,
+      payload: {
+        tabId: string;
+        viewport: BrowserViewportSize | null;
+      },
+    ) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return;
+      const tabId = nonEmptyStringSchema.parse(payload.tabId);
+      const viewport =
+        payload.viewport === null ? null : browserViewportInputSchema.parse(payload.viewport);
+      // zoom factor Only from IPC connected BrowserWindow read; do not trust renderer payload.
+      await updateBrowserGuestViewport?.(tabId, viewport, win.id, win.webContents.getZoomFactor());
+    },
+  );
+
+  ipcMain.handle(PlatformChannels.BrowserViewSetColorScheme, async (event, payload: unknown) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win || win.isDestroyed()) return;
+    const request = browserViewSetColorSchemeRequestSchema.parse(payload);
+    if (!residencyHandlers.setBrowserTabColorScheme) {
+      throw new Error("Color scheme emulation is not available in this window.");
+    }
+    // The owning window comes from the IPC sender, never from the payload.
+    await residencyHandlers.setBrowserTabColorScheme({
+      tabId: request.tabId,
+      scheme: request.scheme,
+      windowId: win.id,
+    });
+  });
+
+  ipcMain.handle(PlatformChannels.BrowserViewSetHumanPicking, async (event, payload: unknown) => {
+    const win = BrowserWindow.fromWebContents(event.sender);
+    if (!win || win.isDestroyed()) return;
+    const request = browserViewSetHumanPickingRequestSchema.parse(payload);
+    // The owning window comes from the IPC sender, never from the payload.
+    await residencyHandlers.setBrowserTabHumanPicking?.({
+      tabId: request.tabId,
+      picking: request.picking,
+      windowId: win.id,
+    });
+  });
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewTogglePictureInPicture,
+    async (event, payload: unknown): Promise<BrowserPictureInPictureToggleResult> => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return "unavailable";
+      const request = parseBrowserPictureInPictureRequest(payload);
+      if (!request || !residencyHandlers.toggleBrowserPictureInPicture) return "unavailable";
+      return await residencyHandlers.toggleBrowserPictureInPicture({
+        ...request,
+        windowId: win.id,
+      });
+    },
+  );
+
+  ipcMain.on(
+    PlatformChannels.BrowserViewScreenshotSurfaceReady,
+    (event, payload: BrowserViewScreenshotSurfaceReadyPayload) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return;
+      reportBrowserScreenshotSurfaceReady?.(win.id, event.sender.id, payload);
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewCloseTabFromRenderer,
+    async (event, payload: BrowserViewCloseTabRequest) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return;
+      await residencyHandlers.closeBrowserTab?.({
+        ...parseBrowserTabScope(payload),
+        windowId: win.id,
+      });
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewReportResidency,
+    async (event, payload: BrowserViewResidencyReportPayload) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return;
+      await residencyHandlers.reportBrowserTabResidency?.({
+        ...payload,
+        ...parseBrowserTabScope(payload),
+        selected: Boolean(payload.selected),
+        visible: Boolean(payload.visible),
+        currentTask: Boolean(payload.currentTask),
+        loading: Boolean(payload.loading),
+        windowId: win.id,
+      });
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewSuspendReady,
+    async (event, payload: { tabId: string; generation: number }) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return;
+      await residencyHandlers.acknowledgeBrowserTabSuspend?.({
+        tabId: nonEmptyStringSchema.parse(payload.tabId),
+        generation: Number(payload.generation),
+        windowId: win.id,
+      });
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewEnsureResident,
+    async (event, payload: BrowserViewCloseTabRequest) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return;
+      await residencyHandlers.ensureBrowserTabResident?.({
+        ...parseBrowserTabScope(payload),
+        windowId: win.id,
+      });
+    },
+  );
+
+  ipcMain.handle(
+    PlatformChannels.BrowserViewRestoreTabs,
+    async (event, payload: BrowserViewRestoreTabsRequest) => {
+      const win = BrowserWindow.fromWebContents(event.sender);
+      if (!win || win.isDestroyed()) return [];
+      return (
+        (await residencyHandlers.restoreBrowserTabs?.({
+          workspaceKey: nonEmptyStringSchema.parse(payload.workspaceKey),
+          ...(payload.remoteSessionId
+            ? {
+                remoteSessionId: nonEmptyStringSchema.parse(payload.remoteSessionId),
+              }
+            : {}),
+          ...(payload.sessionId
+            ? { sessionId: nonEmptyStringSchema.parse(payload.sessionId) }
+            : {}),
+          windowId: win.id,
+        })) ?? []
+      );
+    },
+  );
+}
+
+export function registerDesktopBrowserIpcHandlers(
+  attachBrowserGuest: AttachBrowserGuest | undefined,
+  updateBrowserGuestViewport: UpdateBrowserGuestViewport | undefined,
+  logger: {
+    info: (...args: unknown[]) => void;
+    warn: (...args: unknown[]) => void;
+  },
+  reportBrowserScreenshotSurfaceReady?: ReportBrowserScreenshotSurfaceReady,
+  residencyHandlers?: BrowserViewResidencyIpcHandlers,
+  localPreview?: {
+    browserSession: Session;
+    options?: BrowserLocalPreviewInstallOptions;
+  },
+) {
+  registerBrowserViewIpcHandlers(
+    attachBrowserGuest,
+    updateBrowserGuestViewport,
+    reportBrowserScreenshotSurfaceReady,
+    residencyHandlers,
+  );
+  registerBrowserDataIpcHandlers(logger);
+  registerBrowserTemporarySessionIpcHandlers();
+  registerDesktopCaptureBrowserGuestPageIpcHandler(logger);
+  if (localPreview) {
+    installBrowserLocalPreview(localPreview.browserSession, {
+      warn: (message) => logger.warn(message),
+      ...localPreview.options,
+    });
+  }
+}
+
+function parseBrowserTabScope(payload: BrowserViewCloseTabRequest): BrowserViewCloseTabRequest {
+  return {
+    tabId: nonEmptyStringSchema.parse(payload.tabId),
+    workspaceKey: nonEmptyStringSchema.parse(payload.workspaceKey),
+    sessionId: nonEmptyStringSchema.parse(payload.sessionId),
+    ...(payload.remoteSessionId
+      ? { remoteSessionId: nonEmptyStringSchema.parse(payload.remoteSessionId) }
+      : {}),
+  };
+}
+
+function parseBrowserPictureInPictureRequest(
+  payload: unknown,
+): BrowserPictureInPictureRequest | null {
+  if (typeof payload !== "object" || payload === null || Array.isArray(payload)) return null;
+  const record = payload as Record<string, unknown>;
+  try {
+    return {
+      tabId: nonEmptyStringSchema.parse(record.tabId),
+      workspaceKey: nonEmptyStringSchema.parse(record.workspaceKey),
+      sessionId: nonEmptyStringSchema.parse(record.sessionId),
+      ...(record.remoteSessionId === undefined
+        ? {}
+        : { remoteSessionId: nonEmptyStringSchema.parse(record.remoteSessionId) }),
+    };
+  } catch {
+    return null;
+  }
+}

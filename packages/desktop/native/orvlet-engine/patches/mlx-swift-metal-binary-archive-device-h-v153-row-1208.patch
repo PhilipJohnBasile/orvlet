@@ -1,0 +1,60 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/device.h
++++ b/Source/Cmlx/mlx/mlx/backend/metal/device.h
+@@ -3,6 +3,7 @@
+ #pragma once
+ 
+ #include <Metal/Metal.hpp>
++#include <cstdint>
+ #include <functional>
+ #include <mutex>
+ #include <shared_mutex>
+@@ -52,6 +53,14 @@
+   void add_temporary(array arr);
+   void add_temporaries(std::vector<array> arrays);
+ 
++  // Keep a buffer alive until the current command buffer completes. Deduped
++  // because a primitive may bind the same array in several slots (PR #4048).
++  void hold_buffer(const std::shared_ptr<array::Data>& buf) {
++    if (buf && retained_ptrs_.insert(buf.get()).second) {
++      retained_buffers_.push_back(buf);
++    }
++  }
++
+   void dispatch_threadgroups(MTL::Size grid_dims, MTL::Size group_dims);
+   void dispatch_threads(MTL::Size grid_dims, MTL::Size group_dims);
+   void maybeInsertBarrier();
+@@ -136,6 +145,8 @@
+   bool needs_barrier_{false};
+   bool concurrent_{false};
+   std::vector<array> temporaries_;
++  std::vector<std::shared_ptr<array::Data>> retained_buffers_;
++  std::unordered_set<const array::Data*> retained_ptrs_;
+   std::unordered_set<MTL::Resource*> prev_inputs_;
+   std::unordered_set<MTL::Resource*> prev_outputs_;
+   std::unordered_set<MTL::Resource*> next_inputs_;
+@@ -221,6 +232,12 @@
+   NS::SharedPtr<MTL::LinkedFunctions> get_linked_functions_(
+       const std::vector<MTL::Function*>& funcs);
+ 
++  void initialize_binary_archive_();
++  void attach_binary_archive_(MTL::ComputePipelineDescriptor* descriptor);
++  void archive_pipeline_(MTL::ComputePipelineDescriptor* descriptor);
++  void save_binary_archive_();
++  void disable_binary_archive_();
++
+   NS::SharedPtr<MTL::ComputePipelineState> get_kernel_(
+       const std::string& name,
+       const MTL::Function* mtl_function);
+@@ -243,6 +260,12 @@
+   std::shared_mutex library_mtx_;
+   std::unordered_map<std::string, NS::SharedPtr<MTL::Library>> library_map_;
+   NS::SharedPtr<MTL::Library> default_library_;
++  MTL::BinaryArchive* pipeline_archive_{nullptr};
++  std::string pipeline_archive_path_;
++  std::uint32_t pipeline_archive_additions_{0};
++  std::uint32_t pipeline_archive_save_count_{0};
++  bool pipeline_archive_dirty_{false};
++  bool pipeline_archive_storage_full_{false};
+   std::unordered_map<
+       MTL::Library*,
+       std::unordered_map<std::string, NS::SharedPtr<MTL::ComputePipelineState>>>

@@ -1,0 +1,439 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Plus } from "lucide-react";
+import {
+  TID_WORKFLOWS_CREATE_VIA_CHAT,
+  TID_WORKFLOWS_LIST,
+  TID_WORKFLOW_PROJECT_GROUP,
+  resolveWorkspaceKey,
+  testId,
+  type OrvletSavedWorkflowEntry,
+} from "@orvlet/shared";
+import { Button } from "@/components/ui/button.js";
+import { toast } from "@/components/ui/toast.js";
+import { useOrvletIntl } from "@/i18n/IntlProvider.js";
+import { useConfirmDialog } from "@/hooks/useConfirmDialog.js";
+import { useWorkspaceServicesResolution } from "@/hooks/useWorkspaceServices.js";
+import { logger } from "@/logger.js";
+import type { AutomationWorkspaceOption } from "@/settings/automationWorkspaceOptions.js";
+import { useSavedWorkflowsDirectoryWatch } from "@/settings/saved-workflows/useSavedWorkflowsDirectoryWatch.js";
+import { SavedWorkflowCard } from "@/settings/saved-workflows/SavedWorkflowCard.js";
+import { SavedWorkflowDetailView } from "@/settings/saved-workflows/SavedWorkflowDetailView.js";
+import { SavedWorkflowLaunchDialog } from "@/settings/saved-workflows/SavedWorkflowLaunchDialog.js";
+import {
+  buildSavedWorkflowCreatePrompt,
+  buildSavedWorkflowRevisePrompt,
+} from "@/settings/saved-workflows/savedWorkflowLaunchPrompt.js";
+import {
+  useSavedWorkflowLauncher,
+  type SavedWorkflowLaunchTarget,
+} from "@/settings/saved-workflows/useSavedWorkflowLauncher.js";
+import { useSavedWorkflowProjectTargets } from "@/settings/saved-workflows/useSavedWorkflowProjectTargets.js";
+import { lastRunByWorkflowName } from "@/settings/saved-workflows/savedWorkflowRunHistory.js";
+import { useSavedWorkflowPromote } from "@/settings/saved-workflows/useSavedWorkflowPromote.js";
+import { useSavedWorkflowRunOpeners } from "@/settings/saved-workflows/useSavedWorkflowRunOpeners.js";
+import type {
+  SavedWorkflowGroupMode,
+  SavedWorkflowGroupState,
+  SavedWorkflowProjectTarget,
+  SavedWorkflowsOpenArtifactParams,
+  SavedWorkflowsOpenRunParams,
+} from "@/settings/saved-workflows/savedWorkflowContract.js";
+import { selectSavedWorkflowState, useSavedWorkflowStore } from "@/store/savedWorkflowStore.js";
+
+// The group defines the load return type for the page-level savedWorkflowContract; here it is history, and the history import path is unchanged.
+export type {
+  SavedWorkflowGroupMode,
+  SavedWorkflowGroupState,
+} from "@/settings/saved-workflows/savedWorkflowContract.js";
+
+interface SavedWorkflowProjectGroupProps {
+  project: AutomationWorkspaceOption;
+  /** Activity workspace "current" badge; only affects the badge and does not affect any target. */
+  isCurrent: boolean;
+  /** Page-level update counter; on change (not initial mount), the group overrides the cache weight. */
+  refreshSeq: number;
+  mode: SavedWorkflowGroupMode;
+  onStateChange: (workspaceKey: string, state: SavedWorkflowGroupState) => void;
+  onOpenDetail: (name: string) => void;
+  onBack: () => void;
+  /** "Operating »= GUI Direct start: switch to a new session after acceptance. */
+  onNavigateToLaunchedRun?: (target: SavedWorkflowLaunchTarget, sessionId: string) => void;
+  onCreateViaChat?: (prompt: string, target: SavedWorkflowProjectTarget) => void;
+  onOpenWorkflowRun?: (params: SavedWorkflowsOpenRunParams) => void;
+  /** Products chip → `workflow-artifact` tab. */
+  onOpenWorkflowArtifact?: (params: SavedWorkflowsOpenArtifactParams) => void;
+}
+
+/**
+ * Working groups for individual projects: taking over all
+ * responsibilities of the v1 single-project section—using **This project**'s agent list / run history, watching this project directory, run / modify / copy / delete /
+ * add to all / detail, all targets of this project. Group head = project name + "Current small" + count +
+ * "Created through dialogue."
+ */
+export function SavedWorkflowProjectGroup({
+  project,
+  isCurrent,
+  refreshSeq,
+  mode,
+  onStateChange,
+  onOpenDetail,
+  onBack,
+  onNavigateToLaunchedRun,
+  onCreateViaChat,
+  onOpenWorkflowRun,
+  onOpenWorkflowArtifact,
+}: SavedWorkflowProjectGroupProps) {
+  const { intl, locale } = useOrvletIntl();
+  const requestConfirmation = useConfirmDialog();
+  const resolution = useWorkspaceServicesResolution(
+    project.workspacePath,
+    project.remoteSessionId ?? null,
+    project.workspaceIdentity,
+    project.remoteTarget,
+  );
+  const { services, rpcReady } = resolution;
+  const agentService = services.orvletAgentService;
+  const fileWatcherService = services.fileWatcherService;
+
+  const workspaceKey = useMemo(
+    () =>
+      resolveWorkspaceKey({
+        workspacePath: project.workspacePath,
+        ...(project.workspaceIdentity ? { workspaceIdentity: project.workspaceIdentity } : {}),
+      }),
+    [project.workspacePath, project.workspaceIdentity],
+  );
+
+  const { target, projectTarget, launchTarget } = useSavedWorkflowProjectTargets(
+    project,
+    resolution.remoteSessionId,
+  );
+
+  const state = useSavedWorkflowStore((store) => selectSavedWorkflowState(store, target));
+  const load = useSavedWorkflowStore((store) => store.load);
+  const [launchEntry, setLaunchEntry] = useState<OrvletSavedWorkflowEntry | null>(null);
+  const [busyName, setBusyName] = useState<string | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+
+  const refresh = useCallback(
+    async (options: { bypassCache?: boolean } = {}) => {
+      if (!rpcReady) return;
+      await load(target, agentService, options);
+      setNow(Date.now());
+    },
+    [agentService, load, rpcReady, target],
+  );
+
+  useEffect(() => {
+    void refresh();
+  }, [refresh]);
+
+  // Updated page: when refreshSeq changes (not initial mount), override the cache weight.
+  const lastRefreshSeq = useRef(refreshSeq);
+  useEffect(() => {
+    if (lastRefreshSeq.current === refreshSeq) return;
+    lastRefreshSeq.current = refreshSeq;
+    void refresh({ bypassCache: true });
+  }, [refresh, refreshSeq]);
+
+  useSavedWorkflowsDirectoryWatch({
+    fileWatcherService,
+    workspacePath: project.workspacePath,
+    enabled: rpcReady,
+    refresh,
+  });
+
+  // Load result returned to the page; empty = no loaded workflow, no valid workflow, and no bad document; count = number of valid workflows.
+  const empty = state.loaded && state.entries.length === 0 && state.invalid.length === 0;
+  const count = state.loaded ? state.entries.length : 0;
+  useEffect(() => {
+    onStateChange(workspaceKey, { loaded: state.loaded, empty, count });
+  }, [count, empty, onStateChange, state.loaded, workspaceKey]);
+
+  const lastRuns = useMemo(() => lastRunByWorkflowName(state.runs), [state.runs]);
+
+  // GUI direct boot: carrier = this project's analysis agent service; after acceptance, switch to a new session.
+  const launcher = useSavedWorkflowLauncher({
+    agentService,
+    onNavigate: onNavigateToLaunchedRun,
+  });
+
+  const launch = useCallback(
+    async (entry: OrvletSavedWorkflowEntry, args: Record<string, unknown>) => {
+      const result = await launcher.launch(launchTarget, {
+        name: entry.name,
+        scope: "project",
+        args,
+      });
+      if (result.ok) {
+        // On success: after the launcher switches to the new session, close the solids window (no window path has been opened).
+        setLaunchEntry(null);
+      }
+      return result;
+    },
+    [launchTarget, launcher],
+  );
+  const handleRun = useCallback(
+    (entry: OrvletSavedWorkflowEntry) => {
+      if (entry.args && Object.keys(entry.args).length > 0) {
+        launcher.clearError();
+        setLaunchEntry(entry);
+        return;
+      }
+      // Unrealized project archive: untouched window, direct start; on failure, toast the path (outside the window).
+      void launch(entry, {}).then((result) => {
+        if (!result.ok) {
+          toast(intl.formatMessage({ id: `workflows.hub.launch.error.${result.error.reason}` }));
+        }
+      });
+    },
+    [intl, launch, launcher],
+  );
+  const handleRevise = useCallback(
+    (entry: OrvletSavedWorkflowEntry) => {
+      onCreateViaChat?.(
+        buildSavedWorkflowRevisePrompt({ name: entry.name, path: entry.path, locale }),
+        projectTarget,
+      );
+    },
+    [locale, onCreateViaChat, projectTarget],
+  );
+  const handleCopyPath = useCallback(
+    (entry: OrvletSavedWorkflowEntry) => {
+      void navigator.clipboard
+        ?.writeText(entry.path)
+        .then(() => toast(intl.formatMessage({ id: "workflows.hub.copied" })))
+        .catch((error: unknown) => {
+          logger.warn("[SavedWorkflows] Copying path failed", {
+            error: error instanceof Error ? error.message : String(error),
+          });
+        });
+    },
+    [intl],
+  );
+  const handleDelete = useCallback(
+    async (entry: OrvletSavedWorkflowEntry) => {
+      const confirmed = await requestConfirmation({
+        title: intl.formatMessage({ id: "workflows.hub.delete.title" }, { name: entry.name }),
+        description: intl.formatMessage(
+          { id: "workflows.hub.delete.description" },
+          { path: entry.path },
+        ),
+        confirmLabel: intl.formatMessage({ id: "workflows.hub.delete.confirm" }),
+        confirmVariant: "destructive",
+      });
+      if (!confirmed) return;
+      setBusyName(entry.name);
+      try {
+        const result = await agentService.deleteSavedWorkflow({ ...target, name: entry.name });
+        if (!result.ok) {
+          toast(
+            intl.formatMessage(
+              { id: "workflows.hub.deleteFailed" },
+              { reason: intl.formatMessage({ id: `workflows.hub.reason.${result.reason}` }) },
+            ),
+          );
+          return;
+        }
+        toast(intl.formatMessage({ id: "workflows.hub.deleted" }, { name: entry.name }));
+        if (mode.kind === "detail" && mode.name === entry.name) onBack();
+      } catch (error) {
+        toast(
+          intl.formatMessage(
+            { id: "workflows.hub.deleteFailed" },
+            { reason: error instanceof Error ? error.message : String(error) },
+          ),
+        );
+      } finally {
+        setBusyName(null);
+        void refresh({ bypassCache: true });
+      }
+    },
+    [agentService, intl, mode, onBack, refresh, requestConfirmation, target],
+  );
+  const handleCardDelete = useCallback(
+    (entry: OrvletSavedWorkflowEntry) => void handleDelete(entry),
+    [handleDelete],
+  );
+  // Promote copies the whole workflow into a new session: no document transfer,
+  // an automatic summary prompt, and the model receives the saved workflow as a
+  // complete archive; the source file stays unmoved. Remote projects are not
+  // available, so promotion is local projects only.
+  const isLocalProject = !project.remoteSessionId;
+  const promoter = useSavedWorkflowPromote({ agentService, onNavigate: onNavigateToLaunchedRun });
+  const handlePromote = useCallback(
+    async (entry: OrvletSavedWorkflowEntry) => {
+      setBusyName(entry.name);
+      try {
+        const result = await promoter.promote(launchTarget, {
+          name: entry.name,
+          path: entry.path,
+          locale,
+        });
+        if (!result.ok) {
+          toast(
+            intl.formatMessage(
+              { id: "workflows.hub.promote.failed" },
+              { reason: result.message ?? result.code },
+            ),
+          );
+        }
+      } finally {
+        setBusyName(null);
+      }
+    },
+    [intl, launchTarget, locale, promoter],
+  );
+  const handleCardPromote = useCallback(
+    (entry: OrvletSavedWorkflowEntry) => void handlePromote(entry),
+    [handlePromote],
+  );
+  const handleOpen = useCallback(
+    (entry: OrvletSavedWorkflowEntry) => onOpenDetail(entry.name),
+    [onOpenDetail],
+  );
+  // Two “open” doors and real-world structures are shared with the global archive (see the hook Note: Products are not required toolCallId).
+  const resolveRunTarget = useCallback(() => projectTarget, [projectTarget]);
+  const { handleOpenArtifact, handleOpenRun } = useSavedWorkflowRunOpeners({
+    resolveTarget: resolveRunTarget,
+    ...(onOpenWorkflowRun === undefined ? {} : { onOpenWorkflowRun }),
+    ...(onOpenWorkflowArtifact === undefined ? {} : { onOpenWorkflowArtifact }),
+  });
+  const handleCreateViaChat = useCallback(() => {
+    onCreateViaChat?.(buildSavedWorkflowCreatePrompt(locale), projectTarget);
+  }, [locale, onCreateViaChat, projectTarget]);
+  const handleMetaSaved = useCallback(() => {
+    void refresh({ bypassCache: true });
+  }, [refresh]);
+
+  const launchDialog = (
+    <SavedWorkflowLaunchDialog
+      entry={launchEntry}
+      scope="project"
+      projectLabel={project.label}
+      pending={launcher.pending}
+      error={launcher.error}
+      onOpenChange={(open) => (open ? undefined : setLaunchEntry(null))}
+      onSubmit={(entry, args) => void launch(entry, args)}
+    />
+  );
+
+  if (mode.kind === "detail") {
+    const entry = state.entries.find((candidate) => candidate.name === mode.name);
+    return (
+      <SavedWorkflowDetailView
+        target={target}
+        agentService={agentService}
+        name={mode.name}
+        projectLabel={project.label}
+        entry={entry}
+        runs={state.runs.filter((run) => run.name === mode.name)}
+        now={now}
+        busy={busyName === mode.name}
+        canOpenRun={Boolean(onOpenWorkflowRun)}
+        onBack={onBack}
+        onRun={() => (entry ? handleRun(entry) : undefined)}
+        onRevise={() => (entry ? handleRevise(entry) : undefined)}
+        onCopyPath={() => (entry ? handleCopyPath(entry) : undefined)}
+        onMove={isLocalProject ? () => (entry ? void handlePromote(entry) : undefined) : undefined}
+        onDelete={() => (entry ? void handleDelete(entry) : undefined)}
+        onOpenRun={(run) => handleOpenRun(run, mode.name)}
+        {...(onOpenWorkflowArtifact === undefined ? {} : { onOpenArtifact: handleOpenArtifact })}
+        onMetaSaved={handleMetaSaved}
+        launchDialog={launchDialog}
+      />
+    );
+  }
+
+  // Listing: The group of uploaded and no legal workflow and no bad file is not rendered (the empty group is hidden), but has still returned the status to the page.
+  if (empty) return null;
+  if (!state.loaded && state.entries.length === 0 && state.invalid.length === 0) return null;
+
+  const invalidCount = state.invalid.length;
+
+  return (
+    <div
+      data-testid={testId(TID_WORKFLOW_PROJECT_GROUP, workspaceKey)}
+      data-workflow-project-current={isCurrent ? "true" : undefined}
+      className="mt-8 first:mt-0"
+    >
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="flex items-center gap-2 text-ui-base font-medium leading-5 text-foreground">
+          <span className="truncate">{project.label}</span>
+          {isCurrent ? (
+            <span className="rounded-sm border border-border px-1.5 py-0.5 text-ui-xs leading-none text-foreground-subtlest">
+              {intl.formatMessage({ id: "workflows.hub.group.current" })}
+            </span>
+          ) : null}
+          {state.entries.length > 0 ? (
+            <span className="font-normal text-foreground-subtlest">{state.entries.length}</span>
+          ) : null}
+        </h3>
+        <Button
+          type="button"
+          size="lg"
+          data-icon="inline-start"
+          data-testid={testId(TID_WORKFLOWS_CREATE_VIA_CHAT, workspaceKey)}
+          onClick={handleCreateViaChat}
+        >
+          <Plus className="size-4" aria-hidden="true" />
+          {intl.formatMessage({ id: "workflows.hub.createViaChat" })}
+        </Button>
+      </div>
+
+      {state.entries.length > 0 ? (
+        <div
+          data-testid={testId(TID_WORKFLOWS_LIST, workspaceKey)}
+          className="mt-5 grid grid-cols-1 auto-rows-[132px] gap-x-4 gap-y-4 lg:grid-cols-2"
+        >
+          {state.entries.map((entry) => (
+            <SavedWorkflowCard
+              key={entry.path}
+              entry={entry}
+              lastRun={lastRuns.get(entry.name)}
+              now={now}
+              busy={busyName === entry.name}
+              onOpen={handleOpen}
+              onRun={handleRun}
+              onRevise={handleRevise}
+              onCopyPath={handleCopyPath}
+              onMove={isLocalProject ? handleCardPromote : undefined}
+              onDelete={handleCardDelete}
+            />
+          ))}
+        </div>
+      ) : null}
+
+      {state.error ? (
+        <p className="mt-4 text-ui-sm text-destructive">
+          {intl.formatMessage({ id: "workflows.hub.loadError" }, { error: state.error })}
+        </p>
+      ) : null}
+
+      {invalidCount === 0 ? null : (
+        <div
+          data-workflows-invalid="true"
+          className="mt-4 space-y-0.5 rounded-lg border border-warning/40 px-2.5 py-2"
+        >
+          <p className="text-ui-sm text-warning">
+            {intl.formatMessage(
+              { id: invalidCount === 1 ? "workflows.hub.invalidOne" : "workflows.hub.invalid" },
+              { count: String(invalidCount) },
+            )}
+          </p>
+          {state.invalid.map((entry) => (
+            <p
+              key={entry.path}
+              className="min-w-0 truncate font-mono text-ui-xs text-foreground-subtlest"
+              title={entry.reason}
+            >
+              {entry.path} — {entry.reason}
+            </p>
+          ))}
+        </div>
+      )}
+
+      {launchDialog}
+    </div>
+  );
+}

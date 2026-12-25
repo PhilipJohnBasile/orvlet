@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "routes": [
+    {
+      "id": "bonsai-image",
+      "label": "Bonsai Image (local MLX)",
+      "on": "local",
+      "command": ["/usr/bin/python3", "scripts/media-tools/orvlet_bonsai_image.py", "--studio-dir", "/models/Bonsai-Image-Demo/vendor/image-studio", "--model-dir", "/models/bonsai-image-ternary-4B-mlx-2bit"],
+      "model": "prism-ml/bonsai-image-ternary-4B-mlx-2bit",
+      "license": "Apache-2.0",
+      "modalities": { "image": { "maxCount": 1 } },
+      "timeoutMinutes": 30
+    },
+    {
+      "id": "glm-image",
+      "label": "GLM-Image (local PyTorch MPS)",
+      "on": "local",
+      "command": ["/usr/bin/python3", "scripts/media-tools/orvlet_glm_image.py", "--model-dir", "/models/GLM-Image"],
+      "model": "zai-org/GLM-Image",
+      "license": "MIT",
+      "modalities": { "image": { "maxCount": 1 } },
+      "timeoutMinutes": 30
+    },
+    {
+      "id": "hunyuan-image",
+      "label": "HunyuanImage 3.0 (local MLX through hymlx)",
+      "on": "local",
+      "command": ["/usr/bin/python3", "scripts/media-tools/orvlet_hunyuan_image.py", "--runner-dir", "/models/hymlx", "--model-dir", "/models/HunyuanImage-3.0-mlx-mixed4-8"],
+      "model": "tencent/HunyuanImage-3.0",
+      "license": "Tencent Hunyuan Community License",
+      "modalities": { "image": { "maxCount": 1 } },
+      "timeoutMinutes": 60
+    }
+  ],
+  "hybrids": []
+}

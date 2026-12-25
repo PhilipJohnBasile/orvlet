@@ -1,0 +1,10 @@
+#!/bin/bash
+# Test shim for tests/remote-files-live-daemons-v153-row-1049.test.ts (ORVLET_TEST_MINIO_PATH): MinIO
+# images are no longer published on public registries, so this runs another real S3-compatible
+# daemon, RustFS (Apache-2.0, docker.io/rustfs/rustfs), in Docker behind MinIO's CLI shape.
+# Accepts: minio server <dir> --address 127.0.0.1:P --console-address 127.0.0.1:C
+export DOCKER_HOST="${DOCKER_HOST:-unix://$HOME/.colima/default/docker.sock}"
+port=""; while [ $# -gt 0 ]; do case "$1" in --address) port="${2##*:}"; shift;; esac; shift; done
+name="orvlet-test-s3-$port"
+exec docker run --rm --init --name "$name" -p "127.0.0.1:$port:9000" \
+  -e RUSTFS_ACCESS_KEY="$MINIO_ROOT_USER" -e RUSTFS_SECRET_KEY="$MINIO_ROOT_PASSWORD" rustfs/rustfs:latest

@@ -1,0 +1,4 @@
+Re: build fails on macOS
+
+Try deleting node_modules and running install again. Also make sure you are on Node 20; older
+versions ignore the engines field. That fixed it for me. Thanks, this worked!

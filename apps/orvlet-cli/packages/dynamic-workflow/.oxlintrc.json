@@ -1,0 +1,18 @@
+{
+  // Extends the root config; root `pnpm lint` and the package `lint` script both pick up this
+  // nested config, so they share one exemption list.
+  //
+  // The analyzer test fixtures (top-level return, top-level for-await, bare agent() calls) are
+  // not valid modules, so they are excluded below.
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "extends": ["../../../../.oxlintrc.json"],
+  "ignorePatterns": [
+    "tests/workflows/**",
+    "tests/graphs/**",
+    "tests/holes/**",
+    "tests/schemas/**",
+    "tests/schema-errors/**"
+  ],
+  // override Out of the document max-lines At the upper time, the module should be dismantled, instead of returning here to the exemption list.
+  "overrides": []
+}

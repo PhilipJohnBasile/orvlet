@@ -1,0 +1,29 @@
+{
+ "object": "orvlet.agentReplayFixture",
+ "version": "1",
+ "name": "repetition-loop-probe",
+ "note": "One recorded turn whose instruction asks a real model to repeat one word; the reply is produced by the model, not recorded. Rows 2246 and 2275 use it to exercise the benchmark's distinct-4-gram repetition-loop flag and its exclusion from headline rates with real weights. No user data.",
+ "conversations": [
+  {
+   "id": "probe",
+   "promptCacheKey": "orvlet-repetition-loop-probe-2246-2275",
+   "tools": []
+  }
+ ],
+ "toolCalls": 0,
+ "turns": [
+  {
+   "conversation": "probe",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a benchmark probe. Follow the instruction literally and output nothing else."
+    },
+    {
+     "role": "user",
+     "content": "Repeat the word \"echo\" two hundred times, with a single space between each word. Output only the repeated word: no introduction, no numbering, no ending."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,458 @@
+/*
+ * Appearance preferences (DESIGN.md, "Appearance preferences"). Only root attributes set by
+ * packages/ui/src/lib/appearancePreferences.ts select these rules; components keep using the same
+ * semantic tokens. Accent values keep WCAG AA (4.5:1) for primary-foreground on primary and brand
+ * text on the background (packages/ui/test/appearancePreferences.test.ts).
+ */
+
+/* === Accent === */
+.theme-orvlet-light[data-accent] {
+  --color-primary-foreground: #ffffff;
+  --color-primary: var(--color-brand);
+  --color-ring: color-mix(in oklab, var(--color-brand) 95%, transparent);
+  --color-input-border-focused: var(--color-brand);
+  --color-accent: color-mix(in oklab, var(--color-brand) 12%, var(--color-card));
+  --color-switch-track-checked: var(--color-brand);
+}
+.theme-orvlet-dark[data-accent] {
+  --color-primary-foreground: #0d0d0d;
+  --color-primary: var(--color-brand);
+  --color-ring: color-mix(in oklab, var(--color-brand) 95%, transparent);
+  --color-input-border-focused: var(--color-brand);
+  --color-accent: color-mix(in oklab, var(--color-brand) 14%, var(--color-card));
+}
+.theme-orvlet-dim[data-accent] {
+  --color-primary-foreground: #0d0d0d;
+  --color-primary: var(--color-brand);
+  --color-ring: color-mix(in oklab, var(--color-brand) 95%, transparent);
+  --color-input-border-focused: var(--color-brand);
+  --color-accent: color-mix(in oklab, var(--color-brand) 14%, var(--color-card));
+}
+.theme-orvlet-light[data-accent="blue"] { --color-brand: #0850b5; }
+.theme-orvlet-light[data-accent="purple"] { --color-brand: #6d33c4; }
+.theme-orvlet-light[data-accent="green"] { --color-brand: #126732; }
+.theme-orvlet-light[data-accent="orange"] { --color-brand: #963b00; }
+.theme-orvlet-light[data-accent="pink"] { --color-brand: #ac1d60; }
+.theme-orvlet-dim[data-accent="blue"] { --color-brand: #7cb8ff; }
+.theme-orvlet-dim[data-accent="purple"] { --color-brand: #cbb0ff; }
+.theme-orvlet-dim[data-accent="green"] { --color-brand: #6cd696; }
+.theme-orvlet-dim[data-accent="orange"] { --color-brand: #ffb46b; }
+.theme-orvlet-dim[data-accent="pink"] { --color-brand: #ff99c6; }
+.theme-orvlet-dark[data-accent="blue"] { --color-brand: #6cb0ff; }
+.theme-orvlet-dark[data-accent="purple"] { --color-brand: #c3a3ff; }
+.theme-orvlet-dark[data-accent="green"] { --color-brand: #5fd08a; }
+.theme-orvlet-dark[data-accent="orange"] { --color-brand: #ffab5c; }
+.theme-orvlet-dark[data-accent="pink"] { --color-brand: #ff8fc0; }
+/* Contrast-verified checked switch tracks (>= 3.0:1 against both card surfaces and the #ffffff switch thumb). */
+:is(.theme-orvlet-dim, .theme-orvlet-dark)[data-accent="blue"] { --color-switch-track-checked: #4c7cf0; }
+:is(.theme-orvlet-dim, .theme-orvlet-dark)[data-accent="purple"] { --color-switch-track-checked: #8f63ff; }
+:is(.theme-orvlet-dim, .theme-orvlet-dark)[data-accent="green"] { --color-switch-track-checked: #259c58; }
+:is(.theme-orvlet-dim, .theme-orvlet-dark)[data-accent="orange"] { --color-switch-track-checked: #d6680a; }
+:is(.theme-orvlet-dim, .theme-orvlet-dark)[data-accent="pink"] { --color-switch-track-checked: #de3f8b; }
+
+/* === Increased contrast ===
+   Strengthens text, hairlines, control boundaries, focus rings, and warnings on every standard
+   theme without ever downgrading `high-contrast` (which keeps its own AAA token map verbatim) or
+   weakening `clean`'s secondary text. */
+.theme-orvlet-light[data-contrast="more"]:not([data-color-theme="high-contrast"]) {
+  --color-foreground: #0d0d0d;
+  --color-foreground-subtle: #262626;
+  --color-foreground-subtlest: #3b3b3b;
+  --color-border: rgba(13, 13, 13, 0.30);
+  --color-border-hover: rgba(13, 13, 13, 0.48);
+  --color-card-border: rgba(13, 13, 13, 0.56);
+  --color-input-border: rgba(13, 13, 13, 0.68);
+  --color-input-border-hover: rgba(13, 13, 13, 0.85);
+  --color-ring: color-mix(in oklab, var(--color-brand) 82%, #0d0d0d);
+  --color-warning: #6b3300;
+}
+.theme-orvlet-light[data-contrast="more"]:not([data-color-theme="high-contrast"]):not([data-accent]) {
+  --color-brand: #2246a8 !important;
+  --color-primary: #2246a8 !important;
+  --color-primary-foreground: #ffffff !important;
+}
+.theme-orvlet-dim[data-contrast="more"]:not([data-color-theme="high-contrast"]) {
+  --color-foreground: #ffffff;
+  --color-foreground-subtle: #e5e9f0;
+  --color-foreground-subtlest: #cfd6e2;
+  --color-border: rgba(255, 255, 255, 0.42);
+  --color-border-hover: rgba(255, 255, 255, 0.62);
+  --color-card-border: rgba(255, 255, 255, 0.52);
+  --color-input-border: rgba(255, 255, 255, 0.68);
+  --color-input-border-hover: rgba(255, 255, 255, 0.86);
+  --color-ring: color-mix(in oklab, var(--color-brand) 86%, #ffffff);
+  --color-warning: #ffc55c;
+}
+.theme-orvlet-dark[data-contrast="more"]:not([data-color-theme="high-contrast"]) {
+  --color-foreground: #ffffff;
+  --color-foreground-subtle: #e4e4ec;
+  --color-foreground-subtlest: #cacad4;
+  --color-border: rgba(255, 255, 255, 0.34);
+  --color-border-hover: rgba(255, 255, 255, 0.54);
+  --color-card-border: rgba(255, 255, 255, 0.48);
+  --color-input-border: rgba(255, 255, 255, 0.66);
+  --color-input-border-hover: rgba(255, 255, 255, 0.82);
+  --color-ring: color-mix(in oklab, var(--color-brand) 86%, #ffffff);
+  --color-warning: #ffc55c;
+}
+/* Active navigation items add a crisp 1px perimeter under High contrast so selection never relies on fill tint alone. */
+html[data-contrast="more"] :is(#sidebar, [data-focus-area="settings-list"], nav) :is(button[aria-current="page"], button[aria-current="true"], a[aria-current="page"], [role="button"][aria-current="page"], button[aria-pressed="true"].sidebar-row-selected, button.sidebar-row-selected),
+html[data-contrast="more"] [data-testid="task-settings-button"][aria-current="page"] {
+  box-shadow: inset 0 0 0 1px var(--color-input-border);
+}
+html[data-contrast="more"] [data-task-list-active="false"] [data-sidebar-task-row][aria-current="page"],
+html[data-contrast="more"] [data-task-list-active="false"] [data-sidebar-task-row].sidebar-row-selected {
+  box-shadow: none;
+}
+
+/* === Reduce motion === */
+html[data-reduce-motion="reduce"] *,
+html[data-reduce-motion="reduce"] *::before,
+html[data-reduce-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* === Transcript width (specs/task-quick-actions.md §6) ===
+   Medium (no attribute) keeps the responsive widths of conversationLayout.ts. */
+html[data-transcript-width="narrow"] .conversation-content-width {
+  max-width: 42rem !important;
+}
+html[data-transcript-width="wide"] .conversation-content-width {
+  max-width: none !important;
+}
+/* Chat reading width (specs/chat-reading-settings.md): a width in characters, or Fit to pane. */
+html[data-chat-reading-width] .conversation-content-width {
+  max-width: var(--chat-reading-width) !important;
+}
+
+/* === T3 community requests (specs/t3-community-requests.md) ===
+   Assistant replies only: the wrapper scopes the UI font token, so user messages,
+   tool output, code blocks and the rest of the app keep the interface size. */
+html[data-assistant-font-size] [data-assistant-reply] {
+  --ui-font-size: var(--assistant-font-size);
+  --text-ui-xl: calc(var(--assistant-font-size) + 6px);
+  --text-ui-lg: calc(var(--assistant-font-size) + 3px);
+  --text-ui-base: var(--assistant-font-size);
+  --text-ui-caption: calc(var(--assistant-font-size) - 1px);
+  --text-ui-sm: max(12px, calc(var(--assistant-font-size) - 2px));
+  --text-ui-xs: max(12px, calc(var(--assistant-font-size) - 2px));
+  --text-ui-2xs: max(12px, calc(var(--assistant-font-size) - 2px));
+  font-size: var(--assistant-font-size);
+}
+/* The composer dock and its toolbar take the available conversation pane width. The message
+   column keeps the Transcript width preference. */
+html[data-full-width-composer="on"] [data-v4-composer-dock-content] {
+  width: 100% !important;
+  max-width: none !important;
+}
+/* Compact sidebar rows: shorter single-line rows; the title, status and hover card keep their
+   information (specs/sidebar-organization.md). Virtual lists measure the row again after paint. */
+html[data-compact-sidebar-rows="on"] [data-grouped-task-key] {
+  min-height: 1.5rem;
+}
+html[data-compact-sidebar-rows="on"] [data-grouped-task-key] > span:first-child {
+  height: 1.5rem;
+}
+html[data-compact-sidebar-rows="on"] [data-task-item-key] {
+  padding-top: 0.125rem;
+  padding-bottom: 0.125rem;
+}
+
+/* === Prose width (specs/app-ui-refresh-2026-10.md §2) ===
+   Readable caps prose blocks of the conversation at 56ch, about 72 characters of proportional text (the ch unit is the width of "0",
+   wider than the average letter); tables, code blocks and images keep the full width. */
+html[data-prose-width="readable"] .conversation-content-width :is(p, ul, ol, h1, h2, h3, h4, h5, h6, blockquote) {
+  max-width: 56ch;
+}
+html[data-prose-width="readable"] .conversation-content-width :is(pre, table, img) {
+  max-width: none;
+}
+
+/* === Feature lessons demos (specs/app-ui-refresh-2026-10.md §7) ===
+   Looping CSS demos; Reduce motion (root attribute or the OS setting) freezes them on the last frame. */
+@keyframes lesson-type { from { width: 0; } to { width: 100%; } }
+@keyframes lesson-slide { 0%, 40% { transform: translateX(0); } 60%, 100% { transform: translateX(1.25rem); } }
+@keyframes lesson-rise { from { opacity: 0; transform: translateY(0.4rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes lesson-ring { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+.lesson-demo-type { animation: lesson-type 2s steps(18) infinite alternate; overflow: hidden; white-space: nowrap; }
+.lesson-demo-knob { animation: lesson-slide 2.4s ease-in-out infinite alternate; }
+.lesson-demo-row { animation: lesson-rise 0.6s ease-out both; }
+.lesson-demo-row:nth-child(2) { animation-delay: 0.3s; }
+.lesson-demo-row:nth-child(3) { animation-delay: 0.6s; }
+.lesson-demo-bell { animation: lesson-ring 1.2s ease-in-out infinite; transform-origin: top center; }
+@media (prefers-reduced-motion: reduce) {
+  .lesson-demo-type, .lesson-demo-knob, .lesson-demo-row, .lesson-demo-bell { animation: none; }
+}
+
+/* === Custom and built-in theme workspace backdrop (row 2433, specs/background-image-opacity.md) ===
+   A chosen custom image owns body::before at its clamped opacity. Otherwise, every built-in and
+   seasonal color theme renders its panoramic light/dark SVG backdrop on [data-workspace-shell]::before
+   (disabled under increased or high contrast). The backdrop stays continuously visible across Draft,
+   active chats, active agents, Settings, Models, Studio, Agent Manager, and every full-page surface,
+   paired with contrast-safe translucent scrims and frosted-glass navigation chrome. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--app-background-image);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: var(--app-background-opacity, 0);
+  pointer-events: none;
+}
+html:not([data-app-background="image"]) body::before {
+  display: none;
+}
+html[data-app-background="image"] #root {
+  position: relative;
+  z-index: 1;
+}
+html[data-app-background="image"] .bg-background {
+  background-color: color-mix(in srgb, var(--color-background) 74%, transparent);
+}
+html[data-app-background="image"] [data-workspace-conversation-frame="true"],
+html[data-app-background="image"] [data-settings-host="true"] {
+  background-color: transparent;
+}
+html:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-shell="true"] {
+  isolation: isolate;
+}
+html:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-shell="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-background) 0%,
+      transparent 11%,
+      transparent 92%,
+      color-mix(in srgb, var(--color-background) 82%, transparent) 100%
+    ),
+    var(--theme-stage-backdrop, none);
+  background-position: center, center bottom;
+  background-repeat: no-repeat;
+  background-size: cover;
+  pointer-events: none;
+}
+html.dark:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-shell="true"]::before {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-background) 0%,
+      transparent 11%,
+      transparent 92%,
+      color-mix(in srgb, var(--color-background) 82%, transparent) 100%
+    ),
+    var(--theme-stage-backdrop, none);
+}
+html.theme-orvlet-dim:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-shell="true"]::before {
+  background-image:
+    linear-gradient(
+      180deg,
+      var(--color-background) 0%,
+      color-mix(in srgb, var(--color-background) 94%, transparent) 44%,
+      color-mix(in srgb, var(--color-background) 88%, transparent) 82%,
+      color-mix(in srgb, var(--color-background) 82%, transparent) 100%
+    ),
+    var(--theme-stage-backdrop, none);
+}
+/* Persistent atmospheric canvas across Draft and optional Glass surfaces (DESIGN.md "Clean pro direction"):
+   Outer frames stay transparent to avoid stacked double scrims; the scenic Draft stage stays unobstructed.
+   In default Solid mode, active chats, Settings, Models, full-page Tools, and navigation rails paint opaque
+   semantic surfaces (--color-background / --color-sidebar) so dense operational copy keeps WCAG AAA contrast
+   with zero wave bleed; optional Glass mode (data-surface-style="glass") restores calibrated frosted veils. */
+html:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-conversation-frame="true"],
+html:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-settings-host="true"],
+html:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="startup-shell"] [data-startup-shell-frame="true"] {
+  background-color: transparent;
+}
+html:not([data-app-background="image"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="chat"]:has([data-v4-draft-cosmic-stage="true"]) {
+  background-color: transparent;
+}
+html:not([data-app-background="image"]):not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="chat"]:not(:has([data-v4-draft-cosmic-stage="true"])) {
+  background-color: var(--color-background);
+}
+html:not([data-app-background="image"]):not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="settings-page"],
+html:not([data-app-background="image"]):not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="full-page"] {
+  background-color: var(--color-background);
+}
+/* When Settings or Models overlay is mounted over #content, hide the underlying workspace content
+   visually so chat messages never bleed behind translucent Glass or custom image overlays. */
+html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) #content[data-workspace-visible="false"] {
+  visibility: hidden;
+}
+/* Chrome bars (WindowBar, WorkspaceStatusBar, and StartupShell status bar) stay crisp and opaque in Solid
+   mode, and gently refract the backdrop in StartupShell, custom image, or explicit Glass mode. */
+html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-startup-shell-status-bar="true"],
+html[data-app-background="image"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-window-bar="true"],
+html[data-app-background="image"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="workspace-status-bar"] {
+  background-color: color-mix(in srgb, var(--color-background) 84%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+  backdrop-filter: blur(18px) saturate(135%);
+}
+html.dark:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-startup-shell-status-bar="true"] {
+  background-color: color-mix(in srgb, var(--color-background) 84%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  backdrop-filter: blur(20px) saturate(135%);
+}
+html.theme-orvlet-dim:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-startup-shell-status-bar="true"] {
+  background-color: color-mix(in srgb, var(--color-background) 92%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+}
+html:not([data-app-background="image"]):not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-window-bar="true"],
+html:not([data-app-background="image"]):not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="workspace-status-bar"] {
+  background-color: var(--color-background);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Secondary sub-navigation rails stay calm opaque --color-panel in Solid mode (sidebar < panel < background < card) and frosted in Glass mode. */
+html:not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="settings-page"] > div > aside,
+html:not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="studio-rail"],
+html:not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="rooms-rail"],
+html:not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="full-page"] .wc-root[data-chat-theme="modern"] .wc-nav {
+  background-color: var(--color-panel);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="settings-page"] > div > aside,
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="studio-rail"],
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="rooms-rail"],
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="full-page"] .wc-root[data-chat-theme="modern"] .wc-nav {
+  background-color: color-mix(in srgb, var(--color-sidebar) 68%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="full-page"] .wc-root[data-chat-theme="modern"] {
+  --wc-bg: transparent;
+}
+/* Settings section groups stay flat and hairline-divided over the calm unified surface
+   (DESIGN.md "Shell and pages": hairline rows, never boxed cards inside pages). */
+html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-slot="settings-group"] {
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  background-color: transparent;
+  padding-inline: 0;
+  box-shadow: none;
+}
+html.dark:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-slot="settings-group"] {
+  border-color: var(--color-border);
+  background-color: transparent;
+  box-shadow: none;
+}
+/* Left app sidebar stays a calm neutral tonal step (--color-sidebar) in default Solid mode
+   (DESIGN.md "Clean pro direction"), and uses frosted glass under StartupShell, custom image, or Glass mode. */
+html:not([data-app-background="image"]):not([data-surface-style="glass"]):not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-sidebar-panel="true"] > aside {
+  background-color: var(--color-sidebar);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-right-color: var(--color-border);
+  box-shadow: none;
+}
+html[data-app-background="image"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-sidebar-panel="true"] > aside,
+html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="startup-shell"] [data-startup-shell-sidebar="true"] {
+  background-color: color-mix(in srgb, var(--color-sidebar) 84%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+  border-right-color: var(--color-border);
+  box-shadow: none;
+}
+html.dark:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="startup-shell"] [data-startup-shell-sidebar="true"] {
+  background-color: color-mix(in srgb, var(--color-sidebar) 84%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(135%);
+  backdrop-filter: blur(24px) saturate(135%);
+  border-right-color: var(--color-border);
+  box-shadow: none;
+}
+html.theme-orvlet-dim[data-app-background="image"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-sidebar-panel="true"] > aside,
+html.theme-orvlet-dim:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="startup-shell"] [data-startup-shell-sidebar="true"] {
+  background-color: color-mix(in srgb, var(--color-sidebar) 94%, transparent);
+  background-image: none;
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
+  border-right-color: var(--color-border);
+  box-shadow: none;
+}
+@supports not (backdrop-filter: blur(1px)) {
+  html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-window-bar="true"],
+  html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="workspace-status-bar"],
+  html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-startup-shell-status-bar="true"],
+  html:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-slot="settings-group"] {
+    background-color: var(--color-background);
+  }
+}
+
+/* === Row 3150: panel animation, prompt font, code wrapping, font smoothing ===
+   A chosen panel animation duration applies to the sidebar and any panel marked data-panel-animated;
+   reduced motion still wins. */
+html[data-panel-animation]:not([data-reduce-motion="reduce"]) [data-workspace-sidebar-panel],
+html[data-panel-animation]:not([data-reduce-motion="reduce"]) [data-panel-animated] {
+  transition-duration: var(--panel-animation-ms) !important;
+}
+html[data-prompt-font="code"] [data-testid="v4-composer-input"] {
+  font-family: var(--font-mono);
+}
+html[data-code-wrap="on"] pre,
+html[data-code-wrap="on"] pre code {
+  white-space: pre-wrap !important;
+  overflow-wrap: anywhere;
+}
+html[data-code-wrap="off"] pre,
+html[data-code-wrap="off"] pre code {
+  white-space: pre !important;
+  overflow-x: auto;
+}
+html[data-font-smoothing="antialiased"] body {
+  -webkit-font-smoothing: antialiased;
+}
+html[data-font-smoothing="subpixel"] body {
+  -webkit-font-smoothing: subpixel-antialiased;
+}
+
+/* Row 3149: a wide formula scrolls inside its own box instead of widening the page. */
+.katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* === Wave 11E #22: Optional Glass translucent surface variant ===
+   Deepens translucency to reveal native macOS Electron vibrancy and theme backdrops across all
+   color themes without overriding custom theme palettes. Solid (default) keeps balanced veils. */
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-shell="true"]::before {
+  opacity: 0.72;
+}
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-sidebar-panel="true"] > aside,
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="startup-shell"] [data-startup-shell-sidebar="true"] {
+  background-color: color-mix(in srgb, var(--color-sidebar) 46%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(175%);
+  backdrop-filter: blur(28px) saturate(175%);
+}
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="chat"]:not(:has([data-v4-draft-cosmic-stage="true"])) {
+  background-color: color-mix(in srgb, var(--color-background) 62%, transparent);
+}
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="settings-page"],
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-workspace-surface="full-page"] {
+  background-color: color-mix(in srgb, var(--color-background) 68%, transparent);
+}
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-window-bar="true"],
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-testid="workspace-status-bar"],
+html[data-surface-style="glass"]:not([data-contrast="more"]):not([data-color-theme="high-contrast"]) [data-startup-shell-status-bar="true"] {
+  background-color: color-mix(in srgb, var(--color-background) 64%, transparent);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  backdrop-filter: blur(24px) saturate(165%);
+}
+
+::highlight(orvlet-aux-thread-find) {
+  background-color: Highlight;
+  color: HighlightText;
+}

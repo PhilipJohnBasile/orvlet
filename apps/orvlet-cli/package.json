@@ -1,0 +1,61 @@
+{
+  "name": "orvlet-cli",
+  "version": "0.16.9",
+  "private": true,
+  "description": "Orvlet agent runtime and command-line interface: the coding agent, its tools and permissions, and the orvlet CLI and terminal UI.",
+  "keywords": ["ai", "llm", "local-first", "coding-agent", "cli", "tui", "mcp"],
+  "homepage": "https://github.com/PhilipJohnBasile/Orvlet#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PhilipJohnBasile/Orvlet.git",
+    "directory": "apps/orvlet-cli"
+  },
+  "bugs": {
+    "url": "https://github.com/PhilipJohnBasile/Orvlet/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "build": "turbo run build",
+    "build:sea": "pnpm --filter @orvlet/cli build:sea",
+    "check": "pnpm registry:check && pnpm typecheck",
+    "clean": "turbo run clean",
+    "cli:build": "pnpm --filter @orvlet/cli build",
+    "cli:dev": "pnpm --filter @orvlet/cli dev",
+    "dev": "pnpm --filter @orvlet/cli dev",
+    "format": "oxfmt --write package.json \"packages/**/*.json\" \"packages/**/*.ts\" \"packages/**/*.mjs\"",
+    "format:check": "oxfmt --check package.json \"packages/**/*.json\" \"packages/**/*.ts\" \"packages/**/*.mjs\"",
+    "lint": "turbo run lint",
+    "lint:count": "node scripts/count-ts-lines.mjs",
+    "lint:fix": "turbo run lint:fix",
+    "prompt-trajectory:model-io": "pnpm --filter @orvlet/prompt-trajectory model-io --",
+    "prompt-trajectory:prompt": "pnpm --filter @orvlet/prompt-trajectory record:prompt --",
+    "registry:check": "node scripts/generate-bash-command-registry.mjs --check",
+    "registry:generate": "node scripts/generate-bash-command-registry.mjs",
+    "release": "node ../../node_modules/release-it/bin/release-it.js --config .release-it.json",
+    "release:dry": "pnpm run release --release-version",
+    "sea": "pnpm --filter @orvlet/cli sea",
+    "typecheck": "pnpm -r --filter '!orvlet-cli' --fail-if-no-match run typecheck"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@withfig/autocomplete": "2.692.3",
+    "@types/node": "^26.0.0",
+    "c8": "^11.0.0",
+    "esbuild": "^0.25.0",
+    "oxfmt": "^0.47.0",
+    "oxlint": "^1.62.0",
+    "postject": "^1.0.0-alpha.6",
+    "tsx": "^4.20.0",
+    "turbo": "^2.4.0",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=26.12.0"
+  },
+  "orvlet": {
+    "seaNodeVersion": "26.12.0"
+  },
+  "packageManager": "pnpm@10.33.2"
+}

@@ -1,0 +1,6 @@
+Hi {{name}},
+
+Thanks for signing up. Confirm your address by clicking the link below. If you did not create an
+account, you can ignore this email.
+
+The team

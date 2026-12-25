@@ -1,0 +1,18 @@
+--- a/Libraries/MLXLMCommon/Load.swift
++++ b/Libraries/MLXLMCommon/Load.swift
+@@ -194,10 +194,11 @@
+     DispatchQueue.concurrentPerform(iterations: items.count) { index in
+         let item = items[index]
+         do {
+-            // Explicitly the CPU stream: `Load` has no GPU implementation and the arrays
+-            // land in unified memory either way. The concurrency comes from evaluating
+-            // disjoint groups from many threads, not from the stream itself.
+-            let (all, metadata) = try loadArraysAndMetadata(url: item.url, stream: .cpu)
++            // The GPU stream selects Orvlet's memory-mapped safetensors path; its buffered
++            // fallback reads on the CPU stream because `Load` has no GPU implementation.
++            // The arrays land in unified memory either way. The concurrency comes from
++            // evaluating disjoint groups from many threads, not from the stream itself.
++            let (all, metadata) = try loadArraysAndMetadata(url: item.url, stream: .gpu)
+ 
+             var selected = [String: MLXArray]()
+             if let names = item.names {

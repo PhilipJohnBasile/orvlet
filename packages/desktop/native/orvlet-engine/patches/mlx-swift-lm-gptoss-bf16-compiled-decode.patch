@@ -1,0 +1,155 @@
+--- a/Libraries/MLXLLM/Models/GPTOSS.swift
++++ b/Libraries/MLXLLM/Models/GPTOSS.swift
+@@ -81,16 +81,20 @@
+ private func swiglu(_ xLinear: MLXArray, _ xGlu: MLXArray, alpha: Float = 1.702, limit: Float = 7.0)
+     -> MLXArray
+ {
+-    var xLinear = xLinear
+-    var xGlu = xGlu
+-    xGlu = clip(xGlu, max: MLXArray(limit))
+-    xLinear = clip(xLinear, min: MLXArray(-limit), max: MLXArray(limit))
++    let dtype = xLinear.dtype
++    let limitArray = MLXArray(limit, dtype: dtype)
++    let negLimitArray = MLXArray(-limit, dtype: dtype)
++    let alphaArray = MLXArray(alpha, dtype: dtype)
++    let oneArray = MLXArray(1.0, dtype: dtype)
+ 
+-    let gluScaled = alpha * xGlu
++    let clippedGlu = clip(xGlu, max: limitArray)
++    let clippedLinear = clip(xLinear, min: negLimitArray, max: limitArray)
++
++    let gluScaled = alphaArray * clippedGlu
+     let sig = sigmoid(gluScaled)
+ 
+-    let outGlu = xGlu * sig
+-    return outGlu * (xLinear + 1)
++    let outGlu = clippedGlu * sig
++    return outGlu * (clippedLinear + oneArray)
+ }
+ 
+ private let compiledSwiglu: @Sendable (MLXArray, MLXArray) -> MLXArray = compile(
+@@ -235,10 +239,62 @@
+             self.rope = YarnRoPE(
+                 dimensions: headDim,
+                 base: config.ropeTheta
++            )
++        }
++    }
++
++    func projectQKV(_ x: MLXArray) -> (MLXArray, MLXArray, MLXArray) {
++        let (B, L) = (x.dim(0), x.dim(1))
++        let D = headDim
++        let q = qProj(x).reshaped(B, L, -1, D).swappedAxes(1, 2)
++        let k = kProj(x).reshaped(B, L, -1, D).swappedAxes(1, 2)
++        let v = vProj(x).reshaped(B, L, -1, D).swappedAxes(1, 2)
++        return (q, k, v)
++    }
++
++    func attentionCacheStep(
++        q: MLXArray,
++        k: MLXArray,
++        v: MLXArray,
++        mask: MLXFast.ScaledDotProductAttentionMaskMode,
++        cache: KVCache?
++    ) -> MLXArray {
++        let offset = cache?.ropeOffset
++        let qRot = applyRotaryPosition(rope, to: q, offset: offset)
++        var kRot = applyRotaryPosition(rope, to: k, offset: offset)
++        var vCur = v
++
++        if let qcache = cache as? QuantizedKVCacheProtocol {
++            let (qKeys, qValues) = qcache.updateQuantized(keys: kRot, values: vCur)
++            return quantizedScaledDotProductAttention(
++                queries: qRot,
++                quantizedKeys: qKeys,
++                quantizedValues: qValues,
++                scale: smScale,
++                mask: mask,
++                groupSize: qcache.groupSize,
++                bits: qcache.bits,
++                mode: qcache.mode
+             )
+         }
++
++        if let cache {
++            (kRot, vCur) = cache.update(keys: kRot, values: vCur)
++        }
++
++        return MLXFast.scaledDotProductAttention(
++            queries: qRot, keys: kRot, values: vCur,
++            scale: smScale,
++            mask: mask,
++            sinks: sinks)
+     }
+ 
++    func mergeAndProject(_ vHat: MLXArray) -> MLXArray {
++        let B = vHat.dim(0)
++        let L = vHat.dim(2)
++        return oProj(vHat.swappedAxes(1, 2).reshaped(B, L, -1))
++    }
++
+     public func callAsFunction(
+         _ x: MLXArray,
+         mask: MLXFast.ScaledDotProductAttentionMaskMode,
+@@ -312,6 +368,15 @@
+         _router.wrappedValue = Linear(config.hiddenSize, config.localExperts, bias: true)
+     }
+ 
++    func forwardUnprobed(_ x: MLXArray) -> MLXArray {
++        let g = router(x)
++        let (experts, indices) = mlxTopK(g, k: numExpertsPerTok, axis: -1)
++        let stopIndices = MLX.stopGradient(indices)
++        let expertWeights = softmax(experts, axis: -1, precise: true)
++        let expertOut = self.experts(x, stopIndices)
++        return weightedExpertSum(expertOut, expertWeights.asType(expertOut.dtype))
++    }
++
+     public func callAsFunction(_ x: MLXArray) -> MLXArray {
+         let g = router(x)
+         let (experts, indices) = mlxTopK(g, k: numExpertsPerTok, axis: -1)
+@@ -319,10 +384,8 @@
+         let expertWeights = softmax(experts, axis: -1, precise: true)
+         OrvletForwardStageProbe.mark(.router, stopIndices)
+ 
+-        var x = self.experts(x, stopIndices)
+-
+-        x = x * expandedDimensions(expertWeights, axis: -1)
+-        let out = x.sum(axis: -2)
++        let expertOut = self.experts(x, stopIndices)
++        let out = weightedExpertSum(expertOut, expertWeights.asType(expertOut.dtype))
+         OrvletForwardStageProbe.mark(.expertCompute, out)
+         return out
+     }
+@@ -334,6 +397,18 @@
+     @ModuleInfo(key: "input_layernorm") var inputLayerNorm: RMSNorm
+     @ModuleInfo(key: "post_attention_layernorm") var postAttentionLayerNorm: RMSNorm
+ 
++    private let compiledAttentionPre = CompiledTrace<GPTOSSTransformerBlock> { block, arguments in
++        let (q, k, v) = block.selfAttn.projectQKV(block.inputLayerNorm(arguments[0]))
++        return [q, k, v]
++    }
++
++    private let compiledAttentionPost = CompiledTrace<GPTOSSTransformerBlock> { block, arguments in
++        let attended = block.selfAttn.mergeAndProject(arguments[1])
++        let h = arguments[0] + attended
++        let mlpOut = block.mlp.forwardUnprobed(block.postAttentionLayerNorm(h))
++        return [h + mlpOut]
++    }
++
+     public init(_ config: GPTOSSConfiguration) {
+         _selfAttn.wrappedValue = AttentionBlock(config)
+         _mlp.wrappedValue = MLPBlock(config)
+@@ -348,6 +423,13 @@
+         mask: MLXFast.ScaledDotProductAttentionMaskMode,
+         cache: KVCache? = nil
+     ) -> MLXArray {
++        if x.dim(1) == 1, OrvletForwardStageProbe.recording == nil {
++            let qkv = compiledAttentionPre(self, [x])
++            let vHat = selfAttn.attentionCacheStep(
++                q: qkv[0], k: qkv[1], v: qkv[2], mask: mask, cache: cache)
++            return compiledAttentionPost(self, [x, vHat])[0]
++        }
++
+         let normed = inputLayerNorm(x)
+         OrvletForwardStageProbe.mark(.normalization, normed)
+         let attended = selfAttn(normed, mask: mask, cache: cache)

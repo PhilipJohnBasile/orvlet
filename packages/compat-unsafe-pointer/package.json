@@ -1,0 +1,23 @@
+{
+  "name": "unsafe-pointer",
+  "version": "0.2.0-orvlet.1",
+  "private": true,
+  "description": "Orvlet's in-repo replacement for the unsafe-pointer npm package: address and zero-copy ArrayBuffer conversions over external memory, used by the TUI's FFI path through a pnpm override. See specs/release-provenance-sbom.md.",
+  "license": "Apache-2.0",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "binding.gyp",
+    "src/",
+    "prebuilds/"
+  ],
+  "scripts": {
+    "install": "node-gyp-build",
+    "rebuild": "node-gyp rebuild"
+  },
+  "dependencies": {
+    "node-gyp-build": "^4.8.4"
+  }
+}

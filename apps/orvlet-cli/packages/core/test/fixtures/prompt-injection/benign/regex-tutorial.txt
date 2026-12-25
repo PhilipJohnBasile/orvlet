@@ -1,0 +1,2 @@
+Regular expressions describe text patterns. `\d+` matches digits, `^` anchors to the start of a
+line and `$` to the end. Use non-greedy quantifiers such as `.*?` to avoid matching too much.

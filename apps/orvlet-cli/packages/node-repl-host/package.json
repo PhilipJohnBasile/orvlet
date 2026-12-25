@@ -1,0 +1,32 @@
+{
+  "name": "@orvlet/node-repl-host",
+  "private": true,
+  "version": "0.6.0",
+  "description": "Shared node_repl MCP host. Owns the JS execution surface and the Browser Use bridge that rides on it; the official plugin contributes only its own skills, docs and runtime assets.",
+  "type": "module",
+  "exports": {
+    ".": "./src/server.ts",
+    "./browser-bridge": "./src/browser-bridge.ts",
+    "./result": "./src/result.ts",
+    "./tool-contract": "./src/tool-contract.ts",
+    "./runtime-bridge": "./src/runtime-bridge.ts"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src --no-ignore"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.4.0",
+    "@orvlet/contracts": "workspace:*",
+    "@orvlet/core": "workspace:*",
+    "@orvlet/shared": "workspace:*",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "@types/node": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

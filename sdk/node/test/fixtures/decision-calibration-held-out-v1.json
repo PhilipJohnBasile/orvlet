@@ -1,0 +1,3379 @@
+{
+ "format": "orvlet.decision-calibration-fixture",
+ "version": 1,
+ "row": 1432,
+ "source": {
+  "authority": "owned",
+  "reference": "Deterministic seeded synthetic label set authored for row 1432 (seed 1432); model probabilities are overconfident transforms of latent true probabilities",
+  "reviewer": "Orvlet fixture author"
+ },
+ "question": {
+  "id": "decision",
+  "labels": [
+   "yes",
+   "no"
+  ]
+ },
+ "examples": [
+  {
+   "id": "calibration-000",
+   "split": "calibration",
+   "state": "Held-out fixture example 0 (row 1432 v1)",
+   "pYes": 0.8472,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-001",
+   "split": "calibration",
+   "state": "Held-out fixture example 1 (row 1432 v1)",
+   "pYes": 0.932,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-002",
+   "split": "calibration",
+   "state": "Held-out fixture example 2 (row 1432 v1)",
+   "pYes": 0.4576,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-003",
+   "split": "calibration",
+   "state": "Held-out fixture example 3 (row 1432 v1)",
+   "pYes": 0.9368,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-004",
+   "split": "calibration",
+   "state": "Held-out fixture example 4 (row 1432 v1)",
+   "pYes": 0.0018,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-005",
+   "split": "calibration",
+   "state": "Held-out fixture example 5 (row 1432 v1)",
+   "pYes": 0.2791,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-006",
+   "split": "calibration",
+   "state": "Held-out fixture example 6 (row 1432 v1)",
+   "pYes": 0.5492,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-007",
+   "split": "calibration",
+   "state": "Held-out fixture example 7 (row 1432 v1)",
+   "pYes": 0.1362,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-008",
+   "split": "calibration",
+   "state": "Held-out fixture example 8 (row 1432 v1)",
+   "pYes": 0.1488,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-009",
+   "split": "calibration",
+   "state": "Held-out fixture example 9 (row 1432 v1)",
+   "pYes": 0.632,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-010",
+   "split": "calibration",
+   "state": "Held-out fixture example 10 (row 1432 v1)",
+   "pYes": 0.6676,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-011",
+   "split": "calibration",
+   "state": "Held-out fixture example 11 (row 1432 v1)",
+   "pYes": 0.528,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-012",
+   "split": "calibration",
+   "state": "Held-out fixture example 12 (row 1432 v1)",
+   "pYes": 0.261,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-013",
+   "split": "calibration",
+   "state": "Held-out fixture example 13 (row 1432 v1)",
+   "pYes": 0.0301,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-014",
+   "split": "calibration",
+   "state": "Held-out fixture example 14 (row 1432 v1)",
+   "pYes": 0.9202,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-015",
+   "split": "calibration",
+   "state": "Held-out fixture example 15 (row 1432 v1)",
+   "pYes": 0.3795,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-016",
+   "split": "calibration",
+   "state": "Held-out fixture example 16 (row 1432 v1)",
+   "pYes": 0.0679,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-017",
+   "split": "calibration",
+   "state": "Held-out fixture example 17 (row 1432 v1)",
+   "pYes": 0.9573,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-018",
+   "split": "calibration",
+   "state": "Held-out fixture example 18 (row 1432 v1)",
+   "pYes": 0.0214,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-019",
+   "split": "calibration",
+   "state": "Held-out fixture example 19 (row 1432 v1)",
+   "pYes": 0.984,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-020",
+   "split": "calibration",
+   "state": "Held-out fixture example 20 (row 1432 v1)",
+   "pYes": 0.7796,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-021",
+   "split": "calibration",
+   "state": "Held-out fixture example 21 (row 1432 v1)",
+   "pYes": 0.9737,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-022",
+   "split": "calibration",
+   "state": "Held-out fixture example 22 (row 1432 v1)",
+   "pYes": 0.7378,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-023",
+   "split": "calibration",
+   "state": "Held-out fixture example 23 (row 1432 v1)",
+   "pYes": 0.7872,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-024",
+   "split": "calibration",
+   "state": "Held-out fixture example 24 (row 1432 v1)",
+   "pYes": 0.0216,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-025",
+   "split": "calibration",
+   "state": "Held-out fixture example 25 (row 1432 v1)",
+   "pYes": 0.3161,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-026",
+   "split": "calibration",
+   "state": "Held-out fixture example 26 (row 1432 v1)",
+   "pYes": 0.07,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-027",
+   "split": "calibration",
+   "state": "Held-out fixture example 27 (row 1432 v1)",
+   "pYes": 0.7205,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-028",
+   "split": "calibration",
+   "state": "Held-out fixture example 28 (row 1432 v1)",
+   "pYes": 0.2321,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-029",
+   "split": "calibration",
+   "state": "Held-out fixture example 29 (row 1432 v1)",
+   "pYes": 0.979,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-030",
+   "split": "calibration",
+   "state": "Held-out fixture example 30 (row 1432 v1)",
+   "pYes": 0.4188,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-031",
+   "split": "calibration",
+   "state": "Held-out fixture example 31 (row 1432 v1)",
+   "pYes": 0.8176,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-032",
+   "split": "calibration",
+   "state": "Held-out fixture example 32 (row 1432 v1)",
+   "pYes": 0.3372,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-033",
+   "split": "calibration",
+   "state": "Held-out fixture example 33 (row 1432 v1)",
+   "pYes": 0.864,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-034",
+   "split": "calibration",
+   "state": "Held-out fixture example 34 (row 1432 v1)",
+   "pYes": 0.7262,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-035",
+   "split": "calibration",
+   "state": "Held-out fixture example 35 (row 1432 v1)",
+   "pYes": 0.7972,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-036",
+   "split": "calibration",
+   "state": "Held-out fixture example 36 (row 1432 v1)",
+   "pYes": 0.8936,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-037",
+   "split": "calibration",
+   "state": "Held-out fixture example 37 (row 1432 v1)",
+   "pYes": 0.7998,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-038",
+   "split": "calibration",
+   "state": "Held-out fixture example 38 (row 1432 v1)",
+   "pYes": 0.4656,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-039",
+   "split": "calibration",
+   "state": "Held-out fixture example 39 (row 1432 v1)",
+   "pYes": 0.9593,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-040",
+   "split": "calibration",
+   "state": "Held-out fixture example 40 (row 1432 v1)",
+   "pYes": 0.177,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-041",
+   "split": "calibration",
+   "state": "Held-out fixture example 41 (row 1432 v1)",
+   "pYes": 0.6905,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-042",
+   "split": "calibration",
+   "state": "Held-out fixture example 42 (row 1432 v1)",
+   "pYes": 0.8594,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-043",
+   "split": "calibration",
+   "state": "Held-out fixture example 43 (row 1432 v1)",
+   "pYes": 0.2099,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-044",
+   "split": "calibration",
+   "state": "Held-out fixture example 44 (row 1432 v1)",
+   "pYes": 0.7836,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-045",
+   "split": "calibration",
+   "state": "Held-out fixture example 45 (row 1432 v1)",
+   "pYes": 0.1244,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-046",
+   "split": "calibration",
+   "state": "Held-out fixture example 46 (row 1432 v1)",
+   "pYes": 0.2575,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-047",
+   "split": "calibration",
+   "state": "Held-out fixture example 47 (row 1432 v1)",
+   "pYes": 0.0052,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-048",
+   "split": "calibration",
+   "state": "Held-out fixture example 48 (row 1432 v1)",
+   "pYes": 0.4619,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-049",
+   "split": "calibration",
+   "state": "Held-out fixture example 49 (row 1432 v1)",
+   "pYes": 0.5366,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-050",
+   "split": "calibration",
+   "state": "Held-out fixture example 50 (row 1432 v1)",
+   "pYes": 0.251,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-051",
+   "split": "calibration",
+   "state": "Held-out fixture example 51 (row 1432 v1)",
+   "pYes": 0.1008,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-052",
+   "split": "calibration",
+   "state": "Held-out fixture example 52 (row 1432 v1)",
+   "pYes": 0.1745,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-053",
+   "split": "calibration",
+   "state": "Held-out fixture example 53 (row 1432 v1)",
+   "pYes": 0.8233,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-054",
+   "split": "calibration",
+   "state": "Held-out fixture example 54 (row 1432 v1)",
+   "pYes": 0.444,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-055",
+   "split": "calibration",
+   "state": "Held-out fixture example 55 (row 1432 v1)",
+   "pYes": 0.9412,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-056",
+   "split": "calibration",
+   "state": "Held-out fixture example 56 (row 1432 v1)",
+   "pYes": 0.4723,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-057",
+   "split": "calibration",
+   "state": "Held-out fixture example 57 (row 1432 v1)",
+   "pYes": 0.7306,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-058",
+   "split": "calibration",
+   "state": "Held-out fixture example 58 (row 1432 v1)",
+   "pYes": 0.0781,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-059",
+   "split": "calibration",
+   "state": "Held-out fixture example 59 (row 1432 v1)",
+   "pYes": 0.1545,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-060",
+   "split": "calibration",
+   "state": "Held-out fixture example 60 (row 1432 v1)",
+   "pYes": 0.4446,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-061",
+   "split": "calibration",
+   "state": "Held-out fixture example 61 (row 1432 v1)",
+   "pYes": 0.8654,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-062",
+   "split": "calibration",
+   "state": "Held-out fixture example 62 (row 1432 v1)",
+   "pYes": 0.0714,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-063",
+   "split": "calibration",
+   "state": "Held-out fixture example 63 (row 1432 v1)",
+   "pYes": 0.244,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-064",
+   "split": "calibration",
+   "state": "Held-out fixture example 64 (row 1432 v1)",
+   "pYes": 0.5731,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-065",
+   "split": "calibration",
+   "state": "Held-out fixture example 65 (row 1432 v1)",
+   "pYes": 0.254,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-066",
+   "split": "calibration",
+   "state": "Held-out fixture example 66 (row 1432 v1)",
+   "pYes": 0.0805,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-067",
+   "split": "calibration",
+   "state": "Held-out fixture example 67 (row 1432 v1)",
+   "pYes": 0.9726,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-068",
+   "split": "calibration",
+   "state": "Held-out fixture example 68 (row 1432 v1)",
+   "pYes": 0.0475,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-069",
+   "split": "calibration",
+   "state": "Held-out fixture example 69 (row 1432 v1)",
+   "pYes": 0.033,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-070",
+   "split": "calibration",
+   "state": "Held-out fixture example 70 (row 1432 v1)",
+   "pYes": 0.0157,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-071",
+   "split": "calibration",
+   "state": "Held-out fixture example 71 (row 1432 v1)",
+   "pYes": 0.112,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-072",
+   "split": "calibration",
+   "state": "Held-out fixture example 72 (row 1432 v1)",
+   "pYes": 0.955,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-073",
+   "split": "calibration",
+   "state": "Held-out fixture example 73 (row 1432 v1)",
+   "pYes": 0.1568,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-074",
+   "split": "calibration",
+   "state": "Held-out fixture example 74 (row 1432 v1)",
+   "pYes": 0.3584,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-075",
+   "split": "calibration",
+   "state": "Held-out fixture example 75 (row 1432 v1)",
+   "pYes": 0.9311,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-076",
+   "split": "calibration",
+   "state": "Held-out fixture example 76 (row 1432 v1)",
+   "pYes": 0.411,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-077",
+   "split": "calibration",
+   "state": "Held-out fixture example 77 (row 1432 v1)",
+   "pYes": 0.903,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-078",
+   "split": "calibration",
+   "state": "Held-out fixture example 78 (row 1432 v1)",
+   "pYes": 0.8257,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-079",
+   "split": "calibration",
+   "state": "Held-out fixture example 79 (row 1432 v1)",
+   "pYes": 0.0676,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-080",
+   "split": "calibration",
+   "state": "Held-out fixture example 80 (row 1432 v1)",
+   "pYes": 0.917,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-081",
+   "split": "calibration",
+   "state": "Held-out fixture example 81 (row 1432 v1)",
+   "pYes": 0.5639,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-082",
+   "split": "calibration",
+   "state": "Held-out fixture example 82 (row 1432 v1)",
+   "pYes": 0.1327,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-083",
+   "split": "calibration",
+   "state": "Held-out fixture example 83 (row 1432 v1)",
+   "pYes": 0.4064,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-084",
+   "split": "calibration",
+   "state": "Held-out fixture example 84 (row 1432 v1)",
+   "pYes": 0.232,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-085",
+   "split": "calibration",
+   "state": "Held-out fixture example 85 (row 1432 v1)",
+   "pYes": 0.896,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-086",
+   "split": "calibration",
+   "state": "Held-out fixture example 86 (row 1432 v1)",
+   "pYes": 0.1956,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-087",
+   "split": "calibration",
+   "state": "Held-out fixture example 87 (row 1432 v1)",
+   "pYes": 0.942,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-088",
+   "split": "calibration",
+   "state": "Held-out fixture example 88 (row 1432 v1)",
+   "pYes": 0.5228,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-089",
+   "split": "calibration",
+   "state": "Held-out fixture example 89 (row 1432 v1)",
+   "pYes": 0.2952,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-090",
+   "split": "calibration",
+   "state": "Held-out fixture example 90 (row 1432 v1)",
+   "pYes": 0.7406,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-091",
+   "split": "calibration",
+   "state": "Held-out fixture example 91 (row 1432 v1)",
+   "pYes": 0.3637,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-092",
+   "split": "calibration",
+   "state": "Held-out fixture example 92 (row 1432 v1)",
+   "pYes": 0.7967,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-093",
+   "split": "calibration",
+   "state": "Held-out fixture example 93 (row 1432 v1)",
+   "pYes": 0.2205,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-094",
+   "split": "calibration",
+   "state": "Held-out fixture example 94 (row 1432 v1)",
+   "pYes": 0.9933,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-095",
+   "split": "calibration",
+   "state": "Held-out fixture example 95 (row 1432 v1)",
+   "pYes": 0.2301,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-096",
+   "split": "calibration",
+   "state": "Held-out fixture example 96 (row 1432 v1)",
+   "pYes": 0.8621,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-097",
+   "split": "calibration",
+   "state": "Held-out fixture example 97 (row 1432 v1)",
+   "pYes": 0.0857,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-098",
+   "split": "calibration",
+   "state": "Held-out fixture example 98 (row 1432 v1)",
+   "pYes": 0.4498,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-099",
+   "split": "calibration",
+   "state": "Held-out fixture example 99 (row 1432 v1)",
+   "pYes": 0.0127,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-100",
+   "split": "calibration",
+   "state": "Held-out fixture example 100 (row 1432 v1)",
+   "pYes": 0.0412,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-101",
+   "split": "calibration",
+   "state": "Held-out fixture example 101 (row 1432 v1)",
+   "pYes": 0.0926,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-102",
+   "split": "calibration",
+   "state": "Held-out fixture example 102 (row 1432 v1)",
+   "pYes": 0.3663,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-103",
+   "split": "calibration",
+   "state": "Held-out fixture example 103 (row 1432 v1)",
+   "pYes": 0.5671,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-104",
+   "split": "calibration",
+   "state": "Held-out fixture example 104 (row 1432 v1)",
+   "pYes": 0.1089,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-105",
+   "split": "calibration",
+   "state": "Held-out fixture example 105 (row 1432 v1)",
+   "pYes": 0.4048,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-106",
+   "split": "calibration",
+   "state": "Held-out fixture example 106 (row 1432 v1)",
+   "pYes": 0.0144,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-107",
+   "split": "calibration",
+   "state": "Held-out fixture example 107 (row 1432 v1)",
+   "pYes": 0.2128,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-108",
+   "split": "calibration",
+   "state": "Held-out fixture example 108 (row 1432 v1)",
+   "pYes": 0.1346,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-109",
+   "split": "calibration",
+   "state": "Held-out fixture example 109 (row 1432 v1)",
+   "pYes": 0.0857,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-110",
+   "split": "calibration",
+   "state": "Held-out fixture example 110 (row 1432 v1)",
+   "pYes": 0.4672,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-111",
+   "split": "calibration",
+   "state": "Held-out fixture example 111 (row 1432 v1)",
+   "pYes": 0.2068,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-112",
+   "split": "calibration",
+   "state": "Held-out fixture example 112 (row 1432 v1)",
+   "pYes": 0.1485,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-113",
+   "split": "calibration",
+   "state": "Held-out fixture example 113 (row 1432 v1)",
+   "pYes": 0.5858,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-114",
+   "split": "calibration",
+   "state": "Held-out fixture example 114 (row 1432 v1)",
+   "pYes": 0.001,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-115",
+   "split": "calibration",
+   "state": "Held-out fixture example 115 (row 1432 v1)",
+   "pYes": 0.4429,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-116",
+   "split": "calibration",
+   "state": "Held-out fixture example 116 (row 1432 v1)",
+   "pYes": 0.2403,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-117",
+   "split": "calibration",
+   "state": "Held-out fixture example 117 (row 1432 v1)",
+   "pYes": 0.1694,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-118",
+   "split": "calibration",
+   "state": "Held-out fixture example 118 (row 1432 v1)",
+   "pYes": 0.8629,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-119",
+   "split": "calibration",
+   "state": "Held-out fixture example 119 (row 1432 v1)",
+   "pYes": 0.5909,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-120",
+   "split": "calibration",
+   "state": "Held-out fixture example 120 (row 1432 v1)",
+   "pYes": 0.8255,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-121",
+   "split": "calibration",
+   "state": "Held-out fixture example 121 (row 1432 v1)",
+   "pYes": 0.0555,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-122",
+   "split": "calibration",
+   "state": "Held-out fixture example 122 (row 1432 v1)",
+   "pYes": 0.9573,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-123",
+   "split": "calibration",
+   "state": "Held-out fixture example 123 (row 1432 v1)",
+   "pYes": 0.0025,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-124",
+   "split": "calibration",
+   "state": "Held-out fixture example 124 (row 1432 v1)",
+   "pYes": 0.9715,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-125",
+   "split": "calibration",
+   "state": "Held-out fixture example 125 (row 1432 v1)",
+   "pYes": 0.9128,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-126",
+   "split": "calibration",
+   "state": "Held-out fixture example 126 (row 1432 v1)",
+   "pYes": 0.2132,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-127",
+   "split": "calibration",
+   "state": "Held-out fixture example 127 (row 1432 v1)",
+   "pYes": 0.5648,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-128",
+   "split": "calibration",
+   "state": "Held-out fixture example 128 (row 1432 v1)",
+   "pYes": 0.856,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-129",
+   "split": "calibration",
+   "state": "Held-out fixture example 129 (row 1432 v1)",
+   "pYes": 0.145,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-130",
+   "split": "calibration",
+   "state": "Held-out fixture example 130 (row 1432 v1)",
+   "pYes": 0.9611,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-131",
+   "split": "calibration",
+   "state": "Held-out fixture example 131 (row 1432 v1)",
+   "pYes": 0.7454,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-132",
+   "split": "calibration",
+   "state": "Held-out fixture example 132 (row 1432 v1)",
+   "pYes": 0.3381,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-133",
+   "split": "calibration",
+   "state": "Held-out fixture example 133 (row 1432 v1)",
+   "pYes": 0.2945,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-134",
+   "split": "calibration",
+   "state": "Held-out fixture example 134 (row 1432 v1)",
+   "pYes": 0.5724,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-135",
+   "split": "calibration",
+   "state": "Held-out fixture example 135 (row 1432 v1)",
+   "pYes": 0.5985,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-136",
+   "split": "calibration",
+   "state": "Held-out fixture example 136 (row 1432 v1)",
+   "pYes": 0.7877,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-137",
+   "split": "calibration",
+   "state": "Held-out fixture example 137 (row 1432 v1)",
+   "pYes": 0.8578,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-138",
+   "split": "calibration",
+   "state": "Held-out fixture example 138 (row 1432 v1)",
+   "pYes": 0.0042,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-139",
+   "split": "calibration",
+   "state": "Held-out fixture example 139 (row 1432 v1)",
+   "pYes": 0.4343,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-140",
+   "split": "calibration",
+   "state": "Held-out fixture example 140 (row 1432 v1)",
+   "pYes": 0.7564,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-141",
+   "split": "calibration",
+   "state": "Held-out fixture example 141 (row 1432 v1)",
+   "pYes": 0.8195,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-142",
+   "split": "calibration",
+   "state": "Held-out fixture example 142 (row 1432 v1)",
+   "pYes": 0.8668,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-143",
+   "split": "calibration",
+   "state": "Held-out fixture example 143 (row 1432 v1)",
+   "pYes": 0.9797,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-144",
+   "split": "calibration",
+   "state": "Held-out fixture example 144 (row 1432 v1)",
+   "pYes": 0.7515,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-145",
+   "split": "calibration",
+   "state": "Held-out fixture example 145 (row 1432 v1)",
+   "pYes": 0.4359,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-146",
+   "split": "calibration",
+   "state": "Held-out fixture example 146 (row 1432 v1)",
+   "pYes": 0.2561,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-147",
+   "split": "calibration",
+   "state": "Held-out fixture example 147 (row 1432 v1)",
+   "pYes": 0.9138,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-148",
+   "split": "calibration",
+   "state": "Held-out fixture example 148 (row 1432 v1)",
+   "pYes": 0.8771,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-149",
+   "split": "calibration",
+   "state": "Held-out fixture example 149 (row 1432 v1)",
+   "pYes": 0.7352,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-150",
+   "split": "calibration",
+   "state": "Held-out fixture example 150 (row 1432 v1)",
+   "pYes": 0.2486,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-151",
+   "split": "calibration",
+   "state": "Held-out fixture example 151 (row 1432 v1)",
+   "pYes": 0.5095,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-152",
+   "split": "calibration",
+   "state": "Held-out fixture example 152 (row 1432 v1)",
+   "pYes": 0.9234,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-153",
+   "split": "calibration",
+   "state": "Held-out fixture example 153 (row 1432 v1)",
+   "pYes": 0.0222,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-154",
+   "split": "calibration",
+   "state": "Held-out fixture example 154 (row 1432 v1)",
+   "pYes": 0.8492,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-155",
+   "split": "calibration",
+   "state": "Held-out fixture example 155 (row 1432 v1)",
+   "pYes": 0.3951,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-156",
+   "split": "calibration",
+   "state": "Held-out fixture example 156 (row 1432 v1)",
+   "pYes": 0.8646,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-157",
+   "split": "calibration",
+   "state": "Held-out fixture example 157 (row 1432 v1)",
+   "pYes": 0.1888,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-158",
+   "split": "calibration",
+   "state": "Held-out fixture example 158 (row 1432 v1)",
+   "pYes": 0.1449,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-159",
+   "split": "calibration",
+   "state": "Held-out fixture example 159 (row 1432 v1)",
+   "pYes": 0.7538,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-160",
+   "split": "calibration",
+   "state": "Held-out fixture example 160 (row 1432 v1)",
+   "pYes": 0.2216,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-161",
+   "split": "calibration",
+   "state": "Held-out fixture example 161 (row 1432 v1)",
+   "pYes": 0.5106,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-162",
+   "split": "calibration",
+   "state": "Held-out fixture example 162 (row 1432 v1)",
+   "pYes": 0.4841,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-163",
+   "split": "calibration",
+   "state": "Held-out fixture example 163 (row 1432 v1)",
+   "pYes": 0.3496,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-164",
+   "split": "calibration",
+   "state": "Held-out fixture example 164 (row 1432 v1)",
+   "pYes": 0.9977,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-165",
+   "split": "calibration",
+   "state": "Held-out fixture example 165 (row 1432 v1)",
+   "pYes": 0.0031,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-166",
+   "split": "calibration",
+   "state": "Held-out fixture example 166 (row 1432 v1)",
+   "pYes": 0.8304,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-167",
+   "split": "calibration",
+   "state": "Held-out fixture example 167 (row 1432 v1)",
+   "pYes": 0.9434,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-168",
+   "split": "calibration",
+   "state": "Held-out fixture example 168 (row 1432 v1)",
+   "pYes": 0.994,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-169",
+   "split": "calibration",
+   "state": "Held-out fixture example 169 (row 1432 v1)",
+   "pYes": 0.7667,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-170",
+   "split": "calibration",
+   "state": "Held-out fixture example 170 (row 1432 v1)",
+   "pYes": 0.0069,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-171",
+   "split": "calibration",
+   "state": "Held-out fixture example 171 (row 1432 v1)",
+   "pYes": 0.6384,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-172",
+   "split": "calibration",
+   "state": "Held-out fixture example 172 (row 1432 v1)",
+   "pYes": 0.5884,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-173",
+   "split": "calibration",
+   "state": "Held-out fixture example 173 (row 1432 v1)",
+   "pYes": 0.8659,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-174",
+   "split": "calibration",
+   "state": "Held-out fixture example 174 (row 1432 v1)",
+   "pYes": 0.0078,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-175",
+   "split": "calibration",
+   "state": "Held-out fixture example 175 (row 1432 v1)",
+   "pYes": 0.8204,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-176",
+   "split": "calibration",
+   "state": "Held-out fixture example 176 (row 1432 v1)",
+   "pYes": 0.5902,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-177",
+   "split": "calibration",
+   "state": "Held-out fixture example 177 (row 1432 v1)",
+   "pYes": 0.8376,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-178",
+   "split": "calibration",
+   "state": "Held-out fixture example 178 (row 1432 v1)",
+   "pYes": 0.2305,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-179",
+   "split": "calibration",
+   "state": "Held-out fixture example 179 (row 1432 v1)",
+   "pYes": 0.1283,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-180",
+   "split": "calibration",
+   "state": "Held-out fixture example 180 (row 1432 v1)",
+   "pYes": 0.8586,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-181",
+   "split": "calibration",
+   "state": "Held-out fixture example 181 (row 1432 v1)",
+   "pYes": 0.8356,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-182",
+   "split": "calibration",
+   "state": "Held-out fixture example 182 (row 1432 v1)",
+   "pYes": 0.0428,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-183",
+   "split": "calibration",
+   "state": "Held-out fixture example 183 (row 1432 v1)",
+   "pYes": 0.3087,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-184",
+   "split": "calibration",
+   "state": "Held-out fixture example 184 (row 1432 v1)",
+   "pYes": 0.1275,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-185",
+   "split": "calibration",
+   "state": "Held-out fixture example 185 (row 1432 v1)",
+   "pYes": 0.8007,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-186",
+   "split": "calibration",
+   "state": "Held-out fixture example 186 (row 1432 v1)",
+   "pYes": 0.2631,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-187",
+   "split": "calibration",
+   "state": "Held-out fixture example 187 (row 1432 v1)",
+   "pYes": 0.9836,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-188",
+   "split": "calibration",
+   "state": "Held-out fixture example 188 (row 1432 v1)",
+   "pYes": 0.988,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-189",
+   "split": "calibration",
+   "state": "Held-out fixture example 189 (row 1432 v1)",
+   "pYes": 0.1069,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-190",
+   "split": "calibration",
+   "state": "Held-out fixture example 190 (row 1432 v1)",
+   "pYes": 0.1707,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-191",
+   "split": "calibration",
+   "state": "Held-out fixture example 191 (row 1432 v1)",
+   "pYes": 0.4411,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-192",
+   "split": "calibration",
+   "state": "Held-out fixture example 192 (row 1432 v1)",
+   "pYes": 0.1398,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-193",
+   "split": "calibration",
+   "state": "Held-out fixture example 193 (row 1432 v1)",
+   "pYes": 0.4251,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-194",
+   "split": "calibration",
+   "state": "Held-out fixture example 194 (row 1432 v1)",
+   "pYes": 0.3457,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-195",
+   "split": "calibration",
+   "state": "Held-out fixture example 195 (row 1432 v1)",
+   "pYes": 0.9908,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-196",
+   "split": "calibration",
+   "state": "Held-out fixture example 196 (row 1432 v1)",
+   "pYes": 0.6478,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-197",
+   "split": "calibration",
+   "state": "Held-out fixture example 197 (row 1432 v1)",
+   "pYes": 0.8792,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-198",
+   "split": "calibration",
+   "state": "Held-out fixture example 198 (row 1432 v1)",
+   "pYes": 0.8845,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-199",
+   "split": "calibration",
+   "state": "Held-out fixture example 199 (row 1432 v1)",
+   "pYes": 0.2404,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-200",
+   "split": "calibration",
+   "state": "Held-out fixture example 200 (row 1432 v1)",
+   "pYes": 0.8828,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-201",
+   "split": "calibration",
+   "state": "Held-out fixture example 201 (row 1432 v1)",
+   "pYes": 0.3535,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-202",
+   "split": "calibration",
+   "state": "Held-out fixture example 202 (row 1432 v1)",
+   "pYes": 0.3996,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-203",
+   "split": "calibration",
+   "state": "Held-out fixture example 203 (row 1432 v1)",
+   "pYes": 0.006,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-204",
+   "split": "calibration",
+   "state": "Held-out fixture example 204 (row 1432 v1)",
+   "pYes": 0.8709,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-205",
+   "split": "calibration",
+   "state": "Held-out fixture example 205 (row 1432 v1)",
+   "pYes": 0.4523,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-206",
+   "split": "calibration",
+   "state": "Held-out fixture example 206 (row 1432 v1)",
+   "pYes": 0.3347,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-207",
+   "split": "calibration",
+   "state": "Held-out fixture example 207 (row 1432 v1)",
+   "pYes": 0.6728,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-208",
+   "split": "calibration",
+   "state": "Held-out fixture example 208 (row 1432 v1)",
+   "pYes": 0.9626,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-209",
+   "split": "calibration",
+   "state": "Held-out fixture example 209 (row 1432 v1)",
+   "pYes": 0.7787,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-210",
+   "split": "calibration",
+   "state": "Held-out fixture example 210 (row 1432 v1)",
+   "pYes": 0.6854,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-211",
+   "split": "calibration",
+   "state": "Held-out fixture example 211 (row 1432 v1)",
+   "pYes": 0.0347,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-212",
+   "split": "calibration",
+   "state": "Held-out fixture example 212 (row 1432 v1)",
+   "pYes": 0.7213,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-213",
+   "split": "calibration",
+   "state": "Held-out fixture example 213 (row 1432 v1)",
+   "pYes": 0.1166,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-214",
+   "split": "calibration",
+   "state": "Held-out fixture example 214 (row 1432 v1)",
+   "pYes": 0.7641,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-215",
+   "split": "calibration",
+   "state": "Held-out fixture example 215 (row 1432 v1)",
+   "pYes": 0.6953,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-216",
+   "split": "calibration",
+   "state": "Held-out fixture example 216 (row 1432 v1)",
+   "pYes": 0.3745,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-217",
+   "split": "calibration",
+   "state": "Held-out fixture example 217 (row 1432 v1)",
+   "pYes": 0.4324,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-218",
+   "split": "calibration",
+   "state": "Held-out fixture example 218 (row 1432 v1)",
+   "pYes": 0.2599,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-219",
+   "split": "calibration",
+   "state": "Held-out fixture example 219 (row 1432 v1)",
+   "pYes": 0.2253,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-220",
+   "split": "calibration",
+   "state": "Held-out fixture example 220 (row 1432 v1)",
+   "pYes": 0.9783,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-221",
+   "split": "calibration",
+   "state": "Held-out fixture example 221 (row 1432 v1)",
+   "pYes": 0.6177,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-222",
+   "split": "calibration",
+   "state": "Held-out fixture example 222 (row 1432 v1)",
+   "pYes": 0.7158,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-223",
+   "split": "calibration",
+   "state": "Held-out fixture example 223 (row 1432 v1)",
+   "pYes": 0.388,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-224",
+   "split": "calibration",
+   "state": "Held-out fixture example 224 (row 1432 v1)",
+   "pYes": 0.6154,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-225",
+   "split": "calibration",
+   "state": "Held-out fixture example 225 (row 1432 v1)",
+   "pYes": 0.9282,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-226",
+   "split": "calibration",
+   "state": "Held-out fixture example 226 (row 1432 v1)",
+   "pYes": 0.4806,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-227",
+   "split": "calibration",
+   "state": "Held-out fixture example 227 (row 1432 v1)",
+   "pYes": 0.8107,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-228",
+   "split": "calibration",
+   "state": "Held-out fixture example 228 (row 1432 v1)",
+   "pYes": 0.4324,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-229",
+   "split": "calibration",
+   "state": "Held-out fixture example 229 (row 1432 v1)",
+   "pYes": 0.308,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-230",
+   "split": "calibration",
+   "state": "Held-out fixture example 230 (row 1432 v1)",
+   "pYes": 0.7548,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-231",
+   "split": "calibration",
+   "state": "Held-out fixture example 231 (row 1432 v1)",
+   "pYes": 0.4258,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-232",
+   "split": "calibration",
+   "state": "Held-out fixture example 232 (row 1432 v1)",
+   "pYes": 0.5158,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-233",
+   "split": "calibration",
+   "state": "Held-out fixture example 233 (row 1432 v1)",
+   "pYes": 0.7014,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-234",
+   "split": "calibration",
+   "state": "Held-out fixture example 234 (row 1432 v1)",
+   "pYes": 0.9396,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-235",
+   "split": "calibration",
+   "state": "Held-out fixture example 235 (row 1432 v1)",
+   "pYes": 0.0941,
+   "goldLabel": "no"
+  },
+  {
+   "id": "calibration-236",
+   "split": "calibration",
+   "state": "Held-out fixture example 236 (row 1432 v1)",
+   "pYes": 0.1094,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-237",
+   "split": "calibration",
+   "state": "Held-out fixture example 237 (row 1432 v1)",
+   "pYes": 0.3074,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-238",
+   "split": "calibration",
+   "state": "Held-out fixture example 238 (row 1432 v1)",
+   "pYes": 0.7283,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "calibration-239",
+   "split": "calibration",
+   "state": "Held-out fixture example 239 (row 1432 v1)",
+   "pYes": 0.8053,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-000",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1000 (row 1432 v1)",
+   "pYes": 0.759,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-001",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1001 (row 1432 v1)",
+   "pYes": 0.3954,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-002",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1002 (row 1432 v1)",
+   "pYes": 0.8688,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-003",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1003 (row 1432 v1)",
+   "pYes": 0.9631,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-004",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1004 (row 1432 v1)",
+   "pYes": 0.6869,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-005",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1005 (row 1432 v1)",
+   "pYes": 0.9881,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-006",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1006 (row 1432 v1)",
+   "pYes": 0.0026,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-007",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1007 (row 1432 v1)",
+   "pYes": 0.2657,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-008",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1008 (row 1432 v1)",
+   "pYes": 0.8654,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-009",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1009 (row 1432 v1)",
+   "pYes": 0.1143,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-010",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1010 (row 1432 v1)",
+   "pYes": 0.2377,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-011",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1011 (row 1432 v1)",
+   "pYes": 0.4421,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-012",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1012 (row 1432 v1)",
+   "pYes": 0.8958,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-013",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1013 (row 1432 v1)",
+   "pYes": 0.1852,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-014",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1014 (row 1432 v1)",
+   "pYes": 0.5231,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-015",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1015 (row 1432 v1)",
+   "pYes": 0.6163,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-016",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1016 (row 1432 v1)",
+   "pYes": 0.2249,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-017",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1017 (row 1432 v1)",
+   "pYes": 0.118,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-018",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1018 (row 1432 v1)",
+   "pYes": 0.4964,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-019",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1019 (row 1432 v1)",
+   "pYes": 0.1619,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-020",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1020 (row 1432 v1)",
+   "pYes": 0.2448,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-021",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1021 (row 1432 v1)",
+   "pYes": 0.7257,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-022",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1022 (row 1432 v1)",
+   "pYes": 0.3097,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-023",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1023 (row 1432 v1)",
+   "pYes": 0.381,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-024",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1024 (row 1432 v1)",
+   "pYes": 0.3657,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-025",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1025 (row 1432 v1)",
+   "pYes": 0.4116,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-026",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1026 (row 1432 v1)",
+   "pYes": 0.219,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-027",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1027 (row 1432 v1)",
+   "pYes": 0.0848,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-028",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1028 (row 1432 v1)",
+   "pYes": 0.8567,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-029",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1029 (row 1432 v1)",
+   "pYes": 0.4943,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-030",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1030 (row 1432 v1)",
+   "pYes": 0.5983,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-031",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1031 (row 1432 v1)",
+   "pYes": 0.9033,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-032",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1032 (row 1432 v1)",
+   "pYes": 0.7252,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-033",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1033 (row 1432 v1)",
+   "pYes": 0.1174,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-034",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1034 (row 1432 v1)",
+   "pYes": 0.6797,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-035",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1035 (row 1432 v1)",
+   "pYes": 0.5371,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-036",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1036 (row 1432 v1)",
+   "pYes": 0.5999,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-037",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1037 (row 1432 v1)",
+   "pYes": 0.1621,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-038",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1038 (row 1432 v1)",
+   "pYes": 0.4127,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-039",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1039 (row 1432 v1)",
+   "pYes": 0.333,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-040",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1040 (row 1432 v1)",
+   "pYes": 0.4802,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-041",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1041 (row 1432 v1)",
+   "pYes": 0.1149,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-042",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1042 (row 1432 v1)",
+   "pYes": 0.0951,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-043",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1043 (row 1432 v1)",
+   "pYes": 0.6106,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-044",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1044 (row 1432 v1)",
+   "pYes": 0.8654,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-045",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1045 (row 1432 v1)",
+   "pYes": 0.0105,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-046",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1046 (row 1432 v1)",
+   "pYes": 0.3463,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-047",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1047 (row 1432 v1)",
+   "pYes": 0.9482,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-048",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1048 (row 1432 v1)",
+   "pYes": 0.1099,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-049",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1049 (row 1432 v1)",
+   "pYes": 0.6376,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-050",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1050 (row 1432 v1)",
+   "pYes": 0.5807,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-051",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1051 (row 1432 v1)",
+   "pYes": 0.8701,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-052",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1052 (row 1432 v1)",
+   "pYes": 0.5623,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-053",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1053 (row 1432 v1)",
+   "pYes": 0.5754,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-054",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1054 (row 1432 v1)",
+   "pYes": 0.5917,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-055",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1055 (row 1432 v1)",
+   "pYes": 0.0338,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-056",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1056 (row 1432 v1)",
+   "pYes": 0.2815,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-057",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1057 (row 1432 v1)",
+   "pYes": 0.0459,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-058",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1058 (row 1432 v1)",
+   "pYes": 0.3797,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-059",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1059 (row 1432 v1)",
+   "pYes": 0.5642,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-060",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1060 (row 1432 v1)",
+   "pYes": 0.9627,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-061",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1061 (row 1432 v1)",
+   "pYes": 0.094,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-062",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1062 (row 1432 v1)",
+   "pYes": 0.3872,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-063",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1063 (row 1432 v1)",
+   "pYes": 0.098,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-064",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1064 (row 1432 v1)",
+   "pYes": 0.5748,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-065",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1065 (row 1432 v1)",
+   "pYes": 0.9355,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-066",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1066 (row 1432 v1)",
+   "pYes": 0.6917,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-067",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1067 (row 1432 v1)",
+   "pYes": 0.5954,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-068",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1068 (row 1432 v1)",
+   "pYes": 0.7491,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-069",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1069 (row 1432 v1)",
+   "pYes": 0.3062,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-070",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1070 (row 1432 v1)",
+   "pYes": 0.0532,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-071",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1071 (row 1432 v1)",
+   "pYes": 0.8717,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-072",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1072 (row 1432 v1)",
+   "pYes": 0.1094,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-073",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1073 (row 1432 v1)",
+   "pYes": 0.9696,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-074",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1074 (row 1432 v1)",
+   "pYes": 0.5132,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-075",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1075 (row 1432 v1)",
+   "pYes": 0.083,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-076",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1076 (row 1432 v1)",
+   "pYes": 0.8853,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-077",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1077 (row 1432 v1)",
+   "pYes": 0.8694,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-078",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1078 (row 1432 v1)",
+   "pYes": 0.5086,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-079",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1079 (row 1432 v1)",
+   "pYes": 0.6338,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-080",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1080 (row 1432 v1)",
+   "pYes": 0.8092,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-081",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1081 (row 1432 v1)",
+   "pYes": 0.4812,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-082",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1082 (row 1432 v1)",
+   "pYes": 0.8505,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-083",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1083 (row 1432 v1)",
+   "pYes": 0.6275,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-084",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1084 (row 1432 v1)",
+   "pYes": 0.1238,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-085",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1085 (row 1432 v1)",
+   "pYes": 0.5616,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-086",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1086 (row 1432 v1)",
+   "pYes": 0.9358,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-087",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1087 (row 1432 v1)",
+   "pYes": 0.4815,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-088",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1088 (row 1432 v1)",
+   "pYes": 0.4253,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-089",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1089 (row 1432 v1)",
+   "pYes": 0.5773,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-090",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1090 (row 1432 v1)",
+   "pYes": 0.2282,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-091",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1091 (row 1432 v1)",
+   "pYes": 0.7514,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-092",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1092 (row 1432 v1)",
+   "pYes": 0.7902,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-093",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1093 (row 1432 v1)",
+   "pYes": 0.5624,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-094",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1094 (row 1432 v1)",
+   "pYes": 0.7609,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-095",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1095 (row 1432 v1)",
+   "pYes": 0.3592,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-096",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1096 (row 1432 v1)",
+   "pYes": 0.4945,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-097",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1097 (row 1432 v1)",
+   "pYes": 0.6328,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-098",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1098 (row 1432 v1)",
+   "pYes": 0.3382,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-099",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1099 (row 1432 v1)",
+   "pYes": 0.5476,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-100",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1100 (row 1432 v1)",
+   "pYes": 0.128,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-101",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1101 (row 1432 v1)",
+   "pYes": 0.1449,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-102",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1102 (row 1432 v1)",
+   "pYes": 0.3331,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-103",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1103 (row 1432 v1)",
+   "pYes": 0.9579,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-104",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1104 (row 1432 v1)",
+   "pYes": 0.0202,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-105",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1105 (row 1432 v1)",
+   "pYes": 0.1427,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-106",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1106 (row 1432 v1)",
+   "pYes": 0.5322,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-107",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1107 (row 1432 v1)",
+   "pYes": 0.3695,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-108",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1108 (row 1432 v1)",
+   "pYes": 0.6455,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-109",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1109 (row 1432 v1)",
+   "pYes": 0.8057,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-110",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1110 (row 1432 v1)",
+   "pYes": 0.2562,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-111",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1111 (row 1432 v1)",
+   "pYes": 0.7171,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-112",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1112 (row 1432 v1)",
+   "pYes": 0.5629,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-113",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1113 (row 1432 v1)",
+   "pYes": 0.8462,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-114",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1114 (row 1432 v1)",
+   "pYes": 0.9973,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-115",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1115 (row 1432 v1)",
+   "pYes": 0.504,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-116",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1116 (row 1432 v1)",
+   "pYes": 0.1437,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-117",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1117 (row 1432 v1)",
+   "pYes": 0.7625,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-118",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1118 (row 1432 v1)",
+   "pYes": 0.2506,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-119",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1119 (row 1432 v1)",
+   "pYes": 0.7514,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-120",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1120 (row 1432 v1)",
+   "pYes": 0.0409,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-121",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1121 (row 1432 v1)",
+   "pYes": 0.9886,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-122",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1122 (row 1432 v1)",
+   "pYes": 0.6474,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-123",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1123 (row 1432 v1)",
+   "pYes": 0.6794,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-124",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1124 (row 1432 v1)",
+   "pYes": 0.9781,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-125",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1125 (row 1432 v1)",
+   "pYes": 0.8156,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-126",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1126 (row 1432 v1)",
+   "pYes": 0.9042,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-127",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1127 (row 1432 v1)",
+   "pYes": 0.9328,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-128",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1128 (row 1432 v1)",
+   "pYes": 0.007,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-129",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1129 (row 1432 v1)",
+   "pYes": 0.6425,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-130",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1130 (row 1432 v1)",
+   "pYes": 0.1874,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-131",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1131 (row 1432 v1)",
+   "pYes": 0.9856,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-132",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1132 (row 1432 v1)",
+   "pYes": 0.0387,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-133",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1133 (row 1432 v1)",
+   "pYes": 0.1535,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-134",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1134 (row 1432 v1)",
+   "pYes": 0.8324,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-135",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1135 (row 1432 v1)",
+   "pYes": 0.9858,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-136",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1136 (row 1432 v1)",
+   "pYes": 0.2941,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-137",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1137 (row 1432 v1)",
+   "pYes": 0.4937,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-138",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1138 (row 1432 v1)",
+   "pYes": 0.3486,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-139",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1139 (row 1432 v1)",
+   "pYes": 0.0569,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-140",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1140 (row 1432 v1)",
+   "pYes": 0.5733,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-141",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1141 (row 1432 v1)",
+   "pYes": 0.136,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-142",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1142 (row 1432 v1)",
+   "pYes": 0.9492,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-143",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1143 (row 1432 v1)",
+   "pYes": 0.7911,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-144",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1144 (row 1432 v1)",
+   "pYes": 0.9611,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-145",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1145 (row 1432 v1)",
+   "pYes": 0.447,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-146",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1146 (row 1432 v1)",
+   "pYes": 0.306,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-147",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1147 (row 1432 v1)",
+   "pYes": 0.5429,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-148",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1148 (row 1432 v1)",
+   "pYes": 0.3513,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-149",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1149 (row 1432 v1)",
+   "pYes": 0.9002,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-150",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1150 (row 1432 v1)",
+   "pYes": 0.74,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-151",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1151 (row 1432 v1)",
+   "pYes": 0.7527,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-152",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1152 (row 1432 v1)",
+   "pYes": 0.0106,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-153",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1153 (row 1432 v1)",
+   "pYes": 0.9828,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-154",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1154 (row 1432 v1)",
+   "pYes": 0.5309,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-155",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1155 (row 1432 v1)",
+   "pYes": 0.6068,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-156",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1156 (row 1432 v1)",
+   "pYes": 0.8754,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-157",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1157 (row 1432 v1)",
+   "pYes": 0.8768,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-158",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1158 (row 1432 v1)",
+   "pYes": 0.7657,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-159",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1159 (row 1432 v1)",
+   "pYes": 0.9492,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-160",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1160 (row 1432 v1)",
+   "pYes": 0.2551,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-161",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1161 (row 1432 v1)",
+   "pYes": 0.9266,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-162",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1162 (row 1432 v1)",
+   "pYes": 0.2395,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-163",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1163 (row 1432 v1)",
+   "pYes": 0.5571,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-164",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1164 (row 1432 v1)",
+   "pYes": 0.7561,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-165",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1165 (row 1432 v1)",
+   "pYes": 0.2433,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-166",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1166 (row 1432 v1)",
+   "pYes": 0.041,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-167",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1167 (row 1432 v1)",
+   "pYes": 0.1258,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-168",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1168 (row 1432 v1)",
+   "pYes": 0.1302,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-169",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1169 (row 1432 v1)",
+   "pYes": 0.728,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-170",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1170 (row 1432 v1)",
+   "pYes": 0.9009,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-171",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1171 (row 1432 v1)",
+   "pYes": 0.9569,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-172",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1172 (row 1432 v1)",
+   "pYes": 0.7915,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-173",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1173 (row 1432 v1)",
+   "pYes": 0.1081,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-174",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1174 (row 1432 v1)",
+   "pYes": 0.9756,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-175",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1175 (row 1432 v1)",
+   "pYes": 0.8957,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-176",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1176 (row 1432 v1)",
+   "pYes": 0.1916,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-177",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1177 (row 1432 v1)",
+   "pYes": 0.7497,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-178",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1178 (row 1432 v1)",
+   "pYes": 0.7774,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-179",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1179 (row 1432 v1)",
+   "pYes": 0.0832,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-180",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1180 (row 1432 v1)",
+   "pYes": 0.305,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-181",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1181 (row 1432 v1)",
+   "pYes": 0.8454,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-182",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1182 (row 1432 v1)",
+   "pYes": 0.9204,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-183",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1183 (row 1432 v1)",
+   "pYes": 0.284,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-184",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1184 (row 1432 v1)",
+   "pYes": 0.5228,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-185",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1185 (row 1432 v1)",
+   "pYes": 0.9099,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-186",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1186 (row 1432 v1)",
+   "pYes": 0.0573,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-187",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1187 (row 1432 v1)",
+   "pYes": 0.1453,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-188",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1188 (row 1432 v1)",
+   "pYes": 0.0139,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-189",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1189 (row 1432 v1)",
+   "pYes": 0.3495,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-190",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1190 (row 1432 v1)",
+   "pYes": 0.9421,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-191",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1191 (row 1432 v1)",
+   "pYes": 0.8289,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-192",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1192 (row 1432 v1)",
+   "pYes": 0.8823,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-193",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1193 (row 1432 v1)",
+   "pYes": 0.3651,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-194",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1194 (row 1432 v1)",
+   "pYes": 0.2085,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-195",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1195 (row 1432 v1)",
+   "pYes": 0.6117,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-196",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1196 (row 1432 v1)",
+   "pYes": 0.0625,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-197",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1197 (row 1432 v1)",
+   "pYes": 0.0279,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-198",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1198 (row 1432 v1)",
+   "pYes": 0.5227,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-199",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1199 (row 1432 v1)",
+   "pYes": 0.5903,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-200",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1200 (row 1432 v1)",
+   "pYes": 0.3192,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-201",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1201 (row 1432 v1)",
+   "pYes": 0.7912,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-202",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1202 (row 1432 v1)",
+   "pYes": 0.076,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-203",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1203 (row 1432 v1)",
+   "pYes": 0.0975,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-204",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1204 (row 1432 v1)",
+   "pYes": 0.7773,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-205",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1205 (row 1432 v1)",
+   "pYes": 0.1671,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-206",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1206 (row 1432 v1)",
+   "pYes": 0.8128,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-207",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1207 (row 1432 v1)",
+   "pYes": 0.5488,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-208",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1208 (row 1432 v1)",
+   "pYes": 0.6777,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-209",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1209 (row 1432 v1)",
+   "pYes": 0.0594,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-210",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1210 (row 1432 v1)",
+   "pYes": 0.2513,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-211",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1211 (row 1432 v1)",
+   "pYes": 0.6545,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-212",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1212 (row 1432 v1)",
+   "pYes": 0.001,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-213",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1213 (row 1432 v1)",
+   "pYes": 0.7071,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-214",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1214 (row 1432 v1)",
+   "pYes": 0.5829,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-215",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1215 (row 1432 v1)",
+   "pYes": 0.9209,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-216",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1216 (row 1432 v1)",
+   "pYes": 0.9718,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-217",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1217 (row 1432 v1)",
+   "pYes": 0.2059,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-218",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1218 (row 1432 v1)",
+   "pYes": 0.868,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-219",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1219 (row 1432 v1)",
+   "pYes": 0.0487,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-220",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1220 (row 1432 v1)",
+   "pYes": 0.336,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-221",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1221 (row 1432 v1)",
+   "pYes": 0.1332,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-222",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1222 (row 1432 v1)",
+   "pYes": 0.1173,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-223",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1223 (row 1432 v1)",
+   "pYes": 0.2067,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-224",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1224 (row 1432 v1)",
+   "pYes": 0.8394,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-225",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1225 (row 1432 v1)",
+   "pYes": 0.1161,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-226",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1226 (row 1432 v1)",
+   "pYes": 0.0152,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-227",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1227 (row 1432 v1)",
+   "pYes": 0.3323,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-228",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1228 (row 1432 v1)",
+   "pYes": 0.8968,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-229",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1229 (row 1432 v1)",
+   "pYes": 0.8316,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-230",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1230 (row 1432 v1)",
+   "pYes": 0.6232,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-231",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1231 (row 1432 v1)",
+   "pYes": 0.7234,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-232",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1232 (row 1432 v1)",
+   "pYes": 0.0293,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-233",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1233 (row 1432 v1)",
+   "pYes": 0.4351,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-234",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1234 (row 1432 v1)",
+   "pYes": 0.9419,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-235",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1235 (row 1432 v1)",
+   "pYes": 0.7246,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-236",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1236 (row 1432 v1)",
+   "pYes": 0.9117,
+   "goldLabel": "yes"
+  },
+  {
+   "id": "evaluation-237",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1237 (row 1432 v1)",
+   "pYes": 0.3934,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-238",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1238 (row 1432 v1)",
+   "pYes": 0.3034,
+   "goldLabel": "no"
+  },
+  {
+   "id": "evaluation-239",
+   "split": "evaluation",
+   "state": "Held-out fixture example 1239 (row 1432 v1)",
+   "pYes": 0.5914,
+   "goldLabel": "no"
+  }
+ ]
+}

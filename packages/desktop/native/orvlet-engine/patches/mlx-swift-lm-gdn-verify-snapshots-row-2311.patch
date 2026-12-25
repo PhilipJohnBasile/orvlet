@@ -1,0 +1,174 @@
+--- a/Libraries/MLXLMCommon/GatedDelta.swift
++++ b/Libraries/MLXLMCommon/GatedDelta.swift
+@@ -23,8 +23,23 @@
+ 
+ // MARK: - Metal Kernel
+ 
+-private func makeGatedDeltaKernel(hasMask: Bool) -> MLXFast.MLXFastKernel? {
++private func makeGatedDeltaKernel(hasMask: Bool, snapshots: Int) -> MLXFast.MLXFastKernel? {
+     let maskSource = hasMask ? "mask[b_idx * T + t]" : "true"
++    // Orvlet row 2311: a speculative verify pass needs the recurrent state after each of its
++    // first `NSnap` input tokens. Writing them from inside the one recurrence kernel is the same
++    // arithmetic as splitting the recurrence into one call per token, with one launch and one
++    // state read instead of `NSnap + 1`. The block is only emitted when the output exists.
++    let snapshotWrite =
++        snapshots > 0
++        ? """
++              if (t < NSnap) {
++                auto snap_ = snapshots + (((t * B + b_idx) * Hv + hv_idx) * Dv + dv_idx) * Dk;
++                for (int i = 0; i < n_per_t; ++i) {
++                  snap_[n_per_t * dk_idx + i] = static_cast<StT>(state[i]);
++                }
++              }
++        """
++        : ""
+ 
+     let source = """
+             auto n = thread_position_in_grid.z;
+@@ -93,6 +108,7 @@
+               } else {
+                 y[dv_idx] = static_cast<InT>(0);
+               }
++              \(snapshotWrite)
+               // Increment data pointers to next time step
+               q_ += Hk * Dk;
+               k_ += Hk * Dk;
+@@ -114,10 +130,15 @@
+ 
+     let suffix = hasMask ? "_mask" : ""
+ 
++    var outputNames = ["y", "state_out"]
++    if snapshots > 0 {
++        outputNames.append("snapshots")
++    }
++
+     return MLXFast.metalKernel(
+-        name: "gated_delta_step\(suffix)",
++        name: "gated_delta_step\(suffix)_snap\(snapshots)",
+         inputNames: inputNames,
+-        outputNames: ["y", "state_out"],
++        outputNames: outputNames,
+         source: source
+     )
+ }
+@@ -125,13 +146,29 @@
+ private final class GatedDeltaKernelManager: Sendable {
+     static let shared = GatedDeltaKernelManager()
+ 
+-    let kernel: MLXFast.MLXFastKernel?
+-    let kernelMasked: MLXFast.MLXFastKernel?
++    private let lock = NSLock()
++    // Guarded by `lock`; the class is Sendable for its shared instance only.
++    nonisolated(unsafe) private var kernels: [Int: MLXFast.MLXFastKernel?] = [:]
++    nonisolated(unsafe) private var maskedKernels: [Int: MLXFast.MLXFastKernel?] = [:]
+ 
+-    private init() {
+-        kernel = makeGatedDeltaKernel(hasMask: false)
+-        kernelMasked = makeGatedDeltaKernel(hasMask: true)
++    /// `snapshots` is the number of prefix states the kernel writes (0 for none).
++    func kernel(snapshots: Int) -> MLXFast.MLXFastKernel? {
++        lock.withLock {
++            if let existing = kernels[snapshots] { return existing }
++            let made = makeGatedDeltaKernel(hasMask: false, snapshots: snapshots)
++            kernels[snapshots] = made
++            return made
++        }
+     }
++
++    func maskedKernel(snapshots: Int) -> MLXFast.MLXFastKernel? {
++        lock.withLock {
++            if let existing = maskedKernels[snapshots] { return existing }
++            let made = makeGatedDeltaKernel(hasMask: true, snapshots: snapshots)
++            maskedKernels[snapshots] = made
++            return made
++        }
++    }
+ }
+ 
+ // MARK: - Kernel Dispatch
+@@ -143,8 +180,9 @@
+     g: MLXArray,
+     beta: MLXArray,
+     state: MLXArray,
+-    mask: MLXArray? = nil
+-) -> (MLXArray, MLXArray) {
++    mask: MLXArray? = nil,
++    snapshots: Int = 0
++) -> (MLXArray, MLXArray, MLXArray?) {
+     let B = k.dim(0)
+     let T = k.dim(1)
+     let Hk = k.dim(2)
+@@ -157,16 +195,20 @@
+     let selectedKernel: MLXFast.MLXFastKernel?
+     var inputs: [MLXArray] = [q, k, v, g, beta, state, MLXArray(T)]
+     if let mask {
+-        selectedKernel = GatedDeltaKernelManager.shared.kernelMasked
++        selectedKernel = GatedDeltaKernelManager.shared.maskedKernel(snapshots: snapshots)
+         inputs.append(mask)
+     } else {
+-        selectedKernel = GatedDeltaKernelManager.shared.kernel
++        selectedKernel = GatedDeltaKernelManager.shared.kernel(snapshots: snapshots)
+     }
+ 
+     guard let kernel = selectedKernel else {
+         fatalError("Gated delta kernel not available")
+     }
+ 
++    var outputShapes = [[B, T, Hv, Dv], state.shape]
++    if snapshots > 0 {
++        outputShapes.append([snapshots, B, Hv, Dv, Dk])
++    }
+     let outputs = kernel(
+         inputs,
+         template: [
+@@ -176,14 +218,16 @@
+             ("Dv", Dv),
+             ("Hk", Hk),
+             ("Hv", Hv),
++            ("B", B),
++            ("NSnap", snapshots),
+         ],
+         grid: (32, Dv, B * Hv),
+         threadGroup: (32, 4, 1),
+-        outputShapes: [[B, T, Hv, Dv], state.shape],
+-        outputDTypes: [inputType, stateType]
++        outputShapes: outputShapes,
++        outputDTypes: [inputType, stateType] + (snapshots > 0 ? [stateType] : [])
+     )
+ 
+-    return (outputs[0], outputs[1])
++    return (outputs[0], outputs[1], snapshots > 0 ? outputs[2] : nil)
+ }
+ 
+ // MARK: - Ops Fallback
+@@ -347,8 +391,9 @@
+     dtBias: MLXArray,
+     state: MLXArray? = nil,
+     mask: MLXArray? = nil,
+-    useKernel: Bool = true
+-) -> (MLXArray, MLXArray) {
++    useKernel: Bool = true,
++    snapshots: Int = 0
++) -> (MLXArray, MLXArray, MLXArray?) {
+     let beta = sigmoid(b).asType(.float32)
+     let g = computeGatedDeltaG(aLog, a, dtBias)
+ 
+@@ -375,9 +420,15 @@
+     // `useKernel: false` is for training: the kernel is a custom Metal
+     // kernel and has no gradient, so a model in training mode passes
+     // `!training` here, as the Python model does with `use_kernel`.
+-    if useKernel, GatedDeltaKernelManager.shared.kernel != nil, Dk % 32 == 0 {
+-        return gatedDeltaKernel(q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask)
++    if useKernel, GatedDeltaKernelManager.shared.kernel(snapshots: snapshots) != nil, Dk % 32 == 0 {
++        return gatedDeltaKernel(
++            q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask,
++            snapshots: snapshots)
+     }
+ 
+-    return gatedDeltaOps(q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask)
++    // The ops fallback (training, or a key dim the fused kernel cannot tile) builds no prefix
++    // states; a caller that needs them splits the recurrence instead.
++    let (y, nextState) = gatedDeltaOps(
++        q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask)
++    return (y, nextState, nil)
+ }

@@ -1,0 +1,66 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Host API counter</title>
+<style>
+  body { font: 13px system-ui, sans-serif; margin: 12px; }
+  button { font: inherit; }
+</style>
+<h1>Counter</h1>
+<p>Count: <output id="count">…</output></p>
+<button id="add" type="button" disabled>Add one</button>
+<h2>Notes from the plugin database</h2>
+<ul id="notes"></ul>
+<script>
+  // Talks to Orvlet only through the MCP Apps bridge (specs/plugin-surfaces.md): its own storage
+  // (`storage`) and its plugin's database (`database`). `window.__hostApiState` lets an acceptance
+  // harness read what the page saw.
+  const state = { initialized: false, count: null, notes: null, errors: [] };
+  window.__hostApiState = state;
+  let nextId = 1;
+  const pending = new Map();
+  const send = (message) => window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+  const request = (method, params) =>
+    new Promise((resolve, reject) => {
+      const id = `counter-${nextId++}`;
+      pending.set(id, { resolve, reject });
+      send({ id, method, params });
+    });
+  const tool = async (name, args) => {
+    const result = await request("tools/call", { name, arguments: args });
+    if (result.isError) throw new Error((result.content || []).map((part) => part.text).join(" "));
+    return result.structuredContent;
+  };
+  window.addEventListener("message", (event) => {
+    const message = event.data;
+    if (!message || message.id === undefined || !pending.has(message.id)) return;
+    const waiter = pending.get(message.id);
+    pending.delete(message.id);
+    if (message.error) waiter.reject(new Error(message.error.message));
+    else waiter.resolve(message.result);
+  });
+  async function refresh() {
+    const stored = await tool("orvlet_storage_get", { key: "count" });
+    state.count = stored.found ? stored.value : 0;
+    document.querySelector("#count").textContent = String(state.count);
+    const listed = await tool("orvlet_db_query", { sql: "SELECT body FROM notes ORDER BY id" });
+    state.notes = listed.rows.map((row) => row.body);
+    const list = document.querySelector("#notes");
+    list.replaceChildren(...state.notes.map((body) => Object.assign(document.createElement("li"), { textContent: body })));
+  }
+  async function addOne() {
+    await tool("orvlet_storage_set", { key: "count", value: (state.count || 0) + 1 });
+    await refresh();
+  }
+  window.__hostApiAddOne = addOne;
+  window.__hostApiRefresh = refresh;
+  document.querySelector("#add").addEventListener("click", () => addOne().catch((error) => state.errors.push(String(error.message))));
+  (async () => {
+    await request("ui/initialize", { protocolVersion: "2025-06-18" });
+    send({ method: "ui/notifications/initialized" });
+    // The extension creates the table when it loads; the panel creates it too so it works first.
+    await tool("orvlet_db_exec", { sql: "CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, body TEXT NOT NULL)" });
+    await refresh();
+    state.initialized = true;
+    document.querySelector("#add").disabled = false;
+  })().catch((error) => state.errors.push(String(error.message)));
+</script>

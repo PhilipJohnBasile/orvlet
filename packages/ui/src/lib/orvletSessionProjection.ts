@@ -1,0 +1,271 @@
+import {
+  decodeCustomModelValue,
+  deriveOrvletTaskStatusFromSessionSnapshot,
+  generateTraceId,
+  parseModelPickerValue as parseSharedModelSelection,
+  formatModelPickerValue as formatSharedModelSelection,
+  resolveOrvletVisibleSessionTitle,
+  ORVLET_AGENT_PROVIDER,
+  type OrvletConfigOption,
+  type OrvletTaskGoal,
+  type OrvletTaskMode,
+  type OrvletTaskModeInfo,
+  type OrvletTaskMeta,
+  type OrvletMessageWithParts,
+  type ModelSelection,
+  type OrvletSessionMode,
+  type OrvletSessionSettingsState,
+  type OrvletSessionStateSnapshot,
+} from "@orvlet/shared";
+
+const MODEL_CONFIG_ID = "model";
+const THOUGHT_LEVEL_CONFIG_ID = "thought_level";
+const MODE_CONFIG_ID = "mode";
+const ORVLET_AGENT_MODE_OPTIONS = [
+  {
+    id: "build",
+    name: "Ask before changes",
+    description: "Ask before each file changes.",
+  },
+  {
+    id: "edit",
+    name: "Edit automatically",
+    description: "Edit selected files or relevant workspace files automatically.",
+  },
+  {
+    id: "plan",
+    name: "Plan mode",
+    description: "Inspect the code and present a plan before editing.",
+  },
+  {
+    id: "yolo",
+    name: "Full access",
+    description: "Edit and run commands with fewer confirmations.",
+  },
+] as const satisfies readonly OrvletTaskModeInfo[];
+const ORVLET_AGENT_MODE_ID_SET = new Set<string>(ORVLET_AGENT_MODE_OPTIONS.map((mode) => mode.id));
+
+export function formatModelPickerValue(ref: ModelSelection | undefined): string {
+  return formatSharedModelSelection(ref);
+}
+
+function resolveLatestMessageModelSelection(
+  messages: readonly OrvletMessageWithParts[],
+): ModelSelection | undefined {
+  for (let index = messages.length - 1; index >= 0; index -= 1) {
+    const model = messages[index]?.info.model;
+    if (model) {
+      return model;
+    }
+  }
+  return undefined;
+}
+
+function resolveTaskMetaModelSelectionFromSnapshot(
+  snapshot: OrvletSessionStateSnapshot,
+): ModelSelection | undefined {
+  // History resume being mistaken runtimeModel when covered, settings.current will become app The current model,
+  // but news info.model It is still recording real-use models. task meta The next cold recovery hint,
+  // Therefore, the priority is to use the latest news model to recover the history of polluted records.
+  return resolveLatestMessageModelSelection(snapshot.messages) ?? snapshot.settings.model.current;
+}
+
+export function parseModelPickerValue(value: string): ModelSelection {
+  const customModel = decodeCustomModelValue(value);
+  if (customModel?.providerId && customModel.modelName) {
+    // UI Customized model value is display custom:provider:model,
+    // Orvlet Protocol must be accepted strictly providerId/modelId The structure.
+    return {
+      providerId: customModel.providerId,
+      modelId: customModel.modelName,
+    };
+  }
+
+  return parseSharedModelSelection(value);
+}
+
+export function orvletSessionSettingsToConfigOptions(
+  settings: OrvletSessionSettingsState,
+): OrvletConfigOption[] {
+  const configOptions: OrvletConfigOption[] = [
+    {
+      id: MODEL_CONFIG_ID,
+      name: "Model",
+      category: "model",
+      type: "select",
+      currentValue: formatModelPickerValue(settings.model.current),
+      options: settings.model.available.map((model) => {
+        const modelThoughtLevels = model.reasoning?.levels.map((level) => level.value);
+        const modelDefaultThoughtLevel =
+          model.reasoning?.defaultLevel &&
+          modelThoughtLevels?.includes(model.reasoning.defaultLevel)
+            ? model.reasoning.defaultLevel
+            : undefined;
+        return {
+          value: formatModelPickerValue(model.ref),
+          name: model.label,
+          description: model.description,
+          modelProviderId: model.ref.providerId,
+          modelProviderName: model.providerLabel ?? model.ref.providerId,
+          ...(modelThoughtLevels ? { modelThoughtLevels } : {}),
+          ...(modelDefaultThoughtLevel ? { modelDefaultThoughtLevel } : {}),
+        };
+      }),
+    },
+    {
+      id: MODE_CONFIG_ID,
+      name: "Mode",
+      category: "mode",
+      type: "select",
+      currentValue: normalizeAvailableOrvletMode(settings.mode.current),
+      options: getOrvletAgentModeSelectOptions(),
+    },
+  ];
+  if (settings.thoughtLevel.enabled) {
+    configOptions.push({
+      id: THOUGHT_LEVEL_CONFIG_ID,
+      name: "Thought Level",
+      category: "thought_level",
+      type: "select",
+      currentValue: resolveSettingsThoughtLevelCurrentValue(settings.thoughtLevel) ?? "",
+      options: settings.thoughtLevel.available.map((level) => ({
+        value: level.value,
+        name: level.label,
+        description: level.description,
+      })),
+    });
+  }
+  return configOptions;
+}
+
+export function orvletWorkspacePresentationToConfigOptions(
+  mode: OrvletSessionMode,
+): OrvletConfigOption[] {
+  return [
+    {
+      id: MODE_CONFIG_ID,
+      name: "Mode",
+      category: "mode",
+      type: "select",
+      currentValue: normalizeAvailableOrvletMode(mode),
+      options: getOrvletAgentModeSelectOptions(),
+    },
+  ];
+}
+
+function resolveSettingsThoughtLevelCurrentValue(
+  thoughtLevel: OrvletSessionSettingsState["thoughtLevel"],
+): string | undefined {
+  const thoughtLevelValues = new Set(thoughtLevel.available.map((level) => level.value));
+  const currentThoughtLevel =
+    thoughtLevel.current && thoughtLevelValues.has(thoughtLevel.current)
+      ? thoughtLevel.current
+      : undefined;
+  const defaultThoughtLevel =
+    thoughtLevel.defaultLevel && thoughtLevelValues.has(thoughtLevel.defaultLevel)
+      ? thoughtLevel.defaultLevel
+      : undefined;
+  // Orvlet Protocol of defaultLevel It is a model of fact current The user has not changed significantly for free time.
+  // Real-time model state events will also be projected as a default value, otherwise the toolbar will get empty currentValue, No lists were selected UI.
+  return currentThoughtLevel ?? defaultThoughtLevel ?? thoughtLevel.available[0]?.value;
+}
+
+export function orvletSessionSnapshotToTaskMeta(snapshot: OrvletSessionStateSnapshot): OrvletTaskMeta {
+  return {
+    taskId: snapshot.session.sessionId,
+    traceId: generateTraceId(snapshot.session.sessionId),
+    title: deriveTitleFromSnapshot(snapshot),
+    workspacePath: snapshot.session.workspace.workspacePath,
+    workspaceIdentity: snapshot.session.workspace.workspaceIdentity,
+    createdAt: snapshot.session.createdAt,
+    updatedAt: snapshot.session.updatedAt,
+    mode: fromOrvletMode(snapshot.session.mode),
+    model: formatModelPickerValue(resolveTaskMetaModelSelectionFromSnapshot(snapshot)),
+    thoughtLevel: snapshot.settings.thoughtLevel.current,
+    provider: ORVLET_AGENT_PROVIDER,
+    status: deriveOrvletTaskStatusFromSessionSnapshot(snapshot),
+    lastError: snapshot.projection.lastError
+      ? {
+          code: snapshot.projection.lastError.code ?? snapshot.projection.lastError.type,
+          ...(snapshot.projection.lastError.detail
+            ? { detail: snapshot.projection.lastError.detail }
+            : {}),
+          ...(snapshot.projection.lastError.attribution
+            ? { attribution: snapshot.projection.lastError.attribution }
+            : {}),
+          message: snapshot.projection.lastError.message,
+        }
+      : undefined,
+    target: snapshot.projection.target
+      ? fromOrvletGoal(snapshot.projection.target)
+      : snapshot.projection.target,
+  };
+}
+
+function deriveTitleFromSnapshot(snapshot: OrvletSessionStateSnapshot): string {
+  return resolveOrvletVisibleSessionTitle({
+    title: snapshot.session.title,
+    messages: snapshot.messages,
+    target: snapshot.projection.target,
+  });
+}
+
+function fromOrvletMode(mode: OrvletSessionMode): OrvletTaskMode {
+  return mode === "build" ? "build" : mode;
+}
+
+function normalizeAvailableOrvletMode(mode: OrvletSessionMode): string {
+  return ORVLET_AGENT_MODE_ID_SET.has(mode) ? mode : "build";
+}
+
+function getOrvletAgentModeSelectOptions(): NonNullable<OrvletConfigOption["options"]> {
+  return ORVLET_AGENT_MODE_OPTIONS.map((mode) => ({
+    value: mode.id,
+    name: mode.name,
+    description: mode.description,
+  }));
+}
+
+function fromOrvletGoal(goal: unknown): OrvletTaskGoal {
+  const record = asRecord(goal);
+  const time = asRecord(record.time);
+  const status = stringValue(record.status);
+  return {
+    sessionID: stringValue(record.sessionID) ?? stringValue(record.sessionId) ?? "",
+    targetID: stringValue(record.targetID) ?? stringValue(record.targetId) ?? "",
+    objective: stringValue(record.objective) ?? "",
+    summaryTitle: stringValue(record.summaryTitle) ?? null,
+    status: isOrvletTaskGoalStatus(status) ? status : "active",
+    tokenBudget: typeof record.tokenBudget === "number" ? record.tokenBudget : null,
+    tokensUsed: numberValue(record.tokensUsed) ?? 0,
+    timeUsedSeconds: numberValue(record.timeUsedSeconds) ?? 0,
+    activeInputId: stringValue(record.activeInputId) ?? null,
+    activeRunStartedAtMs: numberValue(record.activeRunStartedAtMs) ?? null,
+    activeRunLastSeenAtMs: numberValue(record.activeRunLastSeenAtMs) ?? null,
+    time: {
+      created: numberValue(time.created) ?? numberValue(record.createdAt) ?? 0,
+      updated: numberValue(time.updated) ?? numberValue(record.updatedAt) ?? 0,
+    },
+  };
+}
+
+function isOrvletTaskGoalStatus(status: string | undefined): status is OrvletTaskGoal["status"] {
+  return (
+    status === "active" ||
+    status === "paused" ||
+    status === "budget_limited" ||
+    status === "complete"
+  );
+}
+
+function asRecord(value: unknown): Record<string, unknown> {
+  return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : {};
+}
+
+function stringValue(value: unknown): string | undefined {
+  return typeof value === "string" && value.length > 0 ? value : undefined;
+}
+
+function numberValue(value: unknown): number | undefined {
+  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+}

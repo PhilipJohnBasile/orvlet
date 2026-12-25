@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#161616" />
+    <meta name="color-scheme" content="dark" />
+    <!-- Chrome dev It may not be down favicon Network Requirements; Inbound Small Size App Symbols to avoid tag pages returning to the default symbols.-->
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAC90lEQVR4nMRXPU9TURh+74VIifSDxoIlLZM/wM20jB11gURME2cHiVvRAQdXQxdhEE1XGWHRpQxNBxqVmDh10a1NI5K0tJrIXXq9T8N7Pd6ec24vsfgkN/d8P+/Xec85kyQglUpNd7s/HvXJXDHIvuk0TdG/gWWT8dmk/l40Gt5uNpu/uMPgQiQye7tv26+d4gKNFy3TMB70ep13rgDn5G/pEuEIcQdCGDD7affnVxq/5l60YtGZGyZ8HoQ8m83S/v7e4Ds+/kbr6wW3L5/PU6VSoaOjj7S29tBvqQVwG1fDs++dgLvlNxpEhUJB2jc/f51yuRzt7r75q31j4ymVSiXlmk5gfjDPo10JaAxNVeTFYnHwz2QyQ30QSgdwT5Jmq8m0rtVqtLlZdMuMbvd0aH6n0yYfTBkz4Zg9CjkTi6QikskkHRyUKZFIuG2rq/eoWq2SDkoBYHaRfHl5ZeCOpaWsawEv4vG4Q3qXQqFpKpfLVK/XfedMyhrFyAaYHJHPkC3YbrdpZ+eVWxfnoIx1RhJAND0HmaxfpZUMEECGiStToWdiA7TnwSBnkkajQYbxZyH8UVfFBM+B+dPp9KCOsWgTYVIAQBjRIrCE112yOSQo58WQC0RTHR7WlAuyGy7iDhGmTgCVeWWWUPlY5yKpABcFfO0HmZBDAogSq7TyJikxWHWkMmtIt6EOQcgB0TIyAYYsoIvaoOSjQJqKxTSM7AXJvZlwFHKvwDi2vZAGoWgqkTQIOeCXUQHlYQRiDiA+jKARcoPf1vLOB2TaA8ptKGrIlxIWRgd2lUiu0h4YOgsY3tzPiyOqFxfT7hhuR77f2noxsBLnfibXuQsuOCPNrcgbfEEwQqxYJl4suhEwOfynM6OMGHP8AhXcRjgcfewUntOI4NwgHsscF7K7og7OpfTJ/3+Y4KGItxpdMsA54EYFbzS81SAVjR8tfheiMsGtlnX2ZW7u2kvLsno2mRFnB+J+HfiwUgDP808m2duxaPj+ycn3Onf8BgAA//+hB9+5AAAABklEQVQDAMaofR5Ssey0AAAAAElFTkSuQmCC"
+      sizes="32x32"
+    />
+    <title>Orvlet</title>
+    <script>
+      (() => {
+        // JS bundle Pre-execution prior to the local theme preference to determine the first screen bottom color, avoid dark Users see the white bottom flashing.
+        const STORAGE_KEY = "orvlet-theme";
+        const PREFER_DIM_STORAGE_KEY = "orvlet-prefer-dim-for-system-dark";
+        const DEFAULT_THEME = "orvlet-dark";
+        const BROWSER_THEME_COLORS = {
+          dark: "#161616",
+          dim: "#262a32",
+          light: "#f8f8f8",
+        };
+
+        const normalizeResolvedTheme = (theme) => {
+          if (theme === "dark") return "dark";
+          if (theme === "dim") return "dim";
+          if (theme === "light") return "light";
+          if (theme === "orvlet-dark") return "dark";
+          if (theme === "orvlet-dim") return "dim";
+          if (theme === "orvlet-light") return "light";
+          return theme;
+        };
+
+        const syncBrowserThemeSurface = (theme) => {
+          const scheme = theme === "light" ? "light" : "dark";
+          document.documentElement.setAttribute("data-orvlet-browser-theme-surface", theme);
+          document.documentElement.style.colorScheme = scheme;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", BROWSER_THEME_COLORS[theme] || BROWSER_THEME_COLORS.dark);
+          document.querySelector('meta[name="color-scheme"]')?.setAttribute("content", scheme);
+        };
+
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY) || DEFAULT_THEME;
+          const preferDimForSystemDark = localStorage.getItem(PREFER_DIM_STORAGE_KEY) === "true";
+          const resolved =
+            saved === "system"
+              ? window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? preferDimForSystemDark
+                  ? "dim"
+                  : "dark"
+                : "light"
+              : normalizeResolvedTheme(saved);
+          const finalTheme = resolved === "dark" ? "dark" : resolved === "dim" ? "dim" : "light";
+          document.documentElement.setAttribute("data-orvlet-bootstrap-theme", finalTheme);
+          document.documentElement.setAttribute("data-theme-appearance", finalTheme);
+          syncBrowserThemeSurface(finalTheme);
+          if (finalTheme !== "light") {
+            document.documentElement.classList.add("dark");
+          }
+          if (finalTheme === "dim") {
+            document.documentElement.classList.add("theme-orvlet-dim");
+          }
+        } catch {
+          document.documentElement.setAttribute("data-orvlet-bootstrap-theme", "dark");
+          document.documentElement.setAttribute("data-theme-appearance", "dark");
+          syncBrowserThemeSurface("dark");
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+    <style>
+      html,
+      body,
+      #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+
+      body {
+        background: var(--orvlet-bootstrap-bg, var(--color-background, #0f172a));
+        color: var(--orvlet-bootstrap-fg, var(--color-foreground, #e2e8f0));
+        font-family:
+          Inter,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+      }
+
+      html[data-orvlet-bootstrap-theme="dim"] body {
+        background: var(--orvlet-bootstrap-bg, var(--color-background, #262a32));
+        color: var(--orvlet-bootstrap-fg, var(--color-foreground, #eaecef));
+      }
+
+      html[data-orvlet-bootstrap-theme="light"] body {
+        background: var(--orvlet-bootstrap-bg, var(--color-background, #f8fafc));
+        color: var(--orvlet-bootstrap-fg, var(--color-foreground, #334155));
+      }
+
+      html[data-orvlet-browser-theme-surface],
+      html[data-orvlet-browser-theme-surface] body,
+      html[data-orvlet-browser-theme-surface] #root {
+        /* Shared UI The style is Electron vibrancy Compulsory transparent root background; the browser entrance must be a verbal background
+           Cover the desktop’s exclusive behavior, otherwise the browser toolbar, overscroll And the page painting will return to the system white. */
+        background: var(--color-background, var(--orvlet-bootstrap-bg, #161616)) !important;
+      }
+
+      html[data-orvlet-browser-theme-surface="dim"],
+      html[data-orvlet-browser-theme-surface="dim"] body,
+      html[data-orvlet-browser-theme-surface="dim"] #root {
+        background: var(--color-background, var(--orvlet-bootstrap-bg, #262a32)) !important;
+      }
+
+      html[data-orvlet-browser-theme-surface="light"],
+      html[data-orvlet-browser-theme-surface="light"] body,
+      html[data-orvlet-browser-theme-surface="light"] #root {
+        background: var(--color-background, var(--orvlet-bootstrap-bg, #f8f8f8)) !important;
+      }
+
+      .orvlet-boot-loading {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 100%;
+        /* UI The general style will body/#root Placed transparent, the pre- rendering shell must take the theme background on its own, otherwise the dark theme will reveal the browser’s white bottom.*/
+        background: var(--orvlet-bootstrap-bg, var(--color-background, #0f172a));
+        color: var(--orvlet-bootstrap-fg, var(--color-foreground, #e2e8f0));
+      }
+
+      html[data-orvlet-bootstrap-theme="dim"] .orvlet-boot-loading {
+        background: var(--orvlet-bootstrap-bg, var(--color-background, #262a32));
+        color: var(--orvlet-bootstrap-fg, var(--color-foreground, #eaecef));
+      }
+
+      html[data-orvlet-bootstrap-theme="light"] .orvlet-boot-loading {
+        background: var(--orvlet-bootstrap-bg, var(--color-background, #f8fafc));
+        color: var(--orvlet-bootstrap-fg, var(--color-foreground, #334155));
+      }
+
+      .orvlet-boot-loading__logo-shell {
+        display: flex;
+        width: 96px;
+        height: 96px;
+      }
+
+      /* The generated app icon carries its own tile color and corner radius (packages/desktop/build/icon-source.svg). */
+      .orvlet-boot-loading__logo {
+        display: block;
+        width: 96px;
+        height: 96px;
+        box-shadow:
+          0 20px 25px -5px rgb(0 0 0 / 0.2),
+          0 8px 10px -6px rgb(0 0 0 / 0.2);
+        outline: 1px solid rgb(255 255 255 / 0.1);
+        outline-offset: -1px;
+        animation: orvlet-boot-loading-pulse 1.8s ease-in-out 3s infinite;
+      }
+
+      @keyframes orvlet-boot-loading-pulse {
+        50% {
+          opacity: 0.55;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .orvlet-boot-loading__logo {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root">
+      <!-- Boot shell painted before the JS entry loads, so the page never shows an empty white screen. -->
+      <div
+        class="orvlet-boot-loading"
+        role="status"
+        aria-live="polite"
+        aria-busy="true"
+        aria-label="Loading..."
+      >
+        <div class="orvlet-boot-loading__logo-shell">
+          <!-- orvlet-app-icon:begin (generated: pnpm --filter @orvlet/desktop brand:generate) -->
+          <svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 1024 1024" fill="none" class="orvlet-boot-loading__logo" style="border-radius: 22.6563%" aria-hidden="true" focusable="false">
+            <rect width="1024" height="1024" rx="232" fill="#0C0D10" />
+            <path d="M538.1 213.2 A300 300 0 1 0 741.8 319.2" stroke="#F5F6F8" stroke-width="96" stroke-linecap="round" />
+            <circle cx="654" cy="247" r="70" fill="#F5F6F8" />
+            <path d="M392 404 L486 512 L392 620" stroke="#F5F6F8" stroke-width="74" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M556 620 H640" stroke="#F5F6F8" stroke-width="74" stroke-linecap="round" />
+          </svg>
+          <!-- orvlet-app-icon:end -->
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

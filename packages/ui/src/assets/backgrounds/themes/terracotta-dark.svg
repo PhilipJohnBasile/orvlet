@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 1200" width="3200" height="1200" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161110"/>
+      <stop offset="48%" stop-color="#1d1614"/>
+      <stop offset="86%" stop-color="#271c19"/>
+      <stop offset="100%" stop-color="#3c261f"/>
+    </linearGradient>
+    <radialGradient id="sidebarGlass" cx="25%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#ef8d69" stop-opacity="0.28"/>
+      <stop offset="52%" stop-color="#b85b3c" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#161110" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ultrawideLeft" cx="7%" cy="60%" r="28%">
+      <stop offset="0%" stop-color="#b85b3c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#161110" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightRim" cx="84%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#d67250" stop-opacity="0.2"/>
+      <stop offset="55%" stop-color="#9e4a30" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#161110" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="horizonGlow" cx="54%" cy="100%" r="48%">
+      <stop offset="0%" stop-color="#ef8d69" stop-opacity="0.34"/>
+      <stop offset="48%" stop-color="#b85b3c" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#161110" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heroCalm" cx="56%" cy="42%" r="34%">
+      <stop offset="0%" stop-color="#161110" stop-opacity="0.64"/>
+      <stop offset="65%" stop-color="#161110" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#161110" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#543328"/>
+      <stop offset="100%" stop-color="#241a17"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6e4031"/>
+      <stop offset="100%" stop-color="#38241e"/>
+    </linearGradient>
+    <linearGradient id="ribbon3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#593529"/>
+      <stop offset="100%" stop-color="#291c18"/>
+    </linearGradient>
+    <linearGradient id="topSafe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161110" stop-opacity="0.88"/>
+      <stop offset="28%" stop-color="#161110" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#161110" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3200" height="1200" fill="url(#sky)"/>
+  <rect width="3200" height="1200" fill="url(#sidebarGlass)"/>
+  <rect width="3200" height="1200" fill="url(#ultrawideLeft)"/>
+  <rect width="3200" height="1200" fill="url(#rightRim)"/>
+  <rect width="3200" height="1200" fill="url(#horizonGlow)"/>
+  <path d="M -40 1220 L -40 998 C 90 982, 330 936, 560 940 C 790 944, 990 1004, 1210 1004 C 1430 1004, 1650 942, 1870 942 C 2090 942, 2310 1002, 2530 1000 C 2750 998, 3070 944, 3240 938 L 3240 1220 Z" fill="url(#ribbon1)" opacity="0.7"/>
+  <path d="M -40 1220 L -40 1066 C 110 1056, 370 1016, 610 1018 C 850 1020, 1090 1076, 1330 1074 C 1570 1072, 1810 1016, 2050 1016 C 2290 1016, 2530 1072, 2770 1070 C 3010 1068, 3140 1028, 3240 1022 L 3240 1220 Z" fill="url(#ribbon2)" opacity="0.82"/>
+  <path d="M -40 1066 C 110 1056, 370 1016, 610 1018 C 850 1020, 1090 1076, 1330 1074 C 1570 1072, 1810 1016, 2050 1016 C 2290 1016, 2530 1072, 2770 1070 C 3010 1068, 3140 1028, 3240 1022" fill="none" stroke="#ffbaa0" stroke-width="1.2" opacity="0.22"/>
+  <path d="M -40 1220 L -40 1128 C 140 1120, 480 1088, 750 1090 C 1020 1092, 1290 1138, 1550 1138 C 1810 1138, 2050 1092, 2310 1092 C 2570 1092, 2830 1132, 3030 1128 C 3150 1126, 3200 1108, 3240 1104 L 3240 1220 Z" fill="url(#ribbon3)" opacity="0.92"/>
+  <rect width="3200" height="1200" fill="url(#heroCalm)"/>
+  <rect width="3200" height="440" fill="url(#topSafe)"/>
+</svg>

@@ -1,0 +1,51 @@
+{
+  "name": "@orvlet/bootstrap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./v4-replay": {
+      "types": "./dist/orvlet-protocol-v4/replay.d.ts",
+      "import": "./dist/orvlet-protocol-v4/replay.js"
+    },
+    "./workflow-spec": {
+      "types": "./dist/acp/workflow-spec.d.ts",
+      "import": "./dist/acp/workflow-spec.js"
+    },
+    "./migration-spec": {
+      "types": "./dist/acp/migration-spec.d.ts",
+      "import": "./dist/acp/migration-spec.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "node ../../scripts/clean-dist.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src",
+    "lint:fix": "oxlint --write src"
+  },
+  "dependencies": {
+    "@orvlet/adapters": "workspace:*",
+    "@orvlet/contracts": "workspace:*",
+    "@orvlet/core": "workspace:*",
+    "@orvlet/dynamic-workflow": "workspace:*",
+    "@orvlet/dynamic-workflow-runtime": "workspace:*",
+    "@orvlet/i18n": "workspace:*",
+    "@orvlet/provider": "workspace:*",
+    "@orvlet/provider-node": "workspace:*",
+    "@orvlet/shared": "workspace:*",
+    "diff": "^9.0.0",
+    "yaml": "^2.9.0",
+    "zod": "4.6.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@orvlet/formal-proof": "workspace:*"
+  }
+}

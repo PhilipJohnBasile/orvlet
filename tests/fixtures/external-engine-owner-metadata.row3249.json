@@ -1,0 +1,152 @@
+{
+  "formulae": [
+    {
+      "name": "llama.cpp",
+      "full_name": "llama.cpp",
+      "versions": {
+        "stable": "1.0.0"
+      },
+      "installed": [
+        {
+          "version": "0.9.0"
+        },
+        {
+          "version": "1.0.0"
+        }
+      ],
+      "linked_keg": "1.0.0",
+      "dependencies": [
+        "ggml",
+        "openssl@4"
+      ],
+      "pinned": false
+    },
+    {
+      "name": "rapid-mlx",
+      "full_name": "rapid-mlx",
+      "versions": {
+        "stable": "1.0.3"
+      },
+      "installed": [
+        {
+          "version": "1.0.2"
+        },
+        {
+          "version": "1.0.3"
+        }
+      ],
+      "linked_keg": "1.0.3",
+      "dependencies": [
+        "certifi",
+        "cryptography",
+        "ffmpeg",
+        "libsndfile",
+        "libyaml",
+        "mlx",
+        "numpy",
+        "opencv",
+        "pillow",
+        "portaudio",
+        "pydantic",
+        "python-matplotlib",
+        "python@3.15",
+        "pytorch",
+        "rpds-py",
+        "scipy",
+        "sentencepiece",
+        "torchvision"
+      ],
+      "pinned": false
+    },
+    {
+      "name": "splash",
+      "full_name": "incoai/tap/splash",
+      "versions": {
+        "stable": "1.7.0"
+      },
+      "installed": [
+        {
+          "version": "1.6.1"
+        },
+        {
+          "version": "1.7.0"
+        }
+      ],
+      "linked_keg": "1.7.0",
+      "dependencies": [],
+      "pinned": false
+    }
+  ],
+  "casks": [
+    {
+      "token": "mlx-serve",
+      "full_token": "ddalcu/mlx-serve/mlx-serve",
+      "version": "26.11.2",
+      "installed": "26.11.2",
+      "artifacts": [
+        {
+          "app": [
+            "MLX-Serve.app"
+          ],
+          "target": "/Applications/MLX-Serve.app"
+        },
+        {
+          "zap": [
+            {
+              "trash": [
+                "~/.mlx-serve",
+                "~/Library/Caches/com.dalcu.mlx-core",
+                "~/Library/HTTPStorages/com.dalcu.mlx-core",
+                "~/Library/HTTPStorages/com.dalcu.mlx-core.binarycookies",
+                "~/Library/Preferences/com.dalcu.mlx-core.plist",
+                "~/Library/WebKit/com.dalcu.mlx-core"
+              ]
+            }
+          ]
+        }
+      ],
+      "auto_updates": true
+    },
+    {
+      "token": "vmlx",
+      "full_token": "vmlx",
+      "version": "1.6.84",
+      "installed": "1.6.84",
+      "artifacts": [
+        {
+          "uninstall": [
+            {
+              "quit": "net.vmlx.app"
+            }
+          ]
+        },
+        {
+          "app": [
+            "vMLX.app"
+          ],
+          "target": "/Applications/vMLX.app"
+        },
+        {
+          "zap": [
+            {
+              "trash": [
+                "~/Library/Application Support/com.apple.sharedfilelist/com.apple.LSSharedFileList.ApplicationRecentDocuments/net.vmlx.app.sfl*",
+                "~/Library/Application Support/vmlx",
+                "~/Library/Preferences/net.vmlx.app.plist"
+              ]
+            }
+          ]
+        }
+      ],
+      "auto_updates": true
+    },
+    {
+      "token": "unrelated-app",
+      "full_token": "unrelated-app",
+      "version": "1.0",
+      "installed": "1.0",
+      "auto_updates": null,
+      "artifacts": []
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+--- a/Libraries/MLXVLM/Models/Qwen35MTP.swift
++++ b/Libraries/MLXVLM/Models/Qwen35MTP.swift
+@@ -86,6 +86,8 @@
+     /// every position, so a sampled request keeps the target's distribution.
+     public let requiresGreedySampling = false
+     private let preconvertedNorms: Bool
++    /// Orvlet row 2240: output-layer rows the head scores (0 keeps the full vocabulary).
++    private let staticDraftRows: Int
+ 
+     @ModuleInfo(key: "mtp") var mtp: Qwen35VLMNextNPredictor
+ 
+@@ -95,6 +97,9 @@
+     ) {
+         self.configuration = configuration
+         self.preconvertedNorms = preconvertedNorms
++        staticDraftRows = MTPDraftVocabulary.staticRowCount(
++            vocabularySize: configuration.vocabularySize,
++            hiddenSize: configuration.hiddenSize)
+         _mtp.wrappedValue = Qwen35VLMNextNPredictor(configuration)
+         super.init()
+     }
+@@ -132,6 +137,8 @@
+ 
+         let shifted = concatenated([prompt[0..., 1...], bonus], axis: 1)
+         let hidden = targetHidden[0..., ..<shifted.dim(1), 0...]
++        MTPDraftVocabulary.note(prompt, staticRowCount: staticDraftRows, state: &state)
++        MTPDraftVocabulary.note(bonus, staticRowCount: staticDraftRows, state: &state)
+         state.nextPosition = 0
+         let mtpHidden = mtp(
+             inputsEmbeds: inputEmbedding(shifted), hiddenStates: hidden,
+@@ -140,7 +147,9 @@
+         state.seedHidden = mtpHidden[0..., (-1)..., 0...]
+         state.seedToken = sampleMTPSeed(
+             hidden: state.seedHidden!, targetEmbedTokens: targetEmbedTokens,
+-            lmHead: target.languageModel.lmHead, sampler: ArgMaxSampler())
++            lmHead: target.languageModel.lmHead, sampler: ArgMaxSampler(),
++            allowedTokenIDs: MTPDraftVocabulary.allowed(
++                staticRowCount: staticDraftRows, state: state))
+         state.proposalAppended = 0
+     }
+ 
+@@ -186,6 +195,8 @@
+         let targetEmbedTokens = target.languageModel.model.embedTokens
+         let inputEmbedding = mtp.embedTokens ?? targetEmbedTokens
+         let lmHead = target.languageModel.lmHead
++        MTPDraftVocabulary.note(lastToken, staticRowCount: staticDraftRows, state: &state)
++        let allowed = MTPDraftVocabulary.allowed(staticRowCount: staticDraftRows, state: state)
+ 
+         if let seed = state.seedToken, let seedHidden = state.seedHidden {
+             state.seedToken = nil
+@@ -204,6 +215,7 @@
+                 queryOffset: state.nextPosition,
+                 blockSize: blockSize - 1,
+                 sampler: ArgMaxSampler(),
++                allowedTokenIDs: allowed,
+                 cache: state.cache
+             ) { inputsEmbeds, hiddenStates, cache, positionOffset in
+                 mtp(
+@@ -227,6 +239,7 @@
+             queryOffset: queryOffset,
+             blockSize: blockSize,
+             sampler: ArgMaxSampler(),
++            allowedTokenIDs: allowed,
+             cache: state.cache
+         ) { inputsEmbeds, hiddenStates, cache, positionOffset in
+             mtp(
+@@ -272,6 +285,12 @@
+ 
+         let targetEmbedTokens = target.languageModel.model.embedTokens
+         let inputEmbedding = mtp.embedTokens ?? targetEmbedTokens
++        if acceptedCount > 0 {
++            MTPDraftVocabulary.note(
++                draftTokens[0..., 0 ..< acceptedCount], staticRowCount: staticDraftRows,
++                state: &state)
++        }
++        MTPDraftVocabulary.note(finalToken, staticRowCount: staticDraftRows, state: &state)
+         let committedTokens = concatenated(tokens, axis: 1)
+         let committedHidden = concatenated(hiddens, axis: 1)
+         let mtpHidden = mtp(
+@@ -282,7 +301,9 @@
+         state.seedHidden = mtpHidden[0..., (-1)..., 0...]
+         state.seedToken = sampleMTPSeed(
+             hidden: state.seedHidden!, targetEmbedTokens: targetEmbedTokens,
+-            lmHead: target.languageModel.lmHead, sampler: ArgMaxSampler())
++            lmHead: target.languageModel.lmHead, sampler: ArgMaxSampler(),
++            allowedTokenIDs: MTPDraftVocabulary.allowed(
++                staticRowCount: staticDraftRows, state: state))
+         state.proposalAppended = 0
+     }
+ 

@@ -1,0 +1,113 @@
+[
+  {
+    "role": "system",
+    "content": "The assistant is DeepSeek."
+  },
+  {
+    "role": "latest_reminder",
+    "content": "2026-02-21,Saturday,Guangzhou,App,English"
+  },
+  {
+    "role": "system",
+    "content": "CITATION FORMAT: [{cursor_id}#L{start_line_id}]",
+    "tools": [
+      {
+        "type": "function",
+        "function": {
+          "name": "search",
+          "description": "Web search. Split multiple queries with '||'.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "queries": {
+                "type": "string",
+                "description": "query1||query2"
+              }
+            },
+            "required": [
+              "queries"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      {
+        "type": "function",
+        "namespace": "maps",
+        "function": {
+          "name": "route",
+          "description": "Plan a route.",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "stops": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "days": {
+                "type": "integer",
+                "default": 1
+              }
+            },
+            "required": [
+              "stops"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "content": "Can I take ibuprofen together with a herbal cold remedy?"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "The user asks about combining ibuprofen with a herbal remedy. I should search first.",
+    "tool_calls": [
+      {
+        "id": "c1",
+        "type": "function",
+        "function": {
+          "name": "search",
+          "arguments": "{\"queries\": \"ibuprofen herbal cold remedy interaction\"}"
+        }
+      },
+      {
+        "id": "c2",
+        "type": "function",
+        "namespace": "maps",
+        "function": {
+          "name": "route",
+          "arguments": {
+            "stops": [
+              "pharmacy",
+              "clinic"
+            ],
+            "days": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "c2",
+    "content": "[route: 2 stops]"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "c1",
+    "content": "[0] interaction notes"
+  },
+  {
+    "role": "assistant",
+    "content": "Please ask a pharmacist.",
+    "reasoning_content": "Now I will compose the answer.",
+    "tool_calls": []
+  }
+]

@@ -1,0 +1,122 @@
+node_modules/
+dist/
+/apps/orvlet-cli/packages/node-repl-host/dist-types/
+# macOS CI Isolated according to the structure electron-builder The output directory, these are still building products.
+packages/desktop/dist-*/
+out/
+!tests/fixtures/**/out/
+prebuilds/
+bundled-resources/
+mock-cdn/
+packages/desktop/bundled-resources/
+packages/desktop/bundled-agents/
+packages/desktop/bundled-tools/
+packages/desktop/mock-cdn/
+packages/desktop/remote-assets/
+*.tsbuildinfo
+.DS_Store
+coverage/
+.env.local
+.env.*.local
+.env
+.VSCodeCounter
+.idea/
+.zed/
+.cache
+# CI It will keep these downloads cache over the task; it should not enter Git Not tracked source code.
+/.electron-builder-cache/
+/.electron-cache/
+/.pnpm-store/
+/.npm-cache/
+.turbo/
+z-work/
+openclaw/
+.run-logs/
+.worktrees/
+packages/stream-animate/dist-server/
+packages/stream-animate/.stream-animate-data/
+.codegraph
+.mimosa/
+# node-gyp build products of native components and .playwright-mcp temporary screenshots are never
+# committed; ignoring them keeps a local `git add` from picking them up.
+.playwright-mcp/
+*.o
+.deps/
+obj.target/
+config.gypi
+gyp-mac-tool
+*.target.mk
+binding.Makefile
+# These two entries cover build/Makefile and build/Release/*.node at any depth (for example
+# packages/ax-macos/build/...). A pattern without a slash only applies at the directory holding this
+# .gitignore, so the **/ prefix is required.
+**/build/Makefile
+**/build/Release/*.node
+**/build/binding.sln
+**/build/*.vcxproj
+**/build/*.vcxproj.filters
+**/build/Release/obj/
+**/build/Release/*.exp
+**/build/Release/*.iobj
+**/build/Release/*.ipdb
+**/build/Release/*.lib
+**/build/Release/*.pdb
+
+# Local scratch and download cache directory.
+/.tmp/
+# Python The code ( docker/plugin-eval/summarize.py Running on the host will be produced).
+__pycache__/
+*.pyc
+
+# Local tools run the product, all can be renewed: desktop end e2e The screenshot/cache/Internet packaging, as well as the desk
+# Development of Operators Electron Download the cache.
+packages/desktop/.e2e-artifacts/
+packages/desktop/.e2e-cache/
+packages/desktop/.e2e-network-capture/
+.orvlet-runtime/
+
+# Computer Use helper build output (built by prepare:computer-use)
+packages/desktop/resources/computer-use/
+packages/desktop/resources/ble-buddy/
+packages/desktop/resources/apple-data/
+packages/desktop/resources/voice/
+packages/desktop/resources/pdf-text/
+packages/desktop/resources/image/
+packages/desktop/resources/spotlight/
+packages/desktop/resources/app-lock/
+packages/desktop/resources/browser-passwords/
+packages/desktop/resources/device-owner-auth/
+packages/desktop/resources/foundation-models/
+packages/desktop/resources/mac-desktop-integration/
+packages/desktop/resources/model-vault/
+packages/desktop/resources/ssh-secure-enclave/
+packages/desktop/resources/audit-signing/
+packages/desktop/resources/ios-simulator-viewer/
+packages/desktop/resources/media-mcp/
+packages/desktop/resources/game-tools-mcp/
+# Multi-folder sandbox test fixture (outside temporary folders on purpose; removed after the run)
+apps/orvlet-cli/packages/adapters/test/sandbox/.project-folders-fixture/
+# App Intents package build tree (specs/shortcuts-and-spotlight.md)
+packages/desktop/native/shortcuts/.build/
+packages/desktop/native/shortcuts/.swiftpm/
+
+# Orvlet Engine (specs/orvlet-engine.md): SwiftPM and llama.cpp build trees, and the built helper
+# (built by prepare:orvlet-engine, not tracked).
+packages/desktop/native/orvlet-engine/.build/
+# Local native compiler outputs; source and acceptance receipts remain tracked explicitly.
+.build/
+packages/desktop/native/orvlet-inference-ffi/target/
+packages/desktop/native/orvlet-engine/rust/orvlet-fim-retriever/target/
+packages/desktop/native/orvlet-engine/rust/orvlet-agent-locator/target/
+packages/desktop/native/orvlet-engine/.swiftpm/
+packages/desktop/resources/orvlet-engine/
+# Dependency diagram generated on demand by `pnpm dep:graph` (specs/architecture-governance.md);
+# a committed snapshot goes stale with every change.
+/dependency-graph.mmd
+# Generated CycloneDX SBOM (written on demand by `pnpm sbom` and per release by release-stage.mjs).
+/sbom.cdx.json
+packages/desktop/resources/cosine-topk/
+packages/desktop/resources/process-audit-token/
+packages/desktop/resources/natural-language/
+packages/desktop/resources/mac-kit/
+scripts/brain-mcp/dist/

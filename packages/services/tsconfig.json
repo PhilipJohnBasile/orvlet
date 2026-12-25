@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "lib": ["es2025"],
+    "types": ["node"]
+  },
+  "include": ["src"],
+  // No statement before rpc The project is referred, tsc sets rpc When the common source code depends on repeated checks, errors occur repeatedly in multiple consumers.
+  // Complete here references, let services Direct consumption rpc The declaration of the product.
+  "references": [{ "path": "../shared" }, { "path": "../rpc" }]
+}

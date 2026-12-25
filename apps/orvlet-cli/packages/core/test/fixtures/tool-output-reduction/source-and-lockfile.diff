@@ -1,0 +1,2516 @@
+diff --git a/src/module0/index.ts b/src/module0/index.ts
+index 0a1b2c3..0d4e5f6 100644
+--- a/src/module0/index.ts
++++ b/src/module0/index.ts
+@@ -10,26 +10,27 @@ export function file0part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file0part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file0part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file0part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module1/index.ts b/src/module1/index.ts
+index 1a1b2c3..1d4e5f6 100644
+--- a/src/module1/index.ts
++++ b/src/module1/index.ts
+@@ -10,26 +10,27 @@ export function file1part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file1part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file1part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file1part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module2/index.ts b/src/module2/index.ts
+index 2a1b2c3..2d4e5f6 100644
+--- a/src/module2/index.ts
++++ b/src/module2/index.ts
+@@ -10,26 +10,27 @@ export function file2part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file2part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file2part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file2part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module3/index.ts b/src/module3/index.ts
+index 3a1b2c3..3d4e5f6 100644
+--- a/src/module3/index.ts
++++ b/src/module3/index.ts
+@@ -10,26 +10,27 @@ export function file3part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file3part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file3part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file3part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module4/index.ts b/src/module4/index.ts
+index 4a1b2c3..4d4e5f6 100644
+--- a/src/module4/index.ts
++++ b/src/module4/index.ts
+@@ -10,26 +10,27 @@ export function file4part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file4part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file4part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file4part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module5/index.ts b/src/module5/index.ts
+index 5a1b2c3..5d4e5f6 100644
+--- a/src/module5/index.ts
++++ b/src/module5/index.ts
+@@ -10,26 +10,27 @@ export function file5part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file5part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file5part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file5part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
+index 6a1b2c3..6d4e5f6 100644
+--- a/pnpm-lock.yaml
++++ b/pnpm-lock.yaml
+@@ -10,26 +10,27 @@ export function file6part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file6part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file6part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file6part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -250,26 +250,27 @@ export function file6part4() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy4(input);
+-  // removed 4
++  return modern4(input, options);
++  // added 4
++  log("migrated 4");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -310,26 +310,27 @@ export function file6part5() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy5(input);
+-  // removed 5
++  return modern5(input, options);
++  // added 5
++  log("migrated 5");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -370,26 +370,27 @@ export function file6part6() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy6(input);
+-  // removed 6
++  return modern6(input, options);
++  // added 6
++  log("migrated 6");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -430,26 +430,27 @@ export function file6part7() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy7(input);
+-  // removed 7
++  return modern7(input, options);
++  // added 7
++  log("migrated 7");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -490,26 +490,27 @@ export function file6part8() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy8(input);
+-  // removed 8
++  return modern8(input, options);
++  // added 8
++  log("migrated 8");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -550,26 +550,27 @@ export function file6part9() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy9(input);
+-  // removed 9
++  return modern9(input, options);
++  // added 9
++  log("migrated 9");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -610,26 +610,27 @@ export function file6part10() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy10(input);
+-  // removed 10
++  return modern10(input, options);
++  // added 10
++  log("migrated 10");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -670,26 +670,27 @@ export function file6part11() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy11(input);
+-  // removed 11
++  return modern11(input, options);
++  // added 11
++  log("migrated 11");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -730,26 +730,27 @@ export function file6part12() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy12(input);
+-  // removed 12
++  return modern12(input, options);
++  // added 12
++  log("migrated 12");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -790,26 +790,27 @@ export function file6part13() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy13(input);
+-  // removed 13
++  return modern13(input, options);
++  // added 13
++  log("migrated 13");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -850,26 +850,27 @@ export function file6part14() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy14(input);
+-  // removed 14
++  return modern14(input, options);
++  // added 14
++  log("migrated 14");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -910,26 +910,27 @@ export function file6part15() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy15(input);
+-  // removed 15
++  return modern15(input, options);
++  // added 15
++  log("migrated 15");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -970,26 +970,27 @@ export function file6part16() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy16(input);
+-  // removed 16
++  return modern16(input, options);
++  // added 16
++  log("migrated 16");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1030,26 +1030,27 @@ export function file6part17() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy17(input);
+-  // removed 17
++  return modern17(input, options);
++  // added 17
++  log("migrated 17");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1090,26 +1090,27 @@ export function file6part18() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy18(input);
+-  // removed 18
++  return modern18(input, options);
++  // added 18
++  log("migrated 18");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1150,26 +1150,27 @@ export function file6part19() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy19(input);
+-  // removed 19
++  return modern19(input, options);
++  // added 19
++  log("migrated 19");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1210,26 +1210,27 @@ export function file6part20() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy20(input);
+-  // removed 20
++  return modern20(input, options);
++  // added 20
++  log("migrated 20");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1270,26 +1270,27 @@ export function file6part21() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy21(input);
+-  // removed 21
++  return modern21(input, options);
++  // added 21
++  log("migrated 21");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1330,26 +1330,27 @@ export function file6part22() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy22(input);
+-  // removed 22
++  return modern22(input, options);
++  // added 22
++  log("migrated 22");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1390,26 +1390,27 @@ export function file6part23() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy23(input);
+-  // removed 23
++  return modern23(input, options);
++  // added 23
++  log("migrated 23");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1450,26 +1450,27 @@ export function file6part24() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy24(input);
+-  // removed 24
++  return modern24(input, options);
++  // added 24
++  log("migrated 24");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1510,26 +1510,27 @@ export function file6part25() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy25(input);
+-  // removed 25
++  return modern25(input, options);
++  // added 25
++  log("migrated 25");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1570,26 +1570,27 @@ export function file6part26() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy26(input);
+-  // removed 26
++  return modern26(input, options);
++  // added 26
++  log("migrated 26");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1630,26 +1630,27 @@ export function file6part27() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy27(input);
+-  // removed 27
++  return modern27(input, options);
++  // added 27
++  log("migrated 27");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1690,26 +1690,27 @@ export function file6part28() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy28(input);
+-  // removed 28
++  return modern28(input, options);
++  // added 28
++  log("migrated 28");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -1750,26 +1750,27 @@ export function file6part29() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy29(input);
+-  // removed 29
++  return modern29(input, options);
++  // added 29
++  log("migrated 29");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module7/index.ts b/src/module7/index.ts
+index 7a1b2c3..7d4e5f6 100644
+--- a/src/module7/index.ts
++++ b/src/module7/index.ts
+@@ -10,26 +10,27 @@ export function file7part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file7part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file7part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file7part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module8/index.ts b/src/module8/index.ts
+index 8a1b2c3..8d4e5f6 100644
+--- a/src/module8/index.ts
++++ b/src/module8/index.ts
+@@ -10,26 +10,27 @@ export function file8part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file8part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file8part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file8part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module9/index.ts b/src/module9/index.ts
+index 9a1b2c3..9d4e5f6 100644
+--- a/src/module9/index.ts
++++ b/src/module9/index.ts
+@@ -10,26 +10,27 @@ export function file9part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file9part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file9part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file9part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module10/index.ts b/src/module10/index.ts
+index 10a1b2c3..10d4e5f6 100644
+--- a/src/module10/index.ts
++++ b/src/module10/index.ts
+@@ -10,26 +10,27 @@ export function file10part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file10part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file10part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file10part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module11/index.ts b/src/module11/index.ts
+index 11a1b2c3..11d4e5f6 100644
+--- a/src/module11/index.ts
++++ b/src/module11/index.ts
+@@ -10,26 +10,27 @@ export function file11part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file11part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file11part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file11part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module12/index.ts b/src/module12/index.ts
+index 12a1b2c3..12d4e5f6 100644
+--- a/src/module12/index.ts
++++ b/src/module12/index.ts
+@@ -10,26 +10,27 @@ export function file12part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file12part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file12part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file12part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+diff --git a/src/module13/index.ts b/src/module13/index.ts
+index 13a1b2c3..13d4e5f6 100644
+--- a/src/module13/index.ts
++++ b/src/module13/index.ts
+@@ -10,26 +10,27 @@ export function file13part0() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy0(input);
+-  // removed 0
++  return modern0(input, options);
++  // added 0
++  log("migrated 0");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -70,26 +70,27 @@ export function file13part1() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy1(input);
+-  // removed 1
++  return modern1(input, options);
++  // added 1
++  log("migrated 1");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -130,26 +130,27 @@ export function file13part2() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy2(input);
+-  // removed 2
++  return modern2(input, options);
++  // added 2
++  log("migrated 2");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);
+@@ -190,26 +190,27 @@ export function file13part3() {
+   const unchanged0 = compute(0); // pad pad pad pad pad pad 
+   const unchanged1 = compute(1); // pad pad pad pad pad pad 
+   const unchanged2 = compute(2); // pad pad pad pad pad pad 
+   const unchanged3 = compute(3); // pad pad pad pad pad pad 
+   const unchanged4 = compute(4); // pad pad pad pad pad pad 
+   const unchanged5 = compute(5); // pad pad pad pad pad pad 
+   const unchanged6 = compute(6); // pad pad pad pad pad pad 
+   const unchanged7 = compute(7); // pad pad pad pad pad pad 
+   const unchanged8 = compute(8); // pad pad pad pad pad pad 
+   const unchanged9 = compute(9); // pad pad pad pad pad pad 
+   const unchanged10 = compute(10); // pad pad pad pad pad pad 
+   const unchanged11 = compute(11); // pad pad pad pad pad pad 
+-  return legacy3(input);
+-  // removed 3
++  return modern3(input, options);
++  // added 3
++  log("migrated 3");
+   const tail0 = finish(0);
+   const tail1 = finish(1);
+   const tail2 = finish(2);
+   const tail3 = finish(3);
+   const tail4 = finish(4);
+   const tail5 = finish(5);
+   const tail6 = finish(6);
+   const tail7 = finish(7);
+   const tail8 = finish(8);
+   const tail9 = finish(9);
+   const tail10 = finish(10);
+   const tail11 = finish(11);

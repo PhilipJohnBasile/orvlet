@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/Models/Qwen3VLMoE.swift",
+  "beforeSha256": "03f219c98aac3b63112e5875ad5d055da73d8b1709f6e172cf0a6a0ae14c1033",
+  "afterSha256": "01bf023eb2dcedb77ba2f1338877dd2604de09582ec30ac4dd593a2dab34169c",
+  "patch": "mlx-swift-lm-vlm-feature-cache-qwen3vlmoe-v153-row-1041.patch"
+}

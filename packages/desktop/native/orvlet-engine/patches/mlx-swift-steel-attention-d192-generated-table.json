@@ -1,0 +1,8 @@
+{
+  "package": "mlx-swift",
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx-generated/metal/steel/attn/kernels/steel_attention.metal",
+  "patch": "mlx-swift-steel-attention-d192-generated-table.patch",
+  "beforeSha256": "cf05b92081b0266454de361e1b7050c8ff4b275865884263d766f7cab587c982",
+  "afterSha256": "24574a92b3267c04396dd467d85a11a7eb3864ab5dce1db077e50fb68f977cc4"
+}

@@ -1,0 +1,55 @@
+name: Orvlet integration validation
+
+# Manual only: validation runs locally with scripts/validate-integration.sh to avoid
+# hosted CI cost. Start this workflow by hand only when a hosted run is explicitly wanted.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: orvlet-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+      RAYON_NUM_THREADS: '2'
+      ORVLET_VALIDATION_DIR: /tmp/orvlet-validation
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.12.0
+      - name: Install pinned package manager and dependencies
+        run: |
+          npm install --global pnpm@10.33.2
+          pnpm install --frozen-lockfile
+      - name: English coverage, deletion guards, regressions, typechecks and production builds
+        run: bash scripts/validate-integration.sh
+      - name: Record source and check outcomes
+        if: always()
+        run: |
+          mkdir -p "$ORVLET_VALIDATION_DIR"
+          git rev-parse HEAD > "$ORVLET_VALIDATION_DIR/source-commit.txt"
+          python - <<'PY'
+          import pathlib,os
+          out=pathlib.Path(os.environ['ORVLET_VALIDATION_DIR'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+              summary.write('## Integrated source checks\n\n| Check | Exit code |\n| --- | --- |\n')
+              for path in sorted(out.glob('*.exit')):
+                  summary.write('| '+path.stem+' | '+path.read_text().strip()+' |\n')
+              summary.write('\nThese checks do not certify packaged offline startup, real-model inference or real-profile migration. Run the separate qualification workflows for those scopes.\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orvlet-validation-${{ github.run_id }}
+          path: /tmp/orvlet-validation
+          retention-days: 14

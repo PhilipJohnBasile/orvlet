@@ -1,0 +1,27 @@
+/** English strings of the Specs tree (specs/spec-graph.md). */
+const specGraphMessages: Record<string, string> = {
+  "sidePane.specs": "Specs",
+  "specs.title": "Specs",
+  "specs.refresh": "Refresh",
+  "specs.filter": "Filter specs",
+  "specs.filter.placeholder": "Filter by title, id, type or path",
+  "specs.loading": "Reading specs.",
+  "specs.empty": "No specs were found. Markdown files with id and type frontmatter, files under specs/ and SPEC.md files appear here.",
+  "specs.noMatches": "No spec matches the filter.",
+  "specs.noWorkspace": "Open a project folder to see its specs.",
+  "specs.remote": "Specs for remote projects are not shown here.",
+  "specs.unsupported": "This workspace's Host does not provide the spec graph.",
+  "specs.failed": "The specs could not be read.",
+  "specs.summary": "{count} specs, {implicit} without frontmatter",
+  "specs.truncated": "Only the first {shown} specs are listed.",
+  "specs.problems.valid": "No dangling links, duplicate ids or parent cycles.",
+  "specs.problems.summary": "{dangling} dangling, {duplicates} duplicate, {cycles} cycle",
+  "specs.implicit": "No frontmatter",
+  "specs.badge.dangling": "Dangling link",
+  "specs.badge.duplicate": "Duplicate id",
+  "specs.badge.cycle": "Parent cycle",
+  "specs.expand": "Expand {title}",
+  "specs.collapse": "Collapse {title}",
+  "specs.open": "Open {title}",
+};
+export default specGraphMessages;

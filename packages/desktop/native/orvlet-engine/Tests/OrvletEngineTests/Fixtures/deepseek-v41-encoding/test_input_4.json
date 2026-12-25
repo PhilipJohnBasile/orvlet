@@ -1,0 +1,28 @@
+[
+  {
+    "role": "system",
+    "content": "The assistant is DeepSeek.\nToday is Friday, October 17, 2025."
+  },
+  {
+    "role": "latest_reminder",
+    "content": "2024-11-15,Shanghai,App,English"
+  },
+  {
+    "role": "user",
+    "content": "Is Atami Ogama a world-famous hot spring?"
+  },
+  {
+    "role": "assistant",
+    "content": "It is an important geothermal feature, but its fame is mostly local.",
+    "mask": 1
+  },
+  {
+    "role": "user",
+    "content": "Which hot springs are world famous?",
+    "task": "action"
+  },
+  {
+    "role": "assistant",
+    "content": "Search"
+  }
+]

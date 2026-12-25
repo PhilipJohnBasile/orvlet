@@ -1,0 +1,64 @@
+name: Orvlet real model qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-model:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.12.0
+      - run: npm install --global pnpm@10.33.2
+      - run: pnpm install --frozen-lockfile
+      - name: Fetch and verify explicitly pinned test-only runtime and model
+        run: |
+          mkdir -p /tmp/orvlet-real-model /tmp/orvlet-real-model-evidence
+          curl --fail --location --retry 3 'https://github.com/ggml-org/llama.cpp/releases/download/b6500/llama-b6500-bin-ubuntu-x64.zip' -o /tmp/orvlet-real-model/runtime.zip
+          echo '716803084e565fe779bc2d01ea576c418be141f8fabac97509bc6d7c3cd786b2  /tmp/orvlet-real-model/runtime.zip' | sha256sum --check
+          curl --fail --location --retry 3 'https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/ef4088322893040952513f532f736ddeab518403/Qwen3-0.6B-Q8_0.gguf' -o /tmp/orvlet-real-model/model.gguf
+          echo '9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031  /tmp/orvlet-real-model/model.gguf' | sha256sum --check
+          unzip -q /tmp/orvlet-real-model/runtime.zip -d /tmp/orvlet-real-model/runtime
+          git rev-parse HEAD > /tmp/orvlet-real-model-evidence/source-commit.txt
+          sha256sum /tmp/orvlet-real-model/runtime.zip /tmp/orvlet-real-model/model.gguf > /tmp/orvlet-real-model-evidence/assets.sha256
+      - name: Execute real model and Orvlet adapter without external networking
+        run: |
+          set -o pipefail
+          sudo --preserve-env=PATH unshare --net bash -c '
+            set -euo pipefail
+            ip link set lo up
+            ip -j address > /tmp/orvlet-real-model-evidence/interfaces.json
+            ip route > /tmp/orvlet-real-model-evidence/routes.txt
+            server=$(find /tmp/orvlet-real-model/runtime -type f -name llama-server | head -1)
+            test -n "$server"
+            chmod +x "$server"
+            export LD_LIBRARY_PATH="$(dirname "$server")${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+            "$server" --version > /tmp/orvlet-real-model-evidence/runtime-version.txt 2>&1
+            "$server" --model /tmp/orvlet-real-model/model.gguf --host 127.0.0.1 --port 18089 --alias orvlet-real-model --ctx-size 2048 --n-gpu-layers 0 --threads 2 --jinja --chat-template-kwargs '\''{"enable_thinking":false}'\'' > /tmp/orvlet-real-model-evidence/server.log 2>&1 &
+            pid=$!
+            trap "kill $pid 2>/dev/null || true" EXIT
+            ready=0
+            for attempt in $(seq 1 60); do
+              if curl -fsS http://127.0.0.1:18089/health >/dev/null; then ready=1; break; fi
+              kill -0 "$pid" || { cat /tmp/orvlet-real-model-evidence/server.log; exit 1; }
+              sleep 1
+            done
+            test "$ready" = 1
+            export ORVLET_REAL_MODEL_ENDPOINT=http://127.0.0.1:18089/v1
+            export ORVLET_REAL_MODEL_REPORT=/tmp/orvlet-real-model-evidence/report.json
+            timeout 280s pnpm exec tsx --test tests/orvlet-real-model.test.ts
+          ' 2>&1 | tee /tmp/orvlet-real-model-evidence/test.log
+      - name: Preserve readable evidence
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" /tmp/orvlet-real-model-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orvlet-real-model-evidence-${{ github.run_id }}
+          path: /tmp/orvlet-real-model-evidence
+          retention-days: 14

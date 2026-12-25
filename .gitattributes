@@ -1,0 +1,15 @@
+# Keep the script document LF Change and avoid Windows CRLF causes shebang Analysis of failure
+*.mjs text eol=lf
+*.sh  text eol=lf
+
+# Upgrade permits the original text and the generated statements to be saved by bits and cannot automatically convert the translation lines or cut the empty.
+# in the original License / ======= is Markdown The title is not a conflict.
+THIRD-PARTY-NOTICES.md -text -whitespace conflict-marker-size=32 linguist-generated=true
+packages/ui/src/assets/fonts/OFL-*.txt -text -whitespace
+third-party/upstream/** -text -whitespace
+third-party/native-search/licenses/** -text -whitespace
+third-party/runtime/*.txt -text -whitespace
+third-party/inventory.json linguist-generated=true
+
+# Preserve the audited CSV bytes and treat its original CRLF as line endings.
+docs/model-coverage/hf2000-2026-10-06/original-model-engine-matrix.csv -text whitespace=cr-at-eol

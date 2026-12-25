@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/Qwen3Next.swift",
+  "beforeSha256": "0e4d5a9d38b7f37e0076216fe84e4e49eb36c7d962bdf8317c001b6baa912d7c",
+  "afterSha256": "77ca461ba1441abbfe9708762073b65afb5a5ce3bc12169c15a59de5d3073639",
+  "patch": "mlx-swift-lm-qwen3next-gdn-snapshots-row-2311.patch"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "orvlet-repair",
+  "version": "2026.10.5.1",
+  "description": "Repair reproducible code failures with exact verification and bounded same-task edits.",
+  "author": {
+    "name": "Orvlet contributors"
+  },
+  "license": "Apache-2.0 AND MIT"
+}

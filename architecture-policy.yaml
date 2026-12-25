@@ -1,0 +1,133 @@
+version: 1
+
+# The stock module is first marked as legacy; New modules or completed migration modules settings managed: true.
+modules:
+  - id: rpc
+    roots: [packages/rpc/src]
+    managed: false
+  - id: shared
+    roots: [packages/shared/src]
+    managed: false
+  - id: provider
+    roots: [packages/provider/src]
+    managed: false
+  - id: provider-node
+    roots: [packages/provider-node/src]
+    managed: false
+  - id: services
+    roots: [packages/services/src]
+    managed: false
+  - id: session
+    roots: [packages/services/src/session]
+    managed: false
+    requires: [shared]
+    publicEntrypoints: [packages/services/src/session/contract.ts]
+    owner: conversation
+  - id: storage
+    roots: [packages/services/src/storage]
+    managed: true
+    requires: [shared, rpc, services]
+    publicEntrypoints: [packages/services/src/storage/contract.ts]
+    layers: { domain: domain, app: app, adapters: adapters }
+    layerOrder: [domain, app, adapters]
+    owner: desktop-settings
+  - id: rooms
+    roots: [packages/services/src/rooms]
+    managed: true
+    requires: [shared, rpc, services]
+    publicEntrypoints: [packages/services/src/rooms/contract.ts]
+    layers: { domain: domain, app: app, adapters: adapters }
+    layerOrder: [domain, app, adapters]
+    owner: model-rooms
+  - id: herd
+    roots: [packages/services/src/herd]
+    managed: true
+    requires: [shared, rpc, services]
+    publicEntrypoints: [packages/services/src/herd/contract.ts, packages/services/src/herd/paneContract.ts]
+    layers: { domain: domain, app: app, adapters: adapters }
+    layerOrder: [domain, app, adapters]
+    owner: herd
+  - id: engine-builds
+    roots: [packages/services/src/engine-builds]
+    managed: true
+    requires: [shared, services]
+    publicEntrypoints: [packages/services/src/engine-builds/contract.ts, packages/services/src/engine-builds/hostContract.ts]
+    layers: { domain: domain, app: app, adapters: adapters }
+    layerOrder: [domain, app, adapters]
+    owner: engine-builds
+  - id: parity-ledger
+    roots: [packages/services/src/parity-ledger]
+    managed: true
+    requires: [shared, rpc, services]
+    publicEntrypoints: [packages/services/src/parity-ledger/contract.ts]
+    layers: { domain: domain, app: app, adapters: adapters }
+    layerOrder: [domain, app, adapters]
+    owner: parity-ledger
+  - id: client
+    roots: [packages/client/src]
+    managed: false
+  - id: server
+    roots: [packages/server/src]
+    managed: false
+  - id: ui
+    roots: [packages/ui/src]
+    managed: false
+  - id: web
+    roots: [packages/web/src]
+    managed: false
+  - id: desktop
+    roots: [packages/desktop/src]
+    managed: false
+  - id: formal-proof
+    roots: [packages/formal-proof/src]
+    managed: false
+  - id: orvlet-cli
+    roots: [apps/orvlet-cli]
+    managed: false
+  - id: vscode-extension
+    roots: [extensions/vscode]
+    managed: false
+
+global:
+  maxFileLines: 400
+  maxContractLines: 300
+  maxPublicMethods: 12
+  forbidCycles: true
+  forbidDeepImports: true
+  managedOnly: true
+
+exceptions: []
+
+# specs/git-hardening.md, "Enforcement": Git starts only through the hardened helper. Each exception
+# names a path and the reason it may start Git itself.
+gitSpawn:
+  helper:
+    - packages/shared/src/node/hardened-git
+  exceptions:
+    - path: packages/services/src/git/providers/gitCommandProvider.ts
+      reason: The desktop's GitCommandProvider wraps the command the helper prepared in the macOS private-state guard; it never builds Git arguments itself.
+    - path: packages/services/src/git/providers/gitPrivateStateGuard.ts
+      reason: Defines the private-state guard wrapper the provider applies to the helper's prepared command.
+
+# specs/desktop-build-contract.md: small single-purpose preloads bundle @orvlet/shared into their own
+# file, so they import narrow subpaths (@orvlet/shared/channels, /storage, /process-names) and never
+# the root barrel, which made each of them about 1.2 MB.
+restrictedImports:
+  - paths:
+      - packages/desktop/src/preload/embeddedBrowserJavaScriptDialog.ts
+      - packages/desktop/src/preload/embeddedBrowserWheel.ts
+      - packages/desktop/src/preload/resourceManager.ts
+      - packages/desktop/src/preload/artifactMcpAppBridge.ts
+      - packages/desktop/src/preload/artifactLiveBridge.ts
+      - packages/desktop/src/preload/browserVideoRecorder.ts
+    forbid: ["@orvlet/shared"]
+    reason: small preloads import @orvlet/shared subpaths, not the root barrel (specs/desktop-build-contract.md)
+  - paths:
+      - packages/desktop/src/preload/**
+      - packages/desktop/src/scheduler/**
+    forbid: ["@orvlet/shared", "@orvlet/services", "@orvlet/services/node"]
+    reason: the preload and scheduler bundles import package subpaths, never the barrels (specs/code-quality-gates.md)
+  - paths:
+      - packages/desktop/src/host/**
+    forbid: ["@orvlet/shared", "@orvlet/services"]
+    reason: the host bundle imports package subpaths; only @orvlet/services/node, which declares createLocalServices, is its composition entry (specs/code-quality-gates.md)

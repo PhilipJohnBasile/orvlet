@@ -1,0 +1,128 @@
+{
+ "source": "GET /status and GET /v1/models of a real Inco Splash 1.3.2 server (splash serve --model unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL), recorded 2026-10-18 for row 1592; /status trimmed to the keys Orvlet reads plus identity",
+ "status": {
+  "schema_version": 6,
+  "ready": true,
+  "maximum_context_tokens": 262144,
+  "memory_pressure": "normal",
+  "identity": {
+   "cache": {
+    "loaded_model_layout_sha256": "71bbabb72221a05b6664c1b06119bace401b7d083aaeaf81b18864bd1c5e5d3a",
+    "build_id": "src-f6a54c64dd1b95ca7a3a4c6367957b6d71ab2e69764d3529a5e171d5687b5f7c",
+    "dtype": "q8s8_f32_scale_per_token_head_k_token_major_v_dimension_major",
+    "block_tokens": 32
+   },
+   "kv": {
+    "target_model_sha256": "8c2127b379af1751983f88a711f18a94d5d5bc096cce4eee600cc4376a517bf9",
+    "format": "int8",
+    "quantization": "symmetric_int8",
+    "scale_type": "float32",
+    "key_layout": "token_major",
+    "value_layout": "dimension_major"
+   }
+  },
+  "instance": {
+   "id": "dc868e60a67ad443c00a2115",
+   "pid": 56250,
+   "model": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL",
+   "host": "127.0.0.1",
+   "port": 8000,
+   "started_at": 1792298136.817333
+  },
+  "metrics": {
+   "ttft_ms": {
+    "p50": 0,
+    "p95": 0,
+    "samples": 0
+   },
+   "itl_ms": {
+    "p50": 0,
+    "p95": 0,
+    "samples": 0
+   },
+   "prefill_input_tokens": 0,
+   "prefill_wall_ms": 0,
+   "prefill_tokens_per_second": 0,
+   "decode_output_tokens": 0,
+   "decode_wall_ms": 0,
+   "decode_cycle_ms": 0,
+   "decode_tokens_per_second": 0,
+   "drafted_tokens": 0,
+   "accepted_draft_tokens": 0,
+   "draft_acceptance_rate": 0,
+   "capacity_failures": 0,
+   "metal_failures": 0,
+   "current_prefill_batch": {
+    "valid": false,
+    "width": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "drafted_tokens": 0,
+    "accepted_draft_tokens": 0,
+    "wall_ms": 0,
+    "tokens_per_second": 0
+   },
+   "current_decode_batch": {
+    "valid": false,
+    "width": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "drafted_tokens": 0,
+    "accepted_draft_tokens": 0,
+    "wall_ms": 0,
+    "tokens_per_second": 0
+   }
+  },
+  "memory_plan": {
+   "valid": true,
+   "model": {
+    "model_name": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL",
+    "maximum_context_tokens": 262144,
+    "attention_layers": 16,
+    "kv_heads": 4,
+    "head_dimension": 256,
+    "kv_page_tokens": 32,
+    "kv_format": "int8",
+    "kv_elements_per_scale": 256,
+    "kv_page_bytes": 1064960,
+    "state_format": "fp32",
+    "memory": {
+     "target_weights_bytes": 17280958464,
+     "draft_weights_bytes": 1266647040,
+     "vision_weights_bytes": 0,
+     "lane_state_bytes": 356122624,
+     "shared_prefill_bytes": 765935616,
+     "shared_decode_bytes": 284246912,
+     "pipeline_reserve_bytes": 268435456,
+     "runtime_overhead_reserve_bytes": 536870912,
+     "ane_ffn_bytes": 181731328,
+     "state_staging_bytes": 160038912
+    }
+   }
+  }
+ },
+ "models": {
+  "object": "list",
+  "data": [
+   {
+    "id": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL",
+    "object": "model",
+    "created": 0,
+    "owned_by": "splash",
+    "max_model_len": 262144,
+    "context_length": 262144,
+    "vision": false,
+    "input_modalities": [
+     "text"
+    ]
+   }
+  ],
+  "models": [
+   {
+    "name": "unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL",
+    "description": "Splash resident model",
+    "release_date": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,370 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -1,10 +1,30 @@
+ // Copyright © 2023 Apple Inc.
+ 
+ #include <json.hpp>
++#include <array>
++#include <cstdint>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <filesystem>
++#include <limits>
+ #include <memory>
+ #include <sstream>
+ #include <stack>
++#include <stdexcept>
+ 
++#if defined(__APPLE__)
++#include <fcntl.h>
++#include <sys/clonefile.h>
++#include <sys/mman.h>
++#include <sys/stat.h>
++#include <unistd.h>
++#endif
++
++#if defined(__APPLE__)
++#include "mlx/backend/metal/device.h"
++#endif
++
+ #include "mlx/backend/cuda/cuda.h"
+ #include "mlx/io.h"
+ #include "mlx/io/load.h"
+@@ -211,9 +231,336 @@
+              std::vector<array>{})});
+   }
+   return {res, metadata_map};
++}
++
++#if defined(__APPLE__)
++namespace {
++
++struct MappedSafetensorsFile {
++  void* address = MAP_FAILED;
++  size_t length = 0;
++
++  ~MappedSafetensorsFile() {
++    if (address != MAP_FAILED) {
++      munmap(address, length);
++    }
++  }
++};
++
++struct ScopedFileDescriptor {
++  int value = -1;
++
++  ~ScopedFileDescriptor() {
++    if (value >= 0) {
++      close(value);
++    }
++  }
++};
++
++struct TemporaryClonePath {
++  int directory = -1;
++  std::string name;
++  bool active = false;
++
++  ~TemporaryClonePath() {
++    if (active && directory >= 0) {
++      unlinkat(directory, name.c_str(), 0);
++    }
++  }
++};
++
++struct MMapUnavailable {};
++
++struct PendingMetalBuffer {
++  allocator::Buffer buffer;
++  bool owns_buffer = true;
++
++  ~PendingMetalBuffer() {
++    if (owns_buffer && buffer.ptr() != nullptr) {
++      allocator::release(buffer);
++    }
++  }
++};
++
++std::string unique_clone_name() {
++  std::array<uint8_t, 16> nonce{};
++  arc4random_buf(nonce.data(), nonce.size());
++  constexpr char hex[] = "0123456789abcdef";
++  std::string name = ".orvlet-mlx-weight-map-";
++  name.reserve(name.size() + nonce.size() * 2);
++  for (const auto byte : nonce) {
++    name.push_back(hex[byte >> 4]);
++    name.push_back(hex[byte & 0x0f]);
++  }
++  return name;
+ }
+ 
++SafetensorsLoad load_mapped_safetensors(const std::string& file) {
++  ScopedFileDescriptor source_fd{open(file.c_str(), O_RDONLY | O_CLOEXEC)};
++  if (source_fd.value < 0) {
++    throw MMapUnavailable{};
++  }
++  struct stat source_status{};
++  if (fstat(source_fd.value, &source_status) != 0 ||
++      !S_ISREG(source_status.st_mode) || source_status.st_size < 8 ||
++      static_cast<std::uintmax_t>(source_status.st_size) >
++          std::numeric_limits<size_t>::max()) {
++    throw MMapUnavailable{};
++  }
++
++  const std::filesystem::path source_path(file);
++  const auto parent_path = source_path.parent_path().empty()
++      ? std::filesystem::path(".")
++      : source_path.parent_path();
++  ScopedFileDescriptor directory_fd{
++      open(parent_path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC)};
++  if (directory_fd.value < 0) {
++    throw MMapUnavailable{};
++  }
++  TemporaryClonePath temporary_clone{directory_fd.value, unique_clone_name()};
++  if (fclonefileat(
++          source_fd.value,
++          directory_fd.value,
++          temporary_clone.name.c_str(),
++          CLONE_NOOWNERCOPY) != 0) {
++    throw MMapUnavailable{};
++  }
++  temporary_clone.active = true;
++  ScopedFileDescriptor mapped_fd{openat(
++      directory_fd.value,
++      temporary_clone.name.c_str(),
++      O_RDONLY | O_CLOEXEC | O_NOFOLLOW)};
++  if (mapped_fd.value < 0) {
++    throw MMapUnavailable{};
++  }
++  struct stat mapped_status{};
++  if (fstat(mapped_fd.value, &mapped_status) != 0 ||
++      !S_ISREG(mapped_status.st_mode) ||
++      mapped_status.st_size != source_status.st_size) {
++    throw MMapUnavailable{};
++  }
++  if (unlinkat(directory_fd.value, temporary_clone.name.c_str(), 0) != 0) {
++    throw MMapUnavailable{};
++  }
++  temporary_clone.active = false;
++  close(source_fd.value);
++  source_fd.value = -1;
++
++  const size_t file_size = static_cast<size_t>(mapped_status.st_size);
++  const long page_size_value = sysconf(_SC_PAGESIZE);
++  if (page_size_value <= 0) {
++    throw MMapUnavailable{};
++  }
++  const size_t page_size = static_cast<size_t>(page_size_value);
++  if (file_size > std::numeric_limits<size_t>::max() - (page_size - 1)) {
++    throw MMapUnavailable{};
++  }
++  const size_t mapping_size =
++      ((file_size + page_size - 1) / page_size) * page_size;
++  auto mapped_file = std::make_shared<MappedSafetensorsFile>();
++  mapped_file->length = mapping_size;
++  mapped_file->address = mmap(
++      nullptr,
++      mapping_size,
++      PROT_READ | PROT_WRITE,
++      MAP_PRIVATE,
++      mapped_fd.value,
++      0);
++  if (mapped_file->address == MAP_FAILED) {
++    throw MMapUnavailable{};
++  }
++  close(mapped_fd.value);
++  mapped_fd.value = -1;
++  close(directory_fd.value);
++  directory_fd.value = -1;
++
++  const auto* file_bytes = static_cast<const uint8_t*>(mapped_file->address);
++  uint64_t json_header_length = 0;
++  std::memcpy(&json_header_length, file_bytes, sizeof(json_header_length));
++  constexpr uint64_t kMaxJsonHeaderLength = 100000000;
++  if (json_header_length == 0 || json_header_length >= kMaxJsonHeaderLength) {
++    throw std::runtime_error(
++        "[load_safetensors] Invalid json header length file " + file);
++  }
++  if (json_header_length > file_size - sizeof(json_header_length)) {
++    throw std::runtime_error(
++        "[load_safetensors] Truncated json metadata file " + file);
++  }
++  auto metadata = json::parse(
++      file_bytes + sizeof(json_header_length),
++      file_bytes + sizeof(json_header_length) + json_header_length);
++  if (!metadata.is_object()) {
++    throw std::runtime_error(
++        "[load_safetensors] Invalid json metadata file " + file);
++  }
++
++  const size_t data_start =
++      sizeof(json_header_length) + static_cast<size_t>(json_header_length);
++  const size_t data_size = file_size - data_start;
++  std::unordered_map<std::string, array> result;
++  std::unordered_map<std::string, std::string> metadata_map;
++  // Alignment-aware load accounting (row 1116): tensors that map zero-copy
++  // versus tensors copied on their own into an aligned allocation.
++  size_t mapped_bytes = 0;
++  size_t mapped_tensors = 0;
++  size_t copied_bytes = 0;
++  size_t copied_tensors = 0;
++  bool has_max_buffer_length = false;
++  size_t max_buffer_length = 0;
++  for (const auto& item : metadata.items()) {
++    if (item.key() == "__metadata__") {
++      for (const auto& meta_item : item.value().items()) {
++        metadata_map.insert({meta_item.key(), meta_item.value()});
++      }
++      continue;
++    }
++
++    const std::string& dtype = item.value().at("dtype");
++    const Shape& shape = item.value().at("shape");
++    const std::vector<size_t>& data_offsets = item.value().at("data_offsets");
++    if (data_offsets.size() != 2 || data_offsets[0] > data_offsets[1] ||
++        data_offsets[1] > data_size) {
++      throw std::runtime_error(
++          "[load_safetensors] Invalid tensor data range for " + item.key());
++    }
++    Dtype type = dtype_from_safetensor_str(dtype);
++    size_t element_count = 1;
++    for (const auto dimension : shape) {
++      if (dimension < 0 ||
++          (dimension != 0 &&
++           element_count > std::numeric_limits<size_t>::max() /
++                   static_cast<size_t>(dimension))) {
++        throw std::runtime_error(
++            "[load_safetensors] Invalid tensor shape for " + item.key());
++      }
++      element_count *= static_cast<size_t>(dimension);
++    }
++    const size_t item_size = size_of(type);
++    if (item_size == 0 ||
++        element_count > std::numeric_limits<size_t>::max() / item_size ||
++        data_offsets[1] - data_offsets[0] != element_count * item_size) {
++      throw std::runtime_error(
++          "[load_safetensors] Tensor byte count differs from its shape for " +
++          item.key());
++    }
++    const size_t tensor_start = data_start + data_offsets[0];
++    const size_t tensor_end = data_start + data_offsets[1];
++    const size_t tensor_bytes = data_offsets[1] - data_offsets[0];
++    // Per-tensor copy path (row 1116): a tensor that cannot be exposed
++    // zero-copy is copied alone into a fresh aligned allocation; the rest of
++    // the file keeps mapping. A realigned copy of the whole checkpoint is
++    // never written.
++    auto copy_tensor = [&]() {
++      auto copy_buffer = allocator::malloc(tensor_bytes);
++      if (tensor_bytes > 0 && copy_buffer.buffer().ptr() == nullptr) {
++        throw MMapUnavailable{};
++      }
++      array copied(std::move(copy_buffer), shape, type);
++      if (tensor_bytes > 0) {
++        // Buffer::ptr() is the MTLBuffer on Metal; the CPU-visible bytes are
++        // array::data (the same access Load::eval_cpu uses after malloc).
++        std::memcpy(copied.data<char>(), file_bytes + tensor_start, tensor_bytes);
++      }
++      result.insert({item.key(), std::move(copied)});
++      copied_bytes += tensor_bytes;
++      copied_tensors += 1;
++    };
++    if (element_count == 0) {
++      copy_tensor();
++      continue;
++    }
++    const size_t aligned_start = tensor_start - tensor_start % page_size;
++    if (tensor_end > std::numeric_limits<size_t>::max() - (page_size - 1)) {
++      throw MMapUnavailable{};
++    }
++    const size_t aligned_end =
++        ((tensor_end + page_size - 1) / page_size) * page_size;
++    const size_t aligned_length = aligned_end - aligned_start;
++    if (aligned_end > mapping_size || aligned_length == 0 ||
++        aligned_length >
++            static_cast<size_t>(std::numeric_limits<ShapeElem>::max())) {
++      throw MMapUnavailable{};
++    }
++    if ((tensor_start - aligned_start) % item_size != 0) {
++      copy_tensor();
++      continue;
++    }
++    if (!has_max_buffer_length) {
++      try {
++        auto* device = metal::device(Device::gpu).mtl_device();
++        if (device == nullptr) {
++          throw MMapUnavailable{};
++        }
++        max_buffer_length = static_cast<size_t>(device->maxBufferLength());
++        has_max_buffer_length = true;
++      } catch (...) {
++        throw MMapUnavailable{};
++      }
++    }
++    if (aligned_length > max_buffer_length) {
++      copy_tensor();
++      continue;
++    }
++
++    auto buffer = allocator::make_buffer(
++        const_cast<uint8_t*>(file_bytes + aligned_start), aligned_length);
++    if (buffer.ptr() == nullptr) {
++      copy_tensor();
++      continue;
++    }
++    PendingMetalBuffer pending_buffer{buffer};
++    array mapped_storage(
++        allocator::Data(buffer, [mapped_file](allocator::Buffer mapped_buffer) {
++          static_cast<void>(mapped_file);
++          allocator::release(mapped_buffer);
++        }),
++        Shape{static_cast<ShapeElem>(aligned_length)},
++        uint8);
++    pending_buffer.owns_buffer = false;
++    array tensor(
++        allocator::Data(allocator::Buffer{nullptr}, [](allocator::Buffer) {}),
++        shape, type);
++    tensor.copy_shared_buffer(
++        mapped_storage,
++        tensor.strides(),
++        tensor.flags(),
++        tensor.data_size(),
++        static_cast<int64_t>((tensor_start - aligned_start) / item_size));
++    result.insert({item.key(), std::move(tensor)});
++    mapped_bytes += tensor_bytes;
++    mapped_tensors += 1;
++  }
++  std::fprintf(
++      stderr,
++      "orvlet-engine: safetensors alignment-aware load: mapped %zu bytes in "
++      "%zu tensors, copied %zu bytes in %zu tensors (%s)\n",
++      mapped_bytes,
++      mapped_tensors,
++      copied_bytes,
++      copied_tensors,
++      file.c_str());
++  return {result, metadata_map};
++}
++} // namespace
++#endif
++
+ SafetensorsLoad load_safetensors(const std::string& file, StreamOrDevice s) {
++#if defined(__APPLE__)
++  const auto stream =
++      cu::is_available() ? to_stream(s) : to_stream(s, Device::cpu);
++  if (stream.device == Device::gpu) {
++    try {
++      return load_mapped_safetensors(file);
++    } catch (const MMapUnavailable&) {
++      // Keep the pinned buffered reader as the whole-file fallback when Metal
++      // or the file system cannot expose every tensor through a bounded
++      // no-copy buffer. `Load` has only a CPU implementation, so the
++      // fallback reads on the CPU stream; the arrays are in unified memory.
++      return load_safetensors(
++          std::make_shared<io::ParallelFileReader>(file), Device::cpu);
++    }
++  }
++#endif
+   return load_safetensors(std::make_shared<io::ParallelFileReader>(file), s);
+ }
+ 

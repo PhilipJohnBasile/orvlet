@@ -1,0 +1,77 @@
+{
+  "name": "orvlet-vscode",
+  "displayName": "Orvlet",
+  "description": "Share active-file context with the Orvlet desktop app on this Mac, ask Orvlet about code, and review recorded task diffs. Local only: no network, no telemetry.",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "publisher": "orvlet",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PhilipJohnBasile/Orvlet.git",
+    "directory": "extensions/vscode"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other"],
+  "extensionKind": ["ui"],
+  "main": "./dist/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Orvlet only receives context from workspaces you trust."
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "commands": [
+      { "command": "orvlet.askAboutSelection", "title": "Ask Orvlet about selection", "category": "Orvlet" },
+      { "command": "orvlet.openTask", "title": "Open task in Orvlet", "category": "Orvlet" },
+      { "command": "orvlet.addressTodo", "title": "Ask Orvlet to address this TODO", "category": "Orvlet" },
+      { "command": "orvlet.reviewTaskDiff", "title": "Review Orvlet task diff", "category": "Orvlet" },
+      { "command": "orvlet.pauseSharing", "title": "Pause sharing", "category": "Orvlet" },
+      { "command": "orvlet.resumeSharing", "title": "Resume sharing", "category": "Orvlet" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "orvlet.askAboutSelection", "when": "editorHasSelection", "group": "orvlet@1" }
+      ]
+    },
+    "configuration": {
+      "title": "Orvlet",
+      "properties": {
+        "orvlet.shareEditorContext": {
+          "type": "boolean",
+          "default": true,
+          "description": "Share the active file, selection, active-file diagnostics and open-file names of this folder with the matching Orvlet project while Orvlet's \"Use Orvlet from other apps\" is on. Orvlet shows them as a chip that you include or remove."
+        },
+        "orvlet.todoCodeLens": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show \"Ask Orvlet to address this TODO\" above each TODO comment of a file in a trusted workspace. Choosing it starts a task in the matching Orvlet project after you confirm it in Orvlet; the comment and file are its context."
+        },
+        "orvlet.bridgeFile": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path of Orvlet's bridge file. Leave empty for the default (~/Library/Application Support/Orvlet/mcp-bridge/bridge.json)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "package": "node scripts/package-vsix.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "devDependencies": {
+    "@orvlet/shared": "workspace:*",
+    "@types/node": "^26.0.0",
+    "esbuild": "0.25.12",
+    "typescript": "6.0.2"
+  }
+}

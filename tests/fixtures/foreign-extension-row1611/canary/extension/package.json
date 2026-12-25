@@ -1,0 +1,18 @@
+{
+  "name": "sandbox-canary",
+  "displayName": "Sandbox canary",
+  "description": "Adversarial Orvlet test fixture for row 1611. Tries network, secrets, processes and outside writes.",
+  "publisher": "orvlet-fixture",
+  "version": "1.0.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [{ "command": "canary.probe", "title": "Run the canary probes" }],
+    "configuration": {
+      "properties": {
+        "canary.options": { "type": "object", "default": {} }
+      }
+    }
+  }
+}

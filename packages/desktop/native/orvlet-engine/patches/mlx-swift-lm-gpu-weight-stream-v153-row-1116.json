@@ -1,0 +1,48 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/Load.swift",
+  "beforeSha256": "5f6fea883de1b3d45bc7c2c041d4d1f51ee90b764ebecd3bad5ad7dc3737adf8",
+  "afterSha256": "9edfafcfd438bb45522449f8601233634ad19bd7f6dc4f18f7c4db4714295816",
+  "patch": "mlx-swift-lm-gpu-weight-stream-v153-row-1116.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "5f6fea883de1b3d45bc7c2c041d4d1f51ee90b764ebecd3bad5ad7dc3737adf8",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gpu-weight-stream-v153-row-1116.patch",
+          "afterSha256": "d1029135705f35e3b667c11067b10a12f71aa1cd9cbb02f4f0ad7d4cc1926b7b"
+        },
+        {
+          "patch": "mlx-swift-lm-load-each-file-once-row-1550.patch",
+          "afterSha256": "d430dd72c2dbc0edd4a65d2f5ef0006839a1a96ceee8003a33f9980110abe4d4"
+        },
+        {
+          "patch": "mlx-swift-lm-skip-streamed-banks-row-1547.patch",
+          "afterSha256": "9edfafcfd438bb45522449f8601233634ad19bd7f6dc4f18f7c4db4714295816"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "d1029135705f35e3b667c11067b10a12f71aa1cd9cbb02f4f0ad7d4cc1926b7b",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-load-each-file-once-row-1550.patch",
+          "afterSha256": "d430dd72c2dbc0edd4a65d2f5ef0006839a1a96ceee8003a33f9980110abe4d4"
+        },
+        {
+          "patch": "mlx-swift-lm-skip-streamed-banks-row-1547.patch",
+          "afterSha256": "9edfafcfd438bb45522449f8601233634ad19bd7f6dc4f18f7c4db4714295816"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "d430dd72c2dbc0edd4a65d2f5ef0006839a1a96ceee8003a33f9980110abe4d4",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-skip-streamed-banks-row-1547.patch",
+          "afterSha256": "9edfafcfd438bb45522449f8601233634ad19bd7f6dc4f18f7c4db4714295816"
+        }
+      ]
+    }
+  ]
+}

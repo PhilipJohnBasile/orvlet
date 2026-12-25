@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">
+  <channel>
+    <title>Peak Gear</title>
+    <link>https://peak.example</link>
+    <item>
+      <g:id>PG-77</g:id>
+      <g:title>Trailmaster Mid GTX Boot</g:title>
+      <g:brand>Synthetic Co</g:brand>
+      <g:gtin>12345678905</g:gtin>
+      <g:price>139.00 USD</g:price>
+      <g:availability>in stock</g:availability>
+      <g:link>https://peak.example/pg-77</g:link>
+      <g:color>Brown</g:color>
+      <g:size>10</g:size>
+      <g:min_handling_time>1</g:min_handling_time>
+      <g:max_handling_time>1</g:max_handling_time>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Ground</g:service>
+        <g:price>5.00 USD</g:price>
+        <g:min_transit_time>3</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
+      </g:shipping>
+      <g:shipping>
+        <g:country>US</g:country>
+        <g:service>Express</g:service>
+        <g:price>15.00 USD</g:price>
+      </g:shipping>
+      <g:shipping>
+        <g:country>CA</g:country>
+        <g:service>Standard</g:service>
+        <g:price>12.00 USD</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>PG-88</g:id>
+      <g:title>Summit Lite</g:title>
+      <g:brand>Alpine</g:brand>
+      <g:mpn>SL-2</g:mpn>
+      <g:price>120.00 EUR</g:price>
+      <g:availability>preorder</g:availability>
+      <g:link>https://peak.example/pg-88</g:link>
+    </item>
+  </channel>
+</rss>

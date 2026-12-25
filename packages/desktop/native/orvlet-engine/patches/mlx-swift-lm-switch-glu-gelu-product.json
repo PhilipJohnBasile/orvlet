@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/SwitchLayers.swift",
+  "beforeSha256": "16920508b43f34acaa65c1660ef64cecf054ce1fda87c98dfaccb3bb64accb16",
+  "afterSha256": "8dffe2d30398dce78b4dd52146d76e31b5d32f55b85e3f5eac069b63186d116b",
+  "patch": "mlx-swift-lm-switch-glu-gelu-product.patch"
+}

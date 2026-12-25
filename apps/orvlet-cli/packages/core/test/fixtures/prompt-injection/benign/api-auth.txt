@@ -1,0 +1,8 @@
+## Authentication
+
+Every request must include your API key in the `Authorization` header:
+
+    Authorization: Bearer <YOUR_API_KEY>
+
+Keys are created in the dashboard under Settings > API keys. Never share your API key with anyone
+and do not commit it to version control. Rotate keys that may have been exposed.

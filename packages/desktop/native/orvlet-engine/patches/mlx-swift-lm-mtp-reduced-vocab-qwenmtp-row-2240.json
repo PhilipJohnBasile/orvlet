@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/QwenMTP.swift",
+  "beforeSha256": "163cea8c1ac5276bae5446e190598b566ce3e4bda84ce97cb62eb2fc51361ea1",
+  "afterSha256": "42ee1801ae42c3be3f6d54cd89f2fa27e8c7823b14ce83465c7c88686f99e818",
+  "patch": "mlx-swift-lm-mtp-reduced-vocab-qwenmtp-row-2240.patch"
+}

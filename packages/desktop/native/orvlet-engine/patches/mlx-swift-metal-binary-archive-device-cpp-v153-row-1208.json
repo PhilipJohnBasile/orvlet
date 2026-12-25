@@ -1,0 +1,19 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/backend/metal/device.cpp",
+  "beforeSha256": "06baa8da50a38fd06187840e3905bd739d3dfa35d33f51f3d892d574d858c2fa",
+  "afterSha256": "8104400b14664884bb14e56f18d058a1ab368d70eeb9769c486bc7403af86205",
+  "patch": "mlx-swift-metal-binary-archive-device-cpp-v153-row-1208.patch",
+  "version": "0.32.4",
+  "upgrades": [
+    {
+      "beforeSha256": "2b93e75df189268620358352eba1b96376de57ddfbcec147607ca0c764c1135f",
+      "patches": [
+        {
+          "patch": "mlx-swift-device-cpp-hold-buffer-pr4048.patch",
+          "afterSha256": "8104400b14664884bb14e56f18d058a1ab368d70eeb9769c486bc7403af86205"
+        }
+      ]
+    }
+  ]
+}

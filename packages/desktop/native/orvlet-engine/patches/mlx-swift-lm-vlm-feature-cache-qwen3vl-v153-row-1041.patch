@@ -1,0 +1,32 @@
+--- a/Libraries/MLXVLM/Models/Qwen3VL.swift
++++ b/Libraries/MLXVLM/Models/Qwen3VL.swift
+@@ -1657,7 +1657,9 @@
+ 
+ // MARK: - Model
+ 
+-public final class Qwen3VL: Module, VLMModel, KVCacheDimensionProvider {
++public final class Qwen3VL: Module, VLMModel, KVCacheDimensionProvider, VLMImageFeatureStoreAttaching {
++    /// Attached by the model's owner; nil computes every image.
++    public var imageFeatureStore: (any VLMImageFeatureStore)?
+ 
+     @ModuleInfo(key: "vision_tower") private var visionModel: Qwen3VLVision.VisionModel
+     @ModuleInfo(key: "language_model") private var languageModel: Qwen3VLLanguage.LanguageModel
+@@ -1778,7 +1780,17 @@
+ 
+         let inputIds = input.text.tokens
+         let textEmbeds = languageModel.model.embedTokens(inputIds)
+-        let (visionHidden, deepstackOutputs) = visionModel(pixelValues, gridTHW: framesList)
++        // The hidden states and every DeepStack layer are one entry.
++        let encode: () -> [MLXArray] = {
++            let (hidden, deepstack) = self.visionModel(pixelValues, gridTHW: framesList)
++            return [hidden] + deepstack
++        }
++        let visionOutputs =
++            imageFeatureStore?.featureArrays(
++                pixels: pixelValues, context: vlmImageFeatureContext("qwen3_vl", frames: framesList),
++                featureDType: pixelValues.dtype, compute: encode) ?? encode()
++        let visionHidden = visionOutputs[0]
++        let deepstackOutputs = Array(visionOutputs.dropFirst())
+         let mergeSize = config.visionConfiguration.spatialMergeSize
+         let splits = framesList.map { $0.product / (mergeSize * mergeSize) }
+         let splitIndices = cumulativeSplitIndices(from: splits)

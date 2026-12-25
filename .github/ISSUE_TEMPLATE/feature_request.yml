@@ -1,0 +1,33 @@
+name: Feature request
+description: Suggest an improvement or a new capability.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Orvlet is local-first: no accounts, no telemetry, and no network requests the user did not ask for. Proposals that need a hosted service or background network access will usually be declined.
+
+        Most planned work already has an issue labelled `ledger`. Search the open issues and the project board first, and comment there instead of opening a duplicate.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: What should Orvlet do? Mention any settings, approvals or permissions it would need.
+    validations:
+      required: true
+  - type: textarea
+    id: network
+    attributes:
+      label: Network and privacy impact
+      description: Would this send anything off the Mac? When, to whom, and at whose request?
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

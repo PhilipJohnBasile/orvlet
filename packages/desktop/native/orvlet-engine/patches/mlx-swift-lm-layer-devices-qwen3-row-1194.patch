@@ -1,0 +1,46 @@
+--- a/Libraries/MLXLLM/Models/Qwen3.swift
++++ b/Libraries/MLXLLM/Models/Qwen3.swift
+@@ -100,7 +100,7 @@
+     }
+ 
+     public func callAsFunction(_ x: MLXArray) -> MLXArray {
+-        down(silu(gate(x)) * up(x))
++        down(orvletSilu(gate(x)) * up(x))
+     }
+ }
+ 
+@@ -136,6 +136,7 @@
+ 
+     fileprivate let layers: [Qwen3TransformerBlock]
+     let norm: RMSNorm
++    var orvletLayerDevices: [Device?]?
+ 
+     public init(_ args: Qwen3Configuration) {
+         precondition(args.vocabularySize > 0)
+@@ -156,7 +157,9 @@
+         let mask = createAttentionMask(h: h, cache: cache?.first)
+ 
+         for (i, layer) in layers.enumerated() {
+-            h = layer(h, mask: mask, cache: cache?[i])
++            h = orvletRunLayer(orvletLayerDevices, i, h) {
++                layer($0, mask: mask, cache: cache?[i])
++            }
+         }
+ 
+         return norm(h)
+@@ -200,6 +203,15 @@
+             from: weights, tiedWordEmbeddings: configuration.tieWordEmbeddings)
+ 
+         return weights
++    }
++}
++
++// Orvlet: per-decoder-layer compute device placement (see OrvletLayerDevicePlacing).
++extension Qwen3Model: OrvletLayerDevicePlacing {
++    public var orvletLayerCount: Int { model.layers.count }
++    public var orvletLayerDevices: [Device?]? {
++        get { model.orvletLayerDevices }
++        set { model.orvletLayerDevices = newValue }
+     }
+ }
+ 

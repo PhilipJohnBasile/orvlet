@@ -1,0 +1,114 @@
+--- a/Libraries/MLXVLM/Models/Qwen35.swift
++++ b/Libraries/MLXVLM/Models/Qwen35.swift
+@@ -1274,7 +1274,8 @@
+         {
+             return try prepareContinuation(
+                 input, inputIds: inputIds2D, cache: cache, cacheOffset: cacheOffset,
+-                positionOffset: positionOffset, prefill: prefill)
++                positionOffset: positionOffset, prefill: prefill,
++                emitsDrafterState: state?[mtpEmitFlagKey] ?? false)
+         }
+ 
+         let (pixelValues, imageFrames, videoFrames, inputEmbeddings) =
+@@ -1331,7 +1332,8 @@
+         cache: [any KVCache],
+         cacheOffset: Int,
+         positionOffset: Int,
+-        prefill: PrefillParameters
++        prefill: PrefillParameters,
++        emitsDrafterState: Bool = false
+     ) throws -> PrepareResult {
+         let remainderLength = inputIds.dim(-1)
+         precondition(remainderLength > 0, "prepareContinuation needs a non-empty remainder")
+@@ -1365,14 +1367,24 @@
+         // un-evaluated graph while letting the GPU run window i as the CPU
+         // builds window i+1 (same shape as the sibling chunked prefills).
+         let typedCache = castCache(cache)
++
++        // Orvlet row 2311: an MTP prompt forward runs these same windows. Each one emits its
++        // hidden rows, and the result carries the rows of the whole remainder.
++        var emitState: LMOutput.State? = nil
++        if emitsDrafterState {
++            var emitting = LMOutput.State()
++            emitting[mtpEmitFlagKey] = true
++            emitState = emitting
++        }
++        var hiddenRows = [MLXArray]()
+ 
+         /// One forward over `range`, slicing positions and embeddings in lockstep.
+         func forward(_ range: Range<Int>) -> LMOutput {
+-            languageModel(
++            let output = languageModel(
+                 inputIds[0..., range],
+                 inputsEmbeds: inputEmbeddings.map { $0[0..., range, 0...] },
+                 cache: typedCache,
+-                state: nil,
++                state: emitState,
+                 mask: nil,
+                 positionIds: positionIds[0..., 0..., range],
+                 // Never the pixels: a non-nil value here clears the carried
+@@ -1381,19 +1393,27 @@
+                 imageGridTHW: nil,
+                 videoGridTHW: nil
+             )
++            if emitsDrafterState, let rows = output.state?[mtpLastHiddenStatesKey] {
++                hiddenRows.append(rows)
++            }
++            return output
+         }
+ 
+         let processed = try prefill.forEachChunk(total: remainderLength) { range in
+             _ = forward(range)
+             if let typedCache {
+                 asyncEval(typedCache)
++            }
++            if let rows = hiddenRows.last {
++                asyncEval(rows)
+             }
+         }
+         if processed > 0, let typedCache {
+             eval(typedCache)
+         }
+ 
+-        let lastLogits = forward(processed ..< remainderLength).logits
++        let last = forward(processed ..< remainderLength)
++        let lastLogits = last.logits
+         prefill.progress?(remainderLength, remainderLength)
+ 
+         // Seed the post-image text tail's anchor. The vendor's flat-continuation
+@@ -1401,11 +1421,18 @@
+         // after this remainder `tailCacheOffset = P + remainderLength`, so the
+         // delta the tail needs is the offset-frame `getRopeIndex` delta minus
+         // `P` (which `getRopeIndex` implicitly counted into `remainderLength`).
+-        return .logits(
+-            LMOutput(
+-                logits: lastLogits,
+-                state: QwenVL.continuationResumeState(
+-                    ropeDeltas: ropeDeltas, cacheOffset: cacheOffset, key: ropeDeltasKey)))
++        var resumeState = QwenVL.continuationResumeState(
++            ropeDeltas: ropeDeltas, cacheOffset: cacheOffset, key: ropeDeltasKey)
++        if emitsDrafterState, hiddenRows.reduce(0, { $0 + $1.dim(1) }) == remainderLength {
++            resumeState[mtpEmitFlagKey] = true
++            resumeState[mtpLastHiddenStatesKey] =
++                hiddenRows.count == 1 ? hiddenRows[0] : concatenated(hiddenRows, axis: 1)
++            resumeState[mtpSharedKVStatesKey] = last.state?[mtpSharedKVStatesKey]
++            resumeState[mtpSharedKVOffsetsKey] = last.state?[mtpSharedKVOffsetsKey]
++            resumeState[mtpSharedKVSourceIndicesKey] = last.state?[mtpSharedKVSourceIndicesKey]
++            resumeState[mtpPositionDeltasKey] = resumeState[ropeDeltasKey]
++        }
++        return .logits(LMOutput(logits: lastLogits, state: resumeState))
+     }
+ 
+     public func callAsFunction(
+@@ -1519,6 +1546,11 @@
+     }
+ }
+ 
++// Orvlet row 2311: `prepare` returns the prompt's hidden rows on any prefill schedule.
++extension Qwen35: OrvletMTPPromptHiddenOnAnySchedule {
++    public var orvletEmitsPromptHiddenOnAnySchedule: Bool { true }
++}
++
+ extension Qwen35: SpeculativeCacheRewindModel {
+     public var maximumNativeTargetCacheRewind: Int { 3 }
+ }

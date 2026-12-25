@@ -1,0 +1,110 @@
+--- a/Libraries/MLXLMCommon/Load.swift
++++ b/Libraries/MLXLMCommon/Load.swift
+@@ -1,5 +1,6 @@
+ // Copyright © 2024 Apple Inc.
+ 
++import Cmlx
+ import Foundation
+ import MLX
+ import MLXNN
+@@ -144,13 +145,67 @@
+     }
+ }
+ 
++/// Each weight file's first load, kept for that file's work items when it is already
++/// materialized (row 1550 load fix).
++private final class OpenedWeightFiles: @unchecked Sendable {
++    private let lock = NSLock()
++    private var loads: [([String: MLXArray], [String: String])?]
++
++    init(fileCount: Int) {
++        loads = Array(repeating: nil, count: fileCount)
++    }
++
++    func store(file: Int, _ load: ([String: MLXArray], [String: String])) {
++        lock.lock()
++        defer { lock.unlock() }
++        loads[file] = load
++    }
++
++    func load(file: Int) -> ([String: MLXArray], [String: String])? {
++        lock.lock()
++        defer { lock.unlock() }
++        return loads[file]
++    }
++}
++
++/// True when every array already holds its bytes, so no evaluation reads or schedules
++/// anything: Orvlet's memory-mapped reader returns mapped or copied tensors, never `Load`
++/// primitives. Arrays of the buffered reader are lazy and bound to the loading thread's stream.
++private func orvletMaterialized(_ arrays: [String: MLXArray]) -> Bool {
++    arrays.values.allSatisfy { array in
++        var available = false
++        return _mlx_array_is_available(&available, array.ctx) == 0 && available
++    }
++}
++
++/// Orvlet: the concurrent weight loader, for tests that measure how often a load opens and
++/// copies each file. `orvletSingleLoadPerFileRevision` makes an unpatched checkout fail to
++/// compile.
++public let orvletSingleLoadPerFileRevision = 1
++
++public func orvletLoadWeightArrays(urls: [URL]) throws -> (
++    weights: [String: MLXArray], metadata: [String: String]
++) {
++    try loadWeightArrays(urls: urls)
++}
++
+ /// Load and materialize the weights of every file in `urls`, evaluating contiguous byte
+ /// ranges of each file concurrently.
+ ///
+-/// Each work item lazily opens its file, evaluates only its assigned tensors (forcing that
+-/// range's I/O inside the work item), and the results are merged in file order. A file whose
+-/// header cannot be parsed is loaded whole by one work item, which is exactly the serial
++/// Each file is opened once first. When that load is already materialized (Orvlet's
++/// memory-mapped reader), the file's work items take their tensors from it. Otherwise (the
++/// buffered reader, whose arrays are lazy and bound to the opening thread's stream) each work
++/// item lazily opens its file again, evaluates only its assigned tensors (forcing that range's
++/// I/O inside the work item), as upstream does. The results are merged in file order. A file
++/// whose header cannot be parsed is loaded whole by one work item, which is exactly the serial
+ /// loader's behavior for that file.
++///
++/// Orvlet (row 1550 load fix): opening the file once per work item was harmless for the
++/// buffered reader, but the memory-mapped reader materializes every tensor of the file when it
++/// opens it: it clones and maps the file and copies each misaligned tensor into its own
++/// allocation. One open per work item therefore cloned the file and copied all of its
++/// misaligned tensors once per item: 14 times, 54.7 GB read and a 54.4 GB MLX peak for the
++/// 3.9 GB OLMoE-1B-7B 4-bit file.
+ func loadWeightArrays(urls: [URL]) throws -> (
+     weights: [String: MLXArray], metadata: [String: String]
+ ) {
+@@ -191,14 +246,24 @@
+     }()
+ 
+     let state = ConcurrentLoadState(fileCount: urls.count)
++    // The GPU stream selects Orvlet's memory-mapped safetensors path; its buffered
++    // fallback reads on the CPU stream because `Load` has no GPU implementation.
++    // The arrays land in unified memory either way. The concurrency comes from
++    // evaluating disjoint groups from many threads, not from the stream itself.
++    let opened = OpenedWeightFiles(fileCount: urls.count)
++    DispatchQueue.concurrentPerform(iterations: urls.count) { file in
++        do {
++            let load = try loadArraysAndMetadata(url: urls[file], stream: .gpu)
++            if orvletMaterialized(load.0) { opened.store(file: file, load) }
++        } catch {
++            state.record(error: error)
++        }
++    }
+     DispatchQueue.concurrentPerform(iterations: items.count) { index in
+         let item = items[index]
+         do {
+-            // The GPU stream selects Orvlet's memory-mapped safetensors path; its buffered
+-            // fallback reads on the CPU stream because `Load` has no GPU implementation.
+-            // The arrays land in unified memory either way. The concurrency comes from
+-            // evaluating disjoint groups from many threads, not from the stream itself.
+-            let (all, metadata) = try loadArraysAndMetadata(url: item.url, stream: .gpu)
++            let (all, metadata) = try opened.load(file: item.file)
++                ?? loadArraysAndMetadata(url: item.url, stream: .gpu)
+ 
+             var selected = [String: MLXArray]()
+             if let names = item.names {

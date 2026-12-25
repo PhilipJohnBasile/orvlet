@@ -1,0 +1,77 @@
+--- /tmp/mtp_before.swift	2026-11-02 10:18:28
++++ /tmp/mtp_after.swift	2026-11-02 10:26:58
+@@ -151,7 +151,9 @@
+         explorationInterval: Int = 32
+     ) {
+         self.maxDepth = Swift.max(1, maxDepth)
+-        self.minDepth = Swift.min(Swift.max(1, minDepth), self.maxDepth)
++        // Orvlet row 2436: zero is a plain round. The policy only picks it when no drafted width
++        // is expected to beat ordinary decoding on the measured round cost.
++        self.minDepth = Swift.min(Swift.max(0, minDepth), self.maxDepth)
+         var values = priors.map { Swift.min(Swift.max($0, 0), 1) }
+         while values.count < self.maxDepth {
+             values.append(values.last ?? 0.5)
+@@ -217,7 +219,8 @@
+     /// One completed round: update the per-position acceptance EWMAs and the round-cost estimate.
+     public mutating func observe(depth: Int, accepted: Int, roundMilliseconds milliseconds: Double) {
+         let width = Swift.min(Swift.max(0, depth), acceptance.count)
+-        guard width > 0 else { return }
++        // A plain round (depth 0) has no position to score, but its measurement calibrates the
++        // one-row base time the policy compares every drafted width against.
+         for index in 0 ..< width {
+             let hit = accepted > index ? 1.0 : 0.0
+             acceptance[index] = (1 - ewmaAlpha) * acceptance[index] + ewmaAlpha * hit
+@@ -295,6 +298,9 @@
+     public var depthPolicy: MTPRoundDepthPolicy?
+     /// The number of candidates the last started round drafted (0 before the first round).
+     public private(set) var effectiveDepth: Int = 0
++    /// Orvlet row 2436: called once per started round with its width (0 is a plain round), so a
++    /// request can report the widths it used.
++    public var onRoundDepth: ((Int) -> Void)?
+     private var depthPolicyClock = ContinuousClock.now
+ 
+     private var pendingTokens = [Int]()
+@@ -652,6 +658,9 @@
+         if var policy = depthPolicy, roundBudget > 1 {
+             numDraft = policy.chooseDepth(limit: roundBudget)
+             depthPolicy = policy
++            // Orvlet row 2436: a zero width takes the ordinary single-token step below, so the
++            // request never decodes a round the policy expects to be slower than plain decoding.
++            if numDraft == 0 { return .singleStep }
+         }
+         guard let state = mainState, let lastHidden = state[mtpLastHiddenStatesKey] else {
+             return .standDown("main model did not emit drafter state")
+@@ -763,9 +772,25 @@
+             case .draft(let planned):
+                 roundPlan = planned
+             case .singleStep:
++                onRoundDepth?(0)
++                let plainStarted = ContinuousClock.now
+                 if let token = passthroughStep() {
+                     pendingTokens.append(token)
+                 }
++                // The next drafted round must read the hidden row that just produced this token,
++                // not the slot index from the previous drafted round.
++                lastRoundAccepted = nil
++                // Row 2436: a plain round is the comparator too, so its duration calibrates the
++                // policy's one-row base time instead of being invisible.
++                if var policy = depthPolicy {
++                    let elapsed = plainStarted.duration(to: ContinuousClock.now)
++                    let parts = elapsed.components
++                    policy.observe(
++                        depth: 0, accepted: 0,
++                        roundMilliseconds: Double(parts.seconds) * 1_000
++                            + Double(parts.attoseconds) / 1_000_000_000_000_000)
++                    depthPolicy = policy
++                }
+                 return
+             case .exhausted:
+                 return
+@@ -780,6 +805,7 @@
+         let flatDraftTokens = roundPlan.flatDraftTokens
+         let roundDraftCount = externalCandidates.isEmpty ? numDraft : externalCandidates.count
+         effectiveDepth = numDraft
++        onRoundDepth?(numDraft)
+         depthPolicyClock = ContinuousClock.now
+ 
+         guard let state = mainState, let lastHidden = state[mtpLastHiddenStatesKey] else {

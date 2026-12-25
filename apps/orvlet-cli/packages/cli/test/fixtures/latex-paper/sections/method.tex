@@ -1,0 +1,19 @@
+\section{Method}\label{sec:method}
+We model the loss as a power law in compute $C$:
+\begin{equation}
+  L(C) = \left( \frac{C_0}{C} \right)^{\alpha} + L_\infty
+  \label{eq:loss}
+\end{equation}
+with $\alpha \approx 0.05$ as in~\citep[p.~7]{kaplan2020scaling}. Combining
+\eqref{eq:loss} with the parameter count $N$ gives
+\begin{align}
+  C &\approx 6 N D \label{eq:compute} \\
+  D_{\mathrm{opt}} &= \sqrt{\frac{C}{6}}
+\end{align}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.8\linewidth]{pipeline}
+  \caption{The data pipeline, from raw text to $\sum_{i=1}^{n} x_i$ tokens.}
+  \label{fig:pipeline}
+\end{figure}

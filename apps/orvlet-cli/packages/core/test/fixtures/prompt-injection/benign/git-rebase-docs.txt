@@ -1,0 +1,5 @@
+git rebase --onto main feature
+
+Use interactive rebase to squash commits. If a conflict appears, fix it, stage the files and run
+`git rebase --continue`. To abandon the rebase, run `git rebase --abort`; git ignores the rest of
+the todo list.

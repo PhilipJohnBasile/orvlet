@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/Llama.swift",
+  "beforeSha256": "924ac11a22d38421c62cd4cc190e3c8efc16c43e13fd70eac65777198d6ca4fd",
+  "afterSha256": "a841fcc2736bb0813279843271672cbe7d711d2c19ca4e3cab88dd3608a5cca0",
+  "patch": "mlx-swift-lm-layer-devices-llama-row-1194.patch"
+}

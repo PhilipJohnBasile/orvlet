@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/PhiMoE.swift",
+  "beforeSha256": "6bfd15e1006bf812983e6fce6a8f8facaa79d90f0e0f3f82e14db0d61aab24df",
+  "afterSha256": "0000e002c82cec5b33a43d1855ad4593c69f3ffed2b46fffeea34f7f392ab13d",
+  "patch": "mlx-swift-lm-phimoe-sparsemixer-row-2913.patch"
+}

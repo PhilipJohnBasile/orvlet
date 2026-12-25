@@ -1,0 +1,632 @@
+{
+  "docs/parity-workstreams/receipts/1633-closeout-20261020/runs/serve-clientcancel/gaveup.http.json": {
+    "sha256": "6b274a53d7ba62775042e15091e2bd998328c699920f1ce8b528f31ee21518d2",
+    "category": "curl-leading-zero-status",
+    "reason": "Historical curl %{http_code} client-cancel capture emitting unquoted leading-zero 000; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/p10-owner-20261031/specialist-cleanup/receipt.json": {
+    "sha256": "20d472727a32bd942be09ba2ec8531faedaf499dda4f7819a95196fa9cf8146a",
+    "category": "historical-merge-conflict-receipt",
+    "reason": "Historical Oct 31 specialist-cleanup receipt committed with unresolved merge markers around output path; preserved verbatim, confers zero qualification"
+  },
+  "docs/parity-workstreams/receipts/p5-cache-20261031/row2161/flint-http-run.json": {
+    "sha256": "df0c49cc7e1cd9b30f1d441ac0b7db9c42f676e6e6f0a1e625b36b6673285a1d",
+    "category": "stdout-stderr-mixed-capture",
+    "reason": "Historical run output where engine, queue, or Node deprecation stderr lines were captured alongside JSON; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/q4-engine-2826/orvlet-bench-matched.json": {
+    "sha256": "bdf70a21335f20795eff17ad7a38756f2dcb999c6c178b63c73e70b61332c8e9",
+    "category": "stdout-stderr-mixed-capture",
+    "reason": "Historical run output where engine, queue, or Node deprecation stderr lines were captured alongside JSON; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/q4-engine-2826/orvlet-bench.json": {
+    "sha256": "964bb09deda2d41100c58cb843991553691017e6f22a4ce4e2b24251cb5a96fb",
+    "category": "stdout-stderr-mixed-capture",
+    "reason": "Historical run output where engine, queue, or Node deprecation stderr lines were captured alongside JSON; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row-1433/candidate/packages/services/tsconfig.json": {
+    "sha256": "0cb56de6e95d7dda2886508902d9e7928a15af6cf0b541978179401b3651ca3e",
+    "category": "jsonc-config-snapshot",
+    "reason": "TypeScript tsconfig.json snapshot containing JSONC comments captured in historical row-1433 candidate evidence"
+  },
+  "docs/parity-workstreams/receipts/row2200-20261108-q-model-c/attempt2-timeout/needle-400k-depth0.5.json": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "category": "empty-aborted-capture",
+    "reason": "Zero-byte empty capture from a timed-out or aborted historical run; preserved verbatim for auditability, no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2200-20261108-q-model-c/attempt2-timeout/needle-400k-depth0.9.json": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "category": "empty-aborted-capture",
+    "reason": "Zero-byte empty capture from a timed-out or aborted historical run; preserved verbatim for auditability, no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2200-20261108-q-model-c/needle-400k-depth0.9.json": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "category": "empty-aborted-capture",
+    "reason": "Zero-byte empty capture from a timed-out or aborted historical run; preserved verbatim for auditability, no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2200-current-needle-20261118/result.json": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "category": "empty-aborted-capture",
+    "reason": "Zero-byte empty capture from a timed-out or aborted historical run; preserved verbatim for auditability, no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2278-20261104-l19/sanitizer-variant-probe-after.json": {
+    "sha256": "29f95b6574299c4d9b4efc945cf5bf004e27b793f1659d5dcb09bcc3180a2400",
+    "category": "ndjson-or-concatenated-json",
+    "reason": "Historical concatenated multi-object JSON probe output saved with .json extension; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2278-20261104-l19/sanitizer-variant-probe-before.json": {
+    "sha256": "c7be9263607f0a726dc8173e267ec56b80a3d022b2dc8ab782f20081a4324daa",
+    "category": "ndjson-or-concatenated-json",
+    "reason": "Historical concatenated multi-object JSON probe output saved with .json extension; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2330-20261110-w2-blocked/fetch.json": {
+    "sha256": "b87fb049aa9bdc62b89fea67406fbe03f0ad87f0389037e00d4b275381c9c44a",
+    "category": "stdout-stderr-mixed-capture",
+    "reason": "Historical run output where engine, queue, or Node deprecation stderr lines were captured alongside JSON; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2642-20261105-n4-media/exr-.json": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "category": "empty-aborted-capture",
+    "reason": "Zero-byte empty capture from a timed-out or aborted historical run; preserved verbatim for auditability, no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row2642-20261105-n4-media/hlg-.json": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "category": "empty-aborted-capture",
+    "reason": "Zero-byte empty capture from a timed-out or aborted historical run; preserved verbatim for auditability, no proof schema"
+  },
+  "docs/parity-workstreams/receipts/row3092-current-app-plan-20261107/attempt2-reselect/fixture/malformed-profile.json": {
+    "sha256": "5e7b79a61ce031e673434a2cf9fe4c2db02e6ff7f3153fa9270aca48d785d4bf",
+    "category": "deliberate-malformed-fixture",
+    "reason": "Intentional non-JSON negative test fixture verifying malformed taste-profile import rejection"
+  },
+  "docs/parity-workstreams/receipts/row3092-current-app-plan-20261107/attempt3-quit-owner/fixture/malformed-profile.json": {
+    "sha256": "5e7b79a61ce031e673434a2cf9fe4c2db02e6ff7f3153fa9270aca48d785d4bf",
+    "category": "deliberate-malformed-fixture",
+    "reason": "Intentional non-JSON negative test fixture verifying malformed taste-profile import rejection"
+  },
+  "docs/parity-workstreams/receipts/w30-20261030/2324/messages-run.json": {
+    "sha256": "c3ec2d7dda7363ebf9f4926f57d0b3c0fbf5f53701a0e701e4bf55c07b0682ae",
+    "category": "ndjson-or-concatenated-json",
+    "reason": "Historical NDJSON event-stream capture saved with .json extension; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/w30-20261030/2324/responses-run.json": {
+    "sha256": "e2a4b70306a26877ec94c4a41798018af80095e8e839b8972eac558270d0f0f8",
+    "category": "ndjson-or-concatenated-json",
+    "reason": "Historical NDJSON event-stream capture saved with .json extension; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/001-fde36929334261e9ba0b3ad3c6a28415dc0f7dcc730e73f38a5b8b6f65455f8e.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/003-5d19f7f33b5dcf454863eeb38e4c5a386546b6227f0292ea0a4b625be471de4d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/005-54622c9943da9f2e87c8ce682b8f8a3b8cbeb0bbafbde74dcf31986b7d63421e.json": {
+    "sha256": "49c8a2dfd12f684a0a8ce568d9045707e56884be8dceeffa4214593b77c5efd1",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/006-9e2b6edf5971b212d991458997a9e22da5d108e71375eace6b8374b73bf61492.json": {
+    "sha256": "49c8a2dfd12f684a0a8ce568d9045707e56884be8dceeffa4214593b77c5efd1",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/007-387306d5fdb6270a5b1de87778d15eae3cdc41bca95a9cce2233fc2738e30bc4.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/008-3e58dbd6535b0b48b89fc7bca0ae813e981859058ae6ca28df88107493534004.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/009-cfaf9489703e6e77d78dd07faf3adca04ac4f6961b7c32cbe1d376499e0da872.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/010-50181ba5e31f37ae0d6fdc197b9ee81004c4ba54b8b5df99e969e695f818f08c.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/011-5813d80d86272ef78c2bbc63769efadb692aa3fa9aef10a87beec74fa0a1eef6.json": {
+    "sha256": "9cb686c9b856c01a21797f074d2a5bbb655ca208b315f2cb373206205e390339",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/012-9ba6b14a7406da4eaaeb5eccdb5943339966422619ecef507626524389ef0bae.json": {
+    "sha256": "9cb686c9b856c01a21797f074d2a5bbb655ca208b315f2cb373206205e390339",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/013-9fbbfad9527b689795ace4bb5871c56d5ad12c7a05d2766e5ab9523167ab68c3.json": {
+    "sha256": "2d1c60e5507db0b750c98d2c63d28d2c9c8a055540433eccd7849acb885dac92",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/014-a6bae54501a27afdb9e686f4accc94357a7fc45d4d392e55ff347ebd79316d31.json": {
+    "sha256": "2d1c60e5507db0b750c98d2c63d28d2c9c8a055540433eccd7849acb885dac92",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/015-d4976c2b849ae89249c7670e7b249b1f42abdce78a693e17d6770d4c000d2a1f.json": {
+    "sha256": "f0f3cc14ff4f5724ba46de2242d3a40f367f91af734881429bea76b2ae8fb42b",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/016-76b83d229ccd431c32e77523b1bb4e1a3533a3ba5cd846184461e5ce811fa5ab.json": {
+    "sha256": "f0f3cc14ff4f5724ba46de2242d3a40f367f91af734881429bea76b2ae8fb42b",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/018-784cd5aa1cf4206f44334baf29907e3dc0bc76974db7970a95403552dae7b2a2.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/020-c2c4b3de66e5c850a719e29ab3fb4ac0963feed172a65eabcb102149ddf25b96.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/025-75e95f1d0d17e03cb12cc54a9da0b0194ef00677f7043376096f0ba1e6312af1.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/026-5c1ea0a1cdef51ad887436c60863d91b5913a75201f070003cfa04de21eaf943.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/027-c5642cc94eb3c4817d928428c0b92ae47dd754227ab1ba7156aaa232945b64e6.json": {
+    "sha256": "3e51420173485e21b4d75a2f8c0af7c2823fde5912c00910e9f9e82a91fa10ef",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/028-d53a47985804e111161fdf347ec7868afb7c922c825a629c12db78cd2a293400.json": {
+    "sha256": "3e51420173485e21b4d75a2f8c0af7c2823fde5912c00910e9f9e82a91fa10ef",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/031-2db597eeb5925868055811aaed29d9dc9aab54d83140b75fc9a9a97dcee5839e.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/032-81747279d03b672dc1135ff073bc281ac6ec360ea4bdd6222818ca2acedf5e0f.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/033-a5d76df1c81b86d93aa65709d8fa74e5e416c865ecacfbda5fd2fdb5f883b9be.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/034-cb4645bd7949f1a4208968d9e0f5ece6a19f4928d9f745ba1e94fa65c0f6dfb8.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/035-df2f94a54c2394daafdb2b9c8bb81c47741b7bd6f4262a1b72ee55a9e3990726.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/036-ae45955b2fa5d65ab701144d410e01b995a23bc62cd30b23f078356ae5e01d59.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/037-491f16df77116bb3b6fa8ad05f5c165ad606e901a1845e4847a783ca31fa934d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/038-ee09cdf648422bfb0dae464c52fa4daa7857b98647cd80ceeed4077936f29c8d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/039-bd4d066003b5d959d0d3a07d589c089aee8ad729643e999e717ba87fab595938.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/040-93ca2a1a1cf1157fc6c546a43e9d129d6a1efe775170baa74d9b948ded43f354.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/041-023d2b60486657926f46f43af3734ec81cf897f7c3d04d2bf502f9be3ff761a2.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/042-d38a26423ec791fbd3bfa4ac3b4f785c1d547a068c2597a61f10cf1e0078a216.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/043-84497fceb37ae6a71c07b4d250698e3eb84746f3a73d247191f12a9d826ed438.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/044-763f9fdf94e76b634e553afdc47adb00542c0280b71c972dd1bae0bdf6bdd4db.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/045-9d40fdd4903b34b5d279dda0a48a97e86c41d6c727aa81d5e625b76008906468.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/046-e5cd2a5bf4b2baa01d332d28ad5d08369d7eb4b5a57a6c350f1e50926d2daf3f.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/047-2b58db53a60b5e29f7a2d05b5fa8962f714e79888614a00587c9395758cf9a54.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/048-4f1e773cfdd979f52f78f474e1c9209153f19a7024a9d9c6b6dab48b5d0d1c33.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/049-e7ffbbde6ae634bba6024d05f7f5a58ade34de32b7e84e4517116add63e11805.json": {
+    "sha256": "361ccacaf5d595bb2873e0ef3c54507975d3c745b43b72cb40480518b4601275",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/050-60b6debea51c52494af5815f081aec915c016f3bac3157726168182bdee6d2b0.json": {
+    "sha256": "361ccacaf5d595bb2873e0ef3c54507975d3c745b43b72cb40480518b4601275",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/051-ca3119cdb6b06e41318a34437015fdaa59b3f37431100b5e347d2816286880a1.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/052-ebe50ca148dcc7d461f9d9d2e5432396b8e52c71eeec6d13da7370ea9d5ad0eb.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/053-aa5cadac2ab04060b431d80c03e016f4a9d0395303c372175119ca5ccf29d38b.json": {
+    "sha256": "75ce291ebc8bb81d16266ac4999d3c445c38691540e174779b5991b0ca9b3472",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/054-8dc2c50410cc01adcb9fb635d3c5ed0353f8f844af42075b50d865137a12de27.json": {
+    "sha256": "75ce291ebc8bb81d16266ac4999d3c445c38691540e174779b5991b0ca9b3472",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/055-44aea073d372e6eab5bec0b09b50471e75764f941ac83cdc10a4a9ca8f6284ff.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/056-03733783abb2869cc66a7c5e83705f0eb895d6bb671c13da7ba2e484f8f634fb.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/058-75828135e3d38c1af489566af5c8cf41132ecd75e65e0152781bbb52ee40da93.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/059-d11b6720d6037ee1e01ceaf32ec0b0d0ef708e26b3ad2447caa83756ab037b48.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/060-865800aafc2334b3cf33d956764d71f9e82f266d324fac2fa7ccd7c5f36975d4.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/062-3d665d3d58a589bf6f7dee457c71dba7c2747ccf65c15df9fd6e6c08e012c618.json": {
+    "sha256": "2d5e7495a895872ca3df38ec301d439fcac82d3074a811b2cfb742a844c268e9",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/063-a3cdb30ddb910718b465433bafa93852b67376f08363f68fa7b7e5ffd4935e94.json": {
+    "sha256": "2d5e7495a895872ca3df38ec301d439fcac82d3074a811b2cfb742a844c268e9",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/064-d8dbea91f1abc1853dd9f78c4f97ab2dd5de1d985988fe5e05e16786301d3e4e.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/065-4cfb321312885ac9420b4de360f2e030a688aa4b4cf55c40194a36b04001ec2a.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/067-a23192a95b865b7fd04fb472b6133a4136ddfaafbb9bbddc8e2df6dc1eca0ceb.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/068-37729077fda0009552b3a88213a085a3692c5497e7e2c6e2f4983e7ac346e269.json": {
+    "sha256": "706e1cda9746f6509238a642ed42fd96d8d1b455db7649b600766a98649e49fb",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/069-bceebef588b1d3b1ef15c35e46e204ced814b26ecf0c4509deafc2579819ee09.json": {
+    "sha256": "706e1cda9746f6509238a642ed42fd96d8d1b455db7649b600766a98649e49fb",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/071-eaaf59d2d052d6ee27b1e4f2b646d5d3f5aee8a8aa1c65aa3f97d8a697a43da6.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/072-25c3e305e8514edb37fbcfedb30c815bfb7cb2dff4fbde0493108d873c906fae.json": {
+    "sha256": "a57a8fdb3ee34d23c5bfa895d87c45d86064dcf38722b53fb29bf4bb3f1056cf",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/073-859db845f75d47eeef2efa83ba6d9420d0313dd4ed7881cddb337288fda30709.json": {
+    "sha256": "a57a8fdb3ee34d23c5bfa895d87c45d86064dcf38722b53fb29bf4bb3f1056cf",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/074-11ea572aa16348645607d068b7aeb8b6e0ce69fd3d653976e9f30796743c959f.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/075-e61ed1c264146fafca0666ec59abb251e422ed29410575ac7c377c4ffe06b8a1.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/076-d329bec3f66be7cc38ccb94663039df4865bad1afc26b3dc8bcf01e4c938eb5f.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/077-7963967da3b9a0dacbac7e57516c50dddf55bc04f98a4572aba03daf2d3d8ee6.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/078-8434eef6b35cb6cf52c64dda0ca9139de1486dcc9ae812d07b6c4a38346c7262.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/079-6ee87907981903a16d024e14ee96dd535949e28c443fe13cd84ffcd7eac4bbe5.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/080-90e9bed8c608dc71bd659f9c535ed2d901c5b2dedc1936879b6d8a3699d1e506.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/081-5e253fd9828dbb9bef04225478f764f5be5c20f96d3876a1d5c4937ff25cccad.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/082-08e795e4234a04ff34adb42bdd3fd8a6f754f2c7a8e03d1c3ce0daceaf28ad98.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/083-c1a9d9b13903ebb2133a670a733fd8ce370031adb4d7834466bb23eae141daf5.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/084-f51c191c978a8188852bfd16098b794e8c30eefcf44a3be346838c64e511d79b.json": {
+    "sha256": "543bba017b3431e5e80f1a083debea7bc9fdc9581ae47792d36c2d68270dc53c",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/085-3791d5d6815d529c6ebdd6d18bcadd26206a7895388e3ec2de82b6855e320eac.json": {
+    "sha256": "543bba017b3431e5e80f1a083debea7bc9fdc9581ae47792d36c2d68270dc53c",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/086-6363af2998305ae0203880304184c65b29812a02cbf10ace4dadf76c3c242f28.json": {
+    "sha256": "1c1ea39215d73b05432d07bf6bb1ac0612a85156ac455fbbbf74390a033ffda2",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/087-d37e64c400cade97a7539e4148aa9f7aa1e075c99d2d9ff55160e3d82ea75fcf.json": {
+    "sha256": "1c1ea39215d73b05432d07bf6bb1ac0612a85156ac455fbbbf74390a033ffda2",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/088-bae340b0ee709c067c6147d168775874cf2eeca33a97ab5f6d3aab6feaf344c6.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/089-bdba667176d7c75f1870912fbec4e1807bffacaf5929b561655a30ca5d3837e5.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/090-9279929284bd0ed0c7da25029503b591723bbc40ad49f9289970d196027e534d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/091-5f468e02ecd3f9b8752dad002e18cb3e06420dc959a1dd70e49660ed66162a2d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/092-da42a47d79344787740fc41e94812003716ac9a58bec738c425887e05d245288.json": {
+    "sha256": "400eed2af2bddec7b2b3c8bbf57f17d89ac45c66e44195d19337797ca77d69cb",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/093-4f564977eab217f1b45b28f278b06a9fbfff39bf915941275447632bbfeaa9e6.json": {
+    "sha256": "400eed2af2bddec7b2b3c8bbf57f17d89ac45c66e44195d19337797ca77d69cb",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/094-bb78761661ce1978a4b7736ea98caf3b50c50f06b4578e6c8130bee0ed2796a7.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/095-f4c57daafe457554a04ba03ce7be1afdb18062e41b6eede1cf7f6d65e272cb6d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/096-eeaf07ed1fce40e6b3678e0a31111cc61d341acaf90e8bc51d1336bdfc9b70e4.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/097-0e56fd28bbea2e23165e9f9e7809470f35aef113fea1db0a324fe66b2c9d37f1.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/099-c3dce5e33cc3e07d23e216dbb0ba17d02549e389e38728198b4fcf67ef232c17.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/100-6d6f3ae98bbc287bdeee1e0b39988ceaedb969c309da069eab352c868025bccc.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/101-909484ff73adfc0d1b45da50cede2e0dfd322c7d3b64b50c566f8ebcd73da98b.json": {
+    "sha256": "25df224704911405c5bb7c82b4242dd171d5065b50456d3cf912dd03df32d32f",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/102-ef96b47791de13d172a9e924aed7a3176fcbcd185004df5e5c90e2c23cde39a0.json": {
+    "sha256": "25df224704911405c5bb7c82b4242dd171d5065b50456d3cf912dd03df32d32f",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/103-f506a2c6229bf8c653d3c3108adadbfd5e2b1ed3f160e4375ac857f0a5597ae4.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/104-837c0ca3950165f436abbf3c749d5994120cb185fce598a30a51135b3cea15d3.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/106-350239bb96425b688c408bb79d810d0feefd6cda966431940195d9aebbe6f58d.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/107-73fd1dd1c18198a0ed35d159b47a80f22d88d678f8027cf789298cdf00e4ac8b.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/108-976d53ad918d99f52ea27ffea79fc6696da281816dd7cac2d99af8292a8bec6c.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/109-2e9865d4f18b9fa8c8f2affc9246fbdf2546fd08e12f83c03ad73cdad0ebc22f.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/110-7926a62c48b666dedae720987c2fb913dbd9ce2c0b17519705760058c855f10e.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/111-dfe83dd2a257a9dfedde07f099dcc80a4f082ab06263a9a1d5bc3ea76232949a.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/112-667ea86957e23697b8a8fe781a2eb4cf3b37a432269728f280607323ec727a48.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/114-a8c5b56044be7da6c0a9feab71541d46551808c8c1321acb5489f998c57bb1ea.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/116-d5a739b191b6747b12fbb83de500f725c3604fdda0c74274a82c12d08048b46c.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/117-007a5363364914c9d9946804cef4401a20462cbb3a9d652ab1ae475dea6a97e4.json": {
+    "sha256": "29a80a864e5e28ff48ff55226699fb9e426efad92829b41f9ae8ef7cfc9683b1",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/118-14d6d8ec6c962dc05f75f1ed18d90b16440ba0c68af23580dcf125f01673f056.json": {
+    "sha256": "29a80a864e5e28ff48ff55226699fb9e426efad92829b41f9ae8ef7cfc9683b1",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/120-865ab04aadef2cdbba59ef2b9d02f33a790f19719145fccb7188cbd0e900b4e9.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/122-4075938aac903d54536da82210c51fd86e2da1d1fb5d46d2b771d8db34427473.json": {
+    "sha256": "aaa0f07ad00668c7048ec1ecbe6e3e8803df6306208562a444398e338198ef62",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/123-293877ae60e60f80738bf788e0e64ce46f489d999203d87fa4241342e5c9a0f3.json": {
+    "sha256": "aaa0f07ad00668c7048ec1ecbe6e3e8803df6306208562a444398e338198ef62",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face gated-model HTTP 401/403 body preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/124-325197771fdb055e8e9f779ae6ca8740b2d1dbd1a6c8d3ad07ee788a8cbb3d7f.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/125-fc687225f1cf2df060931689ed6c20aec5d23f6e4569ea6b84a70ecaeda787d7.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/127-025b2b091da8a825e88964460d77aee7d8beeb3ab11664599c1c41e1c8c1d35a.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  },
+  "docs/parity-workstreams/receipts/watch-1721-prefix-metadata-20261117/raw/128-43806512847a0de4a77ad20e1f35e38368d20418bc3f0dcca0e6c88d0d3d64b6.json": {
+    "sha256": "f36668ddf22403a332f978057d527cf285b01468bc3431b04094a7bafa6aba59",
+    "category": "hf-http-error-body",
+    "reason": "Verbatim Hugging Face HTTP 404 body (Entry not found) preserved under raw/ and pinned by watch-1721 manifest; no proof schema"
+  }
+}

@@ -1,0 +1,36 @@
+import { z } from "zod";
+import { SERVER_REMOTE_PROTOCOL_VERSION } from "./server-http-boot.js";
+
+export { SERVER_REMOTE_PROTOCOL_VERSION };
+
+export const serverRemoteWorkspaceInfoSchema = z.object({
+  path: z.string().trim().min(1),
+  label: z.string().trim().min(1).optional(),
+  workspaceIdentity: z.string().trim().min(1).optional(),
+});
+
+export const serverRemoteInfoSchema = z.object({
+  serverId: z.string().trim().min(1),
+  name: z.string().trim().min(1).optional(),
+  version: z.string(),
+  protocolVersion: z.literal(SERVER_REMOTE_PROTOCOL_VERSION),
+  authRequired: z.boolean(),
+  workspaces: z.array(serverRemoteWorkspaceInfoSchema),
+  capabilities: z.object({
+    desktopContinuous: z.literal(true),
+    websocketRpc: z.literal(true),
+  }),
+});
+
+export type ServerRemoteWorkspaceInfo = z.infer<typeof serverRemoteWorkspaceInfoSchema>;
+
+export type ServerRemoteInfo = z.infer<typeof serverRemoteInfoSchema>;
+
+export const serverRemoteHostCapabilitySchema = z
+  .object({
+    capability: z.string().trim().min(1),
+    expiresAt: z.number().int().positive(),
+  })
+  .strict();
+
+export type ServerRemoteHostCapability = z.infer<typeof serverRemoteHostCapabilitySchema>;

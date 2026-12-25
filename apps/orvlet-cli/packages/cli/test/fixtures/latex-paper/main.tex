@@ -1,0 +1,25 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{natbib}
+\graphicspath{{figures/}}
+% Synthetic fixture for specs/latex-paper-workspace.md; not a real study.
+\title{Scaling Laws for Synthetic Fixture Models}
+\author{Ada Example \and Ben Sample}
+\date{October 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We describe a synthetic paper that exercises a multi-file build: three section files,
+two bibliographies, two figures, a table and numbered equations.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/method}
+\include{sections/results}
+
+\bibliographystyle{plainnat}
+\bibliography{refs,extra}
+\end{document}

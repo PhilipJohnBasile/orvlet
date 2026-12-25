@@ -1,0 +1,132 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -1,7 +1,10 @@
+ // Copyright © 2023 Apple Inc.
+ 
+ #include <json.hpp>
++#include <algorithm>
+ #include <array>
++#include <atomic>
++#include <cerrno>
+ #include <cstdint>
+ #include <cstdio>
+ #include <cstdlib>
+@@ -12,8 +15,10 @@
+ #include <sstream>
+ #include <stack>
+ #include <stdexcept>
++#include <vector>
+ 
+ #if defined(__APPLE__)
++#include <dispatch/dispatch.h>
+ #include <fcntl.h>
+ #include <sys/clonefile.h>
+ #include <sys/mman.h>
+@@ -369,8 +374,8 @@
+   if (mapped_file->address == MAP_FAILED) {
+     throw MMapUnavailable{};
+   }
+-  close(mapped_fd.value);
+-  mapped_fd.value = -1;
++  // The clone descriptor stays open until the misaligned tensors are read
++  // from it below (row 1116 parallel copy); ScopedFileDescriptor closes it.
+   close(directory_fd.value);
+   directory_fd.value = -1;
+ 
+@@ -407,6 +412,15 @@
+   size_t copied_tensors = 0;
+   bool has_max_buffer_length = false;
+   size_t max_buffer_length = 0;
++  // Misaligned tensors are read after the header walk (row 1116 parallel
++  // copy): each destination is a fresh aligned allocation owned by its array,
++  // filled with pread from the private clone descriptor.
++  struct PendingCopy {
++    char* destination;
++    size_t file_offset;
++    size_t length;
++  };
++  std::vector<PendingCopy> pending_copies;
+   for (const auto& item : metadata.items()) {
+     if (item.key() == "__metadata__") {
+       for (const auto& meta_item : item.value().items()) {
+@@ -459,7 +473,8 @@
+       if (tensor_bytes > 0) {
+         // Buffer::ptr() is the MTLBuffer on Metal; the CPU-visible bytes are
+         // array::data (the same access Load::eval_cpu uses after malloc).
+-        std::memcpy(copied.data<char>(), file_bytes + tensor_start, tensor_bytes);
++        pending_copies.push_back(
++            {copied.data<char>(), tensor_start, tensor_bytes});
+       }
+       result.insert({item.key(), std::move(copied)});
+       copied_bytes += tensor_bytes;
+@@ -530,6 +545,70 @@
+     mapped_bytes += tensor_bytes;
+     mapped_tensors += 1;
+   }
++  if (!pending_copies.empty()) {
++    // Row 1116 parallel copy: copying from the fresh clone's mapping faulted
++    // its pages in one at a time on one thread (about 2 GB/s); concurrent
++    // pread of bounded chunks from the same clone reads the same bytes at the
++    // storage or page-cache ceiling. Chunks never cross a tensor boundary.
++    constexpr size_t kCopyChunkBytes = size_t(16) << 20;
++    struct CopyChunk {
++      char* destination;
++      size_t file_offset;
++      size_t length;
++    };
++    struct CopyWork {
++      int fd;
++      std::vector<CopyChunk> chunks;
++      std::atomic<bool> failed{false};
++    } work;
++    work.fd = mapped_fd.value;
++    // The bytes land in the tensors' own allocations; caching the clone's
++    // pages as well would hold a second copy of every misaligned tensor in
++    // the page cache for as long as the mapping lives. Best effort: without
++    // it the reads are the same, only cached.
++    fcntl(work.fd, F_NOCACHE, 1);
++    for (const auto& copy : pending_copies) {
++      for (size_t done = 0; done < copy.length; done += kCopyChunkBytes) {
++        work.chunks.push_back(
++            {copy.destination + done,
++             copy.file_offset + done,
++             std::min(kCopyChunkBytes, copy.length - done)});
++      }
++    }
++    dispatch_apply_f(
++        work.chunks.size(),
++        dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0),
++        &work,
++        [](void* context, size_t index) {
++          auto& work = *static_cast<CopyWork*>(context);
++          if (work.failed.load(std::memory_order_relaxed)) {
++            return;
++          }
++          const auto& chunk = work.chunks[index];
++          size_t done = 0;
++          while (done < chunk.length) {
++            const ssize_t count = pread(
++                work.fd,
++                chunk.destination + done,
++                chunk.length - done,
++                static_cast<off_t>(chunk.file_offset + done));
++            if (count < 0 && errno == EINTR) {
++              continue;
++            }
++            if (count <= 0) {
++              work.failed.store(true, std::memory_order_relaxed);
++              return;
++            }
++            done += static_cast<size_t>(count);
++          }
++        });
++    if (work.failed.load()) {
++      // The clone was readable when it was opened and its size checked; a
++      // failed read is an I/O failure, so the whole file takes the buffered
++      // reader like any other unavailable mapping.
++      throw MMapUnavailable{};
++    }
++  }
+   std::fprintf(
+       stderr,
+       "orvlet-engine: safetensors alignment-aware load: mapped %zu bytes in "

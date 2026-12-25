@@ -1,0 +1,1 @@
+{"modules":[{"name":"billing","files":["src/billing/"],"actors":["Invoicer"],"interfaces":[{"name":"charge","signature":"export function charge(amount: number): Receipt"},{"name":"Receipt"}]}]}

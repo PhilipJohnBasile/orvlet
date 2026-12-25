@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@orvlet/browser-use-plugin",
+  "version": "0.5.1",
+  "private": true,
+  "description": "Built-in Orvlet Browser Use plugin: the browser skills and client runtime. The node_repl MCP host is provided by @orvlet/node-repl-host.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/mcp/server.js",
+  "scripts": {
+    "build": "tsc && node scripts/build.mjs",
+    "clean": "node ../../scripts/clean-dist.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src --no-ignore"
+  },
+  "dependencies": {
+    "@orvlet/core": "workspace:*",
+    "@orvlet/node-repl-host": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

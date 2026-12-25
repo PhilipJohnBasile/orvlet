@@ -1,0 +1,2225 @@
+{
+ "description": "Synthetic catalog of connected MCP tools for the tool-ranking benchmark (specs/hybrid-tool-search.md). Names and descriptions are written for this benchmark; no real server is implied.",
+ "tools": [
+  {
+   "name": "mcp__github__create_issue",
+   "description": "Opens a new issue in a GitHub repository with a title, body and labels."
+  },
+  {
+   "name": "mcp__github__list_issues",
+   "description": "Lists issues of a repository filtered by state, label or assignee."
+  },
+  {
+   "name": "mcp__github__add_issue_comment",
+   "description": "Adds a comment to an existing issue or pull request conversation."
+  },
+  {
+   "name": "mcp__github__create_pull_request",
+   "description": "Opens a pull request from a head branch into a base branch."
+  },
+  {
+   "name": "mcp__github__merge_pull_request",
+   "description": "Merges an approved pull request using merge, squash or rebase."
+  },
+  {
+   "name": "mcp__github__list_pull_requests",
+   "description": "Lists pull requests of a repository with their review state."
+  },
+  {
+   "name": "mcp__github__get_file_contents",
+   "description": "Reads a file or directory listing from a repository at a given ref."
+  },
+  {
+   "name": "mcp__github__create_branch",
+   "description": "Creates a new branch from a commit or another branch."
+  },
+  {
+   "name": "mcp__github__search_code",
+   "description": "Searches source code across repositories for a text pattern."
+  },
+  {
+   "name": "mcp__github__list_commits",
+   "description": "Lists commits on a branch with author and message."
+  },
+  {
+   "name": "mcp__github__create_release",
+   "description": "Publishes a tagged release with notes for a repository."
+  },
+  {
+   "name": "mcp__github__fork_repository",
+   "description": "Forks a repository into the authenticated user's account."
+  },
+  {
+   "name": "mcp__github__request_review",
+   "description": "Requests a code review from a teammate on a pull request."
+  },
+  {
+   "name": "mcp__github__list_workflow_runs",
+   "description": "Shows recent GitHub Actions workflow runs and their conclusions."
+  },
+  {
+   "name": "mcp__github__star_repository",
+   "description": "Stars a repository so it appears in the user's starred list."
+  },
+  {
+   "name": "mcp__gitlab__create_merge_request",
+   "description": "Creates a GitLab merge request between two branches of a project."
+  },
+  {
+   "name": "mcp__gitlab__list_pipelines",
+   "description": "Lists CI pipelines of a GitLab project with status and duration."
+  },
+  {
+   "name": "mcp__gitlab__retry_pipeline_job",
+   "description": "Re-runs a failed job in a GitLab CI pipeline."
+  },
+  {
+   "name": "mcp__gitlab__create_project_issue",
+   "description": "Creates an issue inside a GitLab project."
+  },
+  {
+   "name": "mcp__gitlab__list_project_members",
+   "description": "Lists the members of a GitLab project with access levels."
+  },
+  {
+   "name": "mcp__gitlab__get_project_snippet",
+   "description": "Fetches a code snippet stored in a GitLab project."
+  },
+  {
+   "name": "mcp__gitlab__create_tag",
+   "description": "Creates a Git tag in a GitLab repository."
+  },
+  {
+   "name": "mcp__gitlab__approve_merge_request",
+   "description": "Approves a GitLab merge request on behalf of the user."
+  },
+  {
+   "name": "mcp__gitlab__list_runners",
+   "description": "Lists the CI runners registered for a GitLab project."
+  },
+  {
+   "name": "mcp__gitlab__delete_branch",
+   "description": "Deletes a branch from a GitLab repository."
+  },
+  {
+   "name": "mcp__gitlab__compare_branches",
+   "description": "Compares two branches or commits and returns the diff."
+  },
+  {
+   "name": "mcp__gitlab__create_wiki_page",
+   "description": "Creates a page in the project wiki of GitLab."
+  },
+  {
+   "name": "mcp__gitlab__list_deployments",
+   "description": "Lists deployments of a GitLab project per environment."
+  },
+  {
+   "name": "mcp__gitlab__add_project_label",
+   "description": "Adds a label definition to a GitLab project."
+  },
+  {
+   "name": "mcp__gitlab__cancel_pipeline",
+   "description": "Cancels a running GitLab pipeline."
+  },
+  {
+   "name": "mcp__slack__post_message",
+   "description": "Sends a message to a Slack channel or a direct conversation."
+  },
+  {
+   "name": "mcp__slack__list_channels",
+   "description": "Lists the public channels of the Slack workspace."
+  },
+  {
+   "name": "mcp__slack__get_channel_history",
+   "description": "Reads the recent messages of a Slack channel."
+  },
+  {
+   "name": "mcp__slack__add_reaction",
+   "description": "Adds an emoji reaction to a Slack message."
+  },
+  {
+   "name": "mcp__slack__reply_to_thread",
+   "description": "Replies inside a Slack thread of an existing message."
+  },
+  {
+   "name": "mcp__slack__search_messages",
+   "description": "Searches Slack messages by keyword, sender or date."
+  },
+  {
+   "name": "mcp__slack__set_status",
+   "description": "Sets the user's Slack status text and emoji."
+  },
+  {
+   "name": "mcp__slack__upload_file",
+   "description": "Uploads a file into a Slack channel with a comment."
+  },
+  {
+   "name": "mcp__slack__invite_user_to_channel",
+   "description": "Invites a workspace member to a Slack channel."
+  },
+  {
+   "name": "mcp__slack__schedule_message",
+   "description": "Schedules a Slack message to be posted later."
+  },
+  {
+   "name": "mcp__slack__create_channel",
+   "description": "Creates a new public or private Slack channel."
+  },
+  {
+   "name": "mcp__slack__list_users",
+   "description": "Lists the members of the Slack workspace with their profiles."
+  },
+  {
+   "name": "mcp__slack__pin_message",
+   "description": "Pins a message to a Slack channel."
+  },
+  {
+   "name": "mcp__slack__archive_channel",
+   "description": "Archives a Slack channel that is no longer used."
+  },
+  {
+   "name": "mcp__slack__set_channel_topic",
+   "description": "Changes the topic line of a Slack channel."
+  },
+  {
+   "name": "mcp__discord__send_message",
+   "description": "Sends a message to a Discord text channel."
+  },
+  {
+   "name": "mcp__discord__list_guild_channels",
+   "description": "Lists the channels of a Discord server."
+  },
+  {
+   "name": "mcp__discord__create_thread",
+   "description": "Starts a thread under a Discord message."
+  },
+  {
+   "name": "mcp__discord__kick_member",
+   "description": "Removes a member from a Discord server."
+  },
+  {
+   "name": "mcp__discord__assign_role",
+   "description": "Gives a Discord server member a role."
+  },
+  {
+   "name": "mcp__discord__delete_message",
+   "description": "Deletes a message in a Discord channel."
+  },
+  {
+   "name": "mcp__discord__create_invite",
+   "description": "Creates an invite link for a Discord channel."
+  },
+  {
+   "name": "mcp__discord__get_guild_members",
+   "description": "Lists the members of a Discord guild."
+  },
+  {
+   "name": "mcp__discord__add_reaction",
+   "description": "Reacts to a Discord message with an emoji."
+  },
+  {
+   "name": "mcp__discord__create_voice_channel",
+   "description": "Creates a voice channel in a Discord server."
+  },
+  {
+   "name": "mcp__discord__set_nickname",
+   "description": "Changes a member's nickname on a Discord server."
+  },
+  {
+   "name": "mcp__discord__ban_member",
+   "description": "Bans a member from a Discord server."
+  },
+  {
+   "name": "mcp__discord__pin_message",
+   "description": "Pins a message in a Discord channel."
+  },
+  {
+   "name": "mcp__discord__list_roles",
+   "description": "Lists the roles defined on a Discord server."
+  },
+  {
+   "name": "mcp__discord__send_embed",
+   "description": "Posts a rich embed card to a Discord channel."
+  },
+  {
+   "name": "mcp__gmail__send_email",
+   "description": "Composes and sends an email with recipients, subject and body."
+  },
+  {
+   "name": "mcp__gmail__search_emails",
+   "description": "Searches the mailbox with Gmail query syntax."
+  },
+  {
+   "name": "mcp__gmail__read_email",
+   "description": "Reads the full content of one email by its id."
+  },
+  {
+   "name": "mcp__gmail__create_draft",
+   "description": "Saves an email draft without sending it."
+  },
+  {
+   "name": "mcp__gmail__list_labels",
+   "description": "Lists the labels of the mailbox."
+  },
+  {
+   "name": "mcp__gmail__add_label",
+   "description": "Applies a label to an email thread."
+  },
+  {
+   "name": "mcp__gmail__archive_thread",
+   "description": "Moves an email thread out of the inbox into the archive."
+  },
+  {
+   "name": "mcp__gmail__mark_as_read",
+   "description": "Marks emails as read."
+  },
+  {
+   "name": "mcp__gmail__reply_to_email",
+   "description": "Replies to an email thread keeping the conversation."
+  },
+  {
+   "name": "mcp__gmail__forward_email",
+   "description": "Forwards an email to other recipients."
+  },
+  {
+   "name": "mcp__gmail__delete_email",
+   "description": "Moves an email to the trash."
+  },
+  {
+   "name": "mcp__gmail__list_attachments",
+   "description": "Lists the attachments of an email with name and size."
+  },
+  {
+   "name": "mcp__gmail__download_attachment",
+   "description": "Downloads an attachment of an email to disk."
+  },
+  {
+   "name": "mcp__gmail__create_filter",
+   "description": "Creates a rule that labels or archives incoming mail."
+  },
+  {
+   "name": "mcp__gmail__send_auto_reply",
+   "description": "Turns on a vacation responder with a custom message."
+  },
+  {
+   "name": "mcp__gcal__create_event",
+   "description": "Creates a calendar event with time, attendees and location."
+  },
+  {
+   "name": "mcp__gcal__list_events",
+   "description": "Lists calendar events between two dates."
+  },
+  {
+   "name": "mcp__gcal__update_event",
+   "description": "Changes the time or details of an existing calendar event."
+  },
+  {
+   "name": "mcp__gcal__delete_event",
+   "description": "Removes an event from the calendar."
+  },
+  {
+   "name": "mcp__gcal__find_free_time",
+   "description": "Finds open slots when all listed attendees are available."
+  },
+  {
+   "name": "mcp__gcal__list_calendars",
+   "description": "Lists the calendars the user can access."
+  },
+  {
+   "name": "mcp__gcal__respond_to_invitation",
+   "description": "Accepts, declines or tentatively accepts a calendar invitation."
+  },
+  {
+   "name": "mcp__gcal__create_recurring_event",
+   "description": "Creates an event that repeats on a schedule."
+  },
+  {
+   "name": "mcp__gcal__add_attendee",
+   "description": "Adds a guest to an existing calendar event."
+  },
+  {
+   "name": "mcp__gcal__set_reminder",
+   "description": "Sets a notification reminder before an event."
+  },
+  {
+   "name": "mcp__gcal__get_event",
+   "description": "Reads the details of a single calendar event."
+  },
+  {
+   "name": "mcp__gcal__move_event",
+   "description": "Moves an event to another calendar."
+  },
+  {
+   "name": "mcp__gcal__quick_add_event",
+   "description": "Creates an event from a natural language sentence."
+  },
+  {
+   "name": "mcp__gcal__list_event_attendees",
+   "description": "Lists who was invited to an event and their responses."
+  },
+  {
+   "name": "mcp__gcal__share_calendar",
+   "description": "Shares a calendar with another person at a given permission."
+  },
+  {
+   "name": "mcp__gdrive__search_files",
+   "description": "Searches Drive files by name, type or content."
+  },
+  {
+   "name": "mcp__gdrive__read_document",
+   "description": "Reads the text of a Google Doc or file in Drive."
+  },
+  {
+   "name": "mcp__gdrive__create_folder",
+   "description": "Creates a folder in Google Drive."
+  },
+  {
+   "name": "mcp__gdrive__upload_file",
+   "description": "Uploads a local file to Google Drive."
+  },
+  {
+   "name": "mcp__gdrive__share_file",
+   "description": "Shares a Drive file with people or by link."
+  },
+  {
+   "name": "mcp__gdrive__move_file",
+   "description": "Moves a Drive file into another folder."
+  },
+  {
+   "name": "mcp__gdrive__copy_file",
+   "description": "Makes a copy of a Drive file."
+  },
+  {
+   "name": "mcp__gdrive__delete_file",
+   "description": "Moves a Drive file to the trash."
+  },
+  {
+   "name": "mcp__gdrive__list_recent_files",
+   "description": "Lists the files opened or edited most recently."
+  },
+  {
+   "name": "mcp__gdrive__export_as_pdf",
+   "description": "Exports a document from Drive as a PDF file."
+  },
+  {
+   "name": "mcp__gdrive__list_permissions",
+   "description": "Lists who has access to a Drive file."
+  },
+  {
+   "name": "mcp__gdrive__rename_file",
+   "description": "Renames a file in Google Drive."
+  },
+  {
+   "name": "mcp__gdrive__restore_file",
+   "description": "Restores a file from the Drive trash."
+  },
+  {
+   "name": "mcp__gdrive__get_storage_quota",
+   "description": "Shows how much Drive storage is used and left."
+  },
+  {
+   "name": "mcp__gdrive__create_shortcut",
+   "description": "Creates a shortcut to a file in another folder."
+  },
+  {
+   "name": "mcp__notion__search_pages",
+   "description": "Searches Notion pages and databases by title or text."
+  },
+  {
+   "name": "mcp__notion__create_page",
+   "description": "Creates a new Notion page under a parent page or database."
+  },
+  {
+   "name": "mcp__notion__update_page",
+   "description": "Updates the properties or content of a Notion page."
+  },
+  {
+   "name": "mcp__notion__query_database",
+   "description": "Queries a Notion database with filters and sorts."
+  },
+  {
+   "name": "mcp__notion__append_blocks",
+   "description": "Appends text blocks to the end of a Notion page."
+  },
+  {
+   "name": "mcp__notion__get_page",
+   "description": "Reads a Notion page with its properties and content."
+  },
+  {
+   "name": "mcp__notion__add_comment",
+   "description": "Adds a comment to a Notion page."
+  },
+  {
+   "name": "mcp__notion__list_users",
+   "description": "Lists the people in the Notion workspace."
+  },
+  {
+   "name": "mcp__notion__create_database",
+   "description": "Creates a new database with a schema in Notion."
+  },
+  {
+   "name": "mcp__notion__archive_page",
+   "description": "Archives a Notion page."
+  },
+  {
+   "name": "mcp__notion__duplicate_page",
+   "description": "Makes a copy of a Notion page."
+  },
+  {
+   "name": "mcp__notion__list_comments",
+   "description": "Lists the comments on a Notion page."
+  },
+  {
+   "name": "mcp__notion__move_page",
+   "description": "Moves a Notion page under another parent."
+  },
+  {
+   "name": "mcp__notion__set_page_icon",
+   "description": "Sets the emoji icon of a Notion page."
+  },
+  {
+   "name": "mcp__notion__get_database_schema",
+   "description": "Reads the property definitions of a Notion database."
+  },
+  {
+   "name": "mcp__jira__create_ticket",
+   "description": "Creates a Jira issue in a project with type, summary and priority."
+  },
+  {
+   "name": "mcp__jira__search_tickets",
+   "description": "Searches Jira issues with JQL."
+  },
+  {
+   "name": "mcp__jira__transition_ticket",
+   "description": "Moves a Jira issue to another workflow status."
+  },
+  {
+   "name": "mcp__jira__assign_ticket",
+   "description": "Assigns a Jira issue to a person."
+  },
+  {
+   "name": "mcp__jira__add_ticket_comment",
+   "description": "Adds a comment to a Jira issue."
+  },
+  {
+   "name": "mcp__jira__get_ticket",
+   "description": "Reads the fields and history of one Jira issue."
+  },
+  {
+   "name": "mcp__jira__list_sprints",
+   "description": "Lists the sprints of a Jira board."
+  },
+  {
+   "name": "mcp__jira__add_to_sprint",
+   "description": "Moves Jira issues into a sprint."
+  },
+  {
+   "name": "mcp__jira__log_work",
+   "description": "Logs time spent on a Jira issue."
+  },
+  {
+   "name": "mcp__jira__link_tickets",
+   "description": "Links two Jira issues as blocks, duplicates or relates."
+  },
+  {
+   "name": "mcp__jira__list_projects",
+   "description": "Lists the Jira projects the user can see."
+  },
+  {
+   "name": "mcp__jira__set_ticket_priority",
+   "description": "Changes the priority of a Jira issue."
+  },
+  {
+   "name": "mcp__jira__attach_file_to_ticket",
+   "description": "Attaches a file to a Jira issue."
+  },
+  {
+   "name": "mcp__jira__create_epic",
+   "description": "Creates a Jira epic that groups related stories."
+  },
+  {
+   "name": "mcp__jira__watch_ticket",
+   "description": "Subscribes the user to updates of a Jira issue."
+  },
+  {
+   "name": "mcp__linear__create_task",
+   "description": "Creates a Linear issue for a team with title and description."
+  },
+  {
+   "name": "mcp__linear__list_my_tasks",
+   "description": "Lists the Linear issues assigned to the current user."
+  },
+  {
+   "name": "mcp__linear__update_task_status",
+   "description": "Changes the workflow state of a Linear issue."
+  },
+  {
+   "name": "mcp__linear__list_cycles",
+   "description": "Lists the Linear cycles of a team."
+  },
+  {
+   "name": "mcp__linear__add_task_comment",
+   "description": "Comments on a Linear issue."
+  },
+  {
+   "name": "mcp__linear__search_tasks",
+   "description": "Searches Linear issues by text."
+  },
+  {
+   "name": "mcp__linear__create_project",
+   "description": "Creates a Linear project with a target date."
+  },
+  {
+   "name": "mcp__linear__list_teams",
+   "description": "Lists the teams of the Linear workspace."
+  },
+  {
+   "name": "mcp__linear__set_task_estimate",
+   "description": "Sets the point estimate of a Linear issue."
+  },
+  {
+   "name": "mcp__linear__add_task_label",
+   "description": "Adds a label to a Linear issue."
+  },
+  {
+   "name": "mcp__linear__archive_task",
+   "description": "Archives a Linear issue."
+  },
+  {
+   "name": "mcp__linear__create_roadmap_update",
+   "description": "Posts a status update on a Linear project."
+  },
+  {
+   "name": "mcp__linear__assign_task",
+   "description": "Assigns a Linear issue to a team member."
+  },
+  {
+   "name": "mcp__linear__list_labels",
+   "description": "Lists the labels available in a Linear team."
+  },
+  {
+   "name": "mcp__linear__link_pull_request",
+   "description": "Attaches a pull request link to a Linear issue."
+  },
+  {
+   "name": "mcp__asana__create_task",
+   "description": "Creates an Asana task in a project with a due date."
+  },
+  {
+   "name": "mcp__asana__list_projects",
+   "description": "Lists the Asana projects of a workspace."
+  },
+  {
+   "name": "mcp__asana__complete_task",
+   "description": "Marks an Asana task as completed."
+  },
+  {
+   "name": "mcp__asana__add_subtask",
+   "description": "Adds a subtask under an Asana task."
+  },
+  {
+   "name": "mcp__asana__assign_task",
+   "description": "Assigns an Asana task to a teammate."
+  },
+  {
+   "name": "mcp__asana__list_project_tasks",
+   "description": "Lists the tasks of an Asana project."
+  },
+  {
+   "name": "mcp__asana__add_task_comment",
+   "description": "Adds a comment to an Asana task."
+  },
+  {
+   "name": "mcp__asana__create_section",
+   "description": "Creates a section in an Asana project."
+  },
+  {
+   "name": "mcp__asana__set_due_date",
+   "description": "Sets or changes the due date of an Asana task."
+  },
+  {
+   "name": "mcp__asana__add_task_follower",
+   "description": "Adds a follower to an Asana task."
+  },
+  {
+   "name": "mcp__asana__list_workspaces",
+   "description": "Lists the Asana workspaces of the user."
+  },
+  {
+   "name": "mcp__asana__search_tasks",
+   "description": "Searches Asana tasks by text or assignee."
+  },
+  {
+   "name": "mcp__asana__create_project",
+   "description": "Creates a new Asana project from scratch or a template."
+  },
+  {
+   "name": "mcp__asana__get_portfolio_status",
+   "description": "Shows the status of a portfolio of Asana projects."
+  },
+  {
+   "name": "mcp__asana__attach_file_to_task",
+   "description": "Attaches a file to an Asana task."
+  },
+  {
+   "name": "mcp__trello__create_card",
+   "description": "Creates a card in a Trello list."
+  },
+  {
+   "name": "mcp__trello__move_card",
+   "description": "Moves a Trello card to another list."
+  },
+  {
+   "name": "mcp__trello__list_boards",
+   "description": "Lists the Trello boards of the user."
+  },
+  {
+   "name": "mcp__trello__list_cards",
+   "description": "Lists the cards of a Trello list or board."
+  },
+  {
+   "name": "mcp__trello__add_card_comment",
+   "description": "Adds a comment to a Trello card."
+  },
+  {
+   "name": "mcp__trello__archive_card",
+   "description": "Archives a Trello card."
+  },
+  {
+   "name": "mcp__trello__create_list",
+   "description": "Adds a new list column to a Trello board."
+  },
+  {
+   "name": "mcp__trello__add_checklist",
+   "description": "Adds a checklist to a Trello card."
+  },
+  {
+   "name": "mcp__trello__set_card_due_date",
+   "description": "Sets the due date of a Trello card."
+  },
+  {
+   "name": "mcp__trello__add_card_member",
+   "description": "Assigns a member to a Trello card."
+  },
+  {
+   "name": "mcp__trello__add_card_label",
+   "description": "Puts a colored label on a Trello card."
+  },
+  {
+   "name": "mcp__trello__create_board",
+   "description": "Creates a new Trello board."
+  },
+  {
+   "name": "mcp__trello__attach_to_card",
+   "description": "Attaches a link or file to a Trello card."
+  },
+  {
+   "name": "mcp__trello__search_cards",
+   "description": "Searches Trello cards by text."
+  },
+  {
+   "name": "mcp__trello__copy_card",
+   "description": "Duplicates a Trello card."
+  },
+  {
+   "name": "mcp__stripe__create_customer",
+   "description": "Creates a customer record in Stripe."
+  },
+  {
+   "name": "mcp__stripe__list_charges",
+   "description": "Lists recent Stripe charges with amount and status."
+  },
+  {
+   "name": "mcp__stripe__create_refund",
+   "description": "Refunds a Stripe charge fully or partially."
+  },
+  {
+   "name": "mcp__stripe__create_invoice",
+   "description": "Creates and finalizes an invoice for a Stripe customer."
+  },
+  {
+   "name": "mcp__stripe__list_subscriptions",
+   "description": "Lists the subscriptions of a Stripe customer."
+  },
+  {
+   "name": "mcp__stripe__cancel_subscription",
+   "description": "Cancels a customer's Stripe subscription."
+  },
+  {
+   "name": "mcp__stripe__create_payment_link",
+   "description": "Creates a shareable Stripe payment link for a product."
+  },
+  {
+   "name": "mcp__stripe__get_balance",
+   "description": "Reads the current Stripe account balance."
+  },
+  {
+   "name": "mcp__stripe__list_disputes",
+   "description": "Lists chargebacks and disputes on Stripe."
+  },
+  {
+   "name": "mcp__stripe__create_coupon",
+   "description": "Creates a discount coupon in Stripe."
+  },
+  {
+   "name": "mcp__stripe__list_payouts",
+   "description": "Lists payouts from Stripe to the bank account."
+  },
+  {
+   "name": "mcp__stripe__create_product",
+   "description": "Creates a product with a price in Stripe."
+  },
+  {
+   "name": "mcp__stripe__retrieve_customer",
+   "description": "Reads the details of one Stripe customer."
+  },
+  {
+   "name": "mcp__stripe__update_payment_method",
+   "description": "Updates the default card of a Stripe customer."
+  },
+  {
+   "name": "mcp__stripe__send_invoice_reminder",
+   "description": "Emails a reminder for an unpaid Stripe invoice."
+  },
+  {
+   "name": "mcp__shopify__list_orders",
+   "description": "Lists the orders of a Shopify store."
+  },
+  {
+   "name": "mcp__shopify__get_order",
+   "description": "Reads one Shopify order with line items and shipping."
+  },
+  {
+   "name": "mcp__shopify__create_product",
+   "description": "Adds a new product to a Shopify store."
+  },
+  {
+   "name": "mcp__shopify__update_inventory",
+   "description": "Changes the stock level of a Shopify product variant."
+  },
+  {
+   "name": "mcp__shopify__list_products",
+   "description": "Lists the products of a Shopify store."
+  },
+  {
+   "name": "mcp__shopify__fulfill_order",
+   "description": "Marks a Shopify order as fulfilled with tracking."
+  },
+  {
+   "name": "mcp__shopify__create_discount_code",
+   "description": "Creates a discount code in Shopify."
+  },
+  {
+   "name": "mcp__shopify__list_customers",
+   "description": "Lists the customers of a Shopify store."
+  },
+  {
+   "name": "mcp__shopify__cancel_order",
+   "description": "Cancels a Shopify order and restocks items."
+  },
+  {
+   "name": "mcp__shopify__create_collection",
+   "description": "Creates a product collection in Shopify."
+  },
+  {
+   "name": "mcp__shopify__get_sales_report",
+   "description": "Summarizes Shopify sales for a date range."
+  },
+  {
+   "name": "mcp__shopify__refund_order",
+   "description": "Issues a refund for a Shopify order."
+  },
+  {
+   "name": "mcp__shopify__list_abandoned_checkouts",
+   "description": "Lists carts customers left before paying on Shopify."
+  },
+  {
+   "name": "mcp__shopify__update_product_price",
+   "description": "Changes the price of a Shopify product."
+  },
+  {
+   "name": "mcp__shopify__create_draft_order",
+   "description": "Creates a draft order for a customer in Shopify."
+  },
+  {
+   "name": "mcp__salesforce__create_lead",
+   "description": "Creates a lead record in Salesforce."
+  },
+  {
+   "name": "mcp__salesforce__query_records",
+   "description": "Runs a SOQL query against Salesforce objects."
+  },
+  {
+   "name": "mcp__salesforce__update_opportunity",
+   "description": "Updates the stage or amount of a Salesforce opportunity."
+  },
+  {
+   "name": "mcp__salesforce__create_contact",
+   "description": "Creates a contact under an account in Salesforce."
+  },
+  {
+   "name": "mcp__salesforce__list_accounts",
+   "description": "Lists Salesforce accounts the user owns."
+  },
+  {
+   "name": "mcp__salesforce__log_call",
+   "description": "Logs a call activity on a Salesforce record."
+  },
+  {
+   "name": "mcp__salesforce__create_opportunity",
+   "description": "Creates a sales opportunity in Salesforce."
+  },
+  {
+   "name": "mcp__salesforce__convert_lead",
+   "description": "Converts a Salesforce lead into account, contact and opportunity."
+  },
+  {
+   "name": "mcp__salesforce__create_task",
+   "description": "Creates a follow-up task in Salesforce."
+  },
+  {
+   "name": "mcp__salesforce__get_pipeline_report",
+   "description": "Reports the Salesforce pipeline by stage."
+  },
+  {
+   "name": "mcp__salesforce__add_campaign_member",
+   "description": "Adds a contact to a Salesforce campaign."
+  },
+  {
+   "name": "mcp__salesforce__delete_record",
+   "description": "Deletes a Salesforce record by id."
+  },
+  {
+   "name": "mcp__salesforce__list_cases",
+   "description": "Lists support cases in Salesforce."
+  },
+  {
+   "name": "mcp__salesforce__merge_duplicate_contacts",
+   "description": "Merges duplicate contact records in Salesforce."
+  },
+  {
+   "name": "mcp__salesforce__describe_object",
+   "description": "Returns the field definitions of a Salesforce object."
+  },
+  {
+   "name": "mcp__hubspot__create_contact",
+   "description": "Creates a contact in HubSpot CRM."
+  },
+  {
+   "name": "mcp__hubspot__list_deals",
+   "description": "Lists HubSpot deals with stage and amount."
+  },
+  {
+   "name": "mcp__hubspot__create_deal",
+   "description": "Creates a deal in a HubSpot pipeline."
+  },
+  {
+   "name": "mcp__hubspot__send_marketing_email",
+   "description": "Sends a HubSpot marketing email to a list."
+  },
+  {
+   "name": "mcp__hubspot__list_companies",
+   "description": "Lists the companies in HubSpot."
+  },
+  {
+   "name": "mcp__hubspot__add_note",
+   "description": "Adds a note to a HubSpot contact or deal."
+  },
+  {
+   "name": "mcp__hubspot__enroll_in_workflow",
+   "description": "Enrolls a contact into a HubSpot automation workflow."
+  },
+  {
+   "name": "mcp__hubspot__search_contacts",
+   "description": "Searches HubSpot contacts by name or email."
+  },
+  {
+   "name": "mcp__hubspot__update_deal_stage",
+   "description": "Moves a HubSpot deal to another stage."
+  },
+  {
+   "name": "mcp__hubspot__create_ticket",
+   "description": "Opens a support ticket in HubSpot."
+  },
+  {
+   "name": "mcp__hubspot__get_form_submissions",
+   "description": "Reads the submissions of a HubSpot form."
+  },
+  {
+   "name": "mcp__hubspot__list_email_campaigns",
+   "description": "Lists HubSpot email campaigns with open rates."
+  },
+  {
+   "name": "mcp__hubspot__create_meeting_link",
+   "description": "Creates a booking link for meetings in HubSpot."
+  },
+  {
+   "name": "mcp__hubspot__merge_contacts",
+   "description": "Merges two HubSpot contacts into one."
+  },
+  {
+   "name": "mcp__hubspot__export_contact_list",
+   "description": "Exports a HubSpot contact list to a file."
+  },
+  {
+   "name": "mcp__zendesk__create_support_ticket",
+   "description": "Opens a Zendesk support ticket for a customer."
+  },
+  {
+   "name": "mcp__zendesk__list_open_tickets",
+   "description": "Lists open Zendesk tickets by priority."
+  },
+  {
+   "name": "mcp__zendesk__reply_to_ticket",
+   "description": "Posts a public reply on a Zendesk ticket."
+  },
+  {
+   "name": "mcp__zendesk__assign_ticket_to_agent",
+   "description": "Assigns a Zendesk ticket to an agent or group."
+  },
+  {
+   "name": "mcp__zendesk__close_ticket",
+   "description": "Solves and closes a Zendesk ticket."
+  },
+  {
+   "name": "mcp__zendesk__add_internal_note",
+   "description": "Adds a private note on a Zendesk ticket."
+  },
+  {
+   "name": "mcp__zendesk__search_help_center",
+   "description": "Searches the Zendesk help center articles."
+  },
+  {
+   "name": "mcp__zendesk__merge_tickets",
+   "description": "Merges duplicate Zendesk tickets."
+  },
+  {
+   "name": "mcp__zendesk__get_customer_satisfaction",
+   "description": "Reports customer satisfaction ratings from Zendesk."
+  },
+  {
+   "name": "mcp__zendesk__list_agents",
+   "description": "Lists the Zendesk support agents."
+  },
+  {
+   "name": "mcp__zendesk__tag_ticket",
+   "description": "Adds tags to a Zendesk ticket."
+  },
+  {
+   "name": "mcp__zendesk__escalate_ticket",
+   "description": "Raises the priority of a Zendesk ticket and notifies managers."
+  },
+  {
+   "name": "mcp__zendesk__create_macro",
+   "description": "Creates a canned response macro in Zendesk."
+  },
+  {
+   "name": "mcp__zendesk__list_ticket_comments",
+   "description": "Lists the conversation of a Zendesk ticket."
+  },
+  {
+   "name": "mcp__zendesk__get_sla_status",
+   "description": "Shows whether a Zendesk ticket is within its SLA."
+  },
+  {
+   "name": "mcp__postgres__run_query",
+   "description": "Runs a read-only SQL query against the Postgres database."
+  },
+  {
+   "name": "mcp__postgres__list_tables",
+   "description": "Lists the tables of a Postgres schema."
+  },
+  {
+   "name": "mcp__postgres__describe_table",
+   "description": "Shows the columns and types of a Postgres table."
+  },
+  {
+   "name": "mcp__postgres__explain_query",
+   "description": "Returns the execution plan of a SQL statement."
+  },
+  {
+   "name": "mcp__postgres__list_indexes",
+   "description": "Lists the indexes defined on a Postgres table."
+  },
+  {
+   "name": "mcp__postgres__get_table_size",
+   "description": "Reports disk space used by a Postgres table."
+  },
+  {
+   "name": "mcp__postgres__list_slow_queries",
+   "description": "Lists the slowest statements recorded by Postgres."
+  },
+  {
+   "name": "mcp__postgres__insert_rows",
+   "description": "Inserts rows into a Postgres table."
+  },
+  {
+   "name": "mcp__postgres__export_table_csv",
+   "description": "Exports a Postgres table to a CSV file."
+  },
+  {
+   "name": "mcp__postgres__list_active_connections",
+   "description": "Shows the sessions currently connected to Postgres."
+  },
+  {
+   "name": "mcp__postgres__create_backup",
+   "description": "Dumps a Postgres database to a backup file."
+  },
+  {
+   "name": "mcp__postgres__list_extensions",
+   "description": "Lists the extensions installed in Postgres."
+  },
+  {
+   "name": "mcp__postgres__vacuum_table",
+   "description": "Reclaims dead tuples of a Postgres table."
+  },
+  {
+   "name": "mcp__postgres__list_schemas",
+   "description": "Lists the schemas of the database."
+  },
+  {
+   "name": "mcp__postgres__get_replication_lag",
+   "description": "Reports how far a replica is behind the primary."
+  },
+  {
+   "name": "mcp__mongodb__find_documents",
+   "description": "Finds documents in a MongoDB collection matching a filter."
+  },
+  {
+   "name": "mcp__mongodb__insert_document",
+   "description": "Inserts a document into a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__update_documents",
+   "description": "Updates matching documents in a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__delete_documents",
+   "description": "Deletes matching documents from a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__run_aggregation",
+   "description": "Runs an aggregation pipeline on a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__list_collections",
+   "description": "Lists the collections of a MongoDB database."
+  },
+  {
+   "name": "mcp__mongodb__create_index",
+   "description": "Creates an index on a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__count_documents",
+   "description": "Counts documents matching a filter in MongoDB."
+  },
+  {
+   "name": "mcp__mongodb__list_databases",
+   "description": "Lists the databases on the MongoDB server."
+  },
+  {
+   "name": "mcp__mongodb__get_collection_stats",
+   "description": "Reports size and document count of a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__drop_collection",
+   "description": "Drops a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__rename_collection",
+   "description": "Renames a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__sample_documents",
+   "description": "Returns a random sample of documents from MongoDB."
+  },
+  {
+   "name": "mcp__mongodb__list_indexes",
+   "description": "Lists the indexes of a MongoDB collection."
+  },
+  {
+   "name": "mcp__mongodb__watch_changes",
+   "description": "Streams change events of a MongoDB collection."
+  },
+  {
+   "name": "mcp__redis__get_key",
+   "description": "Reads the value stored at a Redis key."
+  },
+  {
+   "name": "mcp__redis__set_key",
+   "description": "Stores a value at a Redis key with an optional expiry."
+  },
+  {
+   "name": "mcp__redis__delete_key",
+   "description": "Deletes a Redis key."
+  },
+  {
+   "name": "mcp__redis__list_keys",
+   "description": "Lists Redis keys matching a pattern."
+  },
+  {
+   "name": "mcp__redis__get_ttl",
+   "description": "Returns the remaining time to live of a Redis key."
+  },
+  {
+   "name": "mcp__redis__push_to_list",
+   "description": "Appends an item to a Redis list."
+  },
+  {
+   "name": "mcp__redis__publish_message",
+   "description": "Publishes a message to a Redis channel."
+  },
+  {
+   "name": "mcp__redis__get_memory_usage",
+   "description": "Reports how much memory Redis uses."
+  },
+  {
+   "name": "mcp__redis__increment_counter",
+   "description": "Increments a numeric Redis counter."
+  },
+  {
+   "name": "mcp__redis__flush_database",
+   "description": "Removes every key of the current Redis database."
+  },
+  {
+   "name": "mcp__redis__hash_get_all",
+   "description": "Reads all fields of a Redis hash."
+  },
+  {
+   "name": "mcp__redis__add_to_sorted_set",
+   "description": "Adds a member with a score to a Redis sorted set."
+  },
+  {
+   "name": "mcp__redis__get_server_info",
+   "description": "Returns the Redis server information and statistics."
+  },
+  {
+   "name": "mcp__redis__expire_key",
+   "description": "Sets an expiry on a Redis key."
+  },
+  {
+   "name": "mcp__redis__scan_keys",
+   "description": "Iterates through Redis keys incrementally."
+  },
+  {
+   "name": "mcp__aws_s3__list_buckets",
+   "description": "Lists the S3 buckets in the AWS account."
+  },
+  {
+   "name": "mcp__aws_s3__list_objects",
+   "description": "Lists the objects under a prefix of an S3 bucket."
+  },
+  {
+   "name": "mcp__aws_s3__get_object",
+   "description": "Downloads an object from an S3 bucket."
+  },
+  {
+   "name": "mcp__aws_s3__put_object",
+   "description": "Uploads an object into an S3 bucket."
+  },
+  {
+   "name": "mcp__aws_s3__delete_object",
+   "description": "Deletes an object from an S3 bucket."
+  },
+  {
+   "name": "mcp__aws_s3__create_presigned_url",
+   "description": "Creates a temporary signed link to an S3 object."
+  },
+  {
+   "name": "mcp__aws_s3__copy_object",
+   "description": "Copies an S3 object to another key or bucket."
+  },
+  {
+   "name": "mcp__aws_s3__create_bucket",
+   "description": "Creates a new S3 bucket in a region."
+  },
+  {
+   "name": "mcp__aws_s3__get_bucket_policy",
+   "description": "Reads the access policy of an S3 bucket."
+  },
+  {
+   "name": "mcp__aws_s3__set_lifecycle_rule",
+   "description": "Sets a rule that expires or archives S3 objects."
+  },
+  {
+   "name": "mcp__aws_s3__get_bucket_size",
+   "description": "Calculates how much data an S3 bucket stores."
+  },
+  {
+   "name": "mcp__aws_s3__enable_versioning",
+   "description": "Turns on object versioning for an S3 bucket."
+  },
+  {
+   "name": "mcp__aws_s3__sync_folder",
+   "description": "Synchronizes a local folder with an S3 prefix."
+  },
+  {
+   "name": "mcp__aws_s3__list_object_versions",
+   "description": "Lists the stored versions of S3 objects."
+  },
+  {
+   "name": "mcp__aws_s3__set_bucket_cors",
+   "description": "Configures cross-origin rules of an S3 bucket."
+  },
+  {
+   "name": "mcp__docker__list_containers",
+   "description": "Lists running Docker containers with ports and status."
+  },
+  {
+   "name": "mcp__docker__start_container",
+   "description": "Starts a stopped Docker container."
+  },
+  {
+   "name": "mcp__docker__stop_container",
+   "description": "Stops a running Docker container."
+  },
+  {
+   "name": "mcp__docker__get_container_logs",
+   "description": "Reads the log output of a Docker container."
+  },
+  {
+   "name": "mcp__docker__list_images",
+   "description": "Lists the Docker images stored locally."
+  },
+  {
+   "name": "mcp__docker__pull_image",
+   "description": "Pulls a Docker image from a registry."
+  },
+  {
+   "name": "mcp__docker__build_image",
+   "description": "Builds a Docker image from a Dockerfile."
+  },
+  {
+   "name": "mcp__docker__remove_container",
+   "description": "Removes a Docker container."
+  },
+  {
+   "name": "mcp__docker__exec_in_container",
+   "description": "Runs a command inside a running Docker container."
+  },
+  {
+   "name": "mcp__docker__list_networks",
+   "description": "Lists the Docker networks."
+  },
+  {
+   "name": "mcp__docker__list_volumes",
+   "description": "Lists the Docker volumes."
+  },
+  {
+   "name": "mcp__docker__prune_system",
+   "description": "Deletes unused Docker containers, images and caches."
+  },
+  {
+   "name": "mcp__docker__inspect_container",
+   "description": "Returns the low-level configuration of a Docker container."
+  },
+  {
+   "name": "mcp__docker__get_container_stats",
+   "description": "Shows CPU and memory use of containers."
+  },
+  {
+   "name": "mcp__docker__push_image",
+   "description": "Pushes a Docker image to a registry."
+  },
+  {
+   "name": "mcp__kubernetes__list_pods",
+   "description": "Lists the pods of a Kubernetes namespace with their status."
+  },
+  {
+   "name": "mcp__kubernetes__get_pod_logs",
+   "description": "Reads the logs of a Kubernetes pod."
+  },
+  {
+   "name": "mcp__kubernetes__describe_resource",
+   "description": "Describes a Kubernetes resource and its events."
+  },
+  {
+   "name": "mcp__kubernetes__scale_deployment",
+   "description": "Changes the replica count of a Kubernetes deployment."
+  },
+  {
+   "name": "mcp__kubernetes__rollout_restart",
+   "description": "Restarts the pods of a Kubernetes deployment gradually."
+  },
+  {
+   "name": "mcp__kubernetes__apply_manifest",
+   "description": "Applies a YAML manifest to the Kubernetes cluster."
+  },
+  {
+   "name": "mcp__kubernetes__delete_resource",
+   "description": "Deletes a Kubernetes resource."
+  },
+  {
+   "name": "mcp__kubernetes__list_namespaces",
+   "description": "Lists the namespaces of the cluster."
+  },
+  {
+   "name": "mcp__kubernetes__list_services",
+   "description": "Lists the Kubernetes services and their endpoints."
+  },
+  {
+   "name": "mcp__kubernetes__exec_in_pod",
+   "description": "Runs a command inside a Kubernetes pod."
+  },
+  {
+   "name": "mcp__kubernetes__port_forward",
+   "description": "Forwards a local port to a Kubernetes pod."
+  },
+  {
+   "name": "mcp__kubernetes__list_nodes",
+   "description": "Lists the cluster nodes with capacity and conditions."
+  },
+  {
+   "name": "mcp__kubernetes__get_events",
+   "description": "Lists recent Kubernetes events in a namespace."
+  },
+  {
+   "name": "mcp__kubernetes__rollback_deployment",
+   "description": "Reverts a Kubernetes deployment to its previous revision."
+  },
+  {
+   "name": "mcp__kubernetes__get_secret",
+   "description": "Reads a Kubernetes secret's keys."
+  },
+  {
+   "name": "mcp__sentry__list_issues",
+   "description": "Lists the unresolved Sentry error groups of a project."
+  },
+  {
+   "name": "mcp__sentry__get_issue_details",
+   "description": "Reads the stack trace and events of a Sentry issue."
+  },
+  {
+   "name": "mcp__sentry__resolve_issue",
+   "description": "Marks a Sentry issue as resolved."
+  },
+  {
+   "name": "mcp__sentry__assign_issue",
+   "description": "Assigns a Sentry issue to a developer."
+  },
+  {
+   "name": "mcp__sentry__list_releases",
+   "description": "Lists the releases tracked in Sentry."
+  },
+  {
+   "name": "mcp__sentry__get_error_rate",
+   "description": "Reports the error rate over time in Sentry."
+  },
+  {
+   "name": "mcp__sentry__ignore_issue",
+   "description": "Mutes a Sentry issue so it stops alerting."
+  },
+  {
+   "name": "mcp__sentry__list_alert_rules",
+   "description": "Lists the alert rules of a Sentry project."
+  },
+  {
+   "name": "mcp__sentry__create_release",
+   "description": "Registers a new release in Sentry."
+  },
+  {
+   "name": "mcp__sentry__search_events",
+   "description": "Searches Sentry events by tag or message."
+  },
+  {
+   "name": "mcp__sentry__list_projects",
+   "description": "Lists the Sentry projects of the organization."
+  },
+  {
+   "name": "mcp__sentry__get_user_feedback",
+   "description": "Reads feedback users submitted with a crash report."
+  },
+  {
+   "name": "mcp__sentry__merge_issues",
+   "description": "Merges similar Sentry issues into one."
+  },
+  {
+   "name": "mcp__sentry__list_transactions",
+   "description": "Lists slow transactions captured by Sentry performance."
+  },
+  {
+   "name": "mcp__sentry__add_issue_comment",
+   "description": "Adds a comment to a Sentry issue."
+  },
+  {
+   "name": "mcp__datadog__query_metrics",
+   "description": "Queries a time series of metrics from Datadog."
+  },
+  {
+   "name": "mcp__datadog__list_monitors",
+   "description": "Lists the Datadog monitors and their state."
+  },
+  {
+   "name": "mcp__datadog__mute_monitor",
+   "description": "Silences a Datadog monitor for a period."
+  },
+  {
+   "name": "mcp__datadog__search_logs",
+   "description": "Searches the log stream in Datadog."
+  },
+  {
+   "name": "mcp__datadog__create_dashboard",
+   "description": "Creates a Datadog dashboard with widgets."
+  },
+  {
+   "name": "mcp__datadog__list_incidents",
+   "description": "Lists open incidents in Datadog."
+  },
+  {
+   "name": "mcp__datadog__get_host_status",
+   "description": "Reports the health of a host monitored by Datadog."
+  },
+  {
+   "name": "mcp__datadog__create_downtime",
+   "description": "Schedules a maintenance downtime in Datadog."
+  },
+  {
+   "name": "mcp__datadog__list_slos",
+   "description": "Lists service level objectives in Datadog."
+  },
+  {
+   "name": "mcp__datadog__post_event",
+   "description": "Posts a custom event to the Datadog stream."
+  },
+  {
+   "name": "mcp__datadog__get_trace",
+   "description": "Reads a distributed trace from Datadog APM."
+  },
+  {
+   "name": "mcp__datadog__list_synthetic_tests",
+   "description": "Lists synthetic availability tests."
+  },
+  {
+   "name": "mcp__datadog__submit_metric",
+   "description": "Sends a custom metric point to Datadog."
+  },
+  {
+   "name": "mcp__datadog__list_dashboards",
+   "description": "Lists the Datadog dashboards."
+  },
+  {
+   "name": "mcp__datadog__create_monitor",
+   "description": "Creates a threshold alert monitor in Datadog."
+  },
+  {
+   "name": "mcp__spotify__play_track",
+   "description": "Starts playing a track on the active Spotify device."
+  },
+  {
+   "name": "mcp__spotify__pause_playback",
+   "description": "Pauses the Spotify playback."
+  },
+  {
+   "name": "mcp__spotify__skip_to_next",
+   "description": "Skips to the next song in the Spotify queue."
+  },
+  {
+   "name": "mcp__spotify__search_music",
+   "description": "Searches Spotify for tracks, albums or artists."
+  },
+  {
+   "name": "mcp__spotify__create_playlist",
+   "description": "Creates a new Spotify playlist."
+  },
+  {
+   "name": "mcp__spotify__add_to_playlist",
+   "description": "Adds tracks to a Spotify playlist."
+  },
+  {
+   "name": "mcp__spotify__get_current_track",
+   "description": "Shows which song is playing right now on Spotify."
+  },
+  {
+   "name": "mcp__spotify__set_volume",
+   "description": "Changes the Spotify playback volume."
+  },
+  {
+   "name": "mcp__spotify__list_playlists",
+   "description": "Lists the user's Spotify playlists."
+  },
+  {
+   "name": "mcp__spotify__get_recommendations",
+   "description": "Suggests tracks similar to given seeds on Spotify."
+  },
+  {
+   "name": "mcp__spotify__like_track",
+   "description": "Saves a track to the user's liked songs."
+  },
+  {
+   "name": "mcp__spotify__list_devices",
+   "description": "Lists devices available for Spotify playback."
+  },
+  {
+   "name": "mcp__spotify__get_top_artists",
+   "description": "Lists the user's most played artists."
+  },
+  {
+   "name": "mcp__spotify__toggle_shuffle",
+   "description": "Turns shuffle on or off for Spotify playback."
+  },
+  {
+   "name": "mcp__spotify__queue_track",
+   "description": "Adds a track to the end of the Spotify queue."
+  },
+  {
+   "name": "mcp__weather__get_current_weather",
+   "description": "Returns the current temperature and conditions for a city."
+  },
+  {
+   "name": "mcp__weather__get_forecast",
+   "description": "Returns the daily weather forecast for several days."
+  },
+  {
+   "name": "mcp__weather__get_hourly_forecast",
+   "description": "Returns hour by hour weather for the next two days."
+  },
+  {
+   "name": "mcp__weather__get_air_quality",
+   "description": "Reports the air quality index of a location."
+  },
+  {
+   "name": "mcp__weather__get_weather_alerts",
+   "description": "Lists severe weather warnings for an area."
+  },
+  {
+   "name": "mcp__weather__get_sunrise_sunset",
+   "description": "Returns sunrise and sunset times for a place and date."
+  },
+  {
+   "name": "mcp__weather__get_uv_index",
+   "description": "Returns the ultraviolet index forecast."
+  },
+  {
+   "name": "mcp__weather__get_rain_radar",
+   "description": "Returns precipitation radar for a region."
+  },
+  {
+   "name": "mcp__weather__get_historical_weather",
+   "description": "Returns past weather observations for a date."
+  },
+  {
+   "name": "mcp__weather__get_pollen_forecast",
+   "description": "Reports pollen levels for allergy sufferers."
+  },
+  {
+   "name": "mcp__weather__get_wind_speed",
+   "description": "Reports wind speed and direction at a place."
+  },
+  {
+   "name": "mcp__weather__get_marine_forecast",
+   "description": "Returns wave height and tides for a coastline."
+  },
+  {
+   "name": "mcp__weather__get_snow_report",
+   "description": "Reports snow depth at ski resorts."
+  },
+  {
+   "name": "mcp__weather__compare_cities",
+   "description": "Compares current conditions between cities."
+  },
+  {
+   "name": "mcp__weather__get_moon_phase",
+   "description": "Returns the moon phase for a date."
+  },
+  {
+   "name": "mcp__maps__geocode_address",
+   "description": "Converts a street address to coordinates."
+  },
+  {
+   "name": "mcp__maps__reverse_geocode",
+   "description": "Converts coordinates to a street address."
+  },
+  {
+   "name": "mcp__maps__get_directions",
+   "description": "Returns driving, walking or transit directions between places."
+  },
+  {
+   "name": "mcp__maps__search_nearby_places",
+   "description": "Finds places such as restaurants near a location."
+  },
+  {
+   "name": "mcp__maps__get_travel_time",
+   "description": "Estimates how long a trip takes with current traffic."
+  },
+  {
+   "name": "mcp__maps__get_place_details",
+   "description": "Returns opening hours and ratings of a place."
+  },
+  {
+   "name": "mcp__maps__get_distance_matrix",
+   "description": "Computes distances between many origins and destinations."
+  },
+  {
+   "name": "mcp__maps__get_elevation",
+   "description": "Returns the elevation of a point."
+  },
+  {
+   "name": "mcp__maps__get_timezone",
+   "description": "Returns the time zone of a coordinate."
+  },
+  {
+   "name": "mcp__maps__get_static_map",
+   "description": "Renders a static map image of an area."
+  },
+  {
+   "name": "mcp__maps__optimize_route",
+   "description": "Orders several stops into the shortest route."
+  },
+  {
+   "name": "mcp__maps__find_charging_stations",
+   "description": "Finds electric vehicle chargers near a location."
+  },
+  {
+   "name": "mcp__maps__get_traffic_incidents",
+   "description": "Lists accidents and closures on a route."
+  },
+  {
+   "name": "mcp__maps__search_by_category",
+   "description": "Searches places by category within a radius."
+  },
+  {
+   "name": "mcp__maps__autocomplete_place",
+   "description": "Suggests place names while the user types."
+  },
+  {
+   "name": "mcp__twilio__send_sms",
+   "description": "Sends a text message to a phone number."
+  },
+  {
+   "name": "mcp__twilio__make_call",
+   "description": "Places a phone call and plays a message."
+  },
+  {
+   "name": "mcp__twilio__list_messages",
+   "description": "Lists sent and received text messages."
+  },
+  {
+   "name": "mcp__twilio__list_calls",
+   "description": "Lists recent phone calls with duration."
+  },
+  {
+   "name": "mcp__twilio__buy_phone_number",
+   "description": "Purchases a phone number."
+  },
+  {
+   "name": "mcp__twilio__lookup_number",
+   "description": "Looks up the carrier and country of a phone number."
+  },
+  {
+   "name": "mcp__twilio__send_whatsapp_message",
+   "description": "Sends a WhatsApp message through Twilio."
+  },
+  {
+   "name": "mcp__twilio__get_account_balance",
+   "description": "Reads the remaining Twilio account balance."
+  },
+  {
+   "name": "mcp__twilio__create_verification",
+   "description": "Sends a one-time passcode to verify a phone number."
+  },
+  {
+   "name": "mcp__twilio__check_verification",
+   "description": "Checks the passcode a user entered."
+  },
+  {
+   "name": "mcp__twilio__record_call",
+   "description": "Starts recording an active phone call."
+  },
+  {
+   "name": "mcp__twilio__list_phone_numbers",
+   "description": "Lists the phone numbers owned in Twilio."
+  },
+  {
+   "name": "mcp__twilio__schedule_sms",
+   "description": "Schedules a text message for later delivery."
+  },
+  {
+   "name": "mcp__twilio__create_conference",
+   "description": "Creates a conference call room."
+  },
+  {
+   "name": "mcp__twilio__get_usage_records",
+   "description": "Reports Twilio usage and costs by category."
+  },
+  {
+   "name": "mcp__zoom__create_meeting",
+   "description": "Schedules a Zoom meeting with time and password."
+  },
+  {
+   "name": "mcp__zoom__list_meetings",
+   "description": "Lists upcoming Zoom meetings."
+  },
+  {
+   "name": "mcp__zoom__get_meeting_recording",
+   "description": "Fetches the recording link of a past Zoom meeting."
+  },
+  {
+   "name": "mcp__zoom__cancel_meeting",
+   "description": "Cancels a scheduled Zoom meeting."
+  },
+  {
+   "name": "mcp__zoom__list_participants",
+   "description": "Lists who attended a Zoom meeting."
+  },
+  {
+   "name": "mcp__zoom__update_meeting",
+   "description": "Changes the time of a Zoom meeting."
+  },
+  {
+   "name": "mcp__zoom__get_meeting_transcript",
+   "description": "Reads the transcript of a recorded Zoom meeting."
+  },
+  {
+   "name": "mcp__zoom__add_registrant",
+   "description": "Registers a person for a Zoom webinar."
+  },
+  {
+   "name": "mcp__zoom__list_recordings",
+   "description": "Lists cloud recordings in Zoom."
+  },
+  {
+   "name": "mcp__zoom__create_webinar",
+   "description": "Creates a Zoom webinar."
+  },
+  {
+   "name": "mcp__zoom__end_meeting",
+   "description": "Ends a Zoom meeting in progress."
+  },
+  {
+   "name": "mcp__zoom__get_meeting_invitation",
+   "description": "Returns the invitation text of a Zoom meeting."
+  },
+  {
+   "name": "mcp__zoom__list_users",
+   "description": "Lists the users of a Zoom account."
+  },
+  {
+   "name": "mcp__zoom__get_usage_report",
+   "description": "Reports Zoom meeting minutes used."
+  },
+  {
+   "name": "mcp__zoom__set_waiting_room",
+   "description": "Enables the waiting room of a Zoom meeting."
+  },
+  {
+   "name": "mcp__figma__get_file",
+   "description": "Reads the structure of a Figma file."
+  },
+  {
+   "name": "mcp__figma__export_node_image",
+   "description": "Exports a Figma frame as a PNG or SVG."
+  },
+  {
+   "name": "mcp__figma__list_comments",
+   "description": "Lists the comments left on a Figma file."
+  },
+  {
+   "name": "mcp__figma__post_comment",
+   "description": "Posts a comment on a Figma design."
+  },
+  {
+   "name": "mcp__figma__list_project_files",
+   "description": "Lists the files in a Figma project."
+  },
+  {
+   "name": "mcp__figma__get_styles",
+   "description": "Lists color and text styles of a Figma file."
+  },
+  {
+   "name": "mcp__figma__get_components",
+   "description": "Lists the components published in a Figma library."
+  },
+  {
+   "name": "mcp__figma__get_file_versions",
+   "description": "Lists the version history of a Figma file."
+  },
+  {
+   "name": "mcp__figma__list_team_projects",
+   "description": "Lists the projects of a Figma team."
+  },
+  {
+   "name": "mcp__figma__get_variables",
+   "description": "Reads the design tokens defined in Figma."
+  },
+  {
+   "name": "mcp__figma__get_image_fills",
+   "description": "Returns the image assets used in a Figma file."
+  },
+  {
+   "name": "mcp__figma__resolve_comment",
+   "description": "Resolves a comment thread in Figma."
+  },
+  {
+   "name": "mcp__figma__get_node_dimensions",
+   "description": "Returns the size and position of a Figma layer."
+  },
+  {
+   "name": "mcp__figma__search_files",
+   "description": "Searches Figma files by name."
+  },
+  {
+   "name": "mcp__figma__get_dev_resources",
+   "description": "Lists dev links attached to Figma nodes."
+  },
+  {
+   "name": "mcp__airtable__list_records",
+   "description": "Lists the rows of an Airtable table."
+  },
+  {
+   "name": "mcp__airtable__create_record",
+   "description": "Adds a row to an Airtable table."
+  },
+  {
+   "name": "mcp__airtable__update_record",
+   "description": "Changes the fields of an Airtable row."
+  },
+  {
+   "name": "mcp__airtable__delete_record",
+   "description": "Deletes a row from an Airtable table."
+  },
+  {
+   "name": "mcp__airtable__search_records",
+   "description": "Finds Airtable rows by formula."
+  },
+  {
+   "name": "mcp__airtable__list_bases",
+   "description": "Lists the Airtable bases of the user."
+  },
+  {
+   "name": "mcp__airtable__get_table_schema",
+   "description": "Reads the fields of an Airtable table."
+  },
+  {
+   "name": "mcp__airtable__create_table",
+   "description": "Creates a table in an Airtable base."
+  },
+  {
+   "name": "mcp__airtable__list_views",
+   "description": "Lists the views of an Airtable table."
+  },
+  {
+   "name": "mcp__airtable__batch_create_records",
+   "description": "Adds many rows to Airtable at once."
+  },
+  {
+   "name": "mcp__airtable__upload_attachment",
+   "description": "Attaches a file to an Airtable record."
+  },
+  {
+   "name": "mcp__airtable__list_comments",
+   "description": "Lists comments on an Airtable record."
+  },
+  {
+   "name": "mcp__airtable__add_field",
+   "description": "Adds a column to an Airtable table."
+  },
+  {
+   "name": "mcp__airtable__create_webhook",
+   "description": "Registers a webhook for table changes in Airtable."
+  },
+  {
+   "name": "mcp__airtable__export_view_csv",
+   "description": "Exports an Airtable view as CSV."
+  },
+  {
+   "name": "mcp__dropbox__list_folder",
+   "description": "Lists the contents of a Dropbox folder."
+  },
+  {
+   "name": "mcp__dropbox__download_file",
+   "description": "Downloads a file from Dropbox."
+  },
+  {
+   "name": "mcp__dropbox__upload_file",
+   "description": "Uploads a file to Dropbox."
+  },
+  {
+   "name": "mcp__dropbox__create_shared_link",
+   "description": "Creates a share link for a Dropbox file."
+  },
+  {
+   "name": "mcp__dropbox__search_files",
+   "description": "Searches Dropbox files by name."
+  },
+  {
+   "name": "mcp__dropbox__delete_file",
+   "description": "Deletes a file in Dropbox."
+  },
+  {
+   "name": "mcp__dropbox__move_file",
+   "description": "Moves or renames a Dropbox file."
+  },
+  {
+   "name": "mcp__dropbox__list_revisions",
+   "description": "Lists earlier versions of a Dropbox file."
+  },
+  {
+   "name": "mcp__dropbox__restore_revision",
+   "description": "Restores a Dropbox file to an earlier version."
+  },
+  {
+   "name": "mcp__dropbox__get_space_usage",
+   "description": "Shows used and available Dropbox space."
+  },
+  {
+   "name": "mcp__dropbox__create_folder",
+   "description": "Creates a folder in Dropbox."
+  },
+  {
+   "name": "mcp__dropbox__get_thumbnail",
+   "description": "Returns a thumbnail of an image in Dropbox."
+  },
+  {
+   "name": "mcp__dropbox__list_shared_folders",
+   "description": "Lists folders shared with the user."
+  },
+  {
+   "name": "mcp__dropbox__copy_file",
+   "description": "Copies a Dropbox file."
+  },
+  {
+   "name": "mcp__dropbox__get_file_metadata",
+   "description": "Returns size and modification time of a Dropbox file."
+  },
+  {
+   "name": "mcp__youtube__search_videos",
+   "description": "Searches YouTube for videos."
+  },
+  {
+   "name": "mcp__youtube__get_video_details",
+   "description": "Returns title, views and likes of a YouTube video."
+  },
+  {
+   "name": "mcp__youtube__get_transcript",
+   "description": "Fetches the captions of a YouTube video."
+  },
+  {
+   "name": "mcp__youtube__list_channel_videos",
+   "description": "Lists the latest uploads of a YouTube channel."
+  },
+  {
+   "name": "mcp__youtube__get_channel_stats",
+   "description": "Reports subscribers and views of a YouTube channel."
+  },
+  {
+   "name": "mcp__youtube__list_playlist_items",
+   "description": "Lists the videos of a YouTube playlist."
+  },
+  {
+   "name": "mcp__youtube__get_video_comments",
+   "description": "Reads the comments under a YouTube video."
+  },
+  {
+   "name": "mcp__youtube__post_comment",
+   "description": "Writes a comment on a YouTube video."
+  },
+  {
+   "name": "mcp__youtube__upload_video",
+   "description": "Uploads a video to YouTube."
+  },
+  {
+   "name": "mcp__youtube__update_video_metadata",
+   "description": "Changes the title and description of a YouTube video."
+  },
+  {
+   "name": "mcp__youtube__rate_video",
+   "description": "Likes or dislikes a YouTube video."
+  },
+  {
+   "name": "mcp__youtube__list_subscriptions",
+   "description": "Lists the channels the user subscribes to."
+  },
+  {
+   "name": "mcp__youtube__get_trending",
+   "description": "Lists trending videos in a country."
+  },
+  {
+   "name": "mcp__youtube__add_to_watch_later",
+   "description": "Adds a video to the Watch Later list."
+  },
+  {
+   "name": "mcp__youtube__get_analytics",
+   "description": "Reports watch time and audience of the user's channel."
+  },
+  {
+   "name": "mcp__pagerduty__list_incidents",
+   "description": "Lists open incidents in PagerDuty."
+  },
+  {
+   "name": "mcp__pagerduty__acknowledge_incident",
+   "description": "Acknowledges a PagerDuty incident so escalation stops."
+  },
+  {
+   "name": "mcp__pagerduty__resolve_incident",
+   "description": "Resolves a PagerDuty incident."
+  },
+  {
+   "name": "mcp__pagerduty__get_oncall",
+   "description": "Shows who is on call now for a schedule."
+  },
+  {
+   "name": "mcp__pagerduty__create_incident",
+   "description": "Triggers a new PagerDuty incident manually."
+  },
+  {
+   "name": "mcp__pagerduty__list_services",
+   "description": "Lists the services configured in PagerDuty."
+  },
+  {
+   "name": "mcp__pagerduty__create_override",
+   "description": "Creates a temporary on-call schedule override."
+  },
+  {
+   "name": "mcp__pagerduty__add_incident_note",
+   "description": "Adds a note to a PagerDuty incident."
+  },
+  {
+   "name": "mcp__pagerduty__list_escalation_policies",
+   "description": "Lists escalation policies in PagerDuty."
+  },
+  {
+   "name": "mcp__pagerduty__reassign_incident",
+   "description": "Reassigns a PagerDuty incident to another responder."
+  },
+  {
+   "name": "mcp__pagerduty__snooze_incident",
+   "description": "Snoozes a PagerDuty incident for some time."
+  },
+  {
+   "name": "mcp__pagerduty__get_incident_timeline",
+   "description": "Returns the log of events of an incident."
+  },
+  {
+   "name": "mcp__pagerduty__list_schedules",
+   "description": "Lists on-call schedules in PagerDuty."
+  },
+  {
+   "name": "mcp__pagerduty__merge_incidents",
+   "description": "Merges related PagerDuty incidents."
+  },
+  {
+   "name": "mcp__pagerduty__get_mttr_metrics",
+   "description": "Reports mean time to resolve for incidents."
+  },
+  {
+   "name": "mcp__confluence__search_pages",
+   "description": "Searches Confluence pages by title or text."
+  },
+  {
+   "name": "mcp__confluence__get_page",
+   "description": "Reads the content of a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__create_page",
+   "description": "Creates a page in a Confluence space."
+  },
+  {
+   "name": "mcp__confluence__update_page",
+   "description": "Edits the body of a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__list_spaces",
+   "description": "Lists the Confluence spaces."
+  },
+  {
+   "name": "mcp__confluence__add_comment",
+   "description": "Adds a comment to a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__list_page_children",
+   "description": "Lists the child pages of a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__get_page_history",
+   "description": "Lists the versions of a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__add_label",
+   "description": "Labels a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__delete_page",
+   "description": "Deletes a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__export_page_pdf",
+   "description": "Exports a Confluence page to PDF."
+  },
+  {
+   "name": "mcp__confluence__list_attachments",
+   "description": "Lists attachments of a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__restrict_page",
+   "description": "Restricts who can view a Confluence page."
+  },
+  {
+   "name": "mcp__confluence__move_page",
+   "description": "Moves a Confluence page to another parent."
+  },
+  {
+   "name": "mcp__confluence__list_recent_updates",
+   "description": "Lists recently changed Confluence pages."
+  },
+  {
+   "name": "mcp__terraform__plan_changes",
+   "description": "Shows what Terraform would change without applying."
+  },
+  {
+   "name": "mcp__terraform__apply_changes",
+   "description": "Applies a Terraform plan to create or update infrastructure."
+  },
+  {
+   "name": "mcp__terraform__destroy_resources",
+   "description": "Destroys the resources managed by Terraform."
+  },
+  {
+   "name": "mcp__terraform__list_workspaces",
+   "description": "Lists Terraform workspaces."
+  },
+  {
+   "name": "mcp__terraform__show_state",
+   "description": "Displays the current Terraform state."
+  },
+  {
+   "name": "mcp__terraform__validate_config",
+   "description": "Validates Terraform configuration files."
+  },
+  {
+   "name": "mcp__terraform__format_files",
+   "description": "Formats Terraform files to canonical style."
+  },
+  {
+   "name": "mcp__terraform__import_resource",
+   "description": "Imports an existing resource into Terraform state."
+  },
+  {
+   "name": "mcp__terraform__get_outputs",
+   "description": "Reads Terraform output values."
+  },
+  {
+   "name": "mcp__terraform__list_modules",
+   "description": "Lists the modules used by a configuration."
+  },
+  {
+   "name": "mcp__terraform__taint_resource",
+   "description": "Marks a Terraform resource for recreation."
+  },
+  {
+   "name": "mcp__terraform__lock_state",
+   "description": "Locks the Terraform state during maintenance."
+  },
+  {
+   "name": "mcp__terraform__get_provider_versions",
+   "description": "Lists the provider versions in use."
+  },
+  {
+   "name": "mcp__terraform__refresh_state",
+   "description": "Refreshes Terraform state from real infrastructure."
+  },
+  {
+   "name": "mcp__terraform__show_drift",
+   "description": "Detects manual changes that drifted from configuration."
+  }
+ ]
+}

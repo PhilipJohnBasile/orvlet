@@ -1,0 +1,26 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention.metal
++++ b/Source/Cmlx/mlx/mlx/backend/metal/kernels/steel/attn/kernels/steel_attention.metal
+@@ -15,8 +15,8 @@
+     instantiate_attn(iname, itype, bq, bk, bd, bv, wm, wn, iname, itype) \
+     instantiate_attn(iname, itype, bq, bk, bd, bv, wm, wn, bool_, bool)
+ 
+-#define instantiate_attn_shapes_helper(iname, itype)  \
+-    instantiate_attn_helper(iname, itype, 32, 16, 192, 192, 4, 1) \
++#define instantiate_attn_shapes_helper(iname, itype, wn192)  \
++    instantiate_attn_helper(iname, itype, 32, 16, 192, 192, 4, wn192) \
+     instantiate_attn_helper(iname, itype, 32, 16, 128, 128, 4, 1) \
+     instantiate_attn_helper(iname, itype, 32, 32,  96,  96, 4, 1) \
+     instantiate_attn_helper(iname, itype, 32, 32,  96,  64, 4, 1) \
+@@ -24,9 +24,9 @@
+     instantiate_attn_helper(iname, itype, 32, 32,  72,  72, 4, 1) \
+     instantiate_attn_helper(iname, itype, 32, 32,  64,  64, 4, 1)
+ 
+-instantiate_attn_shapes_helper(float16, half);
+-instantiate_attn_shapes_helper(bfloat16, bfloat16_t);
+-instantiate_attn_shapes_helper(float32, float);
++instantiate_attn_shapes_helper(float16, half, 1);
++instantiate_attn_shapes_helper(bfloat16, bfloat16_t, 1);
++instantiate_attn_shapes_helper(float32, float, 2);
+ 
+ instantiate_attn_helper(float16, half, 32, 16, 256, 256, 4, 2);
+ instantiate_attn_helper(float16, half, 32, 32, 256, 256, 4, 2);

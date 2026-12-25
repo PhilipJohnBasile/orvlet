@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3200 1200" width="3200" height="1200" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15171B"/>
+      <stop offset="48%" stop-color="#231a1f"/>
+      <stop offset="86%" stop-color="#25171c"/>
+      <stop offset="100%" stop-color="#3a161e"/>
+    </linearGradient>
+    <radialGradient id="sidebarGlass" cx="25%" cy="46%" r="36%">
+      <stop offset="0%" stop-color="#ff4d61" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#9e2a3b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#15171B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ultrawideLeft" cx="7%" cy="60%" r="28%">
+      <stop offset="0%" stop-color="#9e2a3b" stop-opacity="0.28900000000000003"/>
+      <stop offset="100%" stop-color="#15171B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="rightRim" cx="84%" cy="28%" r="34%">
+      <stop offset="0%" stop-color="#9e2a3b" stop-opacity="0.26"/>
+      <stop offset="55%" stop-color="#ff4d61" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#15171B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="horizonGlow" cx="54%" cy="100%" r="48%">
+      <stop offset="0%" stop-color="#ff4d61" stop-opacity="0.38"/>
+      <stop offset="48%" stop-color="#9e2a3b" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#15171B" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="heroCalm" cx="56%" cy="42%" r="34%">
+      <stop offset="0%" stop-color="#15171B" stop-opacity="0.62"/>
+      <stop offset="65%" stop-color="#15171B" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#15171B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ribbon1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7c2f3a"/>
+      <stop offset="100%" stop-color="#31161d"/>
+    </linearGradient>
+    <linearGradient id="ribbon2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6e202d"/>
+      <stop offset="100%" stop-color="#65222d"/>
+    </linearGradient>
+    <linearGradient id="ribbon3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#792833"/>
+      <stop offset="100%" stop-color="#37161e"/>
+    </linearGradient>
+    <linearGradient id="topSafe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#15171B" stop-opacity="0.88"/>
+      <stop offset="28%" stop-color="#15171B" stop-opacity="0.32"/>
+      <stop offset="62%" stop-color="#15171B" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="odysseyLimb" cx="50%" cy="6%" r="58%">
+      <stop offset="0%" stop-color="#ff4d61" stop-opacity="0.52"/>
+      <stop offset="28%" stop-color="#9e2a3b" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#15171B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="odysseyPlanet" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#932f3c"/>
+      <stop offset="45%" stop-color="#3a161e"/>
+      <stop offset="100%" stop-color="#2d161d"/>
+    </linearGradient>
+  </defs>
+  <rect width="3200" height="1200" fill="url(#sky)"/>
+  <rect width="3200" height="1200" fill="url(#sidebarGlass)"/>
+  <rect width="3200" height="1200" fill="url(#ultrawideLeft)"/>
+  <rect width="3200" height="1200" fill="url(#rightRim)"/>
+  <rect width="3200" height="1200" fill="url(#horizonGlow)"/>
+  <circle cx="1213.4" cy="153.8" r="2.07" fill="#f2f1ed" opacity="0.25"/><circle cx="345.6" cy="341.9" r="1.16" fill="#f2f1ed" opacity="0.29"/><circle cx="1248.4" cy="31.3" r="1.97" fill="#f2f1ed" opacity="0.52"/><circle cx="1356" cy="684.6" r="0.9" fill="#f2f1ed" opacity="0.23"/><circle cx="992.6" cy="165.7" r="1.26" fill="#f2f1ed" opacity="0.54"/><circle cx="3151.7" cy="410.7" r="0.6" fill="#f2f1ed" opacity="0.38"/><circle cx="1097.5" cy="668.1" r="1.23" fill="#f2f1ed" opacity="0.37"/><circle cx="2297.2" cy="145.8" r="0.83" fill="#f2f1ed" opacity="0.12"/><circle cx="500.7" cy="547.6" r="1.71" fill="#f2f1ed" opacity="0.51"/><circle cx="3161.8" cy="87.4" r="1.32" fill="#f2f1ed" opacity="0.25"/><circle cx="2383" cy="9.3" r="1.67" fill="#f2f1ed" opacity="0.39"/><circle cx="163.6" cy="465.8" r="0.75" fill="#f2f1ed" opacity="0.14"/><circle cx="367.8" cy="398.9" r="2.1" fill="#f2f1ed" opacity="0.39"/><circle cx="2716.3" cy="327.1" r="0.69" fill="#f2f1ed" opacity="0.33"/><circle cx="3070.1" cy="222.6" r="0.77" fill="#f2f1ed" opacity="0.19"/><circle cx="2966.3" cy="454.1" r="1.96" fill="#f2f1ed" opacity="0.32"/><circle cx="2666.6" cy="3" r="0.6" fill="#f2f1ed" opacity="0.33"/><circle cx="1188.1" cy="248.9" r="1.63" fill="#f2f1ed" opacity="0.41"/><circle cx="213.7" cy="59.8" r="1.48" fill="#f2f1ed" opacity="0.42"/><circle cx="787.3" cy="412.4" r="0.82" fill="#f2f1ed" opacity="0.44"/><circle cx="290.4" cy="679.7" r="0.68" fill="#f2f1ed" opacity="0.39"/><circle cx="1525.5" cy="663.6" r="1.37" fill="#f2f1ed" opacity="0.36"/><circle cx="1631.9" cy="161.8" r="1.37" fill="#f2f1ed" opacity="0.26"/><circle cx="2620.7" cy="89.4" r="0.62" fill="#f2f1ed" opacity="0.46"/><circle cx="493.6" cy="191.8" r="0.6" fill="#f2f1ed" opacity="0.36"/><circle cx="344.6" cy="300.2" r="1.26" fill="#f2f1ed" opacity="0.39"/><circle cx="1934.2" cy="369.2" r="0.6" fill="#f2f1ed" opacity="0.4"/><circle cx="500.7" cy="51.2" r="1.3" fill="#f2f1ed" opacity="0.2"/><circle cx="3182.3" cy="39.3" r="0.72" fill="#f2f1ed" opacity="0.42"/><circle cx="61" cy="423.7" r="1.92" fill="#f2f1ed" opacity="0.39"/><circle cx="556.4" cy="549.8" r="1.01" fill="#f2f1ed" opacity="0.3"/><circle cx="2325.7" cy="639.5" r="2.08" fill="#f2f1ed" opacity="0.18"/><circle cx="2951.6" cy="84.8" r="0.6" fill="#f2f1ed" opacity="0.17"/><circle cx="968.8" cy="626.8" r="0.93" fill="#f2f1ed" opacity="0.37"/><circle cx="3095.8" cy="551.4" r="1.76" fill="#f2f1ed" opacity="0.17"/><circle cx="374.3" cy="289.2" r="1.42" fill="#f2f1ed" opacity="0.46"/><circle cx="517.5" cy="312" r="0.88" fill="#f2f1ed" opacity="0.16"/><circle cx="1196.7" cy="12.1" r="1.21" fill="#f2f1ed" opacity="0.44"/><circle cx="2104.3" cy="387.4" r="0.65" fill="#f2f1ed" opacity="0.32"/><circle cx="2273.7" cy="421.9" r="1.84" fill="#f2f1ed" opacity="0.16"/><circle cx="2078.2" cy="664.2" r="0.72" fill="#f2f1ed" opacity="0.52"/><circle cx="1271" cy="180.9" r="2.01" fill="#f2f1ed" opacity="0.5"/><circle cx="1216.5" cy="668.8" r="0.6" fill="#f2f1ed" opacity="0.19"/><circle cx="22.9" cy="484.7" r="0.72" fill="#f2f1ed" opacity="0.46"/><circle cx="2745" cy="363.5" r="1.19" fill="#f2f1ed" opacity="0.46"/><circle cx="2780.8" cy="737.8" r="0.6" fill="#f2f1ed" opacity="0.21"/><circle cx="2579.4" cy="272" r="0.6" fill="#f2f1ed" opacity="0.15"/><circle cx="2523.1" cy="238.7" r="0.65" fill="#f2f1ed" opacity="0.13"/><circle cx="2800.9" cy="303.7" r="1.31" fill="#f2f1ed" opacity="0.2"/><circle cx="2410" cy="1.5" r="1" fill="#f2f1ed" opacity="0.43"/><circle cx="617.6" cy="750.5" r="0.96" fill="#f2f1ed" opacity="0.41"/><circle cx="351.6" cy="527.7" r="0.6" fill="#f2f1ed" opacity="0.41"/><circle cx="2708.4" cy="542.8" r="1.5" fill="#f2f1ed" opacity="0.49"/><circle cx="71" cy="154.9" r="1.38" fill="#f2f1ed" opacity="0.42"/><circle cx="2645.1" cy="103.2" r="0.81" fill="#f2f1ed" opacity="0.12"/><circle cx="2356.7" cy="210" r="1.76" fill="#f2f1ed" opacity="0.21"/><circle cx="783.1" cy="673.2" r="1.19" fill="#f2f1ed" opacity="0.27"/><circle cx="2447.8" cy="222.3" r="1.04" fill="#f2f1ed" opacity="0.37"/><circle cx="1630.9" cy="714.7" r="1.1" fill="#f2f1ed" opacity="0.18"/><circle cx="1831" cy="139.4" r="0.78" fill="#f2f1ed" opacity="0.27"/><circle cx="3037.9" cy="252.3" r="0.61" fill="#f2f1ed" opacity="0.49"/><circle cx="2771.7" cy="79.1" r="0.68" fill="#f2f1ed" opacity="0.4"/><circle cx="2612.9" cy="126.3" r="0.67" fill="#f2f1ed" opacity="0.53"/><circle cx="2693" cy="252.5" r="0.73" fill="#f2f1ed" opacity="0.3"/><circle cx="2759.9" cy="3.2" r="0.62" fill="#f2f1ed" opacity="0.13"/><circle cx="1225.2" cy="395.8" r="0.65" fill="#f2f1ed" opacity="0.44"/><circle cx="44.3" cy="219.6" r="0.6" fill="#f2f1ed" opacity="0.43"/><circle cx="3042.8" cy="110.8" r="0.6" fill="#f2f1ed" opacity="0.34"/><circle cx="503.4" cy="257.7" r="0.89" fill="#f2f1ed" opacity="0.41"/><circle cx="2377.5" cy="736.9" r="0.86" fill="#f2f1ed" opacity="0.2"/><circle cx="2764.6" cy="151.9" r="0.64" fill="#f2f1ed" opacity="0.31"/><circle cx="112.6" cy="13.9" r="1.8" fill="#f2f1ed" opacity="0.46"/><circle cx="1329.1" cy="657" r="2.03" fill="#f2f1ed" opacity="0.41"/><circle cx="1110.3" cy="0.6" r="1.12" fill="#f2f1ed" opacity="0.53"/><circle cx="283.5" cy="634.6" r="0.82" fill="#f2f1ed" opacity="0.53"/><circle cx="2874.5" cy="284" r="1.33" fill="#f2f1ed" opacity="0.19"/>
+  <g fill="none" stroke="#ff4d61" opacity="0.2">
+    <circle cx="2680" cy="420" r="240" stroke-width="1"/>
+    <circle cx="2680" cy="420" r="360" stroke-width="0.8" stroke-dasharray="3 12"/>
+    <path d="M -80 1055 Q 1600 845 3280 1055" stroke-width="1.1"/>
+  </g>
+  <ellipse cx="1600" cy="2360" rx="2500" ry="1450" fill="url(#odysseyLimb)"/>
+  <path d="M -40 1220 L -40 1085 Q 1600 895 3240 1085 L 3240 1220 Z" fill="url(#odysseyPlanet)" opacity="0.88"/>
+  <path d="M -40 1085 Q 1600 895 3240 1085" fill="none" stroke="#ff8fa0" stroke-width="1.6" opacity="0.42"/>
+  <path d="M -40 1220 L -40 1135 Q 1600 975 3240 1135 L 3240 1220 Z" fill="url(#ribbon3)" opacity="0.92"/>
+  <path d="M -40 1135 Q 1600 975 3240 1135" fill="none" stroke="#ff4d61" stroke-width="1" opacity="0.34"/>
+  <rect width="3200" height="1200" fill="url(#heroCalm)"/>
+  <rect width="3200" height="440" fill="url(#topSafe)"/>
+</svg>

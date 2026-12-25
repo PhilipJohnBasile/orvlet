@@ -1,0 +1,10 @@
+Campaign performance report
+"October 1, 2026 - October 7, 2026"
+Campaign,Ad group,Day,Currency code,Impr.,Clicks,Cost,Conversions,Conv. value,Budget,Campaign status
+Brand Search,Brand exact,2026-10-01,USD,"1,200",96,48.00,6,540.00,50.00,Enabled
+Brand Search,Brand exact,2026-10-02,USD,"1,100",88,44.00,5,450.00,50.00,Enabled
+Brand Search,Brand broad,2026-10-01,USD,800,40,30.00,--,--,50.00,Enabled
+Generic Shoes,Running,2026-10-01,USD,"5,000",150,225.00,3,240.00,120.00,Enabled
+Generic Shoes,Running,2026-10-02,USD,"4,000",120,180.00,0,0.00,120.00,Enabled
+Display Remarketing,All visitors,2026-10-01,USD,"20,000",60,90.00,0,0.00,40.00,Paused
+Total: Campaigns,,,,"32,100",554,617.00,14,"1,230.00",,

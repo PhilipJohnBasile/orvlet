@@ -1,0 +1,26 @@
+--- a/Libraries/MLXVLM/Models/Qwen25VL.swift
++++ b/Libraries/MLXVLM/Models/Qwen25VL.swift
+@@ -925,7 +925,9 @@
+ /// Qwen2.5VL VLM
+ ///
+ /// This is typically created by ``VLMModelFactory``.
+-public class Qwen25VL: Module, VLMModel, KVCacheDimensionProvider {
++public class Qwen25VL: Module, VLMModel, KVCacheDimensionProvider, VLMImageFeatureStoreAttaching {
++    /// Attached by the model's owner; nil computes every image.
++    public var imageFeatureStore: (any VLMImageFeatureStore)?
+ 
+     @ModuleInfo(key: "vision_tower") private var visionModel: Vision.VisionModel
+     @ModuleInfo(key: "language_model") private var languageModel: Language.LanguageModel
+@@ -970,7 +972,11 @@
+         -> MLXArray
+     {
+         let inputEmbeds = languageModel.model.embedTokens(inputIds)
+-        var hiddenStates = self.visionModel(pixelValues, frames: frames)
++        let encode: () -> MLXArray = { self.visionModel(pixelValues, frames: frames) }
++        var hiddenStates =
++            imageFeatureStore?.features(
++                pixels: pixelValues, context: vlmImageFeatureContext("qwen2_5_vl", frames: frames),
++                featureDType: pixelValues.dtype, compute: encode) ?? encode()
+         if hiddenStates.ndim == 2 {
+             hiddenStates = hiddenStates[.newAxis, 0..., 0...]
+         }

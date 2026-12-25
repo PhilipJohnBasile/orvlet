@@ -1,0 +1,76 @@
+{
+  "scope": "These versioned package records belong to the shadcn development tool dependency graph after the UI package classification correction. They are not in the current production dependency union. Preserve these records if redistributing development node_modules; absence from production does not complete their source license review.",
+  "checkedOn": "2026-09-24",
+  "packages": [
+    {
+      "package": "data-uri-to-buffer@4.0.1",
+      "file": "third-party/upstream/9b7a157a0079ef346f3215b964071fa460d0dd251ca93cbf581bcc91595066ca.txt",
+      "sha256": "9b7a157a0079ef346f3215b964071fa460d0dd251ca93cbf581bcc91595066ca",
+      "source": "node_modules/node-fetch/node_modules/data-uri-to-buffer/README.md"
+    },
+    {
+      "package": "strict-event-emitter@0.5.1",
+      "repo": "open-draft/strict-event-emitter",
+      "refs": [
+        "v0.5.1",
+        "strict-event-emitter@0.5.1",
+        "0.5.1"
+      ],
+      "file": "third-party/upstream/93f24a47f95aea2be1b0dad78de98dc6d3de01ce22c0b72dc73e453c7917b955.txt",
+      "sha256": "93f24a47f95aea2be1b0dad78de98dc6d3de01ce22c0b72dc73e453c7917b955",
+      "source": "https://registry.npmjs.org/strict-event-emitter/0.5.1",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "43c456f72612074a13e8399c29ffd59c8c277274924b633f6e4fa07342f63cab",
+        "sourceRevision": "56e004cf2793053ea9ece4330fd52cace96acbff",
+        "sourceTreeUrl": "https://api.github.com/repos/open-draft/strict-event-emitter/git/trees/56e004cf2793053ea9ece4330fd52cace96acbff?recursive=1",
+        "upstreamLicenseFiles": []
+      }
+    },
+    {
+      "package": "@open-draft/deferred-promise@2.2.0",
+      "repo": "open-draft/deferred-promise",
+      "refs": [
+        "b30f1b683311030e92fcdd08d2bd6574d652b77f"
+      ],
+      "file": "third-party/upstream/b1688598c3e32605b3973902a546225e0159349c05a0f74db67f76e08e116e65.txt",
+      "sha256": "b1688598c3e32605b3973902a546225e0159349c05a0f74db67f76e08e116e65",
+      "source": "https://registry.npmjs.org/@open-draft%2fdeferred-promise/2.2.0",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "57f8d0cf303951c66dcdab2a10c2fe57194ad4cbb851880c604d4c3e521def2b",
+        "sourceRevision": "b30f1b683311030e92fcdd08d2bd6574d652b77f",
+        "sourceTreeUrl": "https://api.github.com/repos/open-draft/deferred-promise/git/trees/b30f1b683311030e92fcdd08d2bd6574d652b77f?recursive=1",
+        "upstreamLicenseFiles": []
+      }
+    },
+    {
+      "package": "is-node-process@1.2.0",
+      "repo": "mswjs/is-node-process",
+      "refs": [
+        "v1.2.0",
+        "is-node-process@1.2.0",
+        "1.2.0"
+      ],
+      "file": "third-party/upstream/000ffa2d773c511f4459fb31d89f841806f93bf5caf2050468ab2097c081b443.txt",
+      "sha256": "000ffa2d773c511f4459fb31d89f841806f93bf5caf2050468ab2097c081b443",
+      "source": "https://registry.npmjs.org/is-node-process/1.2.0",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "810d5c86ac247ffbfab3dcdee3cef95fb830e1f5eea9674858e8dcd6de4accba",
+        "sourceRevision": "8a6152c795d8705be97166bd5167e70ac6efc67c",
+        "sourceTreeUrl": "https://api.github.com/repos/mswjs/is-node-process/git/trees/8a6152c795d8705be97166bd5167e70ac6efc67c?recursive=1",
+        "upstreamLicenseFiles": []
+      }
+    }
+  ]
+}

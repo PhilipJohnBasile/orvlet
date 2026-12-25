@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "roots": {
+    "packages/client/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "packages/desktop/src": {
+      "sccs": 5,
+      "files": 13
+    },
+    "packages/formal-proof/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "packages/model-option-map/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "packages/provider/src": {
+      "sccs": 1,
+      "files": 3
+    },
+    "packages/provider-node/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "packages/rpc/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "packages/server/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "packages/services/src": {
+      "sccs": 6,
+      "files": 12
+    },
+    "packages/shared/src": {
+      "sccs": 19,
+      "files": 58
+    },
+    "packages/ui/src": {
+      "sccs": 5,
+      "files": 14
+    },
+    "packages/web/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/adapters/src": {
+      "sccs": 4,
+      "files": 10
+    },
+    "apps/orvlet-cli/packages/bootstrap/src": {
+      "sccs": 2,
+      "files": 7
+    },
+    "apps/orvlet-cli/packages/browser-use-plugin/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/cli/src": {
+      "sccs": 4,
+      "files": 11
+    },
+    "apps/orvlet-cli/packages/contracts/src": {
+      "sccs": 1,
+      "files": 35
+    },
+    "apps/orvlet-cli/packages/core/src": {
+      "sccs": 10,
+      "files": 23
+    },
+    "apps/orvlet-cli/packages/debug/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/dynamic-workflow/src": {
+      "sccs": 6,
+      "files": 32
+    },
+    "apps/orvlet-cli/packages/dynamic-workflow-runtime/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/i18n/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/node-repl-host/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/shared-types/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/swift-bridge/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "apps/orvlet-cli/packages/tui/src": {
+      "sccs": 0,
+      "files": 0
+    },
+    "extensions/vscode/src": {
+      "sccs": 0,
+      "files": 0
+    }
+  }
+}

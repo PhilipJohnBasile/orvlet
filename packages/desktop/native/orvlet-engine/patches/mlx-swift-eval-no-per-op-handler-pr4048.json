@@ -1,0 +1,8 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/backend/metal/eval.cpp",
+  "beforeSha256": "b03bd6c3aabda6f246a5d15ae21dc7e856d18f5af0d488c25e02e484718dce50",
+  "afterSha256": "b3c2e121e3727827ece2fcc651f9e8aa8d4e6a5267d7b7ecab236b1417cb0140",
+  "patch": "mlx-swift-eval-no-per-op-handler-pr4048.patch",
+  "version": "0.32.4"
+}

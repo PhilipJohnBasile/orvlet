@@ -1,0 +1,38 @@
+--- a/Libraries/MLXVLM/Models/Gemma3.swift
++++ b/Libraries/MLXVLM/Models/Gemma3.swift
+@@ -881,7 +881,9 @@
+ 
+ // MARK: - Gemma 3 Model
+ 
+-public class Gemma3: Module, VLMModel, KVCacheDimensionProvider {
++public class Gemma3: Module, VLMModel, KVCacheDimensionProvider, VLMImageFeatureStoreAttaching {
++    /// Attached by the model's owner; nil computes every image.
++    public var imageFeatureStore: (any VLMImageFeatureStore)?
+     @ModuleInfo(key: "vision_tower") private var visionTower: VisionModel
+     @ModuleInfo(key: "language_model") private var languageModel: LanguageModel
+     @ModuleInfo(key: "multi_modal_projector") var multiModalProjector: Gemma3MultiModalProjector
+@@ -917,13 +919,18 @@
+ 
+         // Process image through vision tower
+         let processedPixels = pixelValues.transposed(0, 2, 3, 1).asType(inputsEmbeds.dtype)
+-
+-        let (hiddenState, _, _) = visionTower(
+-            processedPixels,
+-            outputHiddenStates: true
+-        )
+ 
+-        let imageFeatures = multiModalProjector(hiddenState)
++        let encode: () -> MLXArray = {
++            let (hiddenState, _, _) = self.visionTower(
++                processedPixels,
++                outputHiddenStates: true
++            )
++            return self.multiModalProjector(hiddenState)
++        }
++        let imageFeatures =
++            imageFeatureStore?.features(
++                pixels: processedPixels, context: "gemma3", featureDType: inputsEmbeds.dtype,
++                compute: encode) ?? encode()
+ 
+         let (finalEmbedding, finalAttentionMask4d) = prepareInputsForMultimodal(
+             imageFeatures: imageFeatures,

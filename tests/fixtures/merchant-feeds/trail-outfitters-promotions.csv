@@ -1,0 +1,5 @@
+promotion_id,long_title,product_applicability,item_id,offer_type,generic_redemption_code,percent_off,money_off_amount,minimum_purchase_amount,promotion_effective_dates,coupon_value_type,brand
+FALL15,15% off Trailmaster boots,specific_products,TO-100,generic_code,FALL15,15,,,2026-10-01T00:00:00-07:00/2026-10-31T23:59:59-07:00,percent_off,
+TEN-OFF-150,10 USD off orders of 150 USD or more,all_products,,no_code,,,10.00 USD,150.00 USD,2026-10-01/2026-10-31,money_off,
+SHIPFREE,Free standard shipping,all_products,,no_code,,,,,2026-10-01/2026-10-31,free_shipping_standard,
+OLD20,20% off everything,all_products,,no_code,,20,,,2026-09-01/2026-09-30,percent_off,

@@ -1,0 +1,19 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
+@@ -811,6 +811,7 @@
+       [&error_ = error_,
+        wait_events = std::move(wait_events_),
+        signal_events = std::move(signal_events_),
++       retained = std::move(retained_buffers_),
+        completion = std::move(completion)](MTL::CommandBuffer* cbuf) mutable {
+         if (completion) {
+           completion();
+@@ -849,6 +850,8 @@
+   buffer_ = NS::RetainPtr(queue_->commandBufferWithUnretainedReferences());
+   buffer_ops_ = 0;
+   buffer_sizes_ = 0;
++  retained_buffers_.clear();
++  retained_ptrs_.clear();
+ }
+ 
+ void CommandEncoder::synchronize() {

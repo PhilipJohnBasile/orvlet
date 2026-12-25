@@ -1,0 +1,12 @@
+[
+  {
+    "id": "v1",
+    "date": "2026-12-18",
+    "title": "Public snapshot of ledger v1437",
+    "notes": [
+      "Current state only. History, evidence and notes stay in the canonical ledger."
+    ],
+    "added": [],
+    "changes": []
+  }
+]

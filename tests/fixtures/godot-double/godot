@@ -1,0 +1,100 @@
+#!/usr/bin/env node
+// Protocol double for the Godot CLI surface Orvlet drives (specs/game-engine-playtest-loop.md,
+// "Godot headless lane"). Test fixture only: product code never falls back to this file.
+//
+// Surface:
+//   godot --version                          -> "4.4.1.stable.official.double", exit 0
+//   godot --headless --path <root> --check-only --script res://<path>
+//                                            -> parse check, SCRIPT ERROR on stderr, exit 1 on error
+//   godot --headless --path <root> --fixed-fps 60 --quit-after <n> --script <runner.gd>
+//         -- --seed=<n> --events=<n> --frames=<n>
+//                                            -> bounded playtest over <root>/player.gd (the
+//                                               runner script is not interpreted by the double)
+//
+// Playtest rule (the seeded defect): a CharacterBody2D script whose _physics_process never calls
+// move_and_slide() leaves the player frozen. The double reports it exactly like the instrumentation
+// addon contract: a SCRIPT ERROR block on stderr and an ORVLET_PLAYTEST_DEFECT line on stdout,
+// exit 1. A script that calls move_and_slide() prints ORVLET_PLAYTEST_OK and exits 0.
+//
+// Test hooks: appends one JSON line {"argv":[...]} to $GODOT_DOUBLE_LOG per invocation;
+// sleeps $GODOT_DOUBLE_SLEEP_MS before answering a playtest (timeout tests).
+import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+const argv = process.argv.slice(2);
+if (process.env.GODOT_DOUBLE_LOG) {
+  appendFileSync(process.env.GODOT_DOUBLE_LOG, `${JSON.stringify({ argv })}\n`);
+}
+
+function argValue(name) {
+  const index = argv.indexOf(name);
+  return index >= 0 ? argv[index + 1] : undefined;
+}
+
+function userArg(name) {
+  const prefix = `--${name}=`;
+  const found = argv.find((arg) => arg.startsWith(prefix));
+  return found ? found.slice(prefix.length) : undefined;
+}
+
+function fail(message) {
+  process.stderr.write(`ERROR: ${message}\n`);
+  process.exit(1);
+}
+
+if (argv.includes("--version")) {
+  const version = process.env.GODOT_DOUBLE_VERSION?.trim() || "4.4.1.stable.official.double";
+  process.stdout.write(`${version}\n`);
+  process.exit(0);
+}
+
+const projectRoot = argValue("--path");
+if (!projectRoot) fail("Missing --path <project>.");
+if (!existsSync(join(projectRoot, "project.godot"))) {
+  fail(`Unable to load project at ${projectRoot}: project.godot not found.`);
+}
+
+function readScript(rootRelativePath) {
+  const file = join(projectRoot, rootRelativePath);
+  if (!existsSync(file)) fail(`Cannot load script res://${rootRelativePath}.`);
+  return readFileSync(file, "utf8");
+}
+
+function parseCheck(rootRelativePath, source) {
+  const opens = (source.match(/\(/g) ?? []).length;
+  const closes = (source.match(/\)/g) ?? []).length;
+  if (opens !== closes) {
+    process.stderr.write(
+      `SCRIPT ERROR: Parse Error: Unbalanced parentheses.\n   at: GDScript::reload (res://${rootRelativePath}:1)\n`,
+    );
+    process.exit(1);
+  }
+}
+
+if (argv.includes("--check-only")) {
+  const script = argValue("--script") ?? "";
+  const rootRelativePath = script.startsWith("res://") ? script.slice("res://".length) : script;
+  parseCheck(rootRelativePath, readScript(rootRelativePath));
+  process.exit(0);
+}
+
+const sleepMs = Number.parseInt(process.env.GODOT_DOUBLE_SLEEP_MS ?? "", 10);
+if (Number.isInteger(sleepMs) && sleepMs > 0) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, sleepMs);
+}
+
+const seed = userArg("seed") ?? "0";
+const frames = userArg("frames") ?? "60";
+const source = readScript("player.gd");
+parseCheck("player.gd", source);
+if (!source.includes("move_and_slide()")) {
+  const line = source.split("\n").findIndex((text) => text.includes("func _physics_process")) + 1;
+  process.stderr.write(
+    `SCRIPT ERROR: Playtest assertion failed: player never moves (move_and_slide not called).\n` +
+      `   at: _physics_process (res://player.gd:${line > 0 ? line : 1})\n`,
+  );
+  process.stdout.write(`ORVLET_PLAYTEST_DEFECT id=body-never-moves path=res://player.gd frame=12 seed=${seed}\n`);
+  process.exit(1);
+}
+process.stdout.write(`ORVLET_PLAYTEST_OK frames=${frames} seed=${seed}\n`);
+process.exit(0);

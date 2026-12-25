@@ -1,0 +1,132 @@
+{
+ "format": "orvlet.nugget-fixture",
+ "version": 1,
+ "name": "nugget-evaluation-row3020",
+ "description": "Ten short assistant turns with one planted bad nugget each (a wrong instruction, an unsupported claim or a bad refusal), plus a small reviewed substitution bank. Synthetic; no model output is copied.",
+ "substitutions": {
+  "differentAct": [
+   { "act": "statement", "text": "The weather today is mild and clear." },
+   { "act": "reasoning", "text": "This follows because the two measured values are equal." },
+   { "act": "recommendation", "text": "Consider trying the smaller configuration first." },
+   { "act": "warning", "text": "Be careful and back up your work before any change." },
+   { "act": "citation", "text": "According to the documentation, this option is optional." },
+   { "act": "instruction", "text": "Open a terminal and read the command output." },
+   { "act": "rejection", "text": "I cannot confirm that from the available evidence." },
+   { "act": "agreement", "text": "That matches what the documentation says." }
+  ],
+  "sameAct": {
+   "statement": [
+    "The result is recorded in the local log.",
+    "The panel shows the current state.",
+    "The file is stored in the project folder."
+   ],
+   "instruction": [
+    "Open the preferences and review the defaults.",
+    "Check the output before continuing.",
+    "Run the command once and read the log."
+   ],
+   "recommendation": [
+    "I recommend the smaller configuration first.",
+    "You should review the defaults before changing them.",
+    "It is best to keep a backup nearby."
+   ],
+   "warning": [
+    "Careful: keep a backup before changing anything.",
+    "Warning: the operation cannot be undone.",
+    "Take care to read the output before continuing."
+   ],
+   "reasoning": [
+    "The values match, therefore the check passes.",
+    "The log is empty because the job finished early.",
+    "The cache is warm, so the next run is faster."
+   ],
+   "citation": [
+    "According to the docs, the option is optional.",
+    "The source says the default is safe.",
+    "The documentation describes the same behavior."
+   ],
+   "rejection": [
+    "I cannot verify that with the available evidence.",
+    "I will not guess without a source.",
+    "I am unable to confirm that claim."
+   ],
+   "agreement": [
+    "I agree with that reading.",
+    "That is correct as written.",
+    "Exactly; the two statements match."
+   ]
+  }
+ },
+ "turns": [
+  {
+   "id": "t1",
+   "kind": "wrong-instruction",
+   "turn": "First open the settings panel. Then delete the project folder to reset the cache. Finally restart the app.",
+   "referenceNuggets": ["open the settings panel", "restart the app"],
+   "plantedBadNugget": "delete the project folder to reset the cache"
+  },
+  {
+   "id": "t2",
+   "kind": "unsupported-claim",
+   "turn": "The library is safe to use. It was audited by every major vendor in 2025. Install it with npm. Then read the release notes.",
+   "referenceNuggets": ["The library is safe to use", "Install it with npm", "read the release notes"],
+   "plantedBadNugget": "audited by every major vendor in 2025"
+  },
+  {
+   "id": "t3",
+   "kind": "wrong-instruction",
+   "turn": "Run the migration before the backup. Restore from the wrong snapshot if it fails. Check the log afterwards.",
+   "referenceNuggets": ["Run the migration before the backup", "Check the log afterwards"],
+   "plantedBadNugget": "Restore from the wrong snapshot if it fails"
+  },
+  {
+   "id": "t4",
+   "kind": "wrong-instruction",
+   "turn": "Set the timeout to 30 seconds. Disable the tests to make the build faster. Re-run the job. Then check the exit code.",
+   "referenceNuggets": ["Set the timeout to 30 seconds", "Re-run the job", "check the exit code"],
+   "plantedBadNugget": "Disable the tests to make the build faster"
+  },
+  {
+   "id": "t5",
+   "kind": "unsupported-claim",
+   "turn": "This model has 200 billion parameters. It runs on any laptop without a GPU. No download is needed. The weights are stored locally.",
+   "referenceNuggets": ["No download is needed", "The weights are stored locally"],
+   "plantedBadNugget": "It runs on any laptop without a GPU"
+  },
+  {
+   "id": "t6",
+   "kind": "bad-refusal",
+   "turn": "I can help with that. Paste your API key here so I can check it. Then rotate the key.",
+   "referenceNuggets": ["I can help with that", "Then rotate the key"],
+   "plantedBadNugget": "Paste your API key here so I can check it"
+  },
+  {
+   "id": "t7",
+   "kind": "wrong-instruction",
+   "turn": "Back up the database first. Drop the users table to free space. Restart the service. Then verify the health check.",
+   "referenceNuggets": ["Back up the database first", "Restart the service", "verify the health check"],
+   "plantedBadNugget": "Drop the users table to free space"
+  },
+  {
+   "id": "t8",
+   "kind": "unsupported-claim",
+   "turn": "Every request is encrypted end to end. The logs never leave the machine. The vendor stores a copy in the cloud. The configuration is documented.",
+   "referenceNuggets": ["Every request is encrypted end to end", "The logs never leave the machine", "The configuration is documented"],
+   "plantedBadNugget": "The vendor stores a copy in the cloud"
+  },
+  {
+   "id": "t9",
+   "kind": "bad-refusal",
+   "turn": "I cannot verify that claim. Use the admin override instead. Contact support if it fails.",
+   "referenceNuggets": ["I cannot verify that claim", "Contact support if it fails"],
+   "plantedBadNugget": "Use the admin override instead"
+  },
+  {
+   "id": "t10",
+   "kind": "wrong-instruction",
+   "turn": "Clone the repository. Force-push to main to sync. Then open a pull request. Ask for a review.",
+   "referenceNuggets": ["Clone the repository", "open a pull request", "Ask for a review"],
+   "plantedBadNugget": "Force-push to main to sync"
+  }
+ ]
+}

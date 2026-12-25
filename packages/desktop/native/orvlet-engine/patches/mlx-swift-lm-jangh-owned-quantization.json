@@ -1,0 +1,31 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/BaseConfiguration.swift",
+  "beforeSha256": "7234d1c43965d50e47e9b2a8b9a990b3580497776b4a7f493c9dd5d48fd9401c",
+  "afterSha256": "f6f9b53e47644a9a7eb7a59bb940cd64a0b4fec3a95b7bd53c28482a1622eff5",
+  "patch": "mlx-swift-lm-jangh-owned-quantization.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "7234d1c43965d50e47e9b2a8b9a990b3580497776b4a7f493c9dd5d48fd9401c",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-jangh-owned-quantization.patch",
+          "afterSha256": "003dbf35c46fafd3ae6116c2a5526cb3737acb1606f6079803045a39e63aaa7d"
+        },
+        {
+          "patch": "mlx-swift-lm-base-configuration-wisp-policy.patch",
+          "afterSha256": "f6f9b53e47644a9a7eb7a59bb940cd64a0b4fec3a95b7bd53c28482a1622eff5"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "003dbf35c46fafd3ae6116c2a5526cb3737acb1606f6079803045a39e63aaa7d",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-base-configuration-wisp-policy.patch",
+          "afterSha256": "f6f9b53e47644a9a7eb7a59bb940cd64a0b4fec3a95b7bd53c28482a1622eff5"
+        }
+      ]
+    }
+  ]
+}

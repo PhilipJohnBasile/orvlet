@@ -1,0 +1,231 @@
+--- a/Libraries/MLXLLM/Models/LFM2MoE.swift
++++ b/Libraries/MLXLLM/Models/LFM2MoE.swift
+@@ -314,10 +314,228 @@
+     }
+ 
+     func callAsFunction(_ x: MLXArray) -> MLXArray {
++        if OrvletLFM2MoEFusion.isEligible(x: x, numExperts: numExperts, topK: topK) {
++            if OrvletLFM2MoEFusion.audit.isRecording { return audited(x) }
++            return OrvletLFM2MoEFusion.forward(x: x, gate: gate, switchMLP: switchMLP,
++                expertBias: useExpertBias ? expertBias : nil, topK: topK,
++                normalize: normTopKProb, scale: args.routedScalingFactor)
++        }
+         let (indices, weights) = route(x)
+         let expertOutputs = switchMLP(x, indices)
+         return weightedExpertSum(expertOutputs, weights.asType(x.dtype))
++    }
++
++    /// Row 2465 audit: the stock and the fused stages on the same input. Returns the stock result, so
++    /// every later block is compared on the stock trajectory.
++    private func audited(_ x: MLXArray) -> MLXArray {
++        let (indices, weights) = route(x)
++        let experts = switchMLP(x, indices)
++        let stock = weightedExpertSum(experts, weights.asType(x.dtype))
++        let bias = useExpertBias ? expertBias : nil
++        let (fusedIndices, fusedWeights) = OrvletLFM2MoEFusion.route(logits: gate(x), bias: bias,
++            topK: topK, normalize: normTopKProb, scale: args.routedScalingFactor)
++        let combined = experts.dtype == x.dtype
++            ? OrvletLFM2MoEFusion.combine(experts, weights: weights) : stock
++        let fused = OrvletLFM2MoEFusion.forward(x: x, gate: gate, switchMLP: switchMLP,
++            expertBias: bias, topK: topK, normalize: normTopKProb, scale: args.routedScalingFactor)
++        OrvletLFM2MoEFusion.audit.record(dtype: x.dtype, stockIndices: indices, fusedIndices: fusedIndices,
++            stockWeights: weights, fusedWeights: fusedWeights, stock: stock, combined: combined, fused: fused)
++        return stock
++    }
++}
++
++/// Row 2465: a fused route and combine for one decode row (`B * L == 1`). Two Metal kernels replace
++/// the top-k/normalize chain and the spread-weighted combine around the expert projections, which
++/// still run through `SwitchGLU`. Both kernels repeat the stock arithmetic step for step, so the block
++/// output is bit-identical. `ORVLET_LFM2_MOE_FUSION=0` or `OrvletLFM2MoEFusion.disabled = true` keeps
++/// the stock route. Upstream copyright and MIT licence are unchanged; modified by Orvlet contributors, 2026.
++public enum OrvletLFM2MoEFusion {
++    /// Task-scoped override for the A/B proof; nil reads the environment.
++    @TaskLocal public static var disabled: Bool? = nil
++
++    public static var enabled: Bool {
++        if let disabled { return !disabled }
++        // Read once per MoE block per token: `getenv`, because `ProcessInfo.environment` copies the
++        // whole environment into a dictionary on every call.
++        guard let value = getenv("ORVLET_LFM2_MOE_FUSION") else { return true }
++        return !(value[0] == 0x30 && value[1] == 0)
++    }
++
++    /// Makes an unpatched mlx-swift-lm checkout fail to compile.
++    public static let revision = 2
++
++    static func isEligible(x: MLXArray, numExperts: Int, topK: Int) -> Bool {
++        x.ndim >= 2 && x.dim(0) * x.dim(1) == 1
++            && (32...256).contains(numExperts) && (1...8).contains(topK) && enabled
++    }
++
++    /// A probe block for tests: the real `Lfm2MoeSparseMoeBlock` with freshly initialized weights.
++    public static func probeBlock(_ configuration: LFM2MoEConfiguration) -> Module & UnaryLayer {
++        Lfm2MoeSparseMoeBlock(configuration)
++    }
++
++    private static let routeKernel = MLXFast.metalKernel(
++        name: "orvlet_lfm2_moe_route_v2", inputNames: ["sig", "bias", "scale"],
++        outputNames: ["indices", "weights"], source: routeSource)
++
++    private static let combineKernel = MLXFast.metalKernel(
++        name: "orvlet_lfm2_moe_combine_v2", inputNames: ["y", "w"],
++        outputNames: ["out"], source: combineSource)
++
++    /// `[1, 1, E]` gate logits -> top-k expert ids `[1, 1, k]` and weights `[1, 1, k]` (float32).
++    static func route(logits: MLXArray, bias: MLXArray?, topK: Int, normalize: Bool, scale: Float)
++        -> (MLXArray, MLXArray)
++    {
++        let outputs = routeKernel(
++            [MLX.sigmoid(logits.asType(.float32)), bias ?? MLXArray([Float(0)]), MLXArray([scale])],
++            template: [
++                ("E", logits.dim(-1)), ("K", topK), ("BIAS", bias != nil), ("NORM", normalize),
++            ],
++            grid: (1, 1, 1), threadGroup: (1, 1, 1),
++            outputShapes: [[1, 1, topK], [1, 1, topK]], outputDTypes: [.int32, .float32])
++        return (outputs[0], outputs[1])
++    }
++
++    /// `[1, 1, k, H]` expert outputs and `[1, 1, k]` float32 weights -> `[1, 1, H]` in the outputs' dtype.
++    static func combine(_ y: MLXArray, weights: MLXArray) -> MLXArray {
++        let hidden = y.dim(-1)
++        let threads = 256
++        return combineKernel(
++            [y, weights],
++            template: [("T", y.dtype), ("H", hidden), ("K", y.dim(-2))],
++            grid: ((hidden + threads - 1) / threads * threads, 1, 1), threadGroup: (threads, 1, 1),
++            outputShapes: [[1, 1, hidden]], outputDTypes: [y.dtype])[0]
++    }
++
++    static func forward(x: MLXArray, gate: Linear, switchMLP: SwitchGLU, expertBias: MLXArray?,
++        topK: Int, normalize: Bool, scale: Float) -> MLXArray
++    {
++        let (indices, weights) = route(logits: gate(x), bias: expertBias, topK: topK,
++            normalize: normalize, scale: scale)
++        let experts = switchMLP(x, indices)
++        // The stock combine multiplies in the input dtype; keep its own expression if the experts answer in another.
++        guard experts.dtype == x.dtype else { return weightedExpertSum(experts, weights.asType(x.dtype)) }
++        return combine(experts, weights: weights)
++    }
++
++    // The stock route: MLX's sigmoid (passed in), `+ expert_bias` for selection only, the first k of a
++    // stable descending sort (argPartition is a stable merge sort on Metal), weights / (sum + 1e-6) with
++    // the sum in that order, then * routed_scaling_factor. Each pick is one scan for the next expert in
++    // (value descending, index ascending) order: no thread-local arrays, because an insertion sort over
++    // them returned a stale expert index for k = 1 on Metal.
++    private static let routeSource = """
++        float previous = 0.0f;
++        int previousIndex = -1;
++        for (int i = 0; i < K; ++i) {
++          float best = 0.0f;
++          int bestIndex = -1;
++          for (int e = 0; e < E; ++e) {
++            const float v = BIAS ? sig[e] + float(bias[e]) : sig[e];
++            const bool after = previousIndex < 0 || v < previous || (v == previous && e > previousIndex);
++            if (after && (bestIndex < 0 || v > best)) { best = v; bestIndex = e; }
++          }
++          indices[i] = max(bestIndex, 0);
++          previous = best;
++          previousIndex = bestIndex;
++        }
++        float sum = 0.0f;
++        for (int i = 0; i < K; ++i) { sum = sig[indices[i]] + sum; }
++        const float denominator = sum + 1e-6f;
++        for (int i = 0; i < K; ++i) {
++          const float w = sig[indices[i]];
++          weights[i] = (NORM ? w / denominator : w) * scale[0];
++        }
++        """
++
++    // The stock combine is `(outputs * weights[..., None]).sum(axis: -2)` in the outputs' dtype T:
++    // each product is rounded to T, and MLX's small column reduce keeps one running total in T,
++    // starting from T(0) and adding the experts in order (reduce_col.h, col_reduce_small). A single
++    // expert is copied, not summed. Each step below rounds to T before the next one, like that chain.
++    private static let combineSource = """
++        const uint h = thread_position_in_grid.x;
++        if (h >= uint(H)) { return; }
++        T total = T(float(y[h]) * float(T(w[0])));
++        if (K > 1) { total = T(float(total) + 0.0f); }
++        for (int i = 1; i < K; ++i) {
++          const T product = T(float(y[uint(i) * uint(H) + h]) * float(T(w[i])));
++          total = T(float(product) + float(total));
++        }
++        out[h] = total;
++        """
++
++    /// One audited block call: where the fused stages differ from the stock ones.
++    public struct AuditCall: Sendable {
++        public let dtype: DType
++        public let hidden: Int
++        public let stockIndices: [Int32]
++        public let fusedIndices: [Int32]
++        public let stockWeightBits: [UInt32]
++        public let fusedWeightBits: [UInt32]
++        /// Hidden elements where the fused combine differs from the stock combine on the same experts and weights.
++        public let combineDiffering: Int
++        /// Hidden elements where the whole fused block differs from the stock block.
++        public let outputDiffering: Int
++        public let maxAbsoluteDelta: Float
++        public var identical: Bool {
++            stockIndices == fusedIndices && stockWeightBits == fusedWeightBits && combineDiffering == 0
++                && outputDiffering == 0
++        }
+     }
++
++    /// Process-wide audit switch for tests and receipts. Off unless `begin()` was called.
++    public final class Audit: @unchecked Sendable {
++        private let lock = NSLock()
++        private var recording = false
++        private var calls: [AuditCall] = []
++
++        public var isRecording: Bool {
++            lock.lock()
++            defer { lock.unlock() }
++            return recording
++        }
++
++        public func begin() {
++            lock.lock()
++            defer { lock.unlock() }
++            recording = true
++            calls = []
++        }
++
++        public func end() -> [AuditCall] {
++            lock.lock()
++            defer { lock.unlock() }
++            recording = false
++            let result = calls
++            calls = []
++            return result
++        }
++
++        func record(dtype: DType, stockIndices: MLXArray, fusedIndices: MLXArray, stockWeights: MLXArray,
++            fusedWeights: MLXArray, stock: MLXArray, combined: MLXArray, fused: MLXArray)
++        {
++            func bits(_ array: MLXArray) -> [UInt32] {
++                array.asType(.float32).asArray(Float.self).map(\.bitPattern)
++            }
++            let stockBits = bits(stock)
++            let combinedBits = bits(combined)
++            let fusedBits = bits(fused)
++            let stockValues = stockBits.map { Float(bitPattern: $0) }
++            let fusedValues = fusedBits.map { Float(bitPattern: $0) }
++            let delta = zip(stockValues, fusedValues).map { abs($0 - $1) }.filter { !$0.isNaN }.max() ?? 0
++            let call = AuditCall(dtype: dtype, hidden: stockBits.count,
++                stockIndices: stockIndices.asType(.int32).asArray(Int32.self),
++                fusedIndices: fusedIndices.asArray(Int32.self),
++                stockWeightBits: bits(stockWeights), fusedWeightBits: bits(fusedWeights),
++                combineDiffering: zip(stockBits, combinedBits).filter { $0 != $1 }.count,
++                outputDiffering: zip(stockBits, fusedBits).filter { $0 != $1 }.count,
++                maxAbsoluteDelta: delta)
++            lock.lock()
++            defer { lock.unlock() }
++            if recording, calls.count < 100_000 { calls.append(call) }
++        }
++    }
++
++    public static let audit = Audit()
+ }
+ 
+ class LFM2MoEDecoderLayer: Module {

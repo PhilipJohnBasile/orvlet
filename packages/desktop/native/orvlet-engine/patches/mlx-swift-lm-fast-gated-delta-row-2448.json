@@ -1,0 +1,48 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/GatedDelta.swift",
+  "beforeSha256": "1610f57006d30cc36db1befdd59659054da3085899358f3a2d053d51509e217a",
+  "afterSha256": "a9f67fe1d5ebf1b405306f197c3547f769f24b7675fb92d90aaff439e7e8e353",
+  "patch": "mlx-swift-lm-fast-gated-delta-row-2448.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "1610f57006d30cc36db1befdd59659054da3085899358f3a2d053d51509e217a",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gdn-verify-snapshots-row-2311.patch",
+          "afterSha256": "afdca5ef666bae3856053b66b4d04f1c4822c03827c74d648563429c5415c8f7"
+        },
+        {
+          "patch": "mlx-swift-lm-fast-gated-delta-row-2448.patch",
+          "afterSha256": "5cc676e592ac7edb2eab952726719ef411f1aef574c4dad6934ab3f88bc4d363"
+        },
+        {
+          "patch": "mlx-swift-lm-gdn-exact-speculation-row-2166.patch",
+          "afterSha256": "a9f67fe1d5ebf1b405306f197c3547f769f24b7675fb92d90aaff439e7e8e353"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "afdca5ef666bae3856053b66b4d04f1c4822c03827c74d648563429c5415c8f7",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-fast-gated-delta-row-2448.patch",
+          "afterSha256": "5cc676e592ac7edb2eab952726719ef411f1aef574c4dad6934ab3f88bc4d363"
+        },
+        {
+          "patch": "mlx-swift-lm-gdn-exact-speculation-row-2166.patch",
+          "afterSha256": "a9f67fe1d5ebf1b405306f197c3547f769f24b7675fb92d90aaff439e7e8e353"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "5cc676e592ac7edb2eab952726719ef411f1aef574c4dad6934ab3f88bc4d363",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gdn-exact-speculation-row-2166.patch",
+          "afterSha256": "a9f67fe1d5ebf1b405306f197c3547f769f24b7675fb92d90aaff439e7e8e353"
+        }
+      ]
+    }
+  ]
+}

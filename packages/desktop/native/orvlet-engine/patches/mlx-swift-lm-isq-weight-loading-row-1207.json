@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/LLMModelFactory.swift",
+  "beforeSha256": "9ab8a7f735e3fd09cb6ad78486c7b164c8f4b23148b6cddc096814590c36077f",
+  "afterSha256": "1e967e8ed166cdb5d179c1bfb2869bad7914385845b863548b15c381d7e041af",
+  "patch": "mlx-swift-lm-isq-weight-loading-row-1207.patch"
+}

@@ -1,0 +1,12 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -440,6 +440,9 @@
+         // reconciled the snapshot. `dim()` is shape metadata (no eval, no GPU sync).
+         assert(
+             {
++                // Orvlet row 603: a private-cache drafter (EAGLE-3) reads no shared K/V, so the
++                // target emits no snapshot or source indices for it; the invariant is vacuous then.
++                if sharedKV.isEmpty { return true }
+                 guard let sources = state[mtpSharedKVSourceIndicesKey] else { return false }
+                 return sharedKV.allSatisfy { key, entry in
+                     guard let leaf = sources[key] else { return false }

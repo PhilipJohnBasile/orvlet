@@ -1,0 +1,1337 @@
+{
+ "description": "Labelled requests: `relevant` lists every tool that would correctly serve the request; the first is the intended one.",
+ "requests": [
+  {
+   "id": "r001",
+   "request": "Report a bug about the login page crashing in our repo on GitHub",
+   "relevant": [
+    "mcp__github__create_issue"
+   ]
+  },
+  {
+   "id": "r002",
+   "request": "Show me which pull requests are still waiting for review in the repo",
+   "relevant": [
+    "mcp__github__list_pull_requests"
+   ]
+  },
+  {
+   "id": "r003",
+   "request": "Ship version 2.4 with release notes for the project",
+   "relevant": [
+    "mcp__github__create_release"
+   ]
+  },
+  {
+   "id": "r004",
+   "request": "Take a copy of that open source library into my own account",
+   "relevant": [
+    "mcp__github__fork_repository"
+   ]
+  },
+  {
+   "id": "r005",
+   "request": "Ask Maria to look over my changes before they go in",
+   "relevant": [
+    "mcp__github__request_review"
+   ]
+  },
+  {
+   "id": "r006",
+   "request": "Did last night's build pass?",
+   "relevant": [
+    "mcp__github__list_workflow_runs",
+    "mcp__gitlab__list_pipelines"
+   ]
+  },
+  {
+   "id": "r007",
+   "request": "Find every place in our code that calls the deprecated parseConfig function",
+   "relevant": [
+    "mcp__github__search_code"
+   ]
+  },
+  {
+   "id": "r008",
+   "request": "Squash and land the approved change",
+   "relevant": [
+    "mcp__github__merge_pull_request"
+   ]
+  },
+  {
+   "id": "r009",
+   "request": "Start a new line of work off main called feature/payments",
+   "relevant": [
+    "mcp__github__create_branch",
+    "mcp__gitlab__create_tag"
+   ]
+  },
+  {
+   "id": "r010",
+   "request": "Read the README from the repository",
+   "relevant": [
+    "mcp__github__get_file_contents"
+   ]
+  },
+  {
+   "id": "r011",
+   "request": "Leave a note on that issue saying I can reproduce it",
+   "relevant": [
+    "mcp__github__add_issue_comment"
+   ]
+  },
+  {
+   "id": "r012",
+   "request": "Rerun the job that failed in the GitLab pipeline",
+   "relevant": [
+    "mcp__gitlab__retry_pipeline_job"
+   ]
+  },
+  {
+   "id": "r013",
+   "request": "Who has access to our GitLab project and with what rights?",
+   "relevant": [
+    "mcp__gitlab__list_project_members"
+   ]
+  },
+  {
+   "id": "r014",
+   "request": "Stop the pipeline that is currently running on GitLab",
+   "relevant": [
+    "mcp__gitlab__cancel_pipeline"
+   ]
+  },
+  {
+   "id": "r015",
+   "request": "What changed between the release branch and main on GitLab?",
+   "relevant": [
+    "mcp__gitlab__compare_branches"
+   ]
+  },
+  {
+   "id": "r016",
+   "request": "Remove the stale feature branch from GitLab",
+   "relevant": [
+    "mcp__gitlab__delete_branch"
+   ]
+  },
+  {
+   "id": "r017",
+   "request": "Which machines execute our GitLab builds?",
+   "relevant": [
+    "mcp__gitlab__list_runners"
+   ]
+  },
+  {
+   "id": "r018",
+   "request": "Tell the team in the engineering channel that the deploy is done",
+   "relevant": [
+    "mcp__slack__post_message"
+   ]
+  },
+  {
+   "id": "r019",
+   "request": "What were people saying in the support channel this morning?",
+   "relevant": [
+    "mcp__slack__get_channel_history"
+   ]
+  },
+  {
+   "id": "r020",
+   "request": "Give a thumbs up to that message",
+   "relevant": [
+    "mcp__slack__add_reaction",
+    "mcp__discord__add_reaction"
+   ]
+  },
+  {
+   "id": "r021",
+   "request": "Let my colleagues know I am out to lunch in Slack",
+   "relevant": [
+    "mcp__slack__set_status"
+   ]
+  },
+  {
+   "id": "r022",
+   "request": "Send the report to the team room tomorrow at nine",
+   "relevant": [
+    "mcp__slack__schedule_message"
+   ]
+  },
+  {
+   "id": "r023",
+   "request": "Find the conversation where Tom mentioned the invoice",
+   "relevant": [
+    "mcp__slack__search_messages"
+   ]
+  },
+  {
+   "id": "r024",
+   "request": "Add Priya to the design room",
+   "relevant": [
+    "mcp__slack__invite_user_to_channel"
+   ]
+  },
+  {
+   "id": "r025",
+   "request": "Close down the channel for the finished project",
+   "relevant": [
+    "mcp__slack__archive_channel"
+   ]
+  },
+  {
+   "id": "r026",
+   "request": "Respond inside the discussion under the announcement in Slack",
+   "relevant": [
+    "mcp__slack__reply_to_thread"
+   ]
+  },
+  {
+   "id": "r027",
+   "request": "Keep that important announcement at the top of the Slack channel",
+   "relevant": [
+    "mcp__slack__pin_message"
+   ]
+  },
+  {
+   "id": "r028",
+   "request": "Throw this person off our Discord server for spamming",
+   "relevant": [
+    "mcp__discord__kick_member",
+    "mcp__discord__ban_member"
+   ]
+  },
+  {
+   "id": "r029",
+   "request": "Make a link people can use to join our Discord channel",
+   "relevant": [
+    "mcp__discord__create_invite"
+   ]
+  },
+  {
+   "id": "r030",
+   "request": "Give the new moderator the right permissions on Discord",
+   "relevant": [
+    "mcp__discord__assign_role"
+   ]
+  },
+  {
+   "id": "r031",
+   "request": "Set up a place to talk by voice on the Discord server",
+   "relevant": [
+    "mcp__discord__create_voice_channel"
+   ]
+  },
+  {
+   "id": "r032",
+   "request": "Post a nicely formatted announcement card on Discord",
+   "relevant": [
+    "mcp__discord__send_embed"
+   ]
+  },
+  {
+   "id": "r033",
+   "request": "Email Sam that the contract is signed",
+   "relevant": [
+    "mcp__gmail__send_email"
+   ]
+  },
+  {
+   "id": "r034",
+   "request": "Look for the message from the airline about my flight",
+   "relevant": [
+    "mcp__gmail__search_emails"
+   ]
+  },
+  {
+   "id": "r035",
+   "request": "Write a reply but do not send it yet",
+   "relevant": [
+    "mcp__gmail__create_draft"
+   ]
+  },
+  {
+   "id": "r036",
+   "request": "Clear this conversation out of my inbox",
+   "relevant": [
+    "mcp__gmail__archive_thread"
+   ]
+  },
+  {
+   "id": "r037",
+   "request": "Pass this message along to the finance team",
+   "relevant": [
+    "mcp__gmail__forward_email"
+   ]
+  },
+  {
+   "id": "r038",
+   "request": "Get the PDF that was attached to Anna's message",
+   "relevant": [
+    "mcp__gmail__download_attachment"
+   ]
+  },
+  {
+   "id": "r039",
+   "request": "I am on holiday next week, answer incoming mail automatically",
+   "relevant": [
+    "mcp__gmail__send_auto_reply"
+   ]
+  },
+  {
+   "id": "r040",
+   "request": "Automatically file newsletters under a tag",
+   "relevant": [
+    "mcp__gmail__create_filter"
+   ]
+  },
+  {
+   "id": "r041",
+   "request": "Put a meeting with the dentist on Thursday at 3pm",
+   "relevant": [
+    "mcp__gcal__create_event",
+    "mcp__gcal__quick_add_event"
+   ]
+  },
+  {
+   "id": "r042",
+   "request": "What is on my schedule next Tuesday?",
+   "relevant": [
+    "mcp__gcal__list_events"
+   ]
+  },
+  {
+   "id": "r043",
+   "request": "When can all four of us meet this week?",
+   "relevant": [
+    "mcp__gcal__find_free_time"
+   ]
+  },
+  {
+   "id": "r044",
+   "request": "Push the standup back by thirty minutes",
+   "relevant": [
+    "mcp__gcal__update_event",
+    "mcp__gcal__move_event"
+   ]
+  },
+  {
+   "id": "r045",
+   "request": "Cancel tomorrow's sync",
+   "relevant": [
+    "mcp__gcal__delete_event"
+   ]
+  },
+  {
+   "id": "r046",
+   "request": "Say yes to the invitation from Dana",
+   "relevant": [
+    "mcp__gcal__respond_to_invitation"
+   ]
+  },
+  {
+   "id": "r047",
+   "request": "Make my weekly review happen every Friday",
+   "relevant": [
+    "mcp__gcal__create_recurring_event"
+   ]
+  },
+  {
+   "id": "r048",
+   "request": "Remind me ten minutes before the call",
+   "relevant": [
+    "mcp__gcal__set_reminder"
+   ]
+  },
+  {
+   "id": "r049",
+   "request": "Who is coming to the offsite?",
+   "relevant": [
+    "mcp__gcal__list_event_attendees"
+   ]
+  },
+  {
+   "id": "r050",
+   "request": "Let my assistant see my calendar",
+   "relevant": [
+    "mcp__gcal__share_calendar"
+   ]
+  },
+  {
+   "id": "r051",
+   "request": "Find the budget spreadsheet I was editing last week",
+   "relevant": [
+    "mcp__gdrive__search_files",
+    "mcp__gdrive__list_recent_files"
+   ]
+  },
+  {
+   "id": "r052",
+   "request": "Give Lee access to the proposal document",
+   "relevant": [
+    "mcp__gdrive__share_file"
+   ]
+  },
+  {
+   "id": "r053",
+   "request": "Turn this document into a PDF",
+   "relevant": [
+    "mcp__gdrive__export_as_pdf"
+   ]
+  },
+  {
+   "id": "r054",
+   "request": "How much cloud storage do I have left on Drive?",
+   "relevant": [
+    "mcp__gdrive__get_storage_quota"
+   ]
+  },
+  {
+   "id": "r055",
+   "request": "Who can currently open the quarterly plan file?",
+   "relevant": [
+    "mcp__gdrive__list_permissions"
+   ]
+  },
+  {
+   "id": "r056",
+   "request": "Bring back the file I threw away by accident on Drive",
+   "relevant": [
+    "mcp__gdrive__restore_file"
+   ]
+  },
+  {
+   "id": "r057",
+   "request": "Find the meeting notes page about the roadmap",
+   "relevant": [
+    "mcp__notion__search_pages",
+    "mcp__confluence__search_pages"
+   ]
+  },
+  {
+   "id": "r058",
+   "request": "Add a new entry to the reading list database",
+   "relevant": [
+    "mcp__notion__create_page"
+   ]
+  },
+  {
+   "id": "r059",
+   "request": "Show tasks in the Notion database due this week",
+   "relevant": [
+    "mcp__notion__query_database"
+   ]
+  },
+  {
+   "id": "r060",
+   "request": "Write the summary at the bottom of the project page in Notion",
+   "relevant": [
+    "mcp__notion__append_blocks"
+   ]
+  },
+  {
+   "id": "r061",
+   "request": "Make a duplicate of the template page in Notion",
+   "relevant": [
+    "mcp__notion__duplicate_page"
+   ]
+  },
+  {
+   "id": "r062",
+   "request": "Open a ticket for the checkout failure in Jira",
+   "relevant": [
+    "mcp__jira__create_ticket"
+   ]
+  },
+  {
+   "id": "r063",
+   "request": "Find all unresolved bugs assigned to me in Jira",
+   "relevant": [
+    "mcp__jira__search_tickets"
+   ]
+  },
+  {
+   "id": "r064",
+   "request": "Mark the ticket as done",
+   "relevant": [
+    "mcp__jira__transition_ticket"
+   ]
+  },
+  {
+   "id": "r065",
+   "request": "Put these tickets into the current sprint",
+   "relevant": [
+    "mcp__jira__add_to_sprint"
+   ]
+  },
+  {
+   "id": "r066",
+   "request": "Record two hours of work on the ticket",
+   "relevant": [
+    "mcp__jira__log_work"
+   ]
+  },
+  {
+   "id": "r067",
+   "request": "Say that this ticket is blocked by that one",
+   "relevant": [
+    "mcp__jira__link_tickets"
+   ]
+  },
+  {
+   "id": "r068",
+   "request": "Group the related stories under one big initiative in Jira",
+   "relevant": [
+    "mcp__jira__create_epic"
+   ]
+  },
+  {
+   "id": "r069",
+   "request": "Make the Jira issue more urgent",
+   "relevant": [
+    "mcp__jira__set_ticket_priority"
+   ]
+  },
+  {
+   "id": "r070",
+   "request": "What am I supposed to work on in Linear?",
+   "relevant": [
+    "mcp__linear__list_my_tasks"
+   ]
+  },
+  {
+   "id": "r071",
+   "request": "Estimate the story at five points in Linear",
+   "relevant": [
+    "mcp__linear__set_task_estimate"
+   ]
+  },
+  {
+   "id": "r072",
+   "request": "Post a progress note for the Linear project",
+   "relevant": [
+    "mcp__linear__create_roadmap_update"
+   ]
+  },
+  {
+   "id": "r073",
+   "request": "Tie the pull request to the Linear issue",
+   "relevant": [
+    "mcp__linear__link_pull_request"
+   ]
+  },
+  {
+   "id": "r074",
+   "request": "Tick off the Asana task",
+   "relevant": [
+    "mcp__asana__complete_task"
+   ]
+  },
+  {
+   "id": "r075",
+   "request": "Break the Asana task into smaller steps",
+   "relevant": [
+    "mcp__asana__add_subtask"
+   ]
+  },
+  {
+   "id": "r076",
+   "request": "Change when the Asana deliverable is due",
+   "relevant": [
+    "mcp__asana__set_due_date"
+   ]
+  },
+  {
+   "id": "r077",
+   "request": "How are our Asana project portfolios doing?",
+   "relevant": [
+    "mcp__asana__get_portfolio_status"
+   ]
+  },
+  {
+   "id": "r078",
+   "request": "Put the card in the done column on Trello",
+   "relevant": [
+    "mcp__trello__move_card"
+   ]
+  },
+  {
+   "id": "r079",
+   "request": "Add a to-do list inside the Trello card",
+   "relevant": [
+    "mcp__trello__add_checklist"
+   ]
+  },
+  {
+   "id": "r080",
+   "request": "Make a copy of the Trello card",
+   "relevant": [
+    "mcp__trello__copy_card"
+   ]
+  },
+  {
+   "id": "r081",
+   "request": "Start a new kanban board for the launch",
+   "relevant": [
+    "mcp__trello__create_board"
+   ]
+  },
+  {
+   "id": "r082",
+   "request": "Set up a new customer in Stripe",
+   "relevant": [
+    "mcp__stripe__create_customer"
+   ]
+  },
+  {
+   "id": "r083",
+   "request": "Give the customer their money back for the order",
+   "relevant": [
+    "mcp__stripe__create_refund",
+    "mcp__shopify__refund_order"
+   ]
+  },
+  {
+   "id": "r084",
+   "request": "Stop billing this customer every month",
+   "relevant": [
+    "mcp__stripe__cancel_subscription"
+   ]
+  },
+  {
+   "id": "r085",
+   "request": "How much money do we have available in Stripe?",
+   "relevant": [
+    "mcp__stripe__get_balance"
+   ]
+  },
+  {
+   "id": "r086",
+   "request": "Which customers contested a payment?",
+   "relevant": [
+    "mcp__stripe__list_disputes"
+   ]
+  },
+  {
+   "id": "r087",
+   "request": "Create a link where people can pay for the course",
+   "relevant": [
+    "mcp__stripe__create_payment_link"
+   ]
+  },
+  {
+   "id": "r088",
+   "request": "Nudge the client who has not paid the bill",
+   "relevant": [
+    "mcp__stripe__send_invoice_reminder"
+   ]
+  },
+  {
+   "id": "r089",
+   "request": "Charge a lower price with a promo code in Stripe",
+   "relevant": [
+    "mcp__stripe__create_coupon"
+   ]
+  },
+  {
+   "id": "r090",
+   "request": "What did we sell last week in our online store?",
+   "relevant": [
+    "mcp__shopify__get_sales_report"
+   ]
+  },
+  {
+   "id": "r091",
+   "request": "How many units of the blue shirt are left?",
+   "relevant": [
+    "mcp__shopify__update_inventory",
+    "mcp__shopify__list_products"
+   ]
+  },
+  {
+   "id": "r092",
+   "request": "Mark the package as shipped with the tracking number",
+   "relevant": [
+    "mcp__shopify__fulfill_order"
+   ]
+  },
+  {
+   "id": "r093",
+   "request": "Who left things in their basket without buying?",
+   "relevant": [
+    "mcp__shopify__list_abandoned_checkouts"
+   ]
+  },
+  {
+   "id": "r094",
+   "request": "Change what the mug costs in the shop",
+   "relevant": [
+    "mcp__shopify__update_product_price"
+   ]
+  },
+  {
+   "id": "r095",
+   "request": "Add a prospect we met at the conference to Salesforce",
+   "relevant": [
+    "mcp__salesforce__create_lead"
+   ]
+  },
+  {
+   "id": "r096",
+   "request": "Turn that qualified prospect into a customer account",
+   "relevant": [
+    "mcp__salesforce__convert_lead"
+   ]
+  },
+  {
+   "id": "r097",
+   "request": "How does the sales funnel look by stage?",
+   "relevant": [
+    "mcp__salesforce__get_pipeline_report"
+   ]
+  },
+  {
+   "id": "r098",
+   "request": "Note that I phoned the client this morning in Salesforce",
+   "relevant": [
+    "mcp__salesforce__log_call"
+   ]
+  },
+  {
+   "id": "r099",
+   "request": "What fields does the Opportunity object have in Salesforce?",
+   "relevant": [
+    "mcp__salesforce__describe_object"
+   ]
+  },
+  {
+   "id": "r100",
+   "request": "Combine the duplicate people entries in the CRM",
+   "relevant": [
+    "mcp__salesforce__merge_duplicate_contacts",
+    "mcp__hubspot__merge_contacts"
+   ]
+  },
+  {
+   "id": "r101",
+   "request": "Find the HubSpot contact with this email address",
+   "relevant": [
+    "mcp__hubspot__search_contacts"
+   ]
+  },
+  {
+   "id": "r102",
+   "request": "Send the monthly newsletter to subscribers in HubSpot",
+   "relevant": [
+    "mcp__hubspot__send_marketing_email"
+   ]
+  },
+  {
+   "id": "r103",
+   "request": "Which open deals do we have in HubSpot?",
+   "relevant": [
+    "mcp__hubspot__list_deals"
+   ]
+  },
+  {
+   "id": "r104",
+   "request": "Who filled in the signup form on HubSpot?",
+   "relevant": [
+    "mcp__hubspot__get_form_submissions"
+   ]
+  },
+  {
+   "id": "r105",
+   "request": "Add this person to the nurture automation in HubSpot",
+   "relevant": [
+    "mcp__hubspot__enroll_in_workflow"
+   ]
+  },
+  {
+   "id": "r106",
+   "request": "A customer wrote in asking for help with login on Zendesk",
+   "relevant": [
+    "mcp__zendesk__create_support_ticket"
+   ]
+  },
+  {
+   "id": "r107",
+   "request": "Reply to the customer on the Zendesk ticket",
+   "relevant": [
+    "mcp__zendesk__reply_to_ticket"
+   ]
+  },
+  {
+   "id": "r108",
+   "request": "Write a private remark for colleagues on the ticket",
+   "relevant": [
+    "mcp__zendesk__add_internal_note"
+   ]
+  },
+  {
+   "id": "r109",
+   "request": "Are we late on answering this customer ticket?",
+   "relevant": [
+    "mcp__zendesk__get_sla_status"
+   ]
+  },
+  {
+   "id": "r110",
+   "request": "How happy are our customers with support?",
+   "relevant": [
+    "mcp__zendesk__get_customer_satisfaction"
+   ]
+  },
+  {
+   "id": "r111",
+   "request": "Which table holds the order data in the database?",
+   "relevant": [
+    "mcp__postgres__list_tables",
+    "mcp__postgres__list_schemas"
+   ]
+  },
+  {
+   "id": "r112",
+   "request": "Why is this SQL statement slow?",
+   "relevant": [
+    "mcp__postgres__explain_query"
+   ]
+  },
+  {
+   "id": "r113",
+   "request": "How big is the events table?",
+   "relevant": [
+    "mcp__postgres__get_table_size"
+   ]
+  },
+  {
+   "id": "r114",
+   "request": "Take a snapshot of the whole database",
+   "relevant": [
+    "mcp__postgres__create_backup"
+   ]
+  },
+  {
+   "id": "r115",
+   "request": "Who is connected to the database right now?",
+   "relevant": [
+    "mcp__postgres__list_active_connections"
+   ]
+  },
+  {
+   "id": "r116",
+   "request": "Is the standby keeping up with the primary?",
+   "relevant": [
+    "mcp__postgres__get_replication_lag"
+   ]
+  },
+  {
+   "id": "r117",
+   "request": "Find all users in the collection who signed up this year in MongoDB",
+   "relevant": [
+    "mcp__mongodb__find_documents"
+   ]
+  },
+  {
+   "id": "r118",
+   "request": "How many records match the filter in MongoDB?",
+   "relevant": [
+    "mcp__mongodb__count_documents"
+   ]
+  },
+  {
+   "id": "r119",
+   "request": "Get rid of the whole collection in MongoDB",
+   "relevant": [
+    "mcp__mongodb__drop_collection"
+   ]
+  },
+  {
+   "id": "r120",
+   "request": "Look at a few random records from the Mongo collection",
+   "relevant": [
+    "mcp__mongodb__sample_documents"
+   ]
+  },
+  {
+   "id": "r121",
+   "request": "How long until this cache entry disappears?",
+   "relevant": [
+    "mcp__redis__get_ttl"
+   ]
+  },
+  {
+   "id": "r122",
+   "request": "Count one more visit in the cache",
+   "relevant": [
+    "mcp__redis__increment_counter"
+   ]
+  },
+  {
+   "id": "r123",
+   "request": "Wipe everything out of the cache database",
+   "relevant": [
+    "mcp__redis__flush_database"
+   ]
+  },
+  {
+   "id": "r124",
+   "request": "How much RAM is the cache using?",
+   "relevant": [
+    "mcp__redis__get_memory_usage"
+   ]
+  },
+  {
+   "id": "r125",
+   "request": "Make a temporary download link for the file in the bucket",
+   "relevant": [
+    "mcp__aws_s3__create_presigned_url"
+   ]
+  },
+  {
+   "id": "r126",
+   "request": "Which storage containers do we have in AWS?",
+   "relevant": [
+    "mcp__aws_s3__list_buckets"
+   ]
+  },
+  {
+   "id": "r127",
+   "request": "Automatically delete old files in the bucket after thirty days",
+   "relevant": [
+    "mcp__aws_s3__set_lifecycle_rule"
+   ]
+  },
+  {
+   "id": "r128",
+   "request": "Keep old versions of overwritten files in the bucket",
+   "relevant": [
+    "mcp__aws_s3__enable_versioning"
+   ]
+  },
+  {
+   "id": "r129",
+   "request": "Mirror this local directory to the cloud bucket",
+   "relevant": [
+    "mcp__aws_s3__sync_folder"
+   ]
+  },
+  {
+   "id": "r130",
+   "request": "What containers are running on this machine?",
+   "relevant": [
+    "mcp__docker__list_containers"
+   ]
+  },
+  {
+   "id": "r131",
+   "request": "Show the output of the web container",
+   "relevant": [
+    "mcp__docker__get_container_logs"
+   ]
+  },
+  {
+   "id": "r132",
+   "request": "Free up disk space by removing unused images and containers",
+   "relevant": [
+    "mcp__docker__prune_system"
+   ]
+  },
+  {
+   "id": "r133",
+   "request": "Which images do I have downloaded?",
+   "relevant": [
+    "mcp__docker__list_images"
+   ]
+  },
+  {
+   "id": "r134",
+   "request": "Open a shell command inside the running container",
+   "relevant": [
+    "mcp__docker__exec_in_container"
+   ]
+  },
+  {
+   "id": "r135",
+   "request": "Add two more copies of the API service in the cluster",
+   "relevant": [
+    "mcp__kubernetes__scale_deployment"
+   ]
+  },
+  {
+   "id": "r136",
+   "request": "Bounce all the web pods one at a time",
+   "relevant": [
+    "mcp__kubernetes__rollout_restart"
+   ]
+  },
+  {
+   "id": "r137",
+   "request": "The new version is broken, go back to the previous one in the cluster",
+   "relevant": [
+    "mcp__kubernetes__rollback_deployment"
+   ]
+  },
+  {
+   "id": "r138",
+   "request": "Which workloads are crashing in production?",
+   "relevant": [
+    "mcp__kubernetes__list_pods"
+   ]
+  },
+  {
+   "id": "r139",
+   "request": "Reach the database pod from my laptop",
+   "relevant": [
+    "mcp__kubernetes__port_forward"
+   ]
+  },
+  {
+   "id": "r140",
+   "request": "What exceptions are users hitting in the app?",
+   "relevant": [
+    "mcp__sentry__list_issues"
+   ]
+  },
+  {
+   "id": "r141",
+   "request": "Show me the stack trace for that crash",
+   "relevant": [
+    "mcp__sentry__get_issue_details"
+   ]
+  },
+  {
+   "id": "r142",
+   "request": "Stop getting alerts for this noisy error",
+   "relevant": [
+    "mcp__sentry__ignore_issue"
+   ]
+  },
+  {
+   "id": "r143",
+   "request": "Tell Sentry about the new build we deployed",
+   "relevant": [
+    "mcp__sentry__create_release"
+   ]
+  },
+  {
+   "id": "r144",
+   "request": "Silence the CPU alert while we do maintenance",
+   "relevant": [
+    "mcp__datadog__mute_monitor",
+    "mcp__datadog__create_downtime"
+   ]
+  },
+  {
+   "id": "r145",
+   "request": "Graph requests per second for the past day",
+   "relevant": [
+    "mcp__datadog__query_metrics"
+   ]
+  },
+  {
+   "id": "r146",
+   "request": "Find the log lines with timeout errors",
+   "relevant": [
+    "mcp__datadog__search_logs"
+   ]
+  },
+  {
+   "id": "r147",
+   "request": "Alert me when latency goes above 500ms",
+   "relevant": [
+    "mcp__datadog__create_monitor"
+   ]
+  },
+  {
+   "id": "r148",
+   "request": "Put on some relaxing jazz",
+   "relevant": [
+    "mcp__spotify__play_track",
+    "mcp__spotify__search_music"
+   ]
+  },
+  {
+   "id": "r149",
+   "request": "Next song please",
+   "relevant": [
+    "mcp__spotify__skip_to_next"
+   ]
+  },
+  {
+   "id": "r150",
+   "request": "Turn the music down",
+   "relevant": [
+    "mcp__spotify__set_volume"
+   ]
+  },
+  {
+   "id": "r151",
+   "request": "What song is this?",
+   "relevant": [
+    "mcp__spotify__get_current_track"
+   ]
+  },
+  {
+   "id": "r152",
+   "request": "Make a mix for my road trip",
+   "relevant": [
+    "mcp__spotify__create_playlist"
+   ]
+  },
+  {
+   "id": "r153",
+   "request": "Do I need an umbrella tomorrow?",
+   "relevant": [
+    "mcp__weather__get_forecast"
+   ]
+  },
+  {
+   "id": "r154",
+   "request": "How warm is it in Berlin right now?",
+   "relevant": [
+    "mcp__weather__get_current_weather"
+   ]
+  },
+  {
+   "id": "r155",
+   "request": "Is it safe to go jogging outside, how is the air?",
+   "relevant": [
+    "mcp__weather__get_air_quality"
+   ]
+  },
+  {
+   "id": "r156",
+   "request": "When does it get dark tonight?",
+   "relevant": [
+    "mcp__weather__get_sunrise_sunset"
+   ]
+  },
+  {
+   "id": "r157",
+   "request": "Is there a lot of snow at the ski resort?",
+   "relevant": [
+    "mcp__weather__get_snow_report"
+   ]
+  },
+  {
+   "id": "r158",
+   "request": "Give me the way from the airport to the hotel",
+   "relevant": [
+    "mcp__maps__get_directions"
+   ]
+  },
+  {
+   "id": "r159",
+   "request": "What is the latitude and longitude of this street address?",
+   "relevant": [
+    "mcp__maps__geocode_address"
+   ]
+  },
+  {
+   "id": "r160",
+   "request": "Find a coffee place near me",
+   "relevant": [
+    "mcp__maps__search_nearby_places"
+   ]
+  },
+  {
+   "id": "r161",
+   "request": "How long will the drive take with traffic?",
+   "relevant": [
+    "mcp__maps__get_travel_time"
+   ]
+  },
+  {
+   "id": "r162",
+   "request": "Where can I plug in my electric car?",
+   "relevant": [
+    "mcp__maps__find_charging_stations"
+   ]
+  },
+  {
+   "id": "r163",
+   "request": "Put the errands in the best order for driving",
+   "relevant": [
+    "mcp__maps__optimize_route"
+   ]
+  },
+  {
+   "id": "r164",
+   "request": "Text my wife that I will be late",
+   "relevant": [
+    "mcp__twilio__send_sms"
+   ]
+  },
+  {
+   "id": "r165",
+   "request": "Phone the customer and read out the appointment",
+   "relevant": [
+    "mcp__twilio__make_call"
+   ]
+  },
+  {
+   "id": "r166",
+   "request": "Verify that this phone number is real",
+   "relevant": [
+    "mcp__twilio__lookup_number",
+    "mcp__twilio__create_verification"
+   ]
+  },
+  {
+   "id": "r167",
+   "request": "How much credit is left on the telephony account?",
+   "relevant": [
+    "mcp__twilio__get_account_balance"
+   ]
+  },
+  {
+   "id": "r168",
+   "request": "Set up a video call with the team on Monday",
+   "relevant": [
+    "mcp__zoom__create_meeting"
+   ]
+  },
+  {
+   "id": "r169",
+   "request": "Where is the recording of yesterday's call?",
+   "relevant": [
+    "mcp__zoom__get_meeting_recording"
+   ]
+  },
+  {
+   "id": "r170",
+   "request": "Get the words that were said in last week's meeting",
+   "relevant": [
+    "mcp__zoom__get_meeting_transcript"
+   ]
+  },
+  {
+   "id": "r171",
+   "request": "Turn on the lobby so guests wait before joining",
+   "relevant": [
+    "mcp__zoom__set_waiting_room"
+   ]
+  },
+  {
+   "id": "r172",
+   "request": "Download the design as an image",
+   "relevant": [
+    "mcp__figma__export_node_image"
+   ]
+  },
+  {
+   "id": "r173",
+   "request": "What colors and fonts does the design file define?",
+   "relevant": [
+    "mcp__figma__get_styles",
+    "mcp__figma__get_variables"
+   ]
+  },
+  {
+   "id": "r174",
+   "request": "Reply to feedback on the mockup",
+   "relevant": [
+    "mcp__figma__post_comment"
+   ]
+  },
+  {
+   "id": "r175",
+   "request": "Add a new row to the customer tracking table in Airtable",
+   "relevant": [
+    "mcp__airtable__create_record"
+   ]
+  },
+  {
+   "id": "r176",
+   "request": "Which fields does the table have in Airtable?",
+   "relevant": [
+    "mcp__airtable__get_table_schema"
+   ]
+  },
+  {
+   "id": "r177",
+   "request": "Give me the Dropbox link to share the folder",
+   "relevant": [
+    "mcp__dropbox__create_shared_link"
+   ]
+  },
+  {
+   "id": "r178",
+   "request": "Go back to yesterday's version of the file in Dropbox",
+   "relevant": [
+    "mcp__dropbox__restore_revision"
+   ]
+  },
+  {
+   "id": "r179",
+   "request": "How many subscribers does the channel have?",
+   "relevant": [
+    "mcp__youtube__get_channel_stats"
+   ]
+  },
+  {
+   "id": "r180",
+   "request": "What does the video say? get the subtitles",
+   "relevant": [
+    "mcp__youtube__get_transcript"
+   ]
+  },
+  {
+   "id": "r181",
+   "request": "Publish the clip I recorded",
+   "relevant": [
+    "mcp__youtube__upload_video"
+   ]
+  },
+  {
+   "id": "r182",
+   "request": "Who is on call tonight?",
+   "relevant": [
+    "mcp__pagerduty__get_oncall"
+   ]
+  },
+  {
+   "id": "r183",
+   "request": "I will take this alert, stop paging others",
+   "relevant": [
+    "mcp__pagerduty__acknowledge_incident"
+   ]
+  },
+  {
+   "id": "r184",
+   "request": "Cover my shift temporarily",
+   "relevant": [
+    "mcp__pagerduty__create_override"
+   ]
+  },
+  {
+   "id": "r185",
+   "request": "Show the earlier revisions of the wiki page",
+   "relevant": [
+    "mcp__confluence__get_page_history"
+   ]
+  },
+  {
+   "id": "r186",
+   "request": "Preview what infrastructure changes would happen",
+   "relevant": [
+    "mcp__terraform__plan_changes"
+   ]
+  },
+  {
+   "id": "r187",
+   "request": "Has anyone modified the servers by hand outside of code?",
+   "relevant": [
+    "mcp__terraform__show_drift"
+   ]
+  },
+  {
+   "id": "r188",
+   "request": "Bring an existing server under infrastructure code management",
+   "relevant": [
+    "mcp__terraform__import_resource"
+   ]
+  }
+ ]
+}

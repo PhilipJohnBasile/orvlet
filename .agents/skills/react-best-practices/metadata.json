@@ -1,0 +1,10 @@
+{
+  "version": "1.0.0",
+  "organization": "Orvlet",
+  "date": "November 2026",
+  "abstract": "Orvlet-authored React and Next.js performance guidance for agents: request waterfalls, bundle size, render frequency, lists, caching, media and measurement. Original content, no vendored third-party text.",
+  "references": [
+    "https://react.dev",
+    "https://nextjs.org"
+  ]
+}

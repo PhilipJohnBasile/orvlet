@@ -1,0 +1,12 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "outDir": "out",
+    "rootDir": "src",
+    "lib": ["es2025"]
+  },
+  "include": ["src/main", "src/scheduler/schedulerProtocol.ts"],
+  // main directly dependent shared and services; After the removal, desktop The sub-projects can also be stable reuse of upward declaration products.
+  "references": [{ "path": "../shared" }, { "path": "../services" }]
+}

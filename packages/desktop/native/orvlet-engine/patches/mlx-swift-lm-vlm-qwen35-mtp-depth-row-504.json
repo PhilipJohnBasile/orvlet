@@ -1,0 +1,48 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/Models/Qwen35MTP.swift",
+  "beforeSha256": "0a87357cee9d22b2b7f53af650e94eaff794d7a0573885b42f8e824acd2b4dff",
+  "afterSha256": "8d860850e845614a1a0e0d29bf3a19363a71be7bd7a26d8b6aaf88c2b84c5c56",
+  "patch": "mlx-swift-lm-vlm-qwen35-mtp-depth-row-504.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "0a87357cee9d22b2b7f53af650e94eaff794d7a0573885b42f8e824acd2b4dff",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-vlm-qwen35-mtp-depth-row-504.patch",
+          "afterSha256": "78b658a2cd9c5f2d46ae53d19c3176d72a73f94ef7c6ae6b1c38bbe3c0b1d88c"
+        },
+        {
+          "patch": "mlx-swift-lm-vlm-mtp-draft-vocabulary-qwen35-row-2240.patch",
+          "afterSha256": "2bb261029cf7efe20111c9cea3c49193825aabfee353aad294302c3f2420686d"
+        },
+        {
+          "patch": "mlx-swift-lm-vlm-mtp-target-source-row-2978.patch",
+          "afterSha256": "8d860850e845614a1a0e0d29bf3a19363a71be7bd7a26d8b6aaf88c2b84c5c56"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "78b658a2cd9c5f2d46ae53d19c3176d72a73f94ef7c6ae6b1c38bbe3c0b1d88c",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-vlm-mtp-draft-vocabulary-qwen35-row-2240.patch",
+          "afterSha256": "2bb261029cf7efe20111c9cea3c49193825aabfee353aad294302c3f2420686d"
+        },
+        {
+          "patch": "mlx-swift-lm-vlm-mtp-target-source-row-2978.patch",
+          "afterSha256": "8d860850e845614a1a0e0d29bf3a19363a71be7bd7a26d8b6aaf88c2b84c5c56"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "2bb261029cf7efe20111c9cea3c49193825aabfee353aad294302c3f2420686d",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-vlm-mtp-target-source-row-2978.patch",
+          "afterSha256": "8d860850e845614a1a0e0d29bf3a19363a71be7bd7a26d8b6aaf88c2b84c5c56"
+        }
+      ]
+    }
+  ]
+}

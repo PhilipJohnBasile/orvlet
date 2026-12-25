@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": "src",
+    "lib": ["ES2022"]
+  },
+  "include": ["src"],
+  // server At the same time directly import and shared / services / client / rpc.
+  // beforehand references Uncomplete, when building will return along the package entrance to catch the source code, causing rpc The errors are repeatedly increased.
+  "references": [
+    { "path": "../shared" },
+    { "path": "../services" },
+    { "path": "../client" },
+    { "path": "../rpc" }
+  ]
+}

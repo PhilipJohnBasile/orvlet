@@ -1,0 +1,36 @@
+event: response.created
+data: {"type":"response.created","response":{"id":"resp_rSURlV954JThZUlYwrkt9NFQIbVQt4PH","object":"response","status":"in_progress"}}
+
+event: response.in_progress
+data: {"type":"response.in_progress","response":{"id":"resp_rSURlV954JThZUlYwrkt9NFQIbVQt4PH","object":"response","status":"in_progress"}}
+
+event: response.output_item.added
+data: {"type":"response.output_item.added","item":{"id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE","arguments":"","call_id":"call_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE","name":"get_weather","type":"function_call","status":"in_progress"}}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":"{","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":"\"","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":"city","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":"\":","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":" \"","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":"Paris","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.function_call_arguments.delta
+data: {"type":"response.function_call_arguments.delta","delta":"\"}","item_id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE"}
+
+event: response.output_item.done
+data: {"type":"response.output_item.done","item":{"id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE","type":"function_call","status":"completed","arguments":"{\"city\": \"Paris\"}","call_id":"call_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE","name":"get_weather"}}
+
+event: response.completed
+data: {"type":"response.completed","response":{"id":"resp_rSURlV954JThZUlYwrkt9NFQIbVQt4PH","object":"response","created_at":1791993179,"status":"completed","model":"Qwen3-0.6B-Q4_K_M.gguf","output":[{"id":"fc_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE","type":"function_call","status":"completed","arguments":"{\"city\": \"Paris\"}","call_id":"call_ON71lM4qnFpbeRvGMuXsif7dj86T5nZE","name":"get_weather"}],"usage":{"input_tokens":170,"output_tokens":20,"total_tokens":190,"input_tokens_details":{"cached_tokens":0}}},"timings":{"cache_n":0,"prompt_n":170,"prompt_ms":382.287,"prompt_per_token_ms":2.2487470588235294,"prompt_per_second":444.6920768951076,"predicted_n":20,"predicted_ms":112.882,"predicted_per_token_ms":5.941157894736842,"predicted_per_second":168.31735794900868}}
+

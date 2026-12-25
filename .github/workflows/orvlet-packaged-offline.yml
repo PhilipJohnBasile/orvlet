@@ -1,0 +1,240 @@
+name: Orvlet packaged offline qualification
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  packaged-offline:
+    # NOTE: packages/desktop/electron-builder.config.js sets mac.minimumSystemVersion = "27.0".
+    # GitHub-hosted Apple Silicon runners currently provide macos-15; the explicit arm64 + OS
+    # preflight step below fails loudly when the runner cannot satisfy LSMinimumSystemVersion
+    # instead of failing silently or reporting a false pass. Switch to a macOS 27+ arm64 runner
+    # once available.
+    runs-on: macos-15
+    timeout-minutes: 45
+    env:
+      NODE_OPTIONS: --max-old-space-size=4096
+      RAYON_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26.12.0
+      - name: Preflight Apple Silicon architecture and macOS minimum version
+        run: |
+          mkdir -p /tmp/orvlet-packaged-evidence
+          node --input-type=module - <<'EOF'
+          import { execFileSync } from "node:child_process";
+          import { readFileSync, writeFileSync } from "node:fs";
+
+          const osName = execFileSync("uname", ["-s"], { encoding: "utf8" }).trim();
+          const arch = execFileSync("uname", ["-m"], { encoding: "utf8" }).trim();
+          const runnerVersion = execFileSync("sw_vers", ["-productVersion"], { encoding: "utf8" }).trim();
+          const builderConfig = readFileSync("packages/desktop/electron-builder.config.js", "utf8");
+          const minMatch = builderConfig.match(/minimumSystemVersion\s*:\s*["']([^"']+)["']/u);
+          if (!minMatch) {
+            throw new Error("Could not read mac.minimumSystemVersion from packages/desktop/electron-builder.config.js");
+          }
+          const requiredMin = minMatch[1];
+          const parseVer = (v) => v.split(".").map((part) => Number.parseInt(part, 10) || 0);
+          const compareVer = (a, b) => {
+            const pa = parseVer(a);
+            const pb = parseVer(b);
+            for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+              const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+              if (diff !== 0) return diff;
+            }
+            return 0;
+          };
+          const archOk = osName === "Darwin" && arch === "arm64";
+          const osOk = compareVer(runnerVersion, requiredMin) >= 0;
+          const receipt = {
+            os: osName,
+            arch,
+            runnerMacOSVersion: runnerVersion,
+            requiredMinimumSystemVersion: requiredMin,
+            checkedFrom: "packages/desktop/electron-builder.config.js",
+            archOk,
+            osOk,
+            compatible: archOk && osOk,
+          };
+          writeFileSync("/tmp/orvlet-packaged-evidence/preflight.json", `${JSON.stringify(receipt, null, 2)}\n`);
+          console.log(JSON.stringify(receipt, null, 2));
+          if (!archOk) {
+            console.error(`FAIL: Packaged offline qualification requires Darwin arm64 (Apple Silicon), got ${osName} ${arch}.`);
+            process.exit(1);
+          }
+          if (!osOk) {
+            console.error(
+              `FAIL: Runner macOS ${runnerVersion} (${arch}) does not satisfy packaged LSMinimumSystemVersion ${requiredMin} ` +
+              `(from packages/desktop/electron-builder.config.js). Select a macOS ${requiredMin}+ Apple Silicon runner before qualifying.`,
+            );
+            process.exit(1);
+          }
+          EOF
+      - run: npm install --global pnpm@10.33.2
+      - name: Install pinned dependencies and native test support
+        run: pnpm install --frozen-lockfile
+      - name: Verify proof integrity before packaging
+        run: node scripts/check-proof-integrity-ci.mjs --mutants-only --json
+      - name: Prepare local runtime and build production application
+        env:
+          ORVLET_ENV: production
+          ORVLET_SKIP_REMOTE_ASSETS: '1'
+        run: |
+          mkdir -p /tmp/orvlet-packaged-evidence
+          git rev-parse HEAD > /tmp/orvlet-packaged-evidence/source-commit.txt
+          set -o pipefail
+          pnpm --filter @orvlet/desktop prepare:runtime-assets 2>&1 | tee /tmp/orvlet-packaged-evidence/runtime-build.log
+          pnpm --filter @orvlet/desktop build:no-runtime-assets 2>&1 | tee /tmp/orvlet-packaged-evidence/desktop-build.log
+      - name: Build distributable directory with product packaging configuration
+        env:
+          ORVLET_ENV: production
+          ORVLET_PREVIEW_IDENTITY: '1'
+          ORVLET_MAC_ADHOC_PREVIEW: '1'
+          ORVLET_SKIP_REMOTE_ASSETS: '1'
+          ORVLET_DESKTOP_DIST_DIR: /tmp/orvlet-macos-package
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: |
+          set -o pipefail
+          pnpm bundle:desktop -- --os mac --arch arm64 --skip-prepare --skip-build 2>&1 | tee /tmp/orvlet-packaged-evidence/package.log
+      - name: Verify packaged Info.plist LSMinimumSystemVersion and process-level offline sandbox
+        env:
+          ORVLET_PACKAGED_APP: /tmp/orvlet-macos-package/mac-arm64/Orvlet Preview.app
+          ORVLET_EGRESS_SANDBOX_PROFILE: /tmp/orvlet-packaged-evidence/offline-egress.sb
+          ORVLET_EGRESS_SANDBOX_RECEIPT: /tmp/orvlet-packaged-evidence/egress-sandbox-probe.json
+        run: |
+          set -euo pipefail
+          # Verify the actual packaged bundle's LSMinimumSystemVersion against this runner's macOS version.
+          node --input-type=module - <<'EOF'
+          import { execFileSync } from "node:child_process";
+          import { writeFileSync } from "node:fs";
+
+          const plistPath = `${process.env.ORVLET_PACKAGED_APP}/Contents/Info.plist`;
+          const runnerVersion = execFileSync("sw_vers", ["-productVersion"], { encoding: "utf8" }).trim();
+          const arch = execFileSync("uname", ["-m"], { encoding: "utf8" }).trim();
+          const plistMin = execFileSync(
+            "/usr/libexec/PlistBuddy",
+            ["-c", "Print :LSMinimumSystemVersion", plistPath],
+            { encoding: "utf8" },
+          ).trim();
+          const parseVer = (v) => v.split(".").map((part) => Number.parseInt(part, 10) || 0);
+          const compareVer = (a, b) => {
+            const pa = parseVer(a);
+            const pb = parseVer(b);
+            for (let i = 0; i < Math.max(pa.length, pb.length); i += 1) {
+              const diff = (pa[i] ?? 0) - (pb[i] ?? 0);
+              if (diff !== 0) return diff;
+            }
+            return 0;
+          };
+          const compatible = arch === "arm64" && compareVer(runnerVersion, plistMin) >= 0;
+          const receipt = { plistPath, arch, runnerMacOSVersion: runnerVersion, lsMinimumSystemVersion: plistMin, compatible };
+          writeFileSync("/tmp/orvlet-packaged-evidence/packaged-info-plist-preflight.json", `${JSON.stringify(receipt, null, 2)}\n`);
+          if (!compatible) {
+            console.error(`FAIL: Runner macOS ${runnerVersion} (${arch}) cannot launch packaged app requiring LSMinimumSystemVersion ${plistMin}.`);
+            process.exit(1);
+          }
+          EOF
+
+          # macOS Seatbelt SBPL: (remote ip "localhost:*") allows both 127.0.0.1 and ::1 loopback
+          # (explicit IP literals are rejected by sandbox-exec). Allow local unix sockets for IPC
+          # while denying /private/var/run/mDNSResponder to block external DNS resolution leaks.
+          cat > "$ORVLET_EGRESS_SANDBOX_PROFILE" <<'SBPL'
+          (version 1)
+          (allow default)
+          (deny network-outbound)
+          (allow network-outbound (remote ip "localhost:*"))
+          (allow network-outbound (remote unix-socket))
+          (deny network-outbound (remote unix-socket (path-literal "/private/var/run/mDNSResponder")))
+          SBPL
+
+          # Independent pre-launch probe inside the exact sandbox profile proving external egress
+          # (IP and DNS) is blocked while IPv4 + IPv6 loopback succeed.
+          /usr/bin/sandbox-exec -f "$ORVLET_EGRESS_SANDBOX_PROFILE" node --input-type=module - <<'EOF'
+          import assert from "node:assert/strict";
+          import dns from "node:dns/promises";
+          import http from "node:http";
+          import net from "node:net";
+          import { writeFileSync } from "node:fs";
+
+          const checkLoopback = (host) => new Promise((resolve, reject) => {
+            const server = http.createServer((_req, res) => { res.writeHead(200); res.end("ok"); });
+            server.on("error", reject);
+            server.listen(0, host, () => {
+              const addr = server.address();
+              const urlHost = host.includes(":") ? `[${host}]` : host;
+              http.get(`http://${urlHost}:${addr.port}/`, (res) => {
+                let body = "";
+                res.on("data", (chunk) => { body += chunk; });
+                res.on("end", () => { server.close(() => resolve(body === "ok")); });
+              }).on("error", (err) => { server.close(() => reject(err)); });
+            });
+          });
+
+          const checkExternalIpBlocked = () => new Promise((resolve) => {
+            const sock = net.connect({ host: "1.1.1.1", port: 443, timeout: 3000 });
+            sock.on("connect", () => { sock.destroy(); resolve({ blocked: false, error: null }); });
+            sock.on("timeout", () => { sock.destroy(); resolve({ blocked: false, error: "ETIMEDOUT" }); });
+            sock.on("error", (err) => { resolve({ blocked: true, error: err.code || err.message }); });
+          });
+
+          const checkExternalDnsBlocked = async () => {
+            try {
+              const result = await dns.lookup("example.com");
+              return { blocked: false, address: result.address, error: null };
+            } catch (err) {
+              return { blocked: true, address: null, error: err.code || err.message };
+            }
+          };
+
+          const loopbackV4 = await checkLoopback("127.0.0.1");
+          const loopbackV6 = await checkLoopback("::1");
+          const externalIp = await checkExternalIpBlocked();
+          const externalDns = await checkExternalDnsBlocked();
+          const receipt = {
+            mechanism: "macos-sandbox-exec",
+            profilePath: process.env.ORVLET_EGRESS_SANDBOX_PROFILE,
+            loopbackV4,
+            loopbackV6,
+            externalIpBlocked: externalIp.blocked,
+            externalIpError: externalIp.error,
+            externalDnsBlocked: externalDns.blocked,
+            externalDnsError: externalDns.error,
+          };
+          writeFileSync(process.env.ORVLET_EGRESS_SANDBOX_RECEIPT, `${JSON.stringify(receipt, null, 2)}\n`);
+          console.log(JSON.stringify(receipt, null, 2));
+          assert.equal(loopbackV4, true, "IPv4 loopback must succeed inside offline sandbox");
+          assert.equal(loopbackV6, true, "IPv6 loopback must succeed inside offline sandbox");
+          assert.equal(externalIp.blocked, true, "Outbound external IP egress must be blocked by sandbox-exec");
+          assert.equal(externalDns.blocked, true, "Outbound external DNS must be blocked by sandbox-exec");
+          EOF
+      - name: Run first launch and reopening smoke verification under offline sandbox
+        env:
+          ORVLET_PACKAGED_EXECUTABLE: /tmp/orvlet-macos-package/mac-arm64/Orvlet Preview.app/Contents/MacOS/Orvlet Preview
+          ORVLET_SMOKE_OUTPUT: /tmp/orvlet-packaged-evidence
+          ORVLET_EGRESS_SANDBOX_PROFILE: /tmp/orvlet-packaged-evidence/offline-egress.sb
+          ORVLET_EGRESS_SANDBOX_RECEIPT: /tmp/orvlet-packaged-evidence/egress-sandbox-probe.json
+        run: |
+          set -o pipefail
+          export ORVLET_SOURCE_COMMIT="$(git rev-parse HEAD)"
+          test -x "$ORVLET_PACKAGED_EXECUTABLE"
+          /usr/bin/sandbox-exec -f "$ORVLET_EGRESS_SANDBOX_PROFILE" \
+            node tests/orvlet-packaged-smoke.mjs 2>&1 | tee /tmp/orvlet-packaged-evidence/smoke-run.log
+      - name: Collect exact qualification evidence
+        if: always()
+        run: |
+          find /tmp/orvlet-packaged-evidence -type f -not -path '*/isolated-home/*'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: orvlet-packaged-offline-evidence-${{ github.run_id }}
+          path: |
+            /tmp/orvlet-packaged-evidence/*.log
+            /tmp/orvlet-packaged-evidence/*.json
+            /tmp/orvlet-packaged-evidence/*.txt
+            /tmp/orvlet-packaged-evidence/*.png
+            /tmp/orvlet-packaged-evidence/*.sb
+          retention-days: 14

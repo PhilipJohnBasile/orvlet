@@ -1,0 +1,126 @@
+--- a/Libraries/MLXLMCommon/Load.swift
++++ b/Libraries/MLXLMCommon/Load.swift
+@@ -206,9 +206,10 @@
+ /// allocation. One open per work item therefore cloned the file and copied all of its
+ /// misaligned tensors once per item: 14 times, 54.7 GB read and a 54.4 GB MLX peak for the
+ /// 3.9 GB OLMoE-1B-7B 4-bit file.
+-func loadWeightArrays(urls: [URL]) throws -> (
++func loadWeightArrays(urls: [URL], skip: (@Sendable (String) -> Bool)? = nil) throws -> (
+     weights: [String: MLXArray], metadata: [String: String]
+ ) {
++    let skipped = OrvletSkippedTensorShapes()
+     struct WorkItem {
+         let file: Int
+         let url: URL
+@@ -253,7 +254,10 @@
+     let opened = OpenedWeightFiles(fileCount: urls.count)
+     DispatchQueue.concurrentPerform(iterations: urls.count) { file in
+         do {
+-            let load = try loadArraysAndMetadata(url: urls[file], stream: .gpu)
++            var load = try loadArraysAndMetadata(url: urls[file], stream: .gpu)
++            // Orvlet (row 1547): drop skipped tensors here, so their mapped buffers are released
++            // with this file's load instead of being held with every other file's.
++            if let skip { load.0 = skipped.drop(load.0, skip: skip) }
+             if orvletMaterialized(load.0) { opened.store(file: file, load) }
+         } catch {
+             state.record(error: error)
+@@ -262,8 +266,9 @@
+     DispatchQueue.concurrentPerform(iterations: items.count) { index in
+         let item = items[index]
+         do {
+-            let (all, metadata) = try opened.load(file: item.file)
++            var (all, metadata) = try opened.load(file: item.file)
+                 ?? loadArraysAndMetadata(url: item.url, stream: .gpu)
++            if let skip { all = skipped.drop(all, skip: skip) }
+ 
+             var selected = [String: MLXArray]()
+             if let names = item.names {
+@@ -281,7 +286,77 @@
+             state.record(error: error)
+         }
+     }
+-    return try state.result()
++    var result = try state.result()
++    for (name, placeholder) in skipped.placeholders() where result.weights[name] == nil {
++        result.weights[name] = placeholder
++    }
++    return result
++}
++
++/// Orvlet (row 1547): tensors a streaming load serves from its own store instead of the mapped
++/// checkpoint. The engine registers a predicate for a model directory before the load and removes
++/// it after; `loadWeights` drops the matching tensors as each file is opened and puts a
++/// copy-free broadcast zero of the same shape and type in their place, so strict shape checks
++/// still pass and no skipped tensor outlives its own file's load.
++/// `orvletSkippedWeightsRevision` makes an unpatched checkout fail to compile.
++public let orvletSkippedWeightsRevision = 1
++
++public enum OrvletSkippedWeights {
++    private final class Registry: @unchecked Sendable {
++        let lock = NSLock()
++        var byDirectory: [String: @Sendable (String) -> Bool] = [:]
++    }
++    private static let registry = Registry()
++
++    private static func key(_ directory: URL) -> String {
++        directory.standardizedFileURL.resolvingSymlinksInPath().path
++    }
++
++    public static func register(directory: URL, skip: @escaping @Sendable (String) -> Bool) {
++        registry.lock.lock()
++        defer { registry.lock.unlock() }
++        registry.byDirectory[key(directory)] = skip
++    }
++
++    public static func unregister(directory: URL) {
++        registry.lock.lock()
++        defer { registry.lock.unlock() }
++        registry.byDirectory[key(directory)] = nil
++    }
++
++    public static func predicate(for directory: URL) -> (@Sendable (String) -> Bool)? {
++        registry.lock.lock()
++        defer { registry.lock.unlock() }
++        return registry.byDirectory[key(directory)]
++    }
++}
++
++/// The shape and type of every skipped tensor, for its placeholder.
++private final class OrvletSkippedTensorShapes: @unchecked Sendable {
++    private let lock = NSLock()
++    private var shapes: [String: ([Int], DType)] = [:]
++
++    func drop(_ arrays: [String: MLXArray], skip: (String) -> Bool) -> [String: MLXArray] {
++        var kept = [String: MLXArray]()
++        var dropped = [String: ([Int], DType)]()
++        for (name, array) in arrays {
++            if skip(name) { dropped[name] = (array.shape, array.dtype) } else { kept[name] = array }
++        }
++        if !dropped.isEmpty {
++            lock.lock()
++            shapes.merge(dropped) { first, _ in first }
++            lock.unlock()
++        }
++        return kept
++    }
++
++    func placeholders() -> [String: MLXArray] {
++        lock.lock()
++        defer { lock.unlock() }
++        return shapes.mapValues { entry in
++            broadcast(MLXArray.zeros([1], dtype: entry.1), to: entry.0)
++        }
++    }
+ }
+ 
+ private struct SafetensorsIndex: Decodable {
+@@ -445,7 +520,8 @@
+         in: modelDirectory,
+         selection: weightFileSelection,
+         additionalFiles: additionalFiles ?? [])
+-    (weights, metadata) = try loadWeightArrays(urls: weightURLs)
++    (weights, metadata) = try loadWeightArrays(
++        urls: weightURLs, skip: OrvletSkippedWeights.predicate(for: modelDirectory))
+ 
+     // per-model cleanup (models can inspect metadata to customize behavior)
+     weights = model.sanitize(weights: weights, metadata: metadata)

@@ -1,0 +1,19 @@
+{
+ "row": 2255,
+ "frozen": "2026-10-29",
+ "note": "Renderings where the engine's pinned swift-jinja and the Hugging Face reference renderer (jinja2) are not byte-identical. Every pair in the corpus is compared; a pair that diverges without an entry here fails the test, and an entry that stops diverging fails it too, so a declaration cannot rot. The receipt for row 2255 lists the mismatch count found before the corpus adopted the engine's source pipeline (34 pairs: object key order) alongside these declarations.",
+ "divergences": [
+  {
+   "model": "HuggingFaceTB--SmolVLM-256M-Instruct",
+   "case": "tool-call-and-result",
+   "kind": "reference-refused",
+   "reason": "This template indexes message content as a list of parts (`message['content'][0]['type']`), and the corpus's assistant tool-call turn carries an empty string content. jinja2 raises UndefinedError: str object has no element 0 and the reference renderer refuses; swift-jinja evaluates the same expression and the engine renders 154 bytes. The engine is the more permissive of the two on this template: it does not refuse a conversation the Hugging Face renderer rejects. Reported for follow-up (a chat request to this model with an empty assistant content would be accepted locally and refused by the reference implementation)."
+  },
+  {
+   "model": "mlx-community--Llama-Guard-3-1B-chat-mlx-4bit",
+   "case": "user-first-conversation",
+   "kind": "bytes-differ",
+   "reason": "The shipped in-memory repair for Meta's published Llama Guard 3 template (ChatTemplateRepairs, specs/meta-open-models.md) is deliberately not byte-identical to jinja2 on this conversation. The published template reads each message as a list of {type, text} parts (`message['content'] | selectattr('type', 'equalto', 'text')`), and the engine passes text content as a string: jinja2 filters every character out and the reference render drops the whole conversation body (reference: `...<BEGIN CONVERSATION>\\n\\n<END CONVERSATION>...`), while the repair wraps a string content as one text part so the classifier sees the conversation (engine: `...<BEGIN CONVERSATION>\\n\\nUser: Name one local-first design rule....`). The repair is required for the model to work at all — without it swift-jinja also refuses the template's `messages|length % 2` — and it is the one divergence here that is a shipped product decision rather than an implementation gap. Recorded for visibility: the reference implementation of this published template produces an empty conversation for plain text content."
+  }
+ ]
+}

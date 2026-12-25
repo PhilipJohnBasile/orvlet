@@ -1,0 +1,8 @@
+{
+  "name": "browser-use",
+  "version": "0.5.1",
+  "description": "Built-in browser automation for Orvlet's embedded browser and headless Chrome: open, navigate, inspect, click, type, screenshot, record videos, and verify web pages.",
+  "author": { "name": "Orvlet", "url": "https://github.com/PhilipJohnBasile/Orvlet" },
+  "license": "MIT",
+  "skills": "skills"
+}

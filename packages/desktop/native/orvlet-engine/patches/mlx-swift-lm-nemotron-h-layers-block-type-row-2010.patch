@@ -1,0 +1,35 @@
+Nemotron 3.5 checkpoints (rows 2010/1945) ship layers_block_type instead of hybrid_override_pattern; derive the pattern from it.
+--- a/Libraries/MLXLLM/Models/NemotronH.swift
++++ b/Libraries/MLXLLM/Models/NemotronH.swift
+@@ -868,6 +868,8 @@
+         case timeStepLimitMin = "time_step_limit_min"
+         case timeStepLimitMax = "time_step_limit_max"
+     }
++
++    private enum LayersBlockTypeKey: String, CodingKey { case layersBlockType = "layers_block_type" }
+ 
+     public init(from decoder: Decoder) throws {
+         let container = try decoder.container(keyedBy: CodingKeys.self)
+@@ -914,6 +916,22 @@
+             [String].self, forKey: .hybridOverridePattern)
+         {
+             hybridOverridePattern = patternArray.joined()
++        } else if let blockTypes = try? decoder.container(keyedBy: LayersBlockTypeKey.self).decode([String].self, forKey: .layersBlockType) {
++            // Nemotron 3.5 checkpoints name each layer instead of shipping the compact pattern.
++            var pattern = ""
++            for blockType in blockTypes {
++                switch blockType {
++                case "mamba": pattern += "M"
++                case "moe": pattern += "E"
++                case "attention": pattern += "*"
++                case "mlp": pattern += "-"
++                default:
++                    throw DecodingError.dataCorruptedError(
++                        forKey: .hybridOverridePattern, in: container,
++                        debugDescription: "unknown layers_block_type entry \(blockType)")
++                }
++            }
++            hybridOverridePattern = pattern
+         } else {
+             throw DecodingError.dataCorruptedError(
+                 forKey: .hybridOverridePattern, in: container,

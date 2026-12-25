@@ -1,0 +1,11 @@
+# Local Host performance benchmarks
+
+Each iteration owns a new temporary state directory. Copy only benchmark fixtures, reject links and discard the directory after shutdown. A deterministic scripted provider should drive startup, concurrent tasks, turn latency, large-thread open, reconnect and forge/thread churn without network or model execution.
+
+Record monotonic latency, host and child RSS, CPU time, event-loop delay percentiles (50, 95 and 99) and observed GC pauses. Metrics explicitly track concurrent active tasks latency (`concurrentActiveTasksMs`), forge remote churn latency (`forgeChurnMs`), and soak-duration (`soakDurationMs`). During `--mode soak`, compute drift metrics comparing first-half versus second-half mean RSS bytes and event-loop p95 latency. Compare paired repetitions on the same machine. The relative A/A noise floor is the largest paired absolute fractional change. Flag increases over both ten percent and the measured noise floor. Soak runs retain each iteration for trend analysis.
+
+The CLI accepts --mode aa, ab or soak. Use --iterations to select paired samples or soak repetitions, --state for a fixture directory, --out for benchmark.json, --summary for human-readable Markdown summary reporting, and --json for compact stdout. When --summary is passed, write summary.md alongside benchmark.json if --out is set, and output the Markdown summary table to stdout when not suppressed by --json. A/B reads --baseline and --candidate reports and exits with status 1 on regression. Each measurement includes module initialization in startup time and has a
+60-second process deadline. Provider startup and the subsequent scripted exchanges
+have their own ten-second deadlines so a slow cold import cannot use up the time
+reserved for RPC. Use a single TypeScript loader per measurement so the client
+and server share their common module graph. Each measurement runs a fresh Node process with the Local Host stdio server, a benchmark service collection, in-memory duplex streams and a child scripted provider. Concurrent turns cross the RPC boundary. Reconnect replaces both RPC endpoints. Churn parses forge remotes and creates and deletes synthetic thread records. The large-thread fixture contains 4,096 turns. RSS is sampled in bytes and CPU, GC and latency are reported in milliseconds.

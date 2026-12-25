@@ -1,0 +1,56 @@
+{
+  "name": "@orvlet/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./injection-bench": {
+      "types": "./dist/permission/injection-bench/index.d.ts",
+      "import": "./dist/permission/injection-bench/index.js"
+    },
+    "./repl": {
+      "types": "./dist/repl/node-repl-session.d.ts",
+      "import": "./dist/repl/node-repl-session.js"
+    },
+    "./browser-client": {
+      "types": "./dist/browser-client/index.d.ts",
+      "import": "./dist/browser-client/index.js"
+    },
+    "./create-workflow-graph-bounds": {
+      "types": "./dist/tool/handlers/create-workflow-graph-bounds.d.ts",
+      "import": "./dist/tool/handlers/create-workflow-graph-bounds.js"
+    },
+    "./browser-verification": {
+      "types": "./dist/tool/handlers/browser-verification-results.d.ts",
+      "import": "./dist/tool/handlers/browser-verification-results.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc",
+    "clean": "node ../../scripts/clean-dist.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint src --no-ignore",
+    "lint:fix": "oxlint --fix src --no-ignore"
+  },
+  "dependencies": {
+    "@orvlet/contracts": "workspace:*",
+    "@orvlet/dynamic-workflow": "workspace:*",
+    "@orvlet/shared": "workspace:*",
+    "@orvlet/shared-types": "workspace:*",
+    "diff": "^9.0.0",
+    "ipaddr.js": "1.9.1",
+    "marked": "16.4.2",
+    "meriyah": "^7.1.1",
+    "unbash": "4.0.1",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0"
+  }
+}

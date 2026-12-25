@@ -1,0 +1,388 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -70,6 +70,17 @@
+         self.record = record
+         self.isActive = isActive
+     }
++}
++
++/// Orvlet row 2231/2273: one round's drafting work, built and queued while the caller is still
++/// draining the previous round's pending tokens. It holds only draft-side state: no target cache
++/// is staged, no checkpoint is discarded and no verify graph is built, so `finalizeGeneration`
++/// can still rewind the round whose tokens are draining exactly as before.
++struct MTPPreparedRound {
++    let numDraft: Int
++    let draftTokens: MLXArray
++    let flatDraftTokens: MLXArray
++    let externalCandidates: [Int]
+ }
+ 
+ /// Generator of tokens using MTP (Multi-Token Prediction) speculative
+@@ -260,6 +271,17 @@
+     /// Orvlet row 2311 marker: an external candidate source (prompt copy today) may supply a
+     /// round's candidates instead of the head.
+     public static let orvletMTPCandidateSourceRevision = 1
++
++    /// Orvlet rows 2231/2273 marker: the next round's draft is built and queued with `asyncEval`
++    /// before this round's pending tokens are drained, so the head's GPU work sits behind the
++    /// verify instead of in front of the next round. Values, proposals and verify order are
++    /// unchanged; only the moment the draft graph is built and scheduled moves.
++    public static let orvletMTPPreparedRoundRevision = 1
++
++    /// Measurement-only switch: `ORVLET_MTP_PREPARE=0` plans each round on demand (the pre-row
++    /// schedule) in the same binary, for a same-build A/B. Never a product switch.
++    private static let preparesNextRound =
++        ProcessInfo.processInfo.environment["ORVLET_MTP_PREPARE"] != "0"
+ 
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+@@ -280,6 +302,9 @@
+     /// Number of pending tokens already represented by `mainCache`. The last
+     /// verifier sample is not committed until a later forward pass.
+     private var committedPendingTokenCount = 0
++    /// Orvlet rows 2231/2273: the next round's draft, built and queued before the caller drains
++    /// `pendingTokens`. Consumed by the next `speculateRound`; dropped with the stream if unused.
++    private var preparedRound: MTPPreparedRound?
+ 
+     /// Set to `true` when the iterator detects that the target can no
+     /// longer emit drafter state (typically due to KV cache quantization
+@@ -410,6 +435,11 @@
+                     "Qwen MTP currently requires temperature == 0; generating without speculation"
+             )
+         }
++        // Orvlet rows 2231/2273: the first round's draft is built and queued here, so the caller's
++        // prefill hand-off overlaps the head instead of the first round paying for it.
++        if !passthrough {
++            prepareNextRound(profile: MTPRoundProfile.isEnabled ? MTPRoundProfile.shared : nil)
++        }
+     }
+ 
+     static let missingSharedKVSourcesReason =
+@@ -584,86 +614,54 @@
+         try kvCachePlan.applyAndValidate(to: mainCacheStorage)
+     }
+ 
+-    /// Single round: draft `blockSize - 1` tokens, verify with main, accept
+-    /// the longest matching prefix, emit the bonus correction.
+-    mutating func speculateRound() {
+-        guard !passthrough else { return }
+-        let profile = MTPRoundProfile.isEnabled ? MTPRoundProfile.shared : nil
+-        let roundStart = MTPRoundProfile.now()
+-        var mark = roundStart
+-        if lastRoundEnd > 0 {
+-            profile?.add("gap", roundStart - lastRoundEnd)
+-        }
+-        // A prior all-accepted round may keep one recurrent checkpoint until
+-        // its pending output is drained so early finalization can rewind it.
+-        discardSpeculativePromptCacheCheckpoints(mainCache)
++    /// What the next round would do, decided from the state that round will start with.
++    private enum RoundPlan {
++        case draft(MTPPreparedRound)
++        /// Only one token of output budget remains: one target-only step, outside a round.
++        case singleStep
++        /// The output budget is spent.
++        case exhausted
++        /// The target cannot draft this request any more.
++        case standDown(String)
++    }
+ 
+-        // A speculative round can emit up to `numDraft + 1` tokens: the
+-        // accepted draft prefix plus the verifier's correction/bonus token.
+-        // Keep the whole pending buffer within the remaining output budget.
++    /// Orvlet rows 2231/2273: build and queue the next round's draft from the state the round will
++    /// start with. Called at the end of a round, before the caller drains that round's pending
++    /// tokens, and at the end of prefill, so the head's GPU work sits behind the verify instead of
++    /// in front of the next round. Only draft-side state changes: the target cache is untouched, so
++    /// a stream that ends while draining still rewinds exactly.
++    private mutating func planNextRound(profile: MTPRoundProfile?) -> RoundPlan {
++        let start = MTPRoundProfile.now()
++        var mark = start
++        // A speculative round can emit up to `numDraft + 1` tokens: the accepted draft prefix plus
++        // the verifier's correction/bonus token. Budget against the tokens still owed to the
++        // caller, so a prepared round never overruns `maxTokens`.
++        let unread = pendingTokens.count - pendingIndex
+         let roundBudget: Int
+         if let maxTokens {
+-            let remaining = maxTokens - tokenCount
+-            guard remaining > 0 else { return }
+-
++            let remaining = maxTokens - tokenCount - unread
++            guard remaining > 0 else { return .exhausted }
+             roundBudget = Swift.min(remaining - 1, blockSize - 1)
+-            guard roundBudget > 0 else {
+-                if let token = passthroughStep() {
+-                    pendingTokens.append(token)
+-                }
+-                return
+-            }
++            guard roundBudget > 0 else { return .singleStep }
+         } else {
+             roundBudget = blockSize - 1
+         }
+-        // Orvlet row 2310: the policy trims the round to a narrower block than the configured
+-        // one when the next candidate's expected acceptance no longer pays for its verify row.
++        // Orvlet row 2310: the policy trims the round to a narrower block than the configured one
++        // when the next candidate's expected acceptance no longer pays for its verify row.
+         var numDraft = roundBudget
+         if var policy = depthPolicy, roundBudget > 1 {
+             numDraft = policy.chooseDepth(limit: roundBudget)
+             depthPolicy = policy
+         }
+-        effectiveDepth = numDraft
+-        depthPolicyClock = ContinuousClock.now
+-
+-        guard let state = mainState,
+-            let lastHidden = state[mtpLastHiddenStatesKey]
+-        else {
+-            switchToPassthrough(reason: "main model did not emit drafter state")
+-            return
++        guard let state = mainState, let lastHidden = state[mtpLastHiddenStatesKey] else {
++            return .standDown("main model did not emit drafter state")
+         }
+         let sharedKV = state[mtpSharedKVStatesKey] ?? [:]
+         if drafter.requiresSharedTargetKV, sharedKV["full_attention"] == nil {
+-            switchToPassthrough(reason: "main model did not emit shared target K/V")
+-            return
++            return .standDown("main model did not emit shared target K/V")
+         }
+-
+-        // Attention-only targets verify through a staged round. Qwen's hybrid target instead
+-        // checkpoints its recurrent entries and rewinds them in place; the typed capability and
+-        // cache topology keep that exception fail-closed.
+-        let nativeRewindDepth =
+-            (mainModel as? any SpeculativeCacheRewindModel)?
+-            .maximumNativeTargetCacheRewind ?? 0
+-        let nativeHybridRewind =
+-            nativeRewindDepth >= numDraft
+-            && mainCache.contains { $0 is MambaCache }
+-            && mainCache.allSatisfy { $0.isTrimmable || $0 is MambaCache }
+-        // Orvlet row 504: seeded rounds verify on the main cache directly, one token per
+-        // forward, and never feed a rejected token, so they stage nothing and rewind nothing.
+-        let round =
+-            nativeHybridRewind || sequentialSeededVerify
+-            ? nil : mainCacheStorage.beginRound(maximumPositions: numDraft + 1)
+-        guard nativeHybridRewind || sequentialSeededVerify || round != nil else {
+-            switchToPassthrough(
+-                reason: "main KV cache cannot stage a speculative round; continuing without "
+-                    + "speculation")
+-            mainState = nil
+-            return
+-        }
+-
+-        // Slice the hidden at the slot that produced the newly-accepted
+-        // bonus's prediction. Round 1: last (and only) position. Round 2+:
+-        // index `lastRoundAccepted`, matching mlx-lm's
++        // Slice the hidden at the slot that produced the newly-accepted bonus's prediction. Round
++        // 1: last (and only) position. Round 2+: index `lastRoundAccepted`, matching mlx-lm's
+         // `verify.hidden[:, accepted : accepted + 1, :]` semantic.
+         let bonusSlotHidden: MLXArray
+         if let idx = lastRoundAccepted {
+@@ -671,32 +669,9 @@
+         } else {
+             bonusSlotHidden = lastHidden[0..., (-1)..., 0...]
+         }
+-
+         let queryOffset =
+             state[mtpSharedKVOffsetsKey]?["full_attention"]
+             ?? mainCacheStorage.processedTokenCount
+-
+-        // Invariant: the snapshot the drafter attends over describes the emitted sequence and
+-        // nothing else. A global layer's entry spans the whole stream; a sliding layer's spans
+-        // its window. Both are exact, because the commit that decided what the cache kept also
+-        // reconciled the snapshot. `dim()` is shape metadata (no eval, no GPU sync).
+-        assert(
+-            {
+-                // Orvlet row 603: a private-cache drafter (EAGLE-3) reads no shared K/V, so the
+-                // target emits no snapshot or source indices for it; the invariant is vacuous then.
+-                if sharedKV.isEmpty { return true }
+-                guard let sources = state[mtpSharedKVSourceIndicesKey] else { return false }
+-                return sharedKV.allSatisfy { key, entry in
+-                    guard let leaf = sources[key] else { return false }
+-                    return entry.0.dim(-2) == mainCacheStorage.emittedLength(forLeaf: leaf)
+-                }
+-            }(),
+-            """
+-            stale sharedKV: spans \(sharedKV.mapValues { $0.0.dim(-2) }) do not match the \
+-            emitted lengths implied by a timeline of \(mainCacheStorage.processedTokenCount)
+-            """
+-        )
+-
+         let bonusToken = y.tokens
+         // Orvlet row 2311: a prompt-copy source may fill this round instead of the head. Its
+         // candidates are host token ids, verified by the same target pass; the head's state is
+@@ -708,7 +683,6 @@
+             // token is proposed, not what the round costs.
+             externalCandidates = Array(source.propose(numDraft).prefix(numDraft))
+         }
+-        let roundDraftCount = externalCandidates.isEmpty ? numDraft : externalCandidates.count
+         let draftTokens: MLXArray
+         if !externalCandidates.isEmpty {
+             draftTokens = MLXArray(externalCandidates.map { Int32($0) }).reshaped([
+@@ -745,17 +719,131 @@
+         let flatDraftTokens = draftTokens.flattened()
+         profile?.add("draftBlock", since: mark)
+         mark = MTPRoundProfile.now()
+-        // Orvlet row 2311: start the draft (and the previous round's commit) on the GPU
+-        // now; the verify graph builds on the CPU below while it runs. Values are read
+-        // later, exactly as before.
++        // Start the draft (and the previous round's commit) on the GPU now. The caller drains this
++        // round's pending tokens and the next round builds its verify graph while it runs. Values
++        // are read later, exactly as before.
+         asyncEval(flatDraftTokens)
+         profile?.add("draft", since: mark)
+-        mark = MTPRoundProfile.now()
++        profile?.add("prepare", since: start)
++        return .draft(
++            MTPPreparedRound(
++                numDraft: numDraft,
++                draftTokens: draftTokens,
++                flatDraftTokens: flatDraftTokens,
++                externalCandidates: externalCandidates))
++    }
+ 
++    /// The next round's draft, when one could be prepared now.
++    private mutating func prepareNextRound(profile: MTPRoundProfile?) {
++        guard Self.preparesNextRound else { return }
++        if case .draft(let next) = planNextRound(profile: profile) {
++            preparedRound = next
++        }
++    }
++
++    /// Single round: draft `blockSize - 1` tokens, verify with main, accept
++    /// the longest matching prefix, emit the bonus correction.
++    mutating func speculateRound(_ prepared: MTPPreparedRound? = nil) {
++        guard !passthrough else { return }
++        let profile = MTPRoundProfile.isEnabled ? MTPRoundProfile.shared : nil
++        let roundStart = MTPRoundProfile.now()
++        var mark = roundStart
++        if lastRoundEnd > 0 {
++            profile?.add("gap", roundStart - lastRoundEnd)
++        }
++        // A prior all-accepted round may keep one recurrent checkpoint until
++        // its pending output is drained so early finalization can rewind it.
++        discardSpeculativePromptCacheCheckpoints(mainCache)
++
++        let roundPlan: MTPPreparedRound
++        if let prepared {
++            roundPlan = prepared
++        } else {
++            switch planNextRound(profile: profile) {
++            case .draft(let planned):
++                roundPlan = planned
++            case .singleStep:
++                if let token = passthroughStep() {
++                    pendingTokens.append(token)
++                }
++                return
++            case .exhausted:
++                return
++            case .standDown(let reason):
++                switchToPassthrough(reason: reason)
++                return
++            }
++        }
++        let numDraft = roundPlan.numDraft
++        let externalCandidates = roundPlan.externalCandidates
++        let draftTokens = roundPlan.draftTokens
++        let flatDraftTokens = roundPlan.flatDraftTokens
++        let roundDraftCount = externalCandidates.isEmpty ? numDraft : externalCandidates.count
++        effectiveDepth = numDraft
++        depthPolicyClock = ContinuousClock.now
++
++        guard let state = mainState, let lastHidden = state[mtpLastHiddenStatesKey] else {
++            switchToPassthrough(reason: "main model did not emit drafter state")
++            return
++        }
++        let sharedKV = state[mtpSharedKVStatesKey] ?? [:]
++        if drafter.requiresSharedTargetKV, sharedKV["full_attention"] == nil {
++            switchToPassthrough(reason: "main model did not emit shared target K/V")
++            return
++        }
++
++        // Attention-only targets verify through a staged round. Qwen's hybrid target instead
++        // checkpoints its recurrent entries and rewinds them in place; the typed capability and
++        // cache topology keep that exception fail-closed.
++        let nativeRewindDepth =
++            (mainModel as? any SpeculativeCacheRewindModel)?
++            .maximumNativeTargetCacheRewind ?? 0
++        let nativeHybridRewind =
++            nativeRewindDepth >= numDraft
++            && mainCache.contains { $0 is MambaCache }
++            && mainCache.allSatisfy { $0.isTrimmable || $0 is MambaCache }
++        // Orvlet row 504: seeded rounds verify on the main cache directly, one token per
++        // forward, and never feed a rejected token, so they stage nothing and rewind nothing.
++        let round =
++            nativeHybridRewind || sequentialSeededVerify
++            ? nil : mainCacheStorage.beginRound(maximumPositions: numDraft + 1)
++        guard nativeHybridRewind || sequentialSeededVerify || round != nil else {
++            switchToPassthrough(
++                reason: "main KV cache cannot stage a speculative round; continuing without "
++                    + "speculation")
++            mainState = nil
++            return
++        }
++
++        // Invariant: the snapshot the drafter attends over describes the emitted sequence and
++        // nothing else. A global layer's entry spans the whole stream; a sliding layer's spans
++        // its window. Both are exact, because the commit that decided what the cache kept also
++        // reconciled the snapshot. `dim()` is shape metadata (no eval, no GPU sync).
++        assert(
++            {
++                // Orvlet row 603: a private-cache drafter (EAGLE-3) reads no shared K/V, so the
++                // target emits no snapshot or source indices for it; the invariant is vacuous then.
++                if sharedKV.isEmpty { return true }
++                guard let sources = state[mtpSharedKVSourceIndicesKey] else { return false }
++                return sharedKV.allSatisfy { key, entry in
++                    guard let leaf = sources[key] else { return false }
++                    return entry.0.dim(-2) == mainCacheStorage.emittedLength(forLeaf: leaf)
++                }
++            }(),
++            """
++            stale sharedKV: spans \(sharedKV.mapValues { $0.0.dim(-2) }) do not match the \
++            emitted lengths implied by a timeline of \(mainCacheStorage.processedTokenCount)
++            """
++        )
++
++        let bonusToken = y.tokens
++
+         if sequentialSeededVerify {
+             sequentialVerifyRound(
+                 numDraft: numDraft, bonusToken: bonusToken, draftTokens: draftTokens,
+                 flatDraftTokens: flatDraftTokens, state: state, lastHidden: lastHidden)
++            profile?.add("firstToken", MTPRoundProfile.now() - roundStart)
++            prepareNextRound(profile: profile)
+             return
+         }
+ 
+@@ -909,6 +997,12 @@
+             asyncEval(seed)
+         }
+         profile?.add("seed", since: mark)
++        // Orvlet row 2273: time from the round's start to its first pending token, before the
++        // next round's preparation (which runs during the caller's drain).
++        profile?.add("firstToken", MTPRoundProfile.now() - roundStart)
++        // Orvlet rows 2231/2273: build and queue the next round's draft now, while the caller
++        // still drains this round's pending tokens.
++        prepareNextRound(profile: profile)
+         lastRoundEnd = MTPRoundProfile.now()
+         profile?.add("round", lastRoundEnd - roundStart)
+         profile?.round(accepted: accepted)
+@@ -1021,6 +1115,7 @@
+     /// Switch to single-token generation for the remainder of the stream.
+     /// Sticky — once flipped, `next()` never returns to speculation.
+     private mutating func switchToPassthrough(reason: String) {
++        preparedRound = nil
+         if !passthroughLoggedOnce {
+             // Log one-time only so a quantization-onset round doesn't spam.
+             // The Swift stdlib `print` is intentional here: the iterator is
+@@ -1090,7 +1185,9 @@
+         pendingTokens.removeAll(keepingCapacity: true)
+         pendingIndex = 0
+         committedPendingTokenCount = 0
+-        autoreleasepool { speculateRound() }
++        let prepared = preparedRound
++        preparedRound = nil
++        autoreleasepool { speculateRound(prepared) }
+ 
+         if pendingTokens.isEmpty {
+             // speculateRound chose passthrough -- fall through.

@@ -1,0 +1,15 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "outDir": "out/scheduler",
+    "rootDir": "src/scheduler",
+    "lib": ["es2025"],
+    // scheduler Only take Electron.MessageEvent When the type is used, no import "electron" the value,
+    // The introduction is clear node + electron The general type ( process/setInterval/Electron The name of space).
+    "types": ["node", "electron"]
+  },
+  "include": ["src/scheduler"],
+  // scheduler directly dependent services(node The entrance)/shared; Added references Repeat upward declaration of products.
+  "references": [{ "path": "../shared" }, { "path": "../services" }]
+}

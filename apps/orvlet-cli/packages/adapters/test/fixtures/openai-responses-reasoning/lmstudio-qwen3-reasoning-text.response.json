@@ -1,0 +1,77 @@
+{
+  "id": "resp_a7aba0bd86db20309555f5a81301ce427201fd7977d3fed5",
+  "object": "response",
+  "created_at": 1791311584,
+  "completed_at": 1791311586,
+  "status": "completed",
+  "incomplete_details": null,
+  "model": "qwen3-0.6b",
+  "previous_response_id": null,
+  "instructions": null,
+  "output": [
+    {
+      "id": "rs_q9xcqdxskssp2918qhbkl",
+      "type": "reasoning",
+      "status": "completed",
+      "summary": [],
+      "content": [
+        {
+          "type": "reasoning_text",
+          "text": "Okay, so I need to reply with the single word \"ready\" based on the user's input. Let me see... The user hasn't provided any text yet. Wait, maybe they just wanted a confirmation that something is ready? But how do I know if the message was sent successfully? Oh! Maybe there was an initial request or query, but since the history doesn't include it, I can't be sure. However, the user specifically asked to reply with the single word \"ready\". So regardless of the context, I should just output that one word.\n"
+        }
+      ]
+    },
+    {
+      "id": "msg_ehjqbj77rxt126kjn13ep0j",
+      "type": "message",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+        {
+          "type": "output_text",
+          "text": "ready",
+          "annotations": [],
+          "logprobs": []
+        }
+      ]
+    }
+  ],
+  "error": null,
+  "tools": [],
+  "tool_choice": "auto",
+  "truncation": "auto",
+  "parallel_tool_calls": true,
+  "text": {
+    "format": {
+      "type": "text"
+    }
+  },
+  "top_p": 0.95,
+  "presence_penalty": 0,
+  "frequency_penalty": 1.1,
+  "top_logprobs": 0,
+  "temperature": 0.8,
+  "reasoning": {
+    "summary": null,
+    "effort": null
+  },
+  "usage": {
+    "input_tokens": 15,
+    "output_tokens": 115,
+    "total_tokens": 130,
+    "input_tokens_details": {
+      "cached_tokens": 14
+    },
+    "output_tokens_details": {
+      "reasoning_tokens": 114
+    }
+  },
+  "max_output_tokens": 300,
+  "max_tool_calls": null,
+  "store": true,
+  "background": false,
+  "service_tier": "default",
+  "metadata": {},
+  "safety_identifier": null,
+  "prompt_cache_key": null
+}

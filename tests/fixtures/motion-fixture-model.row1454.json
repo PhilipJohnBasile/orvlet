@@ -1,0 +1,15 @@
+{
+  "format": "orvlet-motion-fixture-v1",
+  "name": "Fixture Motion Double (tests only)",
+  "license": "Test fixture — no learned weights, shipped for verification only",
+  "fps": 30,
+  "joints": [
+    { "name": "Hips", "parent": null, "offset": [0, 96, 0], "amplitudeDeg": 4 },
+    { "name": "Spine", "parent": "Hips", "offset": [0, 12, 0], "amplitudeDeg": 6 },
+    { "name": "Head", "parent": "Spine", "offset": [0, 28, 0], "amplitudeDeg": 8 },
+    { "name": "LeftArm", "parent": "Spine", "offset": [18, 22, 0], "amplitudeDeg": 20 },
+    { "name": "RightArm", "parent": "Spine", "offset": [-18, 22, 0], "amplitudeDeg": 20 },
+    { "name": "LeftLeg", "parent": "Hips", "offset": [9, -4, 0], "amplitudeDeg": 16 },
+    { "name": "RightLeg", "parent": "Hips", "offset": [-9, -4, 0], "amplitudeDeg": 16 }
+  ]
+}

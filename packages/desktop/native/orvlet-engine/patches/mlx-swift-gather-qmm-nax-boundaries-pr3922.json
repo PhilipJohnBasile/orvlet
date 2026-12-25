@@ -1,0 +1,8 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx-generated/quantized_nax.cpp",
+  "beforeSha256": "d8be17dbe3fe670543daee436420eb9f4bdeb8ed39baa20fec691a853e1a2766",
+  "afterSha256": "4fb97a607ebdebbdf23b0799790509b716d4c0c2547d9ca58d54503ae7e87934",
+  "patch": "mlx-swift-gather-qmm-nax-boundaries-pr3922.patch",
+  "version": "0.32.4"
+}

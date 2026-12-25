@@ -1,0 +1,13 @@
+{
+  "revision": "ee673d6a71d76e67b532dc7eaf91d92edc3bb8bb",
+  "file": "Libraries/MLXLMCommon/Evaluate.swift",
+  "beforeSha256": "bcac09350cec62e1543cdd47ec835fa301f754551420b3d17ca72f591fc2bad9",
+  "afterSha256": "3a9398b610ed7038c00782061db32d59ce24628590e9405856f881af97fe1f43",
+  "patch": "mlx-swift-lm-prepared-logits.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "9eef0e4d5e7ee4c768501ee7561e13f659d185eaf5b6956589167cb20f098987",
+      "patch": "mlx-swift-lm-prepared-logits-v1-to-v2.patch"
+    }
+  ]
+}

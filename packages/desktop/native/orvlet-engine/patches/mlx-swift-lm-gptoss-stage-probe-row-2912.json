@@ -1,0 +1,31 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/GPTOSS.swift",
+  "beforeSha256": "fea09af69ac40492aeb5bd54caa80499bd1bb6c08a8ddbcd02f3904f52d60bc1",
+  "afterSha256": "718c2f4cccba146329cb686b32d1adc62d34e6127f4b109dfea0cbba20c6aced",
+  "patch": "mlx-swift-lm-gptoss-stage-probe-row-2912.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "fea09af69ac40492aeb5bd54caa80499bd1bb6c08a8ddbcd02f3904f52d60bc1",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gptoss-stage-probe-row-2912.patch",
+          "afterSha256": "addf34a0d08a5dfb584366c4fad84ced0b3476266b2baceb443c570c260a1b14"
+        },
+        {
+          "patch": "mlx-swift-lm-gptoss-bf16-compiled-decode.patch",
+          "afterSha256": "718c2f4cccba146329cb686b32d1adc62d34e6127f4b109dfea0cbba20c6aced"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "addf34a0d08a5dfb584366c4fad84ced0b3476266b2baceb443c570c260a1b14",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-gptoss-bf16-compiled-decode.patch",
+          "afterSha256": "718c2f4cccba146329cb686b32d1adc62d34e6127f4b109dfea0cbba20c6aced"
+        }
+      ]
+    }
+  ]
+}

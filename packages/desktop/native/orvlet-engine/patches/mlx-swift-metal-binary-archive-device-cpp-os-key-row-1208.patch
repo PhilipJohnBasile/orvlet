@@ -1,0 +1,132 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/device.cpp
+@@ -5,7 +5,9 @@
+ #include <cstdio>
+ #include <filesystem>
+ #include <sstream>
++#include <signal.h>
+ #include <sys/stat.h>
++#include <sys/sysctl.h>
+ #include <unistd.h>
+ 
+ #define NS_PRIVATE_IMPLEMENTATION
+@@ -25,6 +27,86 @@
+ constexpr const char* default_mtllib_path = METAL_PATH;
+ constexpr std::uintmax_t max_binary_archive_bytes = 512ULL * 1024 * 1024;
+ 
++// Keeps only path-safe characters from a cache key component.
++std::string binary_archive_key_component(const std::string& raw) {
++  std::string safe;
++  for (const unsigned char ch : raw) {
++    safe.push_back((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
++            (ch >= '0' && ch <= '9') || ch == '-' || ch == '_'
++        ? static_cast<char>(ch)
++        : '_');
++  }
++  return safe;
++}
++
++// The macOS build identifies the system Metal compiler that produced archived
++// pipeline binaries, so an OS update starts a fresh archive.
++std::string binary_archive_os_build() {
++  char build[64] = {};
++  size_t size = sizeof(build) - 1;
++  if (::sysctlbyname("kern.osversion", build, &size, nullptr, 0) != 0 ||
++      build[0] == '\0') {
++    return "";
++  }
++  return binary_archive_key_component(build);
++}
++
++bool is_uuid_metallib_name(const std::string& name) {
++  if (name.size() != 36 + 9 || name.compare(36, 9, ".metallib") != 0) {
++    return false;
++  }
++  for (size_t i = 0; i < 36; ++i) {
++    const char ch = name[i];
++    const bool dash = i == 8 || i == 13 || i == 18 || i == 23;
++    if (dash ? ch != '-'
++             : !((ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'F') ||
++                 (ch >= 'a' && ch <= 'f'))) {
++      return false;
++    }
++  }
++  return true;
++}
++
++// Removes this device's archives from other OS builds or the legacy unversioned
++// key, temporaries left by exited Engine processes, and serialization
++// temporaries older than an hour. Other devices' archives and unrelated files
++// are left alone.
++void prune_binary_archive_directory(
++    const std::filesystem::path& directory,
++    const std::string& device_prefix,
++    const std::string& current_name) {
++  std::error_code error;
++  const auto now = std::filesystem::file_time_type::clock::now();
++  for (std::filesystem::directory_iterator it(directory, error), end;
++       !error && it != end;
++       it.increment(error)) {
++    std::error_code entry_error;
++    if (it->is_symlink(entry_error) || !it->is_regular_file(entry_error)) {
++      continue;
++    }
++    const auto name = it->path().filename().string();
++    bool remove = false;
++    const auto temporary_marker = name.find(".metalarc.tmp-");
++    if (temporary_marker != std::string::npos) {
++      const auto pid = std::strtol(name.c_str() + temporary_marker + 14, nullptr, 10);
++      remove = pid > 0 && ::kill(static_cast<pid_t>(pid), 0) != 0 &&
++          errno == ESRCH;
++    } else if (name != current_name &&
++               (name == device_prefix + ".metalarc" ||
++                (name.size() > device_prefix.size() + 10 &&
++                 name.compare(0, device_prefix.size() + 1, device_prefix + "-") == 0 &&
++                 name.compare(name.size() - 9, 9, ".metalarc") == 0))) {
++      remove = true;
++    } else if (is_uuid_metallib_name(name)) {
++      const auto modified = it->last_write_time(entry_error);
++      remove = !entry_error && now - modified > std::chrono::hours(1);
++    }
++    if (remove) {
++      std::filesystem::remove(it->path(), entry_error);
++    }
++  }
++}
++
+ auto get_metal_version() {
+   auto get_metal_version_ = []() {
+     if (__builtin_available(macOS 26, iOS 26, tvOS 26, visionOS 26, *)) {
+@@ -339,12 +421,10 @@
+   if (raw_arch == nullptr || raw_arch[0] == '\0') {
+     return;
+   }
+-  std::string gpu_arch;
+-  for (const unsigned char ch : std::string(raw_arch)) {
+-    gpu_arch.push_back((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+-            (ch >= '0' && ch <= '9') || ch == '-' || ch == '_'
+-        ? static_cast<char>(ch)
+-        : '_');
++  const auto gpu_arch = binary_archive_key_component(raw_arch);
++  const auto os_build = binary_archive_os_build();
++  if (os_build.empty()) {
++    return;
+   }
+ 
+   const auto directory = std::filesystem::path(home) / "Library" / "Caches" /
+@@ -361,9 +441,12 @@
+     return;
+   }
+ 
+-  pipeline_archive_path_ = (directory /
+-      (gpu_arch + "-" + std::to_string(device_->registryID()) + ".metalarc"))
+-                               .string();
++  // Key: GPU architecture, device registry ID, and macOS build.
++  const auto device_prefix =
++      gpu_arch + "-" + std::to_string(device_->registryID());
++  const auto archive_name = device_prefix + "-" + os_build + ".metalarc";
++  prune_binary_archive_directory(directory, device_prefix, archive_name);
++  pipeline_archive_path_ = (directory / archive_name).string();
+   struct stat archive_status {};
+   bool has_archive = false;
+   if (::lstat(pipeline_archive_path_.c_str(), &archive_status) == 0) {

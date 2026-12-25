@@ -1,0 +1,31 @@
+/** English strings for the discoverability stream. */
+const discoverabilityMessages: Record<string, string> = {
+  "quickPick.command.gitHistory": "Git: History",
+  "quickPick.command.gitStashes": "Git: Stashes",
+  "quickPick.command.gitUndo": "Git: Undo last operation…",
+  "quickPick.command.gitRecoverCommits": "Git: Recover lost commits",
+  "quickPick.command.gitPullRequests": "Git: Pull requests",
+  "quickPick.command.gitBranchStacks": "Git: Branch stacks",
+  "git.review.historyAndTools": "History and tools",
+  "git.review.historyAndToolsTitle": "Open the Git workbench: commit graph, stashes, undo, pull requests and more",
+  "composer.computerUse.off": "Computer Use: off",
+  "composer.computerUse.offAriaLabel": "Computer Use is off. Open Computer Use settings",
+  "composer.computerUse.offTooltip": "Computer Use is off. Open settings to see what it does and turn it on there.",
+  "composer.computerUse.needsPermission": "Needs the Accessibility permission before it can act.",
+  "composer.computerUse.openSettings": "Open settings",
+  "quickPick.command.openDesignCanvas": "Open design canvas",
+  "sidePane.designCanvas.needsTask": "Open a task to use the design canvas",
+  "sidePane.designCanvas.unavailable": "The design canvas needs the desktop app and this window's own task",
+  "composer.design.draftReason": "Design starts in a task. Send a first message, then use Design or /design.",
+  "sidePane.toolDescription.files": "Browse and open this project's files",
+  "sidePane.toolDescription.changes": "Review, stage and commit uncommitted changes",
+  "sidePane.toolDescription.terminal": "A shell in this project's folder",
+  "sidePane.toolDescription.preview": "See the running app or page beside the chat",
+  "sidePane.toolDescription.sessionInfo": "Where this task runs, its context use and what it changed",
+  "sidePane.toolDescription.designCanvas": "Prototypes, slide decks and movies of this task",
+  "sidePane.toolDescription.newPage": "Open a web page in the built-in browser",
+  "sidePane.toolDescription.temporarySession": "A browser page whose cookies and storage stay in memory only",
+  "sidePane.toolDescription.sideChat": "A separate chat about selected text",
+};
+
+export default discoverabilityMessages;

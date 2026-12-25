@@ -1,0 +1,24 @@
+[package]
+name = "orvlet-agent-locator"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Pure-CPU Tier 2 out-of-tree SQLite WAL + FTS5 BM25 + Tree-sitter agent code-localization crate (<50ms)"
+
+[lib]
+name = "orvlet_agent_locator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "orvlet-agent-locator"
+path = "src/main.rs"
+
+[dependencies]
+orvlet-fim-retriever = { path = "../orvlet-fim-retriever" }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[dev-dependencies]
+tempfile = "3"

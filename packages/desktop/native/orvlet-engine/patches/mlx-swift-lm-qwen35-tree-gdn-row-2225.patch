@@ -1,0 +1,127 @@
+--- a/Libraries/MLXLLM/Models/Qwen35.swift
++++ b/Libraries/MLXLLM/Models/Qwen35.swift
+@@ -334,6 +334,20 @@
+     ) -> MLXArray {
+         let convState =
+             cache?[0] ?? zeroStates(batch: inputs.dim(0), dtype: inputs.dtype).conv
++        // Orvlet row 2225: a tree verify forward. The cache keeps its state from before the
++        // forward and gets one checkpoint per slot; the caller installs the accepted slot's.
++        if let cache, mask == nil, let parents = OrvletGatedDeltaKernel.treeParents,
++            parents.count == inputs.dim(1), parents.count > 1
++        {
++            let (out, slots) = forwardTree(
++                inputs, convState: convState, recState: cache[1], parents: parents)
++            cache.saveSpeculativeCheckpoints(
++                slots.map {
++                    (convState: $0.conv, recurrentState: $0.recurrent, prefixLength: $0.prefix)
++                },
++                advancedBy: inputs.dim(1))
++            return out
++        }
+         let (out, newConvState, newRecState, checkpoints) = forward(
+             inputs, convState: convState, recState: cache?[1], mask: mask,
+             checkpointAfter: checkpointAfter)
+@@ -487,6 +501,82 @@
+ 
+         let gated = norm(out, gate: z)
+         return (outProj(gated.reshaped(B, S, -1)), newConvState, newRecState, checkpoints)
++    }
++
++    /// Orvlet row 2225: the GDN body over a tree of slots. `parents[s]` is the slot that slot `s`
++    /// continues from (-1: the state before this forward). Each slot's conv window is the last
++    /// `convKernelSize` rows on its root path and its recurrence starts from its parent's state,
++    /// so a slot computes what a one-token step at the end of its path computes. Returns one
++    /// (conv, recurrent) state per slot, keyed by `slot + 1`.
++    func forwardTree(
++        _ x: MLXArray, convState: MLXArray, recState: MLXArray?, parents: [Int32]
++    ) -> (
++        output: MLXArray, slots: [(prefix: Int, conv: MLXArray, recurrent: MLXArray)]
++    ) {
++        let B = x.dim(0)
++        let S = x.dim(1)
++        let taps = convKernelSize
++
++        let (qkv, z, b, a) = projectInputs(x, batch: B, sequence: S)
++
++        // Rows of `[convState, qkv]` in each slot's window, oldest first.
++        var windows = [[Int32]]()
++        for slot in 0 ..< S {
++            let parent = Int(parents[slot])
++            let earlier =
++                parent < 0
++                ? (0 ..< (taps - 1)).map(Int32.init) : Array(windows[parent].dropFirst())
++            windows.append(earlier + [Int32(taps - 1 + slot)])
++        }
++        let convInput = concatenated([convState, qkv], axis: 1)
++        let window = convInput[0..., MLXArray(windows.flatMap { $0 }), 0...]
++            .reshaped(B, S, taps, convDim)
++
++        let convPre: MLXArray
++        if qkv.dtype == .float16 || qkv.dtype == .bfloat16 {
++            // `decodeConv`'s arithmetic for every slot.
++            var acc =
++                window[0..., 0..., 0, 0...].asType(.float32)
++                * conv1d.weight[0..., 0, 0].asType(.float32)
++            for tap in 1 ..< taps {
++                acc =
++                    acc + window[0..., 0..., tap, 0...].asType(.float32)
++                    * conv1d.weight[0..., tap, 0].asType(.float32)
++            }
++            convPre = acc.asType(qkv.dtype)
++        } else {
++            // f32 decode steps use the `Convolution` kernel: one window per batch row.
++            convPre = conv1d(window.reshaped(B * S, taps, convDim)).reshaped(B, S, convDim)
++        }
++        let convOut = silu(convPre)
++
++        let convSplit = MLX.split(convOut, indices: [keyDim, 2 * keyDim], axis: -1)
++        let q = convSplit[0].reshaped(B, S, numKHeads, headKDim)
++        let k = convSplit[1].reshaped(B, S, numKHeads, headKDim)
++        let v = convSplit[2].reshaped(B, S, numVHeads, headVDim)
++
++        let dtype = q.dtype
++        let invScale = pow(Float(headKDim), -0.5)
++        let qNormed =
++            MLXArray(pow(invScale, 2)).asType(dtype)
++            * MLXFast.rmsNorm(q, weight: MLXArray.mlxNone, eps: 1e-6)
++        let kNormed =
++            MLXArray(invScale).asType(dtype)
++            * MLXFast.rmsNorm(k, weight: MLXArray.mlxNone, eps: 1e-6)
++
++        let (out, _, slotStates) = gatedDeltaUpdate(
++            q: qNormed, k: kNormed, v: v, a: a, b: b, aLog: aLog, dtBias: dtBias,
++            state: recState, mask: nil, useKernel: !training, treeParents: parents)
++
++        let gated = norm(out, gate: z)
++        let slots = (0 ..< S).map { slot in
++            (
++                prefix: slot + 1,
++                conv: contiguous(window[0..., slot, 1..., 0...]),
++                recurrent: slotStates![slot]
++            )
++        }
++        return (outProj(gated.reshaped(B, S, -1)), slots)
+     }
+ 
+     /// The S == 1 depthwise conv as elementwise multiply-adds, so `compile`
+@@ -579,9 +669,17 @@
+     ) -> MLXArray {
+         let (q, gate, k, values) = projectPreRope(x)
+ 
+-        let offset = positionOffset.map(RoPEOffset.scalar) ?? cache?.ropeOffset
+-        let queries = applyRotaryPosition(rope, to: q, offset: offset)
+-        let keys = applyRotaryPosition(rope, to: k, offset: offset)
++        let queries: MLXArray
++        let keys: MLXArray
++        if let positions = (cache as? OrvletTokenPositionedKVCache)?.orvletTokenPositions {
++            // Orvlet row 2225: a tree verify gives every slot its own rotary position.
++            queries = OrvletTokenPositions.rotate(rope, q, positions: positions)
++            keys = OrvletTokenPositions.rotate(rope, k, positions: positions)
++        } else {
++            let offset = positionOffset.map(RoPEOffset.scalar) ?? cache?.ropeOffset
++            queries = applyRotaryPosition(rope, to: q, offset: offset)
++            keys = applyRotaryPosition(rope, to: k, offset: offset)
++        }
+ 
+         let output = attentionWithCacheUpdate(
+             queries: queries,

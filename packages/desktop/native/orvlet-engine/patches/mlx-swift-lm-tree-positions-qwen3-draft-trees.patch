@@ -1,0 +1,42 @@
+--- a/Libraries/MLXLLM/Models/Qwen3.swift
++++ b/Libraries/MLXLLM/Models/Qwen3.swift
+@@ -117,3 +117,25 @@
+ }
+ 
++/// Orvlet dynamic draft trees (specs/orvlet-engine-dynamic-draft-trees.md): a cache view that
++/// gives every token of the next forward its own rotary position, so one forward can verify a
++/// tree of candidates whose siblings share a position. With no view, or a nil list, the usual
++/// consecutive offsets apply and the graph is unchanged.
++public protocol OrvletTokenPositionedKVCache: KVCache {
++    /// One absolute position per token of the next call (shape `[L]`, int32), or nil.
++    var orvletTokenPositions: MLXArray? { get }
++}
++
++public enum OrvletTokenPositions {
++    /// Public revision marker so Orvlet fails to compile against an unpatched checkout.
++    public static let revision = 1
++
++    /// `x` is `[1, heads, L, headDim]`. Moving the tokens onto the batch axis lets the per-row
++    /// offset form of the same RoPE layer rotate each token at its own position.
++    public static func rotate(_ rope: RoPELayer, _ x: MLXArray, positions: MLXArray) -> MLXArray {
++        precondition(x.dim(0) == 1 && positions.size == x.dim(2), "one position per token of one row")
++        return rope(x.transposed(2, 1, 0, 3), offset: positions).transposed(2, 1, 0, 3)
++    }
++}
++
+ class Qwen3Attention: Module {
+@@ -174,4 +196,11 @@
+         // Apply RoPE positioning
+-        let offset = cache?.ropeOffset
+-        queries = applyRotaryPosition(rope, to: queries, offset: offset)
+-        keys = applyRotaryPosition(rope, to: keys, offset: offset)
++        if let positions = (cache as? OrvletTokenPositionedKVCache)?.orvletTokenPositions {
++            // Orvlet dynamic draft trees: one rotary position per token.
++            queries = OrvletTokenPositions.rotate(rope, queries, positions: positions)
++            keys = OrvletTokenPositions.rotate(rope, keys, positions: positions)
++        } else {
++            let offset = cache?.ropeOffset
++            queries = applyRotaryPosition(rope, to: queries, offset: offset)
++            keys = applyRotaryPosition(rope, to: keys, offset: offset)
++        }
+ 

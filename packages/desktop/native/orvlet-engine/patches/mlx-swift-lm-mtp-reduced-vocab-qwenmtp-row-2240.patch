@@ -1,0 +1,102 @@
+--- a/Libraries/MLXLMCommon/QwenMTP.swift
++++ b/Libraries/MLXLMCommon/QwenMTP.swift
+@@ -72,6 +72,7 @@
+     queryOffset: Int,
+     blockSize: Int,
+     sampler: any LogitSampler,
++    allowedTokenIDs: [Int32]? = nil,
+     cache: [KVCache],
+     forward: (
+         _ inputsEmbeds: MLXArray, _ hiddenStates: MLXArray, _ cache: [KVCache],
+@@ -102,7 +103,7 @@
+             logits = targetEmbedTokens.asLinear(mtpHidden)
+         }
+ 
+-        let next = sampler.sample(logits: logits[0..., -1, 0...])
++        let next = mtpDraftToken(logits: logits, allowedTokenIDs: allowedTokenIDs, sampler: sampler)
+         tok = next.ndim == 1 ? next.reshaped([next.dim(0), 1]) : next
+         tokens.append(tok)
+     }
+@@ -110,8 +111,66 @@
+     return concatenated(tokens, axis: 1)
+ }
+ 
+-package func normalizedMTPTokenBatch(_ tokens: MLXArray) -> MLXArray {
+-    switch tokens.ndim {
++/// Orvlet row 2240: the draft head's greedy choice, optionally over a reduced set of output-layer
++/// rows. The subset is a token-id list (static reduced vocabulary plus this stream's ids); the
++/// returned token is a real vocabulary id, never a subset index. With no subset the sampler runs
++/// exactly as before.
++package func mtpDraftToken(logits: MLXArray, allowedTokenIDs: [Int32]?, sampler: any LogitSampler)
++    -> MLXArray
++{
++    guard let allowedTokenIDs, !allowedTokenIDs.isEmpty else {
++        return sampler.sample(logits: logits[0..., -1, 0...])
++    }
++    let row = logits[0..., -1, 0...]
++    let subset = row.take(MLXArray(allowedTokenIDs), axis: -1)
++    let local = argMax(subset, axis: -1)
++    return MLXArray(allowedTokenIDs).take(local, axis: -1)
++}
++
++/// Orvlet row 2240: a Qwen MTP head may score a reduced set of output-layer rows instead of the
++/// whole vocabulary. The static block is the lowest `staticRowCount` ids (byte-level BPE ids are
++/// roughly merge/frequency order); ids above it that appear in this stream are appended in order of
++/// first appearance, capped at 8192 rows, so identifiers copied from the prompt stay proposable.
++/// Draft-side only: the target verifies every candidate, so emitted tokens never depend on the set.
++package enum MTPDraftVocabulary {
++    package static let conversationRowLimit = 8192
++
++    package static func staticRowCount(vocabularySize: Int, hiddenSize: Int) -> Int {
++        if let raw = ProcessInfo.processInfo.environment["ORVLET_MTP_DRAFT_VOCAB"] {
++            if raw == "full" || raw == "0" { return 0 }
++            if let value = Int(raw) { return max(0, min(value, vocabularySize)) }
++        }
++        // Qwen3.5-4B class (hidden 2560): its output layer is a large share of a draft step.
++        // Larger dense heads keep the full vocabulary: there the reduced set mostly costs
++        // acceptance (measured on Qwen3.8-27B, receipts/m1b-20261030/2240).
++        return hiddenSize <= 2560 ? min(32768, vocabularySize) : 0
++    }
++
++    package static func note(
++        _ tokens: MLXArray, staticRowCount: Int, state: inout MTPDrafterState
++    ) {
++        guard staticRowCount > 0 else { return }
++        let ids = tokens.reshaped(-1).asArray(Int32.self)
++        var seen = Set(state.draftConversationIDs)
++        var existing = state.draftConversationIDs
++        for id in ids
++        where id >= Int32(staticRowCount) && id >= 0 && existing.count < conversationRowLimit {
++            if seen.insert(id).inserted { existing.append(id) }
++        }
++        state.draftConversationIDs = existing
++    }
++
++    package static func allowed(
++        staticRowCount: Int, state: MTPDrafterState
++    ) -> [Int32]? {
++        guard staticRowCount > 0 else { return nil }
++        var ids = [Int32](0..<Int32(staticRowCount))
++        ids.append(contentsOf: state.draftConversationIDs.prefix(conversationRowLimit))
++        return ids
++    }
++}
++
++package func normalizedMTPTokenBatch(_ tokens: MLXArray) -> MLXArray {    switch tokens.ndim {
+     case 1:
+         return tokens[.newAxis, 0...]
+     default:
+@@ -128,9 +187,11 @@
+     hidden: MLXArray,
+     targetEmbedTokens: Embedding,
+     lmHead: Linear?,
+-    sampler: any LogitSampler
++    sampler: any LogitSampler,
++    allowedTokenIDs: [Int32]? = nil
+ ) -> MLXArray {
+     let logits = lmHead.map { $0(hidden) } ?? targetEmbedTokens.asLinear(hidden)
+-    let sampled = sampler.sample(logits: logits[0..., -1, 0...])
++    let sampled = mtpDraftToken(
++        logits: logits, allowedTokenIDs: allowedTokenIDs, sampler: sampler)
+     return normalizedMTPColumn(sampled)
+ }

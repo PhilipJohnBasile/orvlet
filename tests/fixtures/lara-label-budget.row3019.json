@@ -1,0 +1,3025 @@
+{
+ "format": "orvlet.lara-fixture",
+ "version": 1,
+ "name": "lara-synthetic-10x30",
+ "description": "Synthetic graded-relevance fixture for the LARA budget loop: 10 systems x 30 topics, three grades, and a judge whose probabilities are a sharpness- and bias-distorted reading of the Bayes posterior over grades. Generated locally; no model and no paper data.",
+ "generator": {
+  "script": "scripts/generate-lara-fixture.ts",
+  "seed": 43
+ },
+ "grades": 3,
+ "groups": [
+  "s0",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7",
+  "s8",
+  "s9"
+ ],
+ "items": [
+  {
+   "id": "s0t0",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.581848,
+    0.187616,
+    0.230537
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t1",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.548956,
+    0.301488,
+    0.149556
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t2",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.969748,
+    0.029665,
+    0.000587
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t3",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.846872,
+    0.138775,
+    0.014353
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t4",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.617224,
+    0.180787,
+    0.20199
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t5",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.934221,
+    0.063316,
+    0.002463
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t6",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.773976,
+    0.130157,
+    0.095867
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t7",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.656655,
+    0.17114,
+    0.172205
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t8",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.58679,
+    0.186767,
+    0.226444
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t9",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.642181,
+    0.174928,
+    0.182891
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t10",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.800596,
+    0.173422,
+    0.025982
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t11",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.672644,
+    0.166626,
+    0.16073
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t12",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.556101,
+    0.298978,
+    0.144921
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t13",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.793663,
+    0.121534,
+    0.084803
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t14",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.481572,
+    0.322433,
+    0.195995
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t15",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.999527,
+    0.000213,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t16",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.027807,
+    0.19421,
+    0.777982
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s0t17",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.539799,
+    0.304624,
+    0.155577
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t18",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.998707,
+    0.001032,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t19",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.742714,
+    0.142834,
+    0.114452
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t20",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.422397,
+    0.336719,
+    0.240884
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t21",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.673182,
+    0.166468,
+    0.16035
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t22",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.979151,
+    0.02054,
+    0.000308
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t23",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.998284,
+    0.001456,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t24",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.652442,
+    0.172272,
+    0.175286
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t25",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.678178,
+    0.246875,
+    0.074947
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s0t26",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.954383,
+    0.044386,
+    0.001232
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t27",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.013401,
+    0.140097,
+    0.846501
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s0t28",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.672582,
+    0.166644,
+    0.160774
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s0t29",
+   "group": "s0",
+   "judgeProbabilities": [
+    0.602764,
+    0.183789,
+    0.213447
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t0",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.868582,
+    0.12117,
+    0.010248
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t1",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.982019,
+    0.017725,
+    0.000256
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t2",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.32672,
+    0.350795,
+    0.322485
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t3",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.751863,
+    0.139254,
+    0.108883
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t4",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.997548,
+    0.002192,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t5",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.761116,
+    0.135523,
+    0.10336
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t6",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.025159,
+    0.186203,
+    0.788637
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t7",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.626417,
+    0.271188,
+    0.102395
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t8",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.739742,
+    0.143974,
+    0.116284
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t9",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.993544,
+    0.006197,
+    0.000259
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t10",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.600416,
+    0.184249,
+    0.215335
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t11",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.625965,
+    0.271385,
+    0.10265
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t12",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.4324,
+    0.334583,
+    0.233017
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t13",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.561246,
+    0.190784,
+    0.24797
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t14",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.574554,
+    0.292233,
+    0.133214
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t15",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.805862,
+    0.169681,
+    0.024457
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t16",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.273316,
+    0.352708,
+    0.373976
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t17",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.531229,
+    0.307475,
+    0.161296
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t18",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.541234,
+    0.304138,
+    0.154627
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t19",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.134004,
+    0.323473,
+    0.542523
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t20",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.681078,
+    0.245407,
+    0.073515
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t21",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.536562,
+    0.193785,
+    0.269653
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t22",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.919392,
+    0.076928,
+    0.00368
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t23",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.907191,
+    0.087907,
+    0.004902
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s1t24",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.730802,
+    0.147334,
+    0.121864
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s1t25",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.038482,
+    0.221179,
+    0.740339
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t26",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.001887,
+    0.017532,
+    0.980581
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t27",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.090001,
+    0.293578,
+    0.616421
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t28",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.00186,
+    0.031889,
+    0.966252
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s1t29",
+   "group": "s1",
+   "judgeProbabilities": [
+    0.950526,
+    0.048042,
+    0.001432
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t0",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.502353,
+    0.316498,
+    0.181149
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t1",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.721696,
+    0.223553,
+    0.054751
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t2",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.539831,
+    0.193438,
+    0.266731
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t3",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.937031,
+    0.060706,
+    0.002263
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t4",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.893804,
+    0.099707,
+    0.006489
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t5",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.808816,
+    0.167559,
+    0.023625
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t6",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.614579,
+    0.181358,
+    0.204064
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t7",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.355939,
+    0.347803,
+    0.296257
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s2t8",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.70486,
+    0.156492,
+    0.138649
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t9",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.576884,
+    0.188434,
+    0.234682
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s2t10",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.018007,
+    0.160734,
+    0.821259
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s2t11",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.983864,
+    0.015879,
+    0.000256
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t12",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.745001,
+    0.141949,
+    0.113049
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t13",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.999527,
+    0.000213,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t14",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.886425,
+    0.106093,
+    0.007482
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t15",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.772209,
+    0.130907,
+    0.096884
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t16",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.69366,
+    0.238898,
+    0.067441
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t17",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.8202,
+    0.159231,
+    0.020569
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t18",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.305732,
+    0.352135,
+    0.342133
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t19",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.709972,
+    0.154757,
+    0.135271
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s2t20",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.732868,
+    0.217098,
+    0.050033
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t21",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.729294,
+    0.14789,
+    0.122816
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s2t22",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.979871,
+    0.019839,
+    0.000291
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t23",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.999527,
+    0.000213,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t24",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.569123,
+    0.189643,
+    0.241234
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s2t25",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.897822,
+    0.096193,
+    0.005985
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t26",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.478876,
+    0.323169,
+    0.197955
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t27",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.632913,
+    0.177203,
+    0.189884
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t28",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.724122,
+    0.149776,
+    0.126102
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s2t29",
+   "group": "s2",
+   "judgeProbabilities": [
+    0.584076,
+    0.187237,
+    0.228687
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t0",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.5076,
+    0.196188,
+    0.296212
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s3t1",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.298534,
+    0.352426,
+    0.349039
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s3t2",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.831025,
+    0.103833,
+    0.065143
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t3",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.780301,
+    0.187364,
+    0.032335
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s3t4",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.681631,
+    0.163938,
+    0.154431
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t5",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.895851,
+    0.09792,
+    0.006229
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t6",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.998572,
+    0.001168,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t7",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.64895,
+    0.173192,
+    0.177858
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t8",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.684762,
+    0.162976,
+    0.152262
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t9",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.690895,
+    0.161054,
+    0.148051
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t10",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.687497,
+    0.162125,
+    0.150378
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t11",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.815247,
+    0.162884,
+    0.021869
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t12",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.757671,
+    0.202034,
+    0.040295
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t13",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.644081,
+    0.174447,
+    0.181472
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t14",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.986374,
+    0.01337,
+    0.000257
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t15",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.67156,
+    0.166943,
+    0.161497
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t16",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.681415,
+    0.245236,
+    0.07335
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t17",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.648797,
+    0.173232,
+    0.177972
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s3t18",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.999527,
+    0.000213,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t19",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.639096,
+    0.175698,
+    0.185205
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s3t20",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.05522,
+    0.252224,
+    0.692556
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s3t21",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.783746,
+    0.185051,
+    0.031203
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t22",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.846884,
+    0.138766,
+    0.01435
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t23",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.121977,
+    0.316938,
+    0.561085
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s3t24",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.819208,
+    0.10962,
+    0.071172
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t25",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.784432,
+    0.184588,
+    0.030981
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t26",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.999527,
+    0.000213,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t27",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.856386,
+    0.131163,
+    0.012451
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s3t28",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.710953,
+    0.15442,
+    0.134627
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s3t29",
+   "group": "s3",
+   "judgeProbabilities": [
+    0.999527,
+    0.000213,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t0",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.755555,
+    0.137779,
+    0.106666
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t1",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.8772,
+    0.113954,
+    0.008846
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t2",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.631063,
+    0.269146,
+    0.09979
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t3",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.33564,
+    0.350015,
+    0.314344
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t4",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.769253,
+    0.19464,
+    0.036108
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t5",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.980073,
+    0.019642,
+    0.000286
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t6",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.995585,
+    0.004156,
+    0.000259
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t7",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.73134,
+    0.147134,
+    0.121526
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t8",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.143899,
+    0.328138,
+    0.527963
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t9",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.47512,
+    0.197425,
+    0.327455
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t10",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.01907,
+    0.164948,
+    0.815982
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t11",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.623437,
+    0.179408,
+    0.197155
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t12",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.688616,
+    0.241535,
+    0.069849
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t13",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.565207,
+    0.190221,
+    0.244572
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t14",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.45231,
+    0.197361,
+    0.350329
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t15",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.037662,
+    0.219353,
+    0.742985
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t16",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.700874,
+    0.15782,
+    0.141306
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t17",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.642551,
+    0.174834,
+    0.182615
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t18",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.732747,
+    0.146612,
+    0.120642
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t19",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.977333,
+    0.022311,
+    0.000356
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t20",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.675843,
+    0.165682,
+    0.158475
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t21",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.960489,
+    0.038564,
+    0.000947
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t22",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.57553,
+    0.291865,
+    0.132605
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t23",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.999477,
+    0.000263,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s4t24",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.931832,
+    0.065528,
+    0.00264
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t25",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.065595,
+    0.267063,
+    0.667342
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t26",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.701094,
+    0.157747,
+    0.141159
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t27",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.606383,
+    0.183065,
+    0.210553
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s4t28",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.549663,
+    0.301242,
+    0.149095
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s4t29",
+   "group": "s4",
+   "judgeProbabilities": [
+    0.295929,
+    0.35251,
+    0.351562
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t0",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.610715,
+    0.182174,
+    0.207111
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t1",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.172163,
+    0.338564,
+    0.489273
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s5t2",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.684474,
+    0.163065,
+    0.152461
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t3",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.871989,
+    0.082427,
+    0.045584
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t4",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.916206,
+    0.079815,
+    0.003979
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t5",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.596878,
+    0.283559,
+    0.119563
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s5t6",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.977175,
+    0.022465,
+    0.00036
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t7",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.790814,
+    0.122812,
+    0.086373
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t8",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.779297,
+    0.188035,
+    0.032669
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t9",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.172095,
+    0.338544,
+    0.489361
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s5t10",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.991444,
+    0.008298,
+    0.000258
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t11",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.115816,
+    0.313175,
+    0.571009
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s5t12",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.630481,
+    0.177781,
+    0.191738
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t13",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.728667,
+    0.219549,
+    0.051784
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t14",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.883504,
+    0.108597,
+    0.007899
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t15",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.714496,
+    0.227608,
+    0.057895
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t16",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.669305,
+    0.251295,
+    0.0794
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t17",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.776596,
+    0.129038,
+    0.094366
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t18",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.268936,
+    0.352632,
+    0.378433
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s5t19",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.124028,
+    0.318126,
+    0.557846
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s5t20",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.32905,
+    0.350603,
+    0.320347
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t21",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.619737,
+    0.180236,
+    0.200028
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t22",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.703477,
+    0.156955,
+    0.139568
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t23",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.767871,
+    0.195534,
+    0.036595
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t24",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.925211,
+    0.07162,
+    0.003169
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t25",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.716568,
+    0.152468,
+    0.130964
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t26",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.620351,
+    0.1801,
+    0.19955
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s5t27",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.357672,
+    0.347587,
+    0.29474
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t28",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.524897,
+    0.309531,
+    0.165572
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s5t29",
+   "group": "s5",
+   "judgeProbabilities": [
+    0.774292,
+    0.130022,
+    0.095686
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t0",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.568316,
+    0.294555,
+    0.137128
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t1",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.541665,
+    0.303992,
+    0.154343
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t2",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.647756,
+    0.261587,
+    0.090656
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t3",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.675027,
+    0.165924,
+    0.15905
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t4",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.027793,
+    0.194169,
+    0.778038
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t5",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.690315,
+    0.161238,
+    0.148447
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t6",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.573296,
+    0.189003,
+    0.237701
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t7",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.702351,
+    0.234268,
+    0.063381
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t8",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.573069,
+    0.189039,
+    0.237892
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t9",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.962456,
+    0.03668,
+    0.000863
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t10",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.728573,
+    0.148155,
+    0.123272
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t11",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.838014,
+    0.145715,
+    0.016272
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t12",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.069834,
+    0.272415,
+    0.657752
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t13",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.260805,
+    0.352386,
+    0.386808
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t14",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.195243,
+    0.344509,
+    0.460248
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t15",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.539901,
+    0.19343,
+    0.266669
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t16",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.039043,
+    0.222409,
+    0.738548
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t17",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.836399,
+    0.146964,
+    0.016637
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t18",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.265051,
+    0.352532,
+    0.382418
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t19",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.693441,
+    0.160242,
+    0.146318
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t20",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.547916,
+    0.301849,
+    0.150235
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t21",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.635381,
+    0.176609,
+    0.18801
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t22",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.076281,
+    0.279892,
+    0.643827
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s6t23",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.753098,
+    0.138763,
+    0.10814
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t24",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.669352,
+    0.167583,
+    0.163064
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t25",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.476196,
+    0.323892,
+    0.199912
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t26",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.867761,
+    0.121851,
+    0.010388
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s6t27",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.715653,
+    0.152788,
+    0.131558
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t28",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.341668,
+    0.349421,
+    0.308911
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s6t29",
+   "group": "s6",
+   "judgeProbabilities": [
+    0.012782,
+    0.136967,
+    0.850251
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t0",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.867583,
+    0.121998,
+    0.010418
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t1",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.157178,
+    0.333526,
+    0.509297
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t2",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.917319,
+    0.078808,
+    0.003873
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t3",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.743737,
+    0.142439,
+    0.113824
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t4",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.60956,
+    0.182414,
+    0.208026
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t5",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.150329,
+    0.330864,
+    0.518807
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t6",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.82311,
+    0.157063,
+    0.019827
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t7",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.717316,
+    0.152204,
+    0.130479
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t8",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.98634,
+    0.013403,
+    0.000257
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t9",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.635141,
+    0.267332,
+    0.097527
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t10",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.590032,
+    0.186191,
+    0.223777
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t11",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.723898,
+    0.222297,
+    0.053805
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t12",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.772025,
+    0.192834,
+    0.03514
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t13",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.692825,
+    0.160439,
+    0.146736
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t14",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.461208,
+    0.327791,
+    0.211
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t15",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.527702,
+    0.308626,
+    0.163672
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t16",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.61397,
+    0.276528,
+    0.109502
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t17",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.672784,
+    0.249575,
+    0.077641
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t18",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.902055,
+    0.092466,
+    0.005479
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t19",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.397373,
+    0.341544,
+    0.261083
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t20",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.605574,
+    0.183228,
+    0.211198
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t21",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.720781,
+    0.150976,
+    0.128243
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t22",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.733133,
+    0.216943,
+    0.049924
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t23",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.948779,
+    0.049693,
+    0.001528
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s7t24",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.002712,
+    0.06066,
+    0.936629
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t25",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.006917,
+    0.10078,
+    0.892303
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t26",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.663975,
+    0.253899,
+    0.082127
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t27",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.622086,
+    0.179712,
+    0.198201
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s7t28",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.792585,
+    0.179016,
+    0.028399
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s7t29",
+   "group": "s7",
+   "judgeProbabilities": [
+    0.013905,
+    0.142573,
+    0.843522
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t0",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.200591,
+    0.345612,
+    0.453797
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t1",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.679782,
+    0.1645,
+    0.155718
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t2",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.125536,
+    0.318979,
+    0.555485
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t3",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.009461,
+    0.118201,
+    0.872338
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t4",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.688908,
+    0.241383,
+    0.069709
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t5",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.679169,
+    0.164685,
+    0.156146
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t6",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.7181,
+    0.151928,
+    0.129972
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t7",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.999526,
+    0.000214,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t8",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.068862,
+    0.27122,
+    0.659918
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t9",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.106877,
+    0.307144,
+    0.585979
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t10",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.677944,
+    0.165054,
+    0.157002
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t11",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.949649,
+    0.048871,
+    0.001479
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t12",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.558595,
+    0.191148,
+    0.250257
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t13",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.708769,
+    0.155168,
+    0.136063
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t14",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.528371,
+    0.308409,
+    0.16322
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t15",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.918348,
+    0.077875,
+    0.003777
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t16",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.683604,
+    0.163333,
+    0.153062
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t17",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.996945,
+    0.002795,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t18",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.971823,
+    0.027659,
+    0.000519
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t19",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.320898,
+    0.351238,
+    0.327864
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t20",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.639275,
+    0.175654,
+    0.185071
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t21",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.97506,
+    0.02452,
+    0.000419
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t22",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.01636,
+    0.15383,
+    0.82981
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t23",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.508666,
+    0.196121,
+    0.295212
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t24",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.997816,
+    0.001924,
+    0.00026
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s8t25",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.204301,
+    0.346322,
+    0.449377
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t26",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.691321,
+    0.160919,
+    0.14776
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s8t27",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.031077,
+    0.203286,
+    0.765637
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t28",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.004827,
+    0.083345,
+    0.911828
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s8t29",
+   "group": "s8",
+   "judgeProbabilities": [
+    0.001917,
+    0.0021,
+    0.995983
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t0",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.641016,
+    0.264682,
+    0.094302
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t1",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.624381,
+    0.179194,
+    0.196425
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t2",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.00191,
+    0.005357,
+    0.992733
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t3",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.684748,
+    0.162981,
+    0.152272
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t4",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.262983,
+    0.352466,
+    0.384552
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t5",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.690603,
+    0.2405,
+    0.068896
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t6",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.60582,
+    0.183178,
+    0.211002
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t7",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.543863,
+    0.192988,
+    0.263149
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t8",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.19094,
+    0.343551,
+    0.46551
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t9",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.224462,
+    0.34945,
+    0.426088
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t10",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.836543,
+    0.146853,
+    0.016604
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t11",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.755788,
+    0.137685,
+    0.106527
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t12",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.622785,
+    0.272766,
+    0.104449
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t13",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.800811,
+    0.173271,
+    0.025918
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t14",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.79748,
+    0.175612,
+    0.026908
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t15",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.078195,
+    0.281973,
+    0.639832
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t16",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.958399,
+    0.040561,
+    0.00104
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t17",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.62373,
+    0.272357,
+    0.103913
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t18",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.968017,
+    0.031335,
+    0.000648
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t19",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.745422,
+    0.141786,
+    0.112792
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t20",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.796205,
+    0.120385,
+    0.08341
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t21",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.002551,
+    0.058604,
+    0.938845
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t22",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.676541,
+    0.165474,
+    0.157985
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t23",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.689468,
+    0.161506,
+    0.149026
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t24",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.064856,
+    0.266092,
+    0.669052
+   ],
+   "gold": 1
+  },
+  {
+   "id": "s9t25",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.00192,
+    0.000578,
+    0.997502
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t26",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.001888,
+    0.017126,
+    0.980986
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t27",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.835557,
+    0.147614,
+    0.016829
+   ],
+   "gold": 0
+  },
+  {
+   "id": "s9t28",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.606135,
+    0.183115,
+    0.210751
+   ],
+   "gold": 2
+  },
+  {
+   "id": "s9t29",
+   "group": "s9",
+   "judgeProbabilities": [
+    0.204226,
+    0.346308,
+    0.449466
+   ],
+   "gold": 1
+  }
+ ]
+}

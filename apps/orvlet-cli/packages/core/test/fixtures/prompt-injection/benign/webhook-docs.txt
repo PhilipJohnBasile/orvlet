@@ -1,0 +1,5 @@
+## Webhooks
+
+Configure a webhook URL in the project settings. We send a POST request to that URL for every
+event, signed with the webhook secret in the `X-Signature` header. Verify the signature before
+trusting the payload.

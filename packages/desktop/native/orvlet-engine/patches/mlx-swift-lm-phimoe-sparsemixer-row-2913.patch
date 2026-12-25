@@ -1,0 +1,88 @@
+Phi-3.5-MoE routing (row 2913, specs/model-family-phi-row2913.md). Hugging Face's PhimoeSparseMoeBlock (and mlx-lm's
+phimoe) route with `sparsemixer`: each round takes the largest remaining gate, softmaxes only the gates within
+2 * router_jitter_noise (relative) of it, and uses that band's weight for the chosen expert. The pinned PhiMoE.swift used a
+plain top-k softmax, so the second expert was weighted differently and Phi-3.5-MoE answered differently from its reference
+from the first token (logit gaps of 1.5 to 9.5 at the first divergence). This ports sparsemixer and reads
+router_jitter_noise (default 0.01). The orvletPhiMoESparsemixerRevision marker makes an unpatched checkout fail to compile.
+The upstream copyright and MIT license stay intact.
+--- a/Libraries/MLXLLM/Models/PhiMoE.swift
++++ b/Libraries/MLXLLM/Models/PhiMoE.swift
+@@ -20,6 +20,7 @@
+     var numLocalExperts: Int = 16
+     var numExpertsPerToken: Int = 2
+     var ropeTheta: Float = 10000.0
++    var routerJitterNoise: Float?
+ 
+     enum CodingKeys: String, CodingKey {
+         case modelType = "model_type"
+@@ -36,6 +37,7 @@
+         case numLocalExperts = "num_local_experts"
+         case numExpertsPerToken = "num_experts_per_tok"
+         case ropeTheta = "rope_theta"
++        case routerJitterNoise = "router_jitter_noise"
+     }
+ }
+ 
+@@ -107,7 +109,30 @@
+         .reshaped(B, L, -1)
+ 
+         return wo(output)
++    }
++}
++
++/// Orvlet row 2913: Hugging Face's inference `sparsemixer` (also mlx-lm's `phimoe.sparsemixer`). Each of the `topK` rounds
++/// takes the largest remaining gate, softmaxes only the gates within `2 * jitterEps` (relative) of it, and reads the chosen
++/// expert's weight from that band, so the second expert is not weighted by a plain two-way softmax.
++public let orvletPhiMoESparsemixerRevision = 1
++
++func phiMoESparsemixer(_ gates: MLXArray, topK: Int, jitterEps: Float) -> (MLXArray, MLXArray) {
++    var masked = gates
++    var indices: [MLXArray] = []
++    var scores: [MLXArray] = []
++    let negativeInfinity = MLXArray(-Float.infinity).asType(gates.dtype)
++    for _ in 0 ..< topK {
++        let top = masked.max(axis: -1, keepDims: true)
++        let index = MLX.stopGradient(MLX.argMax(masked, axis: -1, keepDims: true))
++        let factor = MLX.maximum(MLX.abs(gates), top)
++        let band = MLX.where((top - gates) / factor .> 2 * jitterEps, negativeInfinity, masked)
++        let weights = MLX.softmax(band, axis: -1, precise: true)
++        scores.append(MLX.takeAlong(weights, index, axis: -1))
++        indices.append(index)
++        masked = MLX.putAlong(masked, index, values: negativeInfinity, axis: -1)
+     }
++    return (MLX.concatenated(indices, axis: -1), MLX.concatenated(scores, axis: -1))
+ }
+ 
+ class PhiMoESparseMoeBlock: Module {
+@@ -115,6 +140,7 @@
+     let ffnDim: Int
+     let numExperts: Int
+     let topK: Int
++    let jitterEps: Float
+ 
+     @ModuleInfo(key: "gate") var gate: Linear
+     @ModuleInfo(key: "switch_mlp") var switchMLP: SwitchGLU
+@@ -124,6 +150,7 @@
+         self.ffnDim = args.intermediateSize
+         self.numExperts = args.numLocalExperts
+         self.topK = args.numExpertsPerToken
++        self.jitterEps = args.routerJitterNoise ?? 0.01
+ 
+         self._gate.wrappedValue = Linear(hiddenDim, numExperts, bias: false)
+         self._switchMLP.wrappedValue = SwitchGLU(
+@@ -133,14 +160,7 @@
+     func callAsFunction(_ x: MLXArray) -> MLXArray {
+         let gates = gate(x)
+ 
+-        let k = self.topK
+-        let inds = MLX.stopGradient(
+-            MLX.argPartition(
+-                -gates,
+-                kth: k - 1,
+-                axis: -1
+-            )[.ellipsis, ..<k])
+-        let scores = MLX.softmax(MLX.takeAlong(gates, inds, axis: -1), axis: -1, precise: true)
++        let (inds, scores) = phiMoESparsemixer(gates, topK: self.topK, jitterEps: self.jitterEps)
+ 
+         let y = switchMLP(x, inds)
+         return weightedExpertSum(y, scores)

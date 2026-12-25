@@ -1,0 +1,73 @@
+import assert from "node:assert/strict";
+import { constants } from "node:fs";
+import { generateKeyPairSync } from "node:crypto";
+import { cp, copyFile, mkdir, mkdtemp, open, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import test from "node:test";
+import { createOrvletEngineSupervisor } from "../packages/desktop/src/main/orvletEngine.ts";
+import { answerOrvletEngineRequest } from "../packages/desktop/src/main/orvletEngineRequests.ts";
+import { createOrvletEngineMainBridge } from "../packages/desktop/src/host/orvletEngineMainBridge.ts";
+import { createOrvletEngineSettingsOperations } from "../packages/services/src/model-provider/orvletEngineSettingsOperations.ts";
+import { signArtifacts, signatureFilename } from "../packages/desktop/scripts/model-artifact-signature.mjs";
+
+const home = process.env.ORVLET_ENGINE_TEST_MODEL_HOME;
+test("real Library service admits signed MLX and GGUF only after explicit trust, persists revoke, and rejects tampering", { skip: home ? false : "set ORVLET_ENGINE_TEST_MODEL_HOME to cached model home", timeout: 180_000 }, async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "orvlet-signature-model-")), modelsDirectory = join(root, "models"), stateDirectory = join(root, "state");
+  await mkdir(modelsDirectory);
+  const supervisor = createOrvletEngineSupervisor({ executablePath: resolve("packages/desktop/native/orvlet-engine/.build/release/orvlet-engine"), env: process.env, logger: { info() {}, warn() {} }, engineOptions: () => ({ home: home!, modelsDirectory, stateDirectory, idleUnloadSeconds: 0, promptReuse: true }) });
+  const bridge = createOrvletEngineMainBridge({ postToMain: (request) => {
+    void answerOrvletEngineRequest(supervisor, request).then((result) => bridge.handleResult({ type: "orvlet-engine-result", requestId: request.requestId, ...result }));
+  } });
+  const service = createOrvletEngineSettingsOperations(bridge);
+  t.after(async () => { bridge.dispose(); await supervisor.dispose(); await rm(root, { recursive: true, force: true }); });
+  const original = await supervisor.listModels();
+  const unsigned = original.find((model) => model.id === "mlx-community/Qwen3-0.6B-4bit"); assert.ok(unsigned);
+  assert.equal((await service.modelSignature({ model: unsigned.id })).status, "unsigned");
+  assert.equal((await supervisor.load(unsigned.id, 512)).status?.model?.id, unsigned.id);
+  await supervisor.unload();
+  for (const [prefix, format] of [["mlx-community/Qwen3-0.6B-4bit", "mlx"], ["bartowski/Llama-3.2-1B-Instruct-GGUF/", "gguf"]] as const) {
+    const source = original.find((model) => model.id.startsWith(prefix)); assert.ok(source);
+    const folder = join(modelsDirectory, `signed-${format}`); await mkdir(folder);
+    const location = format === "mlx" ? folder : join(folder, "model.gguf");
+    if (format === "mlx") await cp(source.path, folder, { recursive: true, dereference: true, mode: constants.COPYFILE_FICLONE });
+    else await copyFile(source.path, location, constants.COPYFILE_FICLONE);
+    const key = join(root, `${format}.pem`), pair = generateKeyPairSync("ed25519");
+    await writeFile(key, pair.privateKey.export({ type: "pkcs8", format: "pem" }), { mode: 0o600 });
+    const signed = await signArtifacts(location, key, `Local ${format} fixture publisher`);
+    const model = (await supervisor.listModels(true)).find((item) => item.id.startsWith(`orvlet/signed-${format}`))?.id; assert.ok(model);
+    const before = await service.modelSignature({ model });
+    assert.equal(before.status, "unknown"); assert.equal(before.fingerprint, signed.fingerprint);
+    await assert.rejects(supervisor.load(model, 512), /not trusted/u);
+    const refusedEndpoint = await supervisor.endpoint();
+    const refused = await fetch(`${refusedEndpoint.baseUrl}/chat/completions`, { method: "POST", headers: { Authorization: `Bearer ${refusedEndpoint.token}`, "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "user", content: "This must not run." }], max_tokens: 2, stream: false }) });
+    assert.equal(refused.status, 403); assert.equal((await refused.json()).error.type, "permission_error");
+    const trusted = await service.modelSignature({ model, signatureFingerprint: signed.fingerprint, signatureDecision: "trusted" });
+    assert.equal(trusted.status, "trusted"); assert.equal(trusted.allowed, true);
+    const loaded = await supervisor.load(model, 512); assert.equal(loaded.status?.model?.id, model);
+    const endpoint = await supervisor.endpoint();
+    const response = await fetch(`${endpoint.baseUrl.replace(/\/$/u, "")}/chat/completions`, { method: "POST", headers: { Authorization: `Bearer ${endpoint.token}`, "Content-Type": "application/json" }, body: JSON.stringify({ model, messages: [{ role: "user", content: "Reply hello." }], max_tokens: 2, temperature: 0, stream: false }) });
+    const completion = await response.json(); assert.equal(response.status, 200, JSON.stringify(completion)); assert.ok(completion.usage.completion_tokens > 0);
+    await service.modelSignature({ model, signatureFingerprint: signed.fingerprint, signatureDecision: "revoked" });
+    const unloaded = await supervisor.refreshStatus(); assert.equal(unloaded.status?.model, undefined);
+    await assert.rejects(supervisor.load(model, 512), /revoked/u);
+    await supervisor.stop();
+    assert.equal((await service.modelSignature({ model })).status, "revoked");
+    await service.modelSignature({ model, signatureFingerprint: signed.fingerprint, signatureDecision: "trusted" });
+    // Tamper a copied artifact only; original cached models are never modified.
+    const artifact = format === "mlx" ? join(folder, "config.json") : location;
+    const handle = await open(artifact, "r+"); const byte = Buffer.alloc(1);
+    await handle.read(byte, 0, 1, 0); const originalByte = Buffer.from(byte); byte[0] = byte[0]! ^ 1; await handle.write(byte, 0, 1, 0); await handle.close();
+    assert.equal((await service.modelSignature({ model })).status, "invalid");
+    await assert.rejects(supervisor.load(model, 512), /signed SHA-256/u);
+    const global = await service.modelSignature({ model: "*", signatureFingerprint: signed.fingerprint, signatureDecision: "revoked" });
+    assert.equal(global.publishers.find((record) => record.fingerprint === signed.fingerprint)?.decision, "revoked");
+    const sidecar = format === "mlx" ? join(folder, signatureFilename) : location + signatureFilename;
+    const restore = await open(artifact, "r+"); await restore.write(originalByte, 0, 1, 0); await restore.close();
+    const envelope = await readFile(sidecar); await rm(sidecar);
+    await supervisor.stop();
+    assert.equal((await service.modelSignature({ model })).status, "invalid");
+    await writeFile(sidecar, envelope);
+    t.diagnostic(JSON.stringify({ model, signatureStatus: "trusted→loaded→generated→revoked→restart→tampered→sidecar-removal-refused", coveredFiles: trusted.coveredFiles, fingerprint: signed.fingerprint, generatedTokens: completion.usage.completion_tokens }));
+  }
+});

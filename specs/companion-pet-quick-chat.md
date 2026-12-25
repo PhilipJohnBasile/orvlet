@@ -1,0 +1,9 @@
+# Companion pet quick chat
+
+The companion overlay's reply bubble shows the newest assistant reply from a task active within the last 30 minutes. The bubble is paired with a compact text composer in the same overlay. The composer names the task whose reply is visible; pressing Send or Enter submits the trimmed message to that task. Shift+Enter inserts a newline. Empty messages are not sent, and text is limited to 4,000 characters.
+
+The overlay renderer sends `{ taskId, replyAt, text }` to Main through a validated, overlay-only IPC invoke. Main checks that the sender is the live companion overlay and that the request names the currently displayed reply version, including its activity timestamp. A newer reply from the same task also makes the request stale. Main routes the message to the window that reported that reply as an ordinary `TaskNotificationAction` with action `reply` and no interaction request ID. Main does not send a runtime command or own task/session state.
+
+The owning main window's `NotificationActionHost` acquires the task's conversation lease, checks the live snapshot, and submits `sendText` through the established command path. Tool approvals and structured questions are never resolved by quick chat. A rejected or unresponsive task action opens the task in Orvlet; a changed display version is refused so the user can review the current reply. Main and the overlay do not log the text or keep a separate copy; an accepted message follows the task's normal conversation history. The overlay reports when the message was not confirmed as sent.
+
+The overlay only clears a draft after the owning window reports an accepted, duplicate, or no-op command acknowledgement. Closing the overlay discards its in-memory draft. A missing task window opens the task when possible and reports that the message was not sent.

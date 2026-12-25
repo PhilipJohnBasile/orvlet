@@ -1,0 +1,73 @@
+:root {
+  color-scheme: light dark;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.45;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+}
+
+main {
+  display: grid;
+  gap: 18px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.25rem;
+}
+
+h2 {
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+section {
+  display: grid;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(128, 128, 128, 0.35);
+}
+
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+textarea,
+select,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+}
+
+textarea,
+select {
+  padding: 8px;
+}
+
+button {
+  min-height: 36px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+
+button:disabled,
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+#result {
+  min-height: 1.5em;
+}

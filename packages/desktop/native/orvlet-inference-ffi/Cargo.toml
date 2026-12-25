@@ -1,0 +1,19 @@
+[package]
+name = "orvlet-inference-ffi"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Safe Rust client for Orvlet's in-process native inference C ABI (version 1)"
+
+[lib]
+name = "orvlet_inference_ffi"
+path = "src/lib.rs"
+
+[dependencies]
+libloading = "=0.8.9"
+serde = { version = "=1.0.229", features = ["derive"] }
+serde_json = "=1.0.151"
+tokio = { version = "=1.53.1", features = ["sync"] }
+
+[dev-dependencies]
+tokio = { version = "=1.53.1", features = ["sync", "rt", "time"] }

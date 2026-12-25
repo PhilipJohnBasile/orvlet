@@ -1,0 +1,205 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "Orvlet"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.status",
+            "value": {
+              "stringValue": "complete"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.turn_spans_expected",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.turn_spans_observed",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.turn_spans_missing",
+            "value": {
+              "intValue": "0"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.model_request_spans_observed",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.model_request_rounds_skipped",
+            "value": {
+              "intValue": "0"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.model_request_debug_available",
+            "value": {
+              "boolValue": true
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.tool_spans_expected",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.tool_spans_observed",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.tool_spans_missing",
+            "value": {
+              "intValue": "0"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.model_request_spans_expected",
+            "value": {
+              "intValue": "1"
+            }
+          },
+          {
+            "key": "orvlet.trace.coverage.model_request_spans_missing",
+            "value": {
+              "intValue": "0"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "orvlet.task-run-trace",
+            "version": "1"
+          },
+          "spans": [
+            {
+              "traceId": "01010101010101010101010101010101",
+              "spanId": "0202020202020202",
+              "name": "Orvlet task turn",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000000000000",
+              "endTimeUnixNano": "1760000002000000000",
+              "attributes": [
+                {
+                  "key": "orvlet.span.type",
+                  "value": {
+                    "stringValue": "turn"
+                  }
+                },
+                {
+                  "key": "orvlet.turn.state",
+                  "value": {
+                    "stringValue": "completedSuccess"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "01010101010101010101010101010101",
+              "spanId": "0303030303030303",
+              "parentSpanId": "0202020202020202",
+              "name": "Orvlet model request",
+              "kind": 1,
+              "startTimeUnixNano": "1760000000700000000",
+              "endTimeUnixNano": "1760000001500000000",
+              "attributes": [
+                {
+                  "key": "orvlet.span.type",
+                  "value": {
+                    "stringValue": "model_request"
+                  }
+                },
+                {
+                  "key": "orvlet.request.index",
+                  "value": {
+                    "intValue": "1"
+                  }
+                },
+                {
+                  "key": "orvlet.request.duration_ms",
+                  "value": {
+                    "doubleValue": 800
+                  }
+                },
+                {
+                  "key": "orvlet.request.admission_wait_ms",
+                  "value": {
+                    "doubleValue": 12.5
+                  }
+                },
+                {
+                  "key": "orvlet.request.first_event_ms",
+                  "value": {
+                    "doubleValue": 40
+                  }
+                },
+                {
+                  "key": "orvlet.request.first_content_ms",
+                  "value": {
+                    "doubleValue": 80
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            },
+            {
+              "traceId": "01010101010101010101010101010101",
+              "spanId": "0404040404040404",
+              "parentSpanId": "0202020202020202",
+              "name": "Orvlet tool Edit",
+              "kind": 1,
+              "startTimeUnixNano": "1760000001600000000",
+              "endTimeUnixNano": "1760000001900000000",
+              "attributes": [
+                {
+                  "key": "orvlet.span.type",
+                  "value": {
+                    "stringValue": "tool_call"
+                  }
+                },
+                {
+                  "key": "orvlet.tool.name",
+                  "value": {
+                    "stringValue": "Edit"
+                  }
+                },
+                {
+                  "key": "orvlet.tool.status",
+                  "value": {
+                    "stringValue": "success"
+                  }
+                }
+              ],
+              "status": {
+                "code": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

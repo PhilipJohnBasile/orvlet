@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Row 1621 fixture app (specs/mcp-apps.md, "Document co-editing"): an original minimal page
+     written only against the public MCP Apps bridge plus Orvlet's orvlet/document-coedit
+     extension. It lists the bound document, and its button proposes changing the line marked
+     [ ] to [x] by stable id. Serve it as a ui:// resource whose tool result structuredContent
+     is {"orvletDocument":{"path":"notes.md"}} to try the flow manually. -->
+<html lang="en">
+  <head><meta charset="utf-8" /><title>Checklist panel</title></head>
+  <body>
+    <p id="status">Starting…</p>
+    <button id="check" disabled>Mark first open item done</button>
+    <button id="share" disabled>Share first open item with chat</button>
+    <button id="undo" disabled>Undo last change</button>
+    <button id="export" disabled>Export a copy</button>
+    <script>
+      let nextId = 1;
+      let revision = null;
+      let openLine = null;
+      let docPath = null;
+      const pending = new Map();
+      const status = document.getElementById("status");
+      const button = document.getElementById("check");
+      const share = document.getElementById("share");
+      const undo = document.getElementById("undo");
+      const exportButton = document.getElementById("export");
+      let sharedUndo = false;
+      let canExport = false;
+      function call(method, params) {
+        const id = nextId++;
+        return new Promise((resolve, reject) => {
+          pending.set(id, { resolve, reject });
+          parent.postMessage({ jsonrpc: "2.0", id, method, params }, "*");
+        });
+      }
+      addEventListener("message", (event) => {
+        const message = event.data;
+        if (!message || message.jsonrpc !== "2.0" || message.id === undefined) return;
+        const entry = pending.get(message.id);
+        if (!entry) return;
+        pending.delete(message.id);
+        if (message.error) entry.reject(new Error(message.error.message));
+        else entry.resolve(message.result);
+      });
+      async function load() {
+        const init = await call("ui/initialize", {});
+        parent.postMessage({ jsonrpc: "2.0", method: "ui/notifications/initialized" }, "*");
+        const coedit = init.hostCapabilities?.experimental?.["orvlet/document-coedit"];
+        if (!coedit) {
+          status.textContent = "This host did not bind a document to this app.";
+          return;
+        }
+        sharedUndo = coedit.sharedUndo === true;
+        canExport = coedit.export === true;
+        const doc = await call("orvlet/document/get", {});
+        if (doc.omitted) {
+          status.textContent = `${doc.path} is too large to show inline (${doc.chars} characters).`;
+          return;
+        }
+        revision = doc.revision;
+        docPath = doc.path;
+        openLine = doc.text.split("\n").find((line) => line.includes("[ ]")) ?? null;
+        status.textContent = openLine
+          ? `Bound to ${doc.path}. First open item: ${openLine}`
+          : `Bound to ${doc.path}. No open items.`;
+        button.disabled = !openLine;
+        share.disabled = !openLine;
+        undo.disabled = !sharedUndo;
+        exportButton.disabled = !canExport;
+      }
+      button.addEventListener("click", async () => {
+        button.disabled = true;
+        try {
+          const result = await call("orvlet/document/propose-edit", {
+            baseRevision: revision,
+            edits: [{ id: "first-open-item", oldText: openLine, newText: openLine.replace("[ ]", "[x]") }],
+          });
+          status.textContent = result.isError ? "The edit was not applied." : "Applied. Reloading…";
+          if (!result.isError) await load();
+        } catch (error) {
+          // A refused proposal (e.g. the document changed since the read) rereads, per the spec.
+          status.textContent = `Not applied: ${error.message} Reloading…`;
+          await load();
+        } finally {
+          button.disabled = false;
+        }
+      });
+      share.addEventListener("click", async () => {
+        share.disabled = true;
+        try {
+          await call("ui/update-model-context", {
+            content: [{ type: "text", text: `Selected checklist item: ${openLine}` }],
+            structuredContent: { selectedId: "first-open-item", path: docPath },
+          });
+          status.textContent = `Shared with chat: ${openLine}`;
+        } catch (error) {
+          status.textContent = `Not shared: ${error.message}`;
+        } finally {
+          share.disabled = false;
+        }
+      });
+      undo.addEventListener("click", async () => {
+        undo.disabled = true;
+        try {
+          const result = await call("orvlet/document/undo", { baseRevision: revision });
+          status.textContent = result.isError ? "The undo was not applied." : "Undone. Reloading…";
+          if (!result.isError) await load();
+        } catch (error) {
+          status.textContent = `Not undone: ${error.message} Reloading…`;
+          await load();
+        } finally {
+          undo.disabled = !sharedUndo;
+        }
+      });
+      exportButton.addEventListener("click", async () => {
+        exportButton.disabled = true;
+        try {
+          const targetPath = docPath.replace(/\.md$/u, "-export.md");
+          const result = await call("orvlet/document/export", { baseRevision: revision, targetPath });
+          status.textContent = result.isError ? "The export was not saved." : `Exported to ${result.targetPath}`;
+        } catch (error) {
+          status.textContent = `Not exported: ${error.message}`;
+        } finally {
+          exportButton.disabled = !canExport;
+        }
+      });
+      load().catch((error) => { status.textContent = String(error); });
+    </script>
+  </body>
+</html>

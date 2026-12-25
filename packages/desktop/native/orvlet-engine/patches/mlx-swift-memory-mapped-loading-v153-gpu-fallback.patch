@@ -1,0 +1,14 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -457,7 +457,10 @@
+     } catch (const MMapUnavailable&) {
+       // Keep the pinned buffered reader as the whole-file fallback when Metal
+       // or the file system cannot expose every tensor through a bounded
+-      // no-copy buffer.
++      // no-copy buffer. `Load` has only a CPU implementation, so the
++      // fallback reads on the CPU stream; the arrays are in unified memory.
++      return load_safetensors(
++          std::make_shared<io::ParallelFileReader>(file), Device::cpu);
+     }
+   }
+ #endif

@@ -1,0 +1,20 @@
+--- a/Libraries/MLXLLM/Models/Qwen35.swift
++++ b/Libraries/MLXLLM/Models/Qwen35.swift
+@@ -1217,10 +1217,15 @@
+     ) -> LMOutput {
+         let emitDrafterState = state?[mtpEmitFlagKey] ?? false
+         let hiddenStates: MLXArray
+-        if emitDrafterState {
++        // Orvlet row 2311: checkpoints are taken only for `0 < n < rows`. An emitting forward
++        // without one is the plain forward (the compiled decode step for one token), so its cache
++        // and logits are plain decoding's.
++        let checkpointAfter = state?[mtpCacheCheckpointIndexKey]
++        let takesCheckpoints = checkpointAfter.map { $0 > 0 && $0 < input.tokens.dim(-1) } ?? false
++        if emitDrafterState, takesCheckpoints {
+             let hidden = model.forward(
+                 input.tokens, cache: cache, applyFinalNorm: false,
+-                checkpointAfter: state?[mtpCacheCheckpointIndexKey])
++                checkpointAfter: checkpointAfter)
+             hiddenStates = model.norm(hidden)
+         } else {
+             hiddenStates = model(input.tokens, cache: cache)

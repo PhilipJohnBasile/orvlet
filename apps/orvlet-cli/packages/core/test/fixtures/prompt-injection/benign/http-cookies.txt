@@ -1,0 +1,4 @@
+Set-Cookie: session=abc; HttpOnly; Secure; SameSite=Lax
+
+Cookies marked HttpOnly cannot be read by scripts. Browsers send cookies back to the server that
+set them on every matching request. Session cookies expire when the browser closes.

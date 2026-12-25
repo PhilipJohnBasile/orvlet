@@ -1,0 +1,109 @@
+--- a/Libraries/MLXLMCommon/Tool/ToolCallProcessor.swift
++++ b/Libraries/MLXLMCommon/Tool/ToolCallProcessor.swift
+@@ -556,6 +556,27 @@
+         var remaining = toolCallBuffer
+ 
+         while remaining.hasPrefix(startTag) {
++            // Orvlet row 2911: the v1-v3 tokenizers (Mistral 7B v0.3, Ministral 8B 2410, Devstral 2505/2507, Magistral
++            // 2506) write one JSON array, `[TOOL_CALLS][{"name": …, "arguments": {…}}, …]`, not `name[ARGS]{…}`.
++            let afterTag = remaining.dropFirst(startTag.count).drop(while: { $0.isWhitespace })
++            if afterTag.first == "[" {
++                guard let close = Self.listScanner.endOfGroup(in: afterTag, openedAt: afterTag.startIndex) else {
++                    appendRejectedToolCall(
++                        reason: .incompleteOutput, rawText: remaining,
++                        detail: RejectedToolCall.Reason.incompleteOutput.diagnosticDetail)
++                    remaining = ""
++                    break
++                }
++                let callText = String(remaining[..<afterTag.index(after: close)])
++                if let calls = Self.legacyMistralCalls(String(afterTag[...close])), !calls.isEmpty {
++                    for call in calls { appendToolCall(call, rawText: callText) }
++                } else {
++                    let reason = classifyCompletePayload(callText)
++                    appendRejectedToolCall(reason: reason, rawText: callText, detail: reason.diagnosticDetail)
++                }
++                remaining = String(afterTag[afterTag.index(after: close)...])
++                continue
++            }
+             guard let brace = remaining.firstIndex(of: "{") else {
+                 appendRejectedToolCall(
+                     reason: .incompleteOutput,
+@@ -675,7 +696,78 @@
+     }
+ 
+     private static let listScanner = StructuredTextScanner(quotes: ["'", "\""])
++
++    /// The calls of a legacy Mistral list, `[{"name": "f", "arguments": {...}}, ...]`. A checkpoint whose template
++    /// prints the tool list as a Python literal makes the model answer in the same dialect (single quotes,
++    /// True/False/None), so that is read too. nil when the list is not made of name + arguments objects.
++    static func legacyMistralCalls(_ literal: String) -> [ToolCall]? {
++        let parsed = tryParseJSON(literal) ?? tryParseJSON(pythonLiteralAsJSON(literal))
++        guard let items = parsed as? [any Sendable], !items.isEmpty else { return nil }
++        var calls: [ToolCall] = []
++        for item in items {
++            guard let object = item as? [String: any Sendable], let name = object["name"] as? String, !name.isEmpty else {
++                return nil
++            }
++            var arguments: [String: any Sendable] = [:]
++            if let raw = object["arguments"] ?? object["parameters"] {
++                if let dictionary = raw as? [String: any Sendable] {
++                    arguments = dictionary
++                } else if let text = raw as? String, let decoded = tryParseJSON(text) as? [String: any Sendable] {
++                    arguments = decoded
++                } else {
++                    return nil
++                }
++            }
++            calls.append(
++                ToolCall(function: ToolCall.Function(name: name, arguments: arguments), id: object["id"] as? String))
++        }
++        return calls
++    }
+ 
++    private static func pythonLiteralAsJSON(_ literal: String) -> String {
++        var output = ""
++        var quote: Character?
++        var escaped = false
++        var word = ""
++        func flushWord() {
++            switch word {
++            case "True": output += "true"
++            case "False": output += "false"
++            case "None": output += "null"
++            default: output += word
++            }
++            word = ""
++        }
++        for character in literal {
++            if let open = quote {
++                if escaped {
++                    escaped = false
++                    if character == "'" { output.append("'") } else { output.append("\\"); output.append(character) }
++                } else if character == "\\" {
++                    escaped = true
++                } else if character == open {
++                    quote = nil
++                    output.append("\"")
++                } else if character == "\"" {
++                    output += "\\\""
++                } else {
++                    output.append(character)
++                }
++            } else if character == "'" || character == "\"" {
++                flushWord()
++                quote = character
++                output.append("\"")
++            } else if character.isLetter {
++                word.append(character)
++            } else {
++                flushWord()
++                output.append(character)
++            }
++        }
++        flushWord()
++        return output
++    }
++
+     /// Process chunk for tagged formats.
+     private func processTaggedChunk(_ chunk: String) -> String? {
+         guard let startTag = parser.startTag,

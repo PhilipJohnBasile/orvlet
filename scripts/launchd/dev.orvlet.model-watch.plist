@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Daily launchd job for the open coding model watch (ledger row 2302).
+  Replace __ORVLET_ROOT__ with the checkout path, then:
+    cp scripts/launchd/dev.orvlet.model-watch.plist ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/dev.orvlet.model-watch.plist
+  The repository never installs it. The job only runs the local fetch and digest; no telemetry.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>dev.orvlet.model-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/sh</string>
+    <string>-lc</string>
+    <string>cd __ORVLET_ROOT__ &amp;&amp; PATH=/opt/homebrew/bin:/usr/local/bin:$PATH ./scripts/model-watch-daily.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__ORVLET_ROOT__/docs/model-coverage/watch.log</string>
+  <key>StandardErrorPath</key>
+  <string>__ORVLET_ROOT__/docs/model-coverage/watch.err.log</string>
+</dict>
+</plist>

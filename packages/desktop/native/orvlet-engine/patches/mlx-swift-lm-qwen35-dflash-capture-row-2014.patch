@@ -1,0 +1,119 @@
+--- a/Libraries/MLXLLM/Models/Qwen35.swift
++++ b/Libraries/MLXLLM/Models/Qwen35.swift
+@@ -1022,6 +1022,23 @@
+             body: { model, index, arguments in
+                 model.segmentBody(at: index, arguments)
+             })
++        self.captureSegments = CompiledDecodeSegmentCache(
++            count: segments.count,
++            state: { model, index in
++                // Everything `segmentBody` reads: the layers it runs, the
++                // embedding it starts from, the final norm it ends with.
++                var modules: [Module] = segments[index].layerIndices.map { model.layers[$0] }
++                if index == 0 {
++                    modules.append(model.embedTokens)
++                }
++                if index == segments.count - 1 {
++                    modules.append(model.norm)
++                }
++                return modules
++            },
++            body: { model, index, arguments in
++                model.segmentBody(at: index, arguments, capture: true)
++            })
+ 
+         super.init()
+     }
+@@ -1058,6 +1075,7 @@
+         let ssmMask = createSSMMask(h: hiddenStates, cache: cacheArray?[ssmIdx] as? MambaCache)
+ 
+         for (i, layer) in layers.enumerated() {
++            Qwen35LayerCapture.current?.record(input: hiddenStates, layer: i)
+             let mask = layer.isLinear ? ssmMask : nil
+             let attnMask =
+                 layer.isLinear
+@@ -1078,6 +1096,8 @@
+     private let decodeSegments: [CompiledDecodeSegment]
+     private let compiledSegments: CompiledDecodeSegmentCache<Qwen35TextModelInner>
+ 
++    private let captureSegments: CompiledDecodeSegmentCache<Qwen35TextModelInner>
++
+     var compiledDecodeSegmentCount: Int { compiledSegments.compiledCount }
+ 
+     /// Flat argument/result lists because `compile` takes `[MLXArray]`.
+@@ -1085,7 +1105,7 @@
+     /// opening with a full-attention tail, then `[convState, recState]` per
+     /// GDN layer. Out: `[x]`, then `[newConvState, newRecState]` per GDN
+     /// layer, then `[queries, gate, keys, values]` when closing with a head.
+-    private func segmentBody(at index: Int, _ args: [MLXArray]) -> [MLXArray] {
++    private func segmentBody(at index: Int, _ args: [MLXArray], capture: Bool = false) -> [MLXArray] {
+         let segment = decodeSegments[index]
+         var hiddenStates = index == 0 ? embedTokens(args[0]) : args[0]
+ 
+@@ -1094,8 +1114,10 @@
+                 x: hiddenStates, attention: args[1], gate: args[2])
+         }
+ 
++        var captured: [MLXArray] = []
+         var states: [MLXArray] = []
+         for (i, layerIndex) in segment.linearLayers.enumerated() {
++            if capture { captured.append(hiddenStates) }
+             let slot = segment.stateInputOffset + 2 * i
+             let (out, newConvState, newRecState) = layers[layerIndex].linearLayerBody(
+                 x: hiddenStates, convState: args[slot], recState: args[slot + 1])
+@@ -1105,15 +1127,16 @@
+         }
+ 
+         if let pre = segment.attentionPreLayer {
++            if capture { captured.append(hiddenStates) }
+             let (queries, gate, keys, values) = layers[pre].attentionPreBody(x: hiddenStates)
+             // The next segment needs the attention layer's input for its residual.
+-            return [hiddenStates] + states + [queries, gate, keys, values]
++            return [hiddenStates] + states + [queries, gate, keys, values] + captured
+         }
+ 
+         if index == decodeSegments.count - 1 {
+             hiddenStates = norm(hiddenStates)
+         }
+-        return [hiddenStates] + states
++        return [hiddenStates] + states + captured
+     }
+ 
+     /// One decode step through the compiled segments, or nil when this is not
+@@ -1158,7 +1181,17 @@
+                 args.append(mambaCache[1]!)
+             }
+ 
+-            let outputs = compiledSegments(self, at: segmentIndex, args)
++            let capture = Qwen35LayerCapture.current
++            let outputs = capture == nil
++                ? compiledSegments(self, at: segmentIndex, args)
++                : captureSegments(self, at: segmentIndex, args)
++            if let capture {
++                let indices = segment.linearLayers + (segment.attentionPreLayer.map { [$0] } ?? [])
++                let start = outputs.count - indices.count
++                for (offset, layer) in indices.enumerated() {
++                    capture.record(input: outputs[start + offset], layer: layer)
++                }
++            }
+ 
+             carry = outputs[0]
+             for (i, layerIndex) in segment.linearLayers.enumerated() {
+@@ -1179,6 +1212,17 @@
+         }
+ 
+         return carry
++    }
++}
++
++/// Captures selected residual layer outputs outside compiler traces for one forward.
++public final class Qwen35LayerCapture: @unchecked Sendable {
++    @TaskLocal public static var current: Qwen35LayerCapture?
++    public let layerIDs: Set<Int>
++    public private(set) var values: [Int: MLXArray] = [:]
++    public init(layerIDs: [Int]) { self.layerIDs = Set(layerIDs) }
++    fileprivate func record(input: MLXArray, layer: Int) {
++        if layerIDs.contains(layer - 1) { values[layer - 1] = input }
+     }
+ }
+ 

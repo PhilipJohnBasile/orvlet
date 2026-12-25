@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0
+# A disposable "user-owned runner" for the image-adapter runner route (row 1559;
+# specs/diffusion-adapter-training-row-1559.md, "Runner route"): sshd, a `runner` account that logs in
+# with a key, and a Python venv with PyTorch (CPU), Diffusers and Transformers. The FLUX.2 Klein base is
+# not in the image; the test bind-mounts the user's own copy read-only.
+# Build: DOCKER_HOST=<socket> docker build -f tests/support/training-runner-image/Dockerfile.torch -t orvlet-training-runner-torch:1 tests/support/training-runner-image
+FROM ubuntu:24.04
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends openssh-server ca-certificates python3 python3-venv procps \
+ && rm -rf /var/lib/apt/lists/* \
+ && mkdir -p /run/sshd \
+ && useradd -m -s /bin/bash runner \
+ && passwd -l runner
+RUN python3 -m venv /opt/orvlet-py \
+ && /opt/orvlet-py/bin/pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu "torch==2.14.1" \
+ && /opt/orvlet-py/bin/pip install --no-cache-dir "diffusers==0.41.0" "transformers==5.20.1" "safetensors" "pillow" "accelerate" \
+ && /opt/orvlet-py/bin/python -c "import torch, diffusers; from diffusers import Flux2KleinPipeline; print(torch.__version__, diffusers.__version__)"

@@ -1,0 +1,31 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/KVCache.swift",
+  "beforeSha256": "9041425b00ce4b6b305f0f63c430f38c9d5df13939a79bb648334e024b577c36",
+  "afterSha256": "0fe528853c203094d9d5f65dc64a8568ffcff6f3bb4e7573c883bc49b5385cff",
+  "patch": "mlx-swift-lm-prompt-cache-data-row-1218.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "9041425b00ce4b6b305f0f63c430f38c9d5df13939a79bb648334e024b577c36",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-prompt-cache-data-row-1218.patch",
+          "afterSha256": "ca27456d5e9d03cf1dfb2b3ff727068132d67d972cc712b0751f16335496c2bb"
+        },
+        {
+          "patch": "mlx-swift-lm-mtp-checkpoints-kvcache-row-504.patch",
+          "afterSha256": "0fe528853c203094d9d5f65dc64a8568ffcff6f3bb4e7573c883bc49b5385cff"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "ca27456d5e9d03cf1dfb2b3ff727068132d67d972cc712b0751f16335496c2bb",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-mtp-checkpoints-kvcache-row-504.patch",
+          "afterSha256": "0fe528853c203094d9d5f65dc64a8568ffcff6f3bb4e7573c883bc49b5385cff"
+        }
+      ]
+    }
+  ]
+}

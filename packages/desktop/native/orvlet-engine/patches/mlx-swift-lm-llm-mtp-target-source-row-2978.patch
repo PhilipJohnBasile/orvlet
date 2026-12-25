@@ -1,0 +1,30 @@
+--- a/Libraries/MLXLLM/Models/Qwen35MTP.swift
++++ b/Libraries/MLXLLM/Models/Qwen35MTP.swift
+@@ -298,6 +298,10 @@
+     }
+ 
+     private func targetEmbeddingAndHead(_ target: any LanguageModel) -> (Embedding, Linear?) {
++        if let source = target as? any OrvletMTPQwenTargetSource,
++            let parts = source.orvletMTPEmbeddingAndHead() {
++            return parts
++        }
+         if let batch = target as? any OrvletRowBatchTarget {
+             return targetEmbeddingAndHead(batch.orvletUnwrappedTarget)
+         }
+@@ -317,4 +321,16 @@
+ /// trained target's embedding and output head. The view forwards model calls; this is read-only.
+ public protocol OrvletRowBatchTarget {
+     var orvletUnwrappedTarget: any LanguageModel { get }
++}
++
++extension Qwen35Model: OrvletMTPQwenTargetSource {
++    public func orvletMTPEmbeddingAndHead() -> (Embedding, Linear?)? {
++        (languageModel.model.embedTokens, languageModel.lmHead)
++    }
+ }
++
++extension Qwen35TextModel: OrvletMTPQwenTargetSource {
++    public func orvletMTPEmbeddingAndHead() -> (Embedding, Linear?)? {
++        (model.embedTokens, lmHead)
++    }
++}

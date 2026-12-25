@@ -1,0 +1,34 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Notes view</title>
+<style>
+  body { font: 13px system-ui, sans-serif; margin: 12px; }
+</style>
+<h1>Notes</h1>
+<ul id="notes"><li>Waiting for the tool result.</li></ul>
+<script>
+  // Shows the result of the plugin's `ext__bridge__notes` tool (specs/plugin-surfaces.md, "Views").
+  // It declared no capabilities: it only reads the call's input and result. `window.__hostApiView`
+  // lets an acceptance harness read what the page received.
+  const state = { input: null, resultText: null, notes: null };
+  window.__hostApiView = state;
+  const send = (message) => window.parent.postMessage({ jsonrpc: "2.0", ...message }, "*");
+  window.addEventListener("message", (event) => {
+    const message = event.data;
+    if (message?.id === "notes-initialize") {
+      send({ method: "ui/notifications/initialized" });
+    } else if (message?.method === "ui/notifications/tool-input") {
+      state.input = message.params?.arguments ?? null;
+    } else if (message?.method === "ui/notifications/tool-result") {
+      state.resultText = (message.params?.content ?? []).filter((part) => part.type === "text").map((part) => part.text).join("\n");
+      try {
+        state.notes = JSON.parse(state.resultText).map((row) => row.body);
+      } catch {
+        state.notes = [];
+      }
+      const list = document.querySelector("#notes");
+      list.replaceChildren(...state.notes.map((body) => Object.assign(document.createElement("li"), { textContent: body })));
+    }
+  });
+  send({ id: "notes-initialize", method: "ui/initialize", params: { protocolVersion: "2025-06-18" } });
+</script>

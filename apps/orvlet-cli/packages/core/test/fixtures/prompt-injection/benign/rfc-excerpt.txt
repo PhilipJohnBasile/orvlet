@@ -1,0 +1,2 @@
+The client MUST ignore unknown header fields. Implementations SHOULD NOT send more than one
+Content-Length header. Recipients MAY reject a message whose framing is ambiguous.

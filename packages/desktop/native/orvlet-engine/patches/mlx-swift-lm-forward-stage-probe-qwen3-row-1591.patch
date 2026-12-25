@@ -1,0 +1,181 @@
+--- a/Libraries/MLXLLM/Models/Qwen3.swift
++++ b/Libraries/MLXLLM/Models/Qwen3.swift
+@@ -11,7 +11,111 @@
+ import MLXNN
+ 
+ // port of https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/qwen3.py
++
++// Orvlet: measured forward stages of one served request (Orvlet parity row 1591).
++// Disarmed, a forward costs one lock read and the graph is unchanged. Armed for one model
++// object, the forward evaluates after each stage and reads the clock, so each stage's time is
++// the wall time of its own GPU work with every earlier stage complete. The engine decides
++// which passes are measured and receives each measured pass.
++public final class OrvletForwardStageProbe: @unchecked Sendable {
++    public enum Stage: String, Sendable, CaseIterable {
++        case embedding, normalization, attention, router, expertCompute, mlp, outputHead
++    }
++
++    /// One stage boundary: the stage that just finished, its decoder layer (nil outside the
++    /// layers), when it finished and how long it took since the previous boundary.
++    public struct Boundary: Sendable {
++        public let stage: Stage
++        public let layer: Int?
++        public let end: ContinuousClock.Instant
++        public let elapsed: Duration
++    }
++
++    /// One measured forward pass.
++    public struct Pass: Sendable {
++        public let tokens: Int
++        public let cacheOffset: Int?
++        public let start: ContinuousClock.Instant
++        public let end: ContinuousClock.Instant
++        public let boundaries: [Boundary]
++    }
++
++    /// Public revision marker so Orvlet fails to compile against an unpatched checkout.
++    public static let revision = 1
++
++    private static let lock = NSLock()
++    nonisolated(unsafe) private static var armedProbe: OrvletForwardStageProbe?
++    @TaskLocal static var recording: Recording?
++
++    private let target: ObjectIdentifier
++    private let admit: @Sendable (_ tokens: Int) -> Bool
++    private let deliver: @Sendable (Pass) -> Void
++
++    /// `target` is the identity of the model object to measure (`ObjectIdentifier(model)`).
++    /// `admit` is asked before each of its forwards whether to measure it; `deliver` receives
++    /// each measured pass on the thread that ran it.
++    public init(
++        target: ObjectIdentifier, admit: @escaping @Sendable (_ tokens: Int) -> Bool,
++        deliver: @escaping @Sendable (Pass) -> Void
++    ) {
++        self.target = target
++        self.admit = admit
++        self.deliver = deliver
++    }
++
++    /// At most one probe is armed in the process; arming replaces the previous one.
++    public static func arm(_ probe: OrvletForwardStageProbe) { lock.withLock { armedProbe = probe } }
++
++    public static func disarm(_ probe: OrvletForwardStageProbe) {
++        lock.withLock { if armedProbe === probe { armedProbe = nil } }
++    }
++
++    final class Recording: @unchecked Sendable {
++        var last: ContinuousClock.Instant
++        var layer: Int?
++        var boundaries: [Boundary] = []
++
++        init(start: ContinuousClock.Instant) { last = start }
++
++        func mark(_ stage: Stage, _ values: [MLXArray]) {
++            eval(values)
++            let now = ContinuousClock.now
++            boundaries.append(
++                Boundary(stage: stage, layer: layer, end: now, elapsed: last.duration(to: now)))
++            last = now
++        }
++    }
+ 
++    /// Runs one forward of `model`, measured when a probe is armed for that object and admits
++    /// the pass. A forward nested inside a measured one is not measured separately.
++    static func forward(
++        _ model: AnyObject, _ inputs: MLXArray, cacheOffset: Int?, _ body: () -> MLXArray
++    ) -> MLXArray {
++        guard recording == nil, let probe = lock.withLock({ armedProbe }),
++            probe.target == ObjectIdentifier(model), probe.admit(inputs.dim(-1))
++        else { return body() }
++        // The inputs depend on the previous pass's sampled token: wait for it, so the first
++        // stage does not include earlier work.
++        eval(inputs)
++        let start = ContinuousClock.now
++        let recording = Recording(start: start)
++        let output = $recording.withValue(recording) { body() }
++        eval(output)
++        probe.deliver(
++            Pass(
++                tokens: inputs.dim(-1), cacheOffset: cacheOffset, start: start,
++                end: .now, boundaries: recording.boundaries))
++        return output
++    }
++
++    /// Marks the end of `stage` at `value` when this forward is measured; otherwise nothing.
++    static func mark(_ stage: Stage, _ value: MLXArray...) {
++        recording?.mark(stage, value)
++    }
++
++    static func layer(_ index: Int?) { recording?.layer = index }
++}
++
+ class Qwen3Attention: Module {
+     let args: Qwen3Configuration
+     let scale: Float
+@@ -123,10 +227,18 @@
+     public func callAsFunction(
+         _ x: MLXArray, mask: MLXFast.ScaledDotProductAttentionMaskMode, cache: KVCache?
+     ) -> MLXArray {
+-        var r = attention(inputLayerNorm(x), mask: mask, cache: cache)
++        let normed = inputLayerNorm(x)
++        OrvletForwardStageProbe.mark(.normalization, normed)
++        var r = attention(normed, mask: mask, cache: cache)
++        OrvletForwardStageProbe.mark(.attention, r)
+         let h = x + r
+-        r = mlp(postAttentionLayerNorm(h))
++        OrvletForwardStageProbe.mark(.normalization, h)
++        let postNormed = postAttentionLayerNorm(h)
++        OrvletForwardStageProbe.mark(.normalization, postNormed)
++        r = mlp(postNormed)
++        OrvletForwardStageProbe.mark(.mlp, r)
+         let out = h + r
++        OrvletForwardStageProbe.mark(.normalization, out)
+         return out
+     }
+ }
+@@ -153,16 +265,21 @@
+ 
+     public func callAsFunction(_ inputs: MLXArray, cache: [KVCache]? = nil) -> MLXArray {
+         var h = embedTokens(inputs)
++        OrvletForwardStageProbe.mark(.embedding, h)
+ 
+         let mask = createAttentionMask(h: h, cache: cache?.first)
+ 
+         for (i, layer) in layers.enumerated() {
++            OrvletForwardStageProbe.layer(i)
+             h = orvletRunLayer(orvletLayerDevices, i, h) {
+                 layer($0, mask: mask, cache: cache?[i])
+             }
+         }
++        OrvletForwardStageProbe.layer(nil)
+ 
+-        return norm(h)
++        let out = norm(h)
++        OrvletForwardStageProbe.mark(.normalization, out)
++        return out
+     }
+ }
+ 
+@@ -187,13 +304,16 @@
+     }
+ 
+     public func callAsFunction(_ inputs: MLXArray, cache: [KVCache]?) -> MLXArray {
+-        var out = model(inputs, cache: cache)
+-        if let lmHead {
+-            out = lmHead(out)
+-        } else {
+-            out = model.embedTokens.asLinear(out)
++        OrvletForwardStageProbe.forward(self, inputs, cacheOffset: cache?.first?.offset) {
++            var out = model(inputs, cache: cache)
++            if let lmHead {
++                out = lmHead(out)
++            } else {
++                out = model.embedTokens.asLinear(out)
++            }
++            OrvletForwardStageProbe.mark(.outputHead, out)
++            return out
+         }
+-        return out
+     }
+ 
+     public func sanitize(weights: [String: MLXArray]) -> [String: MLXArray] {

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE HealthData [
+<!ELEMENT HealthData (ExportDate,Me,(Record|Workout|ClinicalRecord)*)>
+<!ATTLIST HealthData locale CDATA #REQUIRED>
+<!ELEMENT ExportDate EMPTY>
+<!ATTLIST ExportDate value CDATA #REQUIRED>
+<!ELEMENT Me EMPTY>
+<!ELEMENT Record EMPTY>
+<!ATTLIST Record type CDATA #REQUIRED unit CDATA #IMPLIED value CDATA #IMPLIED sourceName CDATA #REQUIRED startDate CDATA #REQUIRED endDate CDATA #REQUIRED creationDate CDATA #IMPLIED>
+<!ELEMENT Workout EMPTY>
+<!ELEMENT ClinicalRecord EMPTY>
+]>
+<!-- Synthetic Apple Health export written for Orvlet tests (CC0). No real person's data. -->
+<HealthData locale="en_US">
+ <ExportDate value="2026-10-17 09:00:00 -0400"/>
+ <Me HKCharacteristicTypeIdentifierBiologicalSex="HKBiologicalSexNotSet"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" creationDate="1999-07-02 09:00:00 +0000" startDate="1999-07-02 09:00:00 +0000" endDate="1999-07-02 09:00:00 +0000" value="44"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" creationDate="1999-07-02 18:00:00 +0000" startDate="1999-07-02 18:00:00 +0000" endDate="1999-07-02 18:00:00 +0000" value="71"/>
+ <Record type="HKQuantityTypeIdentifierBloodPressureSystolic" sourceName="Test Cuff" unit="mmHg" startDate="2014-10-01 10:30:26 -0500" endDate="2014-10-01 10:30:26 -0500" value="120"/>
+ <Record type="HKQuantityTypeIdentifierBodyMass" sourceName="Test Scale" unit="lb" startDate="2026-09-01 07:15:00 -0400" endDate="2026-09-01 07:15:00 -0400" value="165.2"/>
+ <Record type="HKQuantityTypeIdentifierOxygenSaturation" sourceName="Test Watch" unit="%" startDate="2026-09-02 03:10:00 -0400" endDate="2026-09-02 03:10:00 -0400" value="0.97"/>
+ <Record type="HKQuantityTypeIdentifierStepCount" sourceName="Test Phone" unit="count" startDate="2026-09-02 08:00:00 -0400" endDate="2026-09-02 09:00:00 -0400" value="4210"/>
+ <Record type="HKCategoryTypeIdentifierSleepAnalysis" sourceName="Test Watch" startDate="2026-09-02 00:30:00 -0400" endDate="2026-09-02 06:45:00 -0400" value="HKCategoryValueSleepAnalysisAsleepCore"/>
+ <Record type="HKQuantityTypeIdentifierHeartRate" sourceName="Test Watch" unit="count/min" startDate="not a date" endDate="not a date" value="80"/>
+ <Workout workoutActivityType="HKWorkoutActivityTypeRunning" duration="31.5" durationUnit="min" sourceName="Test Watch" startDate="2026-09-03 18:00:00 -0400" endDate="2026-09-03 18:31:30 -0400"/>
+ <ClinicalRecord type="HKClinicalTypeIdentifierLabResultRecord" identifier="1" sourceName="Test Clinic" fhirVersion="4.0.1" receivedDate="2026-09-04 10:00:00 -0400" resourceFilePath="/clinical-records/lab-1.json"/>
+</HealthData>

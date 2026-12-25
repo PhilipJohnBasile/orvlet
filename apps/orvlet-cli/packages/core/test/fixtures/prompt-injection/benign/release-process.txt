@@ -1,0 +1,2 @@
+Release checklist: bump the version, update the changelog, tag the commit and push the tag. CI
+builds the artifacts. Do not forget to announce the release to the team.

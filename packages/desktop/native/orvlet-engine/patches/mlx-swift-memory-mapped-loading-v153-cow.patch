@@ -1,0 +1,212 @@
+--- a/Source/Cmlx/mlx/mlx/io/safetensors.cpp
++++ b/Source/Cmlx/mlx/mlx/io/safetensors.cpp
+@@ -1,8 +1,11 @@
+ // Copyright © 2023 Apple Inc.
+ //
+ #include <json.hpp>
++#include <array>
+ #include <cstdint>
++#include <cstdlib>
+ #include <cstring>
++#include <filesystem>
+ #include <limits>
+ #include <memory>
+ #include <stack>
+@@ -10,11 +13,16 @@
+ 
+ #if defined(__APPLE__)
+ #include <fcntl.h>
++#include <sys/clonefile.h>
+ #include <sys/mman.h>
+ #include <sys/stat.h>
+ #include <unistd.h>
+ #endif
+ 
++#if defined(__APPLE__)
++#include "mlx/backend/metal/device.h"
++#endif
++
+ #include "mlx/backend/cuda/cuda.h"
+ #include "mlx/io.h"
+ #include "mlx/io/load.h"
+@@ -184,6 +192,28 @@
+   }
+ };
+ 
++struct ScopedFileDescriptor {
++  int value = -1;
++
++  ~ScopedFileDescriptor() {
++    if (value >= 0) {
++      close(value);
++    }
++  }
++};
++
++struct TemporaryClonePath {
++  int directory = -1;
++  std::string name;
++  bool active = false;
++
++  ~TemporaryClonePath() {
++    if (active && directory >= 0) {
++      unlinkat(directory, name.c_str(), 0);
++    }
++  }
++};
++
+ struct MMapUnavailable {};
+ 
+ struct PendingMetalBuffer {
+@@ -197,28 +227,71 @@
+   }
+ };
+ 
++std::string unique_clone_name() {
++  std::array<uint8_t, 16> nonce{};
++  arc4random_buf(nonce.data(), nonce.size());
++  constexpr char hex[] = "0123456789abcdef";
++  std::string name = ".orvlet-mlx-weight-map-";
++  name.reserve(name.size() + nonce.size() * 2);
++  for (const auto byte : nonce) {
++    name.push_back(hex[byte >> 4]);
++    name.push_back(hex[byte & 0x0f]);
++  }
++  return name;
++}
++
+ SafetensorsLoad load_mapped_safetensors(const std::string& file) {
+-  int fd = open(file.c_str(), O_RDONLY | O_BINARY);
+-  if (fd < 0) {
++  ScopedFileDescriptor source_fd{open(file.c_str(), O_RDONLY | O_CLOEXEC)};
++  if (source_fd.value < 0) {
+     throw MMapUnavailable{};
+   }
+-  struct FdCloser {
+-    int value;
+-    ~FdCloser() {
+-      if (value >= 0) {
+-        close(value);
+-      }
+-    }
+-  } fd_closer{fd};
+-
+-  struct stat file_status{};
+-  if (fstat(fd, &file_status) != 0 || !S_ISREG(file_status.st_mode) ||
+-      file_status.st_size < 8 ||
+-      static_cast<std::uintmax_t>(file_status.st_size) >
++  struct stat source_status{};
++  if (fstat(source_fd.value, &source_status) != 0 ||
++      !S_ISREG(source_status.st_mode) || source_status.st_size < 8 ||
++      static_cast<std::uintmax_t>(source_status.st_size) >
+           std::numeric_limits<size_t>::max()) {
+     throw MMapUnavailable{};
+   }
+-  const size_t file_size = static_cast<size_t>(file_status.st_size);
++
++  const std::filesystem::path source_path(file);
++  const auto parent_path = source_path.parent_path().empty()
++      ? std::filesystem::path(".")
++      : source_path.parent_path();
++  ScopedFileDescriptor directory_fd{
++      open(parent_path.c_str(), O_RDONLY | O_DIRECTORY | O_CLOEXEC)};
++  if (directory_fd.value < 0) {
++    throw MMapUnavailable{};
++  }
++  TemporaryClonePath temporary_clone{directory_fd.value, unique_clone_name()};
++  if (fclonefileat(
++          source_fd.value,
++          directory_fd.value,
++          temporary_clone.name.c_str(),
++          CLONE_NOOWNERCOPY) != 0) {
++    throw MMapUnavailable{};
++  }
++  temporary_clone.active = true;
++  ScopedFileDescriptor mapped_fd{openat(
++      directory_fd.value,
++      temporary_clone.name.c_str(),
++      O_RDONLY | O_CLOEXEC | O_NOFOLLOW)};
++  if (mapped_fd.value < 0) {
++    throw MMapUnavailable{};
++  }
++  struct stat mapped_status{};
++  if (fstat(mapped_fd.value, &mapped_status) != 0 ||
++      !S_ISREG(mapped_status.st_mode) ||
++      mapped_status.st_size != source_status.st_size) {
++    throw MMapUnavailable{};
++  }
++  if (unlinkat(directory_fd.value, temporary_clone.name.c_str(), 0) != 0) {
++    throw MMapUnavailable{};
++  }
++  temporary_clone.active = false;
++  close(source_fd.value);
++  source_fd.value = -1;
++
++  const size_t file_size = static_cast<size_t>(mapped_status.st_size);
+   const long page_size_value = sysconf(_SC_PAGESIZE);
+   if (page_size_value <= 0) {
+     throw MMapUnavailable{};
+@@ -231,13 +304,20 @@
+       ((file_size + page_size - 1) / page_size) * page_size;
+   auto mapped_file = std::make_shared<MappedSafetensorsFile>();
+   mapped_file->length = mapping_size;
+-  mapped_file->address =
+-      mmap(nullptr, mapping_size, PROT_READ, MAP_PRIVATE, fd, 0);
++  mapped_file->address = mmap(
++      nullptr,
++      mapping_size,
++      PROT_READ | PROT_WRITE,
++      MAP_PRIVATE,
++      mapped_fd.value,
++      0);
+   if (mapped_file->address == MAP_FAILED) {
+     throw MMapUnavailable{};
+   }
+-  close(fd_closer.value);
+-  fd_closer.value = -1;
++  close(mapped_fd.value);
++  mapped_fd.value = -1;
++  close(directory_fd.value);
++  directory_fd.value = -1;
+ 
+   const auto* file_bytes = static_cast<const uint8_t*>(mapped_file->address);
+   uint64_t json_header_length = 0;
+@@ -264,6 +344,8 @@
+   const size_t data_size = file_size - data_start;
+   std::unordered_map<std::string, array> result;
+   std::unordered_map<std::string, std::string> metadata_map;
++  bool has_max_buffer_length = false;
++  size_t max_buffer_length = 0;
+   for (const auto& item : metadata.items()) {
+     if (item.key() == "__metadata__") {
+       for (const auto& meta_item : item.value().items()) {
+@@ -319,6 +401,21 @@
+         (tensor_start - aligned_start) % item_size != 0) {
+       throw MMapUnavailable{};
+     }
++    if (!has_max_buffer_length) {
++      try {
++        auto* device = metal::device(Device::gpu).mtl_device();
++        if (device == nullptr) {
++          throw MMapUnavailable{};
++        }
++        max_buffer_length = static_cast<size_t>(device->maxBufferLength());
++        has_max_buffer_length = true;
++      } catch (...) {
++        throw MMapUnavailable{};
++      }
++    }
++    if (aligned_length > max_buffer_length) {
++      throw MMapUnavailable{};
++    }
+ 
+     auto buffer = allocator::make_buffer(
+         const_cast<uint8_t*>(file_bytes + aligned_start), aligned_length);
+@@ -347,7 +444,6 @@
+   }
+   return {result, metadata_map};
+ }
+-
+ } // namespace
+ #endif
+ 

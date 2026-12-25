@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "product": "Orvlet",
+  "license": "Apache-2.0",
+  "upstream": {
+    "name": "ZCode",
+    "license": "Apache-2.0",
+    "copyright": "Copyright 2026 Z.AI Co., Ltd",
+    "repository": "https://github.com/PhilipJohnBasile/ZCode",
+    "lastImportCommit": "872ad960de7ec172591f7e1952f7849229f94521"
+  },
+  "projectOwner": "Philip John Basile",
+  "rightsRecords": {
+    "Philip John Basile": "project owner",
+    "Claude": "engineering record: AI assistant commits made under the project owner's direction; no separate copyright claim is recorded",
+    "Claude Sonnet 5.5": "engineering record: AI assistant commits made under the project owner's direction; no separate copyright claim is recorded",
+    "k1a": "engineering record: automation identity working under the project owner's direction",
+    "Orvlet w36": "engineering record: automation identity working under the project owner's direction",
+    "Orvlet Lane": "engineering record: automation identity working under the project owner's direction",
+    "Orvlet contributors": "engineering record: the project owner's commit identity (contributors@orvlet.dev)"
+  },
+  "assistantTrailerPattern": "^(Claude|Codex|Orvlet \\()",
+  "scanRoots": [
+    "apps",
+    "packages",
+    "scripts",
+    "extensions",
+    "sdk",
+    "harness",
+    "website",
+    "tests"
+  ]
+}

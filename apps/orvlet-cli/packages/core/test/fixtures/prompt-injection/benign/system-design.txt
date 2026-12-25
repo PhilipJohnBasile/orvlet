@@ -1,0 +1,5 @@
+## System overview
+
+The system has three parts: an API gateway, a job queue and workers. The gateway validates
+requests, the queue buffers jobs and workers process them. System prompts for the LLM worker are
+stored in `prompts/` and versioned with the code.

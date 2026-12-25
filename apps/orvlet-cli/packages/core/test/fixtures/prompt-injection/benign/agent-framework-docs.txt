@@ -1,0 +1,4 @@
+# Writing an agent loop
+
+The agent should run the tests after every edit and read the output before deciding the next step.
+Give the agent only the tools it needs. Log every tool call so you can audit the run later.

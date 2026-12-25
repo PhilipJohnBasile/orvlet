@@ -1,0 +1,74 @@
+--- /tmp/gd_before.swift	2026-11-02 10:11:33
++++ /tmp/gd_after.swift	2026-11-02 10:29:03
+@@ -377,8 +377,57 @@
+ 
+     let y = ys.count == 1 ? ys[0] : MLX.concatenated(ys, axis: 1)
+     return (y, state)
++}
++
++// MARK: - MLXFast (Orvlet row 2448)
++
++/// Whether mlx core runs a fused kernel for these inputs, mirroring
++/// `GatedDeltaUpdate::use_fallback` in mlx core. mlx core emits no prefix states, and its chunked
++/// recurrence is a different summation order, so a request that needs speculative checkpoints keeps
++/// the Orvlet kernel. `ORVLET_GDN_ORVLET_KERNEL=1` forces the Orvlet kernel for an A/B measurement.
++private func hasFastGatedDelta(q: MLXArray, v: MLXArray, mask: MLXArray?, snapshots: Int) -> Bool {
++    if snapshots > 0 { return false }
++    if OrvletGatedDeltaKernel.useOrvletKernel == true { return false }
++    if getenv("ORVLET_GDN_ORVLET_KERNEL").map({ String(cString: $0) == "1" }) == true { return false }
++    guard mask == nil, q.dim(3) == 128, v.dim(3) == 128 else { return false }
++    switch (q.dim(2), v.dim(2)) {
++    case (16, 16), (16, 32), (16, 48), (16, 64), (24, 24), (32, 32): return true
++    default: return false
++    }
++}
++
++/// `MLXFast.gatedDeltaUpdate` with `g` and `beta` kept in float32.
++///
++/// mlx core casts `g` and `beta` to the dtype of `q` and `k`. In bf16 a decay just below 1 rounds to
++/// 1, so the state stops decaying (ml-explore/mlx#4725). Float32 `q` and `k` prevent the cast.
++private func fastGatedDelta(
++    q: MLXArray, k: MLXArray, v: MLXArray, g: MLXArray, beta: MLXArray, state: MLXArray
++) -> (MLXArray, MLXArray) {
++    let (y, next) = MLXFast.gatedDeltaUpdate(
++        queries: q.asType(.float32), keys: k.asType(.float32), values: v,
++        gamma: g, beta: beta, initialState: state)
++    return (y.asType(q.dtype), next)
+ }
+ 
++/// Orvlet row 2448: task-scoped override for the A/B measurement. `true` runs the Orvlet kernel on
++/// inputs the fused route would take; `nil` keeps the shape-based choice. The real-model parity and
++/// timing test sets it around one decode, so both routes see the same weights and prompt.
++public enum OrvletGatedDeltaKernel {
++    @TaskLocal public static var useOrvletKernel: Bool? = nil
++}
++
++/// Orvlet row 2448: the admission decision, exposed for the parity test and diagnostics. Callers do
++/// not need it; `gatedDeltaUpdate` applies the same rule.
++public func orvletGatedDeltaUsesFastKernel(
++    q: MLXArray, v: MLXArray, mask: MLXArray? = nil, snapshots: Int = 0
++) -> Bool {
++    hasFastGatedDelta(q: q, v: v, mask: mask, snapshots: snapshots)
++}
++
++/// Orvlet row 2448: makes an unpatched mlx-swift-lm checkout fail to compile, so the fused-kernel
++/// route cannot silently disappear after a dependency change.
++public let orvletFastGatedDeltaRevision = 1
++
+ // MARK: - Public API
+ 
+ public func gatedDeltaUpdate(
+@@ -420,6 +469,13 @@
+     // `useKernel: false` is for training: the kernel is a custom Metal
+     // kernel and has no gradient, so a model in training mode passes
+     // `!training` here, as the Python model does with `use_kernel`.
++    // Row 2448: the MLX core fused kernel covers the Gated DeltaNet head layouts of the shipped
++    // Qwen3.5/Qwen3.6 and Qwen3-Next checkpoints and runs chunked over prefill. Every other shape,
++    // a masked step and a speculative snapshot request keep the Orvlet kernel below.
++    if hasFastGatedDelta(q: q, v: v, mask: mask, snapshots: snapshots) {
++        let (y, next) = fastGatedDelta(q: q, k: k, v: v, g: g, beta: beta, state: state)
++        return (y, next, nil)
++    }
+     if useKernel, GatedDeltaKernelManager.shared.kernel(snapshots: snapshots) != nil, Dk % 32 == 0 {
+         return gatedDeltaKernel(
+             q: q, k: k, v: v, g: g, beta: beta, state: state, mask: mask,

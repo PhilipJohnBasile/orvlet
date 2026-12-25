@@ -1,0 +1,119 @@
+--- a/Libraries/MLXVLM/Models/Qwen35.swift
++++ b/Libraries/MLXVLM/Models/Qwen35.swift
+@@ -640,49 +640,48 @@
+                 * MLXFast.rmsNorm(k, weight: MLXArray.mlxNone, eps: 1e-6)
+ 
+             let out: MLXArray
+-            if let split = checkpointAfter, split > 0, split < S {
+-                let prefixMask = mask.map { $0[0..., ..<split] }
+-                let suffixMask = mask.map { $0[0..., split...] }
+-                let (prefixOut, prefixState) = gatedDeltaUpdate(
+-                    q: qNormed[0..., ..<split, 0..., 0...],
+-                    k: kNormed[0..., ..<split, 0..., 0...],
+-                    v: v[0..., ..<split, 0..., 0...],
+-                    a: a[0..., ..<split, 0...],
+-                    b: b[0..., ..<split, 0...],
+-                    aLog: aLog,
+-                    dtBias: dtBias,
+-                    state: state,
+-                    mask: prefixMask,
+-                    useKernel: !training)
+-                let (suffixOut, suffixState) = gatedDeltaUpdate(
+-                    q: qNormed[0..., split..., 0..., 0...],
+-                    k: kNormed[0..., split..., 0..., 0...],
+-                    v: v[0..., split..., 0..., 0...],
+-                    a: a[0..., split..., 0...],
+-                    b: b[0..., split..., 0...],
+-                    aLog: aLog,
+-                    dtBias: dtBias,
+-                    state: prefixState,
+-                    mask: suffixMask,
+-                    useKernel: !training)
+-                out = concatenated([prefixOut, suffixOut], axis: 1)
+-                state = suffixState
+-
+-                if let cache {
+-                    let checkpointConv: MLXArray
+-                    if convKernelSize > 1 {
+-                        checkpointConv = contiguous(
+-                            convInput[
+-                                0..., split ..< (split + convKernelSize - 1), 0...])
+-                    } else {
+-                        checkpointConv = MLXArray.zeros(
+-                            [B, 0, convDim], dtype: mixedQKV.dtype)
++            if let requested = checkpointAfter, requested > 0, requested < S {
++                // Orvlet row 504: one recurrent update per checkpointed position (after each of
++                // the first `requested` tokens), then the suffix. The update is sequential over
++                // time, so splitting it changes no arithmetic.
++                var boundaries = Array(0 ... requested)
++                boundaries.append(S)
++                var outputs = [MLXArray]()
++                var checkpoints = [(convState: MLXArray, recurrentState: MLXArray, prefixLength: Int)]()
++                for index in 0 ..< (boundaries.count - 1) {
++                    let start = boundaries[index]
++                    let end = boundaries[index + 1]
++                    let (chunkOut, chunkState) = gatedDeltaUpdate(
++                        q: qNormed[0..., start ..< end, 0..., 0...],
++                        k: kNormed[0..., start ..< end, 0..., 0...],
++                        v: v[0..., start ..< end, 0..., 0...],
++                        a: a[0..., start ..< end, 0...],
++                        b: b[0..., start ..< end, 0...],
++                        aLog: aLog,
++                        dtBias: dtBias,
++                        state: state,
++                        mask: mask.map { $0[0..., start ..< end] },
++                        useKernel: !training)
++                    outputs.append(chunkOut)
++                    state = chunkState
++                    if cache != nil, end <= requested {
++                        let checkpointConv: MLXArray
++                        if convKernelSize > 1 {
++                            checkpointConv = contiguous(
++                                convInput[0..., end ..< (end + convKernelSize - 1), 0...])
++                        } else {
++                            checkpointConv = MLXArray.zeros(
++                                [B, 0, convDim], dtype: mixedQKV.dtype)
++                        }
++                        checkpoints.append(
++                            (convState: checkpointConv, recurrentState: chunkState,
++                             prefixLength: end))
+                     }
+-                    cache.saveSpeculativeCheckpoint(
+-                        convState: checkpointConv,
+-                        recurrentState: prefixState,
+-                        advancedBy: split)
+                 }
++                out = concatenated(outputs, axis: 1)
++                if let cache {
++                    cache.saveSpeculativeCheckpoints(checkpoints, advancedBy: S)
++                }
+             } else {
+                 (out, state) = gatedDeltaUpdate(
+                     q: qNormed,
+@@ -1415,6 +1414,17 @@
+         MLXArray]
+     {
+         if metadata["format"]?.lowercased() == "mlx" {
++            // Orvlet row 1114: a shard labelled MLX can still carry the vision patch embedding in
++            // PyTorch's channel-first Conv3d layout (MTPLX Qwen3.8-27B). Only that tensor is
++            // reoriented, and only when its channel axis is not already last.
++            var weights = weights
++            for (key, value) in weights where key.hasSuffix("patch_embed.proj.weight") {
++                if value.ndim == 5, value.dim(-1) != config.visionConfiguration.inChannels,
++                    value.dim(1) == config.visionConfiguration.inChannels
++                {
++                    weights[key] = value.transposed(0, 2, 3, 4, 1)
++                }
++            }
+             return weights
+         }
+         return sanitize(weights: weights)
+@@ -1491,7 +1501,7 @@
+ }
+ 
+ extension Qwen35: SpeculativeCacheRewindModel {
+-    public var maximumNativeTargetCacheRewind: Int { 1 }
++    public var maximumNativeTargetCacheRewind: Int { 3 }
+ }
+ 
+ extension Array where Element == THW {

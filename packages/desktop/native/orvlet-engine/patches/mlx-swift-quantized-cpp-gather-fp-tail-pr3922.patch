@@ -1,0 +1,14 @@
+--- a/Source/Cmlx/mlx/mlx/backend/metal/quantized.cpp
++++ b/Source/Cmlx/mlx/mlx/backend/metal/quantized.cpp
+@@ -1693,7 +1693,10 @@
+     metal::Device& d,
+     const Stream& s,
+     const std::string mode) {
+-  if (metal::is_nax_available() &&
++  // Group-size-32 FP modes use the bounded fallback for partial 64-element N or K tiles (PR #3922).
++  const bool use_fp_tail_fallback =
++      mode != "affine" && group_size == 32 && ((N % 64 != 0) || (K % 64 != 0));
++  if (metal::is_nax_available() && !use_fp_tail_fallback &&
+       (env::enable_tf32() || x_.dtype() != float32)) {
+     return gather_qmm_rhs_nax(
+         /* const array& x_ = */ x_,

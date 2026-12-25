@@ -1,0 +1,6966 @@
+{
+ "schemaVersion": 1,
+ "revision": 61,
+ "config": {
+  "providerConfigRules": {
+   "templateRules": [
+    {
+     "templateId": "apple-foundation-models",
+     "templateNameMap": {
+      "en-US": "Apple Foundation Models (on-device)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:18090/v1"
+      },
+      "builtinModelIds": [
+       "apple-foundation-model",
+       "apple-foundation-model-content-tagging",
+       "apple-private-cloud-compute"
+      ]
+     }
+    },
+    {
+     "templateId": "orvlet-engine",
+     "templateNameMap": {
+      "en-US": "Orvlet Engine (on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:0/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "ollama",
+     "templateNameMap": {
+      "en-US": "Ollama"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:11434/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "ollama-messages",
+     "templateNameMap": {
+      "en-US": "Ollama (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:11434/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "ollama-responses",
+     "templateNameMap": {
+      "en-US": "Ollama (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:11434/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "lm-studio",
+     "templateNameMap": {
+      "en-US": "LM Studio"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:1234/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "llama-cpp",
+     "templateNameMap": {
+      "en-US": "llama.cpp server"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1",
+       "promptCacheKey": "llama-cpp-slot"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mlx-lm",
+     "templateNameMap": {
+      "en-US": "MLX LM server"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "omlx",
+     "templateNameMap": {
+      "en-US": "oMLX"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "If oMLX asks for a key, use an inference sub-key from oMLX's API key settings, not the main key (that one also opens admin)."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "omlx-messages",
+     "templateNameMap": {
+      "en-US": "oMLX (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "If oMLX asks for a key, use an inference sub-key from oMLX's API key settings, not the main key (that one also opens admin)."
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "omlx-responses",
+     "templateNameMap": {
+      "en-US": "oMLX (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "If oMLX asks for a key, use an inference sub-key from oMLX's API key settings, not the main key (that one also opens admin)."
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mtplx",
+     "templateNameMap": {
+      "en-US": "MTPLX"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "mtplx-session-header"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mtplx-messages",
+     "templateNameMap": {
+      "en-US": "MTPLX (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "mtplx-session-header"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mtplx-responses",
+     "templateNameMap": {
+      "en-US": "MTPLX (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "mtplx-session-header"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "osaurus",
+     "templateNameMap": {
+      "en-US": "Osaurus"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:1337/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "osaurus-messages",
+     "templateNameMap": {
+      "en-US": "Osaurus (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:1337"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "osaurus-responses",
+     "templateNameMap": {
+      "en-US": "Osaurus (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:1337/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "atomic-chat",
+     "templateNameMap": {
+      "en-US": "Atomic Chat"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:1337/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mlx-serve",
+     "templateNameMap": {
+      "en-US": "mlx-serve"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:11234/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mlx-serve-messages",
+     "templateNameMap": {
+      "en-US": "mlx-serve (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:11234/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "mlx-serve-responses",
+     "templateNameMap": {
+      "en-US": "mlx-serve (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:11234/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "magnitude",
+     "templateNameMap": {
+      "en-US": "Magnitude"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:10100/inference/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "magnitude-messages",
+     "templateNameMap": {
+      "en-US": "Magnitude (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:10100/inference/anthropic/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "llama-app",
+     "templateNameMap": {
+      "en-US": "Llama"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:9931/v1",
+       "promptCacheKey": "llama-cpp-slot"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "llama-app-messages",
+     "templateNameMap": {
+      "en-US": "Llama (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:9931/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "llama-app-responses",
+     "templateNameMap": {
+      "en-US": "Llama (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:9931/v1",
+       "promptCacheKey": "llama-cpp-slot"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "tensorfold",
+     "templateNameMap": {
+      "en-US": "TensorFold"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "tensorfold-messages",
+     "templateNameMap": {
+      "en-US": "TensorFold (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "tensorfold-responses",
+     "templateNameMap": {
+      "en-US": "TensorFold (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "rapid-mlx",
+     "templateNameMap": {
+      "en-US": "Rapid-MLX"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "rapid-mlx-messages",
+     "templateNameMap": {
+      "en-US": "Rapid-MLX (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "rapid-mlx-responses",
+     "templateNameMap": {
+      "en-US": "Rapid-MLX (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "vmlx",
+     "templateNameMap": {
+      "en-US": "vMLX"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "vmlx-messages",
+     "templateNameMap": {
+      "en-US": "vMLX (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "vmlx-responses",
+     "templateNameMap": {
+      "en-US": "vMLX (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "vmlx-gateway",
+     "templateNameMap": {
+      "en-US": "vMLX (desktop gateway)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "vmlx-gateway-messages",
+     "templateNameMap": {
+      "en-US": "vMLX desktop gateway (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "vmlx-gateway-responses",
+     "templateNameMap": {
+      "en-US": "vMLX desktop gateway (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "unsloth",
+     "templateNameMap": {
+      "en-US": "Unsloth"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyRequired": true,
+       "apiKeyHint": "Unsloth needs an API key unless keyless API access is on. Copy a key from Unsloth's settings, or turn on keyless API access there."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8888/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "unsloth-messages",
+     "templateNameMap": {
+      "en-US": "Unsloth (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyRequired": true,
+       "apiKeyHint": "Unsloth needs an API key unless keyless API access is on. Copy a key from Unsloth's settings, or turn on keyless API access there."
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8888/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "unsloth-responses",
+     "templateNameMap": {
+      "en-US": "Unsloth (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyRequired": true,
+       "apiKeyHint": "Unsloth needs an API key unless keyless API access is on. Copy a key from Unsloth's settings, or turn on keyless API access there."
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8888/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "rec",
+     "templateNameMap": {
+      "en-US": "rec (Recursive Flint)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyRequired": true,
+       "apiKeyHint": "rec always requires an API key. Run rec auth token in a terminal and paste the key it prints; Orvlet never reads it for you."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:11500/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "kapitsa",
+     "templateNameMap": {
+      "en-US": "Kapitsa (on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyRequired": true,
+       "apiKeyHint": "Kapitsa requires the key its server was started with. Start it as: kapitsa serve --private --api-key KEY (and set KAPITSA_NO_AUTO_UPDATE=1); Orvlet never reads or logs the key for you."
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8000"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "kapitsa-openai",
+     "templateNameMap": {
+      "en-US": "Kapitsa (OpenAI, on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Optional for loopback --private --local servers (such as a Wisp server on port 8238 or Kapitsa on 8291/8292). Enter the key only if you started Kapitsa with --api-key."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8238/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "nonian",
+     "templateNameMap": {
+      "en-US": "Nonian (on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Start the Nonian co-resident gateway on this Mac, then discover its models. The local gateway works without an API key."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8238/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "nonian-product",
+     "templateNameMap": {
+      "en-US": "Nonian (product adapter)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Start the local Nonian service and its adapter on this Mac, then discover models at the adapter address. No API key is needed locally."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "wisp-rook",
+     "templateNameMap": {
+      "en-US": "Wisp Rook (on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Start the Wisp Rook gateway on this Mac, then discover its models. The local gateway works without an API key."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8238/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "wisp-rook-product",
+     "templateNameMap": {
+      "en-US": "Wisp Rook (product adapter)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Start the Rook product daemon and its loopback client adapter, then discover models at the adapter address."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "wisp-gateway",
+     "templateNameMap": {
+      "en-US": "Wisp Gateway (on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Keyless on loopback by default (wisp_serve_gateway.py on port 8090). Routes FIM to Wisp-2.1 and chat to the local Wisp chat models. Enter WISP_SERVE_TOKEN only if you configured bearer auth."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8090/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "wisp-fim",
+     "templateNameMap": {
+      "en-US": "Wisp FIM (on this Mac)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Keyless on loopback by default (wisp_v21_serve.py on port 8092 or a Wisp editor proxy on port 8240). Enter WISP_SERVE_TOKEN only if you configured bearer auth."
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8092/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "inco-splash",
+     "templateNameMap": {
+      "en-US": "Inco Splash"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "inco-splash-messages",
+     "templateNameMap": {
+      "en-US": "Inco Splash (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "http://127.0.0.1:8000/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "inco-splash-responses",
+     "templateNameMap": {
+      "en-US": "Inco Splash (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "http://127.0.0.1:8000/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "strata",
+     "templateNameMap": {
+      "en-US": "Strata"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:8080/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "basalt",
+     "templateNameMap": {
+      "en-US": "Basalt (local / LAN Blackwell host)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyHint": "Enter the explicit local or LAN URL of your Basalt server (for example http://192.168.1.50:8000/v1). Orvlet never probes LAN ports or guesses a Basalt port. Leave the API key blank if your local Basalt host is keyless."
+      },
+      "api": {
+       "type": "openai-chat-completions"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "local-openai-compatible",
+     "templateNameMap": {
+      "en-US": "Other local OpenAI-compatible server"
+     },
+     "config": {
+      "access": {
+       "type": "api-key"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "http://127.0.0.1:1234/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "openai",
+     "templateNameMap": {
+      "en-US": "OpenAI"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://platform.openai.com/api-keys"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "https://api.openai.com/v1",
+       "promptCacheKey": "prompt_cache_key"
+      },
+      "builtinModelIds": [
+       "gpt-6-astra",
+       "gpt-5.6-sol",
+       "gpt-5.6-terra",
+       "gpt-5.6-luna",
+       "gpt-5.6",
+       "gpt-5.4",
+       "gpt-5.4-pro",
+       "gpt-5.4-mini",
+       "gpt-5.4-nano",
+       "gpt-5.3-codex"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "openai"
+      }
+     }
+    },
+    {
+     "templateId": "anthropic",
+     "templateNameMap": {
+      "en-US": "Anthropic"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://console.anthropic.com/settings/keys"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://api.anthropic.com/v1"
+      },
+      "builtinModelIds": [
+       "claude-fable-5-1",
+       "claude-fable-5",
+       "claude-opus-5",
+       "claude-sonnet-5",
+       "claude-haiku-4-5-20251001"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "anthropic"
+      }
+     }
+    },
+    {
+     "templateId": "google-gemini",
+     "templateNameMap": {
+      "en-US": "Google Gemini"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://aistudio.google.com/apikey"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://generativelanguage.googleapis.com/v1beta/openai"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "xai",
+     "templateNameMap": {
+      "en-US": "xAI"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://console.x.ai"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "https://api.x.ai/v1"
+      },
+      "builtinModelIds": [
+       "grok-4.6",
+       "grok-build-0.1",
+       "grok-4.3"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "xai"
+      }
+     }
+    },
+    {
+     "templateId": "mistral",
+     "templateNameMap": {
+      "en-US": "Mistral"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://console.mistral.ai/api-keys"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.mistral.ai/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "deepseek",
+     "templateNameMap": {
+      "en-US": "DeepSeek"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://platform.deepseek.com/api_keys"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://api.deepseek.com/anthropic"
+      },
+      "builtinModelIds": [
+       "deepseek-flash",
+       "deepseek-v4-pro"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "deepseek"
+      }
+     }
+    },
+    {
+     "templateId": "meta-muse",
+     "templateNameMap": {
+      "en-US": "Meta Muse"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://dev.meta.ai"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "https://api.meta.ai/v1"
+      },
+      "builtinModelIds": [
+       "muse-wonder-1.0"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "local-runtime"
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "templateNameMap": {
+      "en-US": "OpenRouter"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://openrouter.ai/keys"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://openrouter.ai/api"
+      },
+      "builtinModelIds": [
+       "anthropic/claude-fable-5.1",
+       "openai/gpt-6-astra",
+       "openai/gpt-5.6-sol",
+       "anthropic/claude-opus-5",
+       "deepseek/deepseek-v4-pro",
+       "moonshotai/kimi-k3",
+       "qwen/qwen3.8-max",
+       "minimax/minimax-m3",
+       "xiaomi/mimo-v2.5-pro",
+       "x-ai/grok-4.6",
+       "deepseek/deepseek-v4.1-flash",
+       "qwen/qwen3.8-max-0902",
+       "openai/gpt-5.6-terra",
+       "openai/gpt-5.6-luna",
+       "openai/gpt-5.6",
+       "openai/gpt-5.4",
+       "openai/gpt-5.4-pro",
+       "openai/gpt-5.4-mini",
+       "openai/gpt-5.4-nano",
+       "openai/gpt-5.3-codex",
+       "anthropic/claude-sonnet-5",
+       "anthropic/claude-haiku-4.5",
+       "anthropic/claude-opus-4.8",
+       "anthropic/claude-opus-4.7",
+       "anthropic/claude-opus-4.6",
+       "anthropic/claude-opus-4.5",
+       "anthropic/claude-sonnet-4.6",
+       "anthropic/claude-sonnet-4.5",
+       "deepseek/deepseek-v4-flash",
+       "moonshotai/kimi-k2.7-code",
+       "moonshotai/kimi-k2.6",
+       "moonshotai/kimi-k2.5",
+       "qwen/qwen3.8-flash",
+       "qwen/qwen3.7-max",
+       "qwen/qwen3.7-plus",
+       "qwen/qwen3.7-flash",
+       "qwen/qwen3.6-plus",
+       "qwen/qwen3.6-flash",
+       "qwen/qwen3.5-plus-20260420",
+       "qwen/qwen3-vl-plus",
+       "qwen/qwen3-vl-flash",
+       "minimax/minimax-m2.7",
+       "minimax/minimax-m2.5",
+       "xiaomi/mimo-v2.5",
+       "x-ai/grok-build-0.1",
+       "x-ai/grok-4.3"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "openrouter"
+      }
+     }
+    },
+    {
+     "templateId": "groq",
+     "templateNameMap": {
+      "en-US": "Groq"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://console.groq.com/keys"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.groq.com/openai/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "together",
+     "templateNameMap": {
+      "en-US": "Together AI"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://api.together.ai/settings/api-keys"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.together.ai/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "fireworks",
+     "templateNameMap": {
+      "en-US": "Fireworks AI"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://app.fireworks.ai/settings/users/api-keys"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.fireworks.ai/inference/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "cerebras",
+     "templateNameMap": {
+      "en-US": "Cerebras"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://cloud.cerebras.ai"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.cerebras.ai/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "hugging-face",
+     "templateNameMap": {
+      "en-US": "Hugging Face Inference Providers"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://huggingface.co/settings/tokens"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://router.huggingface.co/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "nvidia-nim",
+     "templateNameMap": {
+      "en-US": "NVIDIA NIM"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://build.nvidia.com"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://integrate.api.nvidia.com/v1"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "moonshot-kimi-intl",
+     "templateNameMap": {
+      "en-US": "Kimi (Global)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://platform.kimi.ai/console/api-keys"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.moonshot.ai/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "moonshot-kimi"
+      }
+     }
+    },
+    {
+     "templateId": "moonshot-kimi",
+     "templateNameMap": {
+      "en-US": "Kimi (China)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://platform.kimi.com/console/api-keys"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://api.moonshot.cn/anthropic"
+      },
+      "builtinModelIds": [
+       "kimi-k3",
+       "kimi-k2.7-code",
+       "kimi-k2.6",
+       "kimi-k2.7-code-highspeed",
+       "k3",
+       "k3-256k"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "moonshot-kimi"
+      }
+     }
+    },
+    {
+     "templateId": "minimax-intl",
+     "templateNameMap": {
+      "en-US": "MiniMax (Global)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://www.minimax.io/platform"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://api.minimax.io/anthropic/v1"
+      },
+      "builtinModelIds": [],
+      "logo": {
+       "type": "builtin",
+       "key": "minimax"
+      }
+     }
+    },
+    {
+     "templateId": "minimax",
+     "templateNameMap": {
+      "en-US": "MiniMax (China)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://platform.minimaxi.com/console/access?tab=api-keys"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://api.minimaxi.com/anthropic"
+      },
+      "builtinModelIds": [
+       "MiniMax-M3",
+       "MiniMax-M2.7",
+       "MiniMax-M2.7-highspeed",
+       "MiniMax-M2.5",
+       "MiniMax-M2.5-highspeed",
+       "MiniMax-M2.1",
+       "MiniMax-M2.1-highspeed",
+       "MiniMax-M2"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "minimax"
+      }
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "templateNameMap": {
+      "en-US": "Alibaba Cloud (Global)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://modelstudio.console.aliyun.com/ap-southeast-1?tab=dashboard"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+      },
+      "builtinModelIds": [
+       "qwen3.8-max",
+       "qwen3.8-flash",
+       "qwen3.8-omni-flash",
+       "qwen3.7-max",
+       "qwen3.7-plus",
+       "qwen3.7-flash",
+       "qwen3.6-plus",
+       "qwen3.6-flash",
+       "qwen3.5-plus",
+       "qwen3.5-flash",
+       "qwen3-max",
+       "qwen-plus",
+       "qwen-flash",
+       "qwen3-vl-plus"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "alibaba-model-studio"
+      }
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "templateNameMap": {
+      "en-US": "Alibaba Cloud (China)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://bailian.console.aliyun.com/cn-beijing?tab=model"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://dashscope.aliyuncs.com/apps/anthropic"
+      },
+      "builtinModelIds": [
+       "qwen3.8-max",
+       "qwen3.8-flash",
+       "qwen3.7-max",
+       "qwen3.7-plus",
+       "qwen3.7-flash",
+       "qwen3.6-plus",
+       "qwen3.6-flash",
+       "qwen3.5-plus",
+       "qwen3.5-flash",
+       "qwen3-max",
+       "qwen-plus",
+       "qwen-flash",
+       "qwen3-vl-plus"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "alibaba-model-studio"
+      }
+     }
+    },
+    {
+     "templateId": "xiaomi-mimo",
+     "templateNameMap": {
+      "en-US": "Xiaomi MiMo"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://platform.xiaomimimo.com/"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://api.xiaomimimo.com/anthropic"
+      },
+      "builtinModelIds": [
+       "mimo-v2.5-pro",
+       "mimo-v2.5"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "xiaomi-mimo"
+      }
+     }
+    },
+    {
+     "templateId": "zai",
+     "templateNameMap": {
+      "en-US": "Z.ai (GLM)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://z.ai/manage-apikey/apikey-list"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://api.z.ai/api/paas/v4"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "bigmodel",
+     "templateNameMap": {
+      "en-US": "BigModel (GLM, China)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://open.bigmodel.cn/usercenter/apikeys"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://open.bigmodel.cn/api/paas/v4"
+      },
+      "builtinModelIds": []
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "templateNameMap": {
+      "en-US": "OpenCode Zen (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://opencode.ai/auth"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "https://opencode.ai/zen/v1"
+      },
+      "builtinModelIds": [
+       "gpt-6-astra",
+       "gpt-5.6-sol",
+       "gpt-5.6-terra",
+       "gpt-5.6-luna",
+       "gpt-5.5",
+       "gpt-5.5-pro",
+       "gpt-5.4",
+       "gpt-5.4-pro",
+       "gpt-5.4-mini",
+       "gpt-5.4-nano",
+       "gpt-5.3-codex",
+       "gpt-5.3-codex-spark",
+       "gpt-5.2",
+       "gpt-5.1"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "opencode"
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "templateNameMap": {
+      "en-US": "OpenCode Zen (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://opencode.ai/auth"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://opencode.ai/zen/v1"
+      },
+      "builtinModelIds": [
+       "claude-fable-5-1",
+       "claude-fable-5",
+       "qwen3.7-max",
+       "qwen3.6-plus",
+       "qwen3.5-plus",
+       "claude-opus-5",
+       "claude-sonnet-5",
+       "claude-haiku-4-5",
+       "claude-opus-4-8",
+       "claude-opus-4-7",
+       "claude-opus-4-6",
+       "claude-opus-4-5",
+       "claude-sonnet-4-6",
+       "claude-sonnet-4-5",
+       "qwen3.7-plus"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "opencode"
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "templateNameMap": {
+      "en-US": "OpenCode Zen (Chat)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://opencode.ai/auth"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://opencode.ai/zen/v1"
+      },
+      "builtinModelIds": [
+       "kimi-k3",
+       "minimax-m3",
+       "deepseek-v4-pro",
+       "big-pickle",
+       "mimo-v2.5-free",
+       "hy3-free",
+       "ling-3.0-flash-fin-free",
+       "nemotron-3-ultra-free",
+       "muse-spark-1.2-contributor-free",
+       "minimax-m2.7",
+       "deepseek-v4-flash",
+       "nemotron-3.5-lightning-free"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "opencode"
+      }
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "templateNameMap": {
+      "en-US": "OpenCode Go (Chat)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://opencode.ai/auth"
+      },
+      "api": {
+       "type": "openai-chat-completions",
+       "baseUrl": "https://opencode.ai/zen/go/v1"
+      },
+      "builtinModelIds": [
+       "kimi-k3",
+       "kimi-k2.7-code",
+       "deepseek-v4.1-flash",
+       "deepseek-v4-pro",
+       "mimo-v2.5",
+       "mimo-v2.5-pro",
+       "kimi-k2.6",
+       "deepseek-v4-flash",
+       "deepseek-v4-flash-vision-exp",
+       "hy4-preview",
+       "hy3"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "opencode"
+      }
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "templateNameMap": {
+      "en-US": "OpenCode Go (Anthropic)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://opencode.ai/auth"
+      },
+      "api": {
+       "type": "anthropic-messages",
+       "baseUrl": "https://opencode.ai/zen/go/v1"
+      },
+      "builtinModelIds": [
+       "minimax-m3",
+       "qwen3.8-max",
+       "qwen3.8-flash",
+       "minimax-m2.7",
+       "minimax-m2.5",
+       "qwen3.7-max",
+       "qwen3.7-plus",
+       "qwen3.6-plus"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "opencode"
+      }
+     }
+    },
+    {
+     "templateId": "opencode-go-responses",
+     "templateNameMap": {
+      "en-US": "OpenCode Go (Responses)"
+     },
+     "config": {
+      "access": {
+       "type": "api-key",
+       "apiKeyManagementUrl": "https://opencode.ai/auth"
+      },
+      "api": {
+       "type": "openai-responses",
+       "baseUrl": "https://opencode.ai/zen/go/v1"
+      },
+      "builtinModelIds": [
+       "gpt-5.6-luna",
+       "grok-4.6"
+      ],
+      "logo": {
+       "type": "builtin",
+       "key": "opencode"
+      }
+     }
+    }
+   ],
+   "providerRules": []
+  },
+  "modelConfigRules": {
+   "modelRules": [
+    {
+     "modelMatch": ".*",
+     "config": {
+      "enabled": true,
+      "properties": {
+       "contextWindow": 200000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "outputFormat": {
+        "supportsText": true
+       },
+       "supportsToolCall": true,
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false,
+       "supportsMidConversationSystem": false,
+       "requiresMfjsToolSchema": false
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       },
+       "reasoningLevel": {
+        "values": [
+         "default"
+        ],
+        "map": "{}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*\\[1m\\]",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.6(?:-(?:sol|terra|luna))?(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1050000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.3-codex(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 400000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-6-astra(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1050000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1050000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4-pro(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1050000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4-mini(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 400000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4-nano(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 400000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-(?:fable|opus|sonnet)-5(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-haiku-4[.-]5(?:-20251001)?(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 200000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 64000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-(?:fable|mythos)-5[.-]1(?:[.\\-:/\\[@].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*grok-4\\.6(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 500000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*grok-build-0\\.1(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 256000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*grok-4\\.3(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k3(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1048576,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*k3(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1048576,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*k3-256k(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.7-code(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 98304
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.6(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 98304
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.5(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 98304
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*moonshot-v1-8k(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 8192,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*moonshot-v1-32k(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*moonshot-v1-128k(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 131072,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*moonshot-v1-8k-vision-preview(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 8192,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*moonshot-v1-32k-vision-preview(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*moonshot-v1-128k-vision-preview(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 131072,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M3(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2\\.7(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2\\.7-highspeed(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2\\.5(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2\\.5-highspeed(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2\\.1(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*MiniMax-M2\\.1-highspeed(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 32000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4-flash(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 384000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4-pro(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 384000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-flash(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 384000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 384000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-(?:max|flash)(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-plus(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-flash(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3-max(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen-plus(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 32768
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen-flash(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 32768
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3-vl-plus(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 32768
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3-vl(?::.*|-[0-9]+b.*)?$",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 32768
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen2\\.5-?vl(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 131072,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 8192
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3-coder(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-(?:27b|35b-a3b|122b(?:-a10b)?|397b(?:-a17b)?)(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.6-35b(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-27b(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*(?:qwen4[-_.]35b|wisp[-_.]qwen4|nonian(?!-scale))(?:[.\\-_:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "none",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen4-max(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-max(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-plus(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.6-plus(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.6-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-max-2026-06-08(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-omni-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 65536,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsAudio": true
+       },
+       "supportsJsonSchemaOutput": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "minimal",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 16384
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2\\.5(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsAudio": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2\\.5-pro(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsAudio": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2-pro(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2-omni(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2-flash(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*apple-foundation-model(?:[.\\-:/\\[].*)?",
+     "config": {
+      "enabled": true,
+      "properties": {
+       "contextWindow": 8192,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "outputFormat": {
+        "supportsText": true
+       },
+       "supportsToolCall": true,
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false,
+       "supportsMidConversationSystem": false,
+       "requiresMfjsToolSchema": false
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 2048
+       },
+       "reasoningLevel": {
+        "values": [
+         "disabled"
+        ],
+        "map": "{}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*apple-foundation-model-content-tagging(?:[.\\-:/\\[].*)?",
+     "config": {
+      "enabled": true,
+      "properties": {
+       "contextWindow": 8192,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "outputFormat": {
+        "supportsText": true
+       },
+       "supportsToolCall": true,
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false,
+       "supportsMidConversationSystem": false,
+       "requiresMfjsToolSchema": false
+      },
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 2048
+       },
+       "reasoningLevel": {
+        "values": [
+         "disabled"
+        ],
+        "map": "{}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*apple-private-cloud-compute(?:[.\\-:/\\[].*)?",
+     "config": {
+      "enabled": false,
+      "properties": {
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsAudio": false,
+        "supportsPdf": false
+       },
+       "outputFormat": {
+        "supportsText": true
+       },
+       "supportsToolCall": true,
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false,
+       "supportsMidConversationSystem": false,
+       "requiresMfjsToolSchema": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*muse-wonder(?:[.\\-:/\\[].*)?",
+     "config": {
+      "properties": {
+       "contextWindow": 1048576,
+       "supportsToolCall": true,
+       "inputFormat": {
+        "supportsText": true
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5.*",
+     "config": {
+      "properties": {
+       "contextWindow": 200000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 64000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5v-turbo.*",
+     "config": {
+      "properties": {
+       "contextWindow": 200000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.2.*",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.3.*",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": false,
+        "supportsVideo": false
+       }
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.3-flash.*",
+     "config": {
+      "properties": {
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": true
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.4.*",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsPdf": true
+       },
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    }
+   ],
+   "modelApiRules": [
+    {
+     "modelMatch": ".*claude-(?:opus-(?:4[.-]8|5)|(?:fable|mythos)-5(?:[.-]1)?)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "properties": {
+       "supportsMidConversationSystem": true
+      }
+     }
+    },
+    {
+     "modelMatch": ".*",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }"
+       },
+       "maxOutputTokens": {
+        "map": "{'max_tokens': maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : {\n      \"reasoning_effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n    }"
+       },
+       "maxOutputTokens": {
+        "map": "{'max_completion_tokens': maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : {\n      \"reasoning\": {\n        \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }"
+       },
+       "maxOutputTokens": {
+        "map": "{'max_output_tokens': maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*",
+     "apiTypeMatch": "bedrock-converse",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default"
+        ],
+        "map": "{}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.6(?:-(?:sol|terra|luna))?(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*apple-private-cloud-compute(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\" ? {} : {\"reasoning_effort\": \"medium\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.3-codex(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-(?:fable|opus|sonnet)-5(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-sonnet-5[.-]5(?:[.\\-:/\\[@].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "properties": {
+       "supportsMidConversationSystem": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ],
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"between_tools\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*grok-4\\.6(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k3(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k3(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*k3(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*k3(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*k3-256k(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*k3-256k(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.7-code(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" ? \"disabled\" : \"enabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.7-code(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" ? \"disabled\" : \"enabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.7-code(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : \"high\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.6(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.6(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.5(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*kimi-k2\\.5(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"reasoning_effort\": reasoningLevel\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4-pro(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4-pro(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"reasoning_effort\": reasoningLevel\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-(?:max|flash)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": \"enabled\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-(?:max|flash)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-(?:max|flash)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-plus(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-plus(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen-plus(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen-plus(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3-vl-plus(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3-vl-plus(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.5-(?:27b|35b-a3b|122b(?:-a10b)?|397b(?:-a17b)?)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"chat_template_kwargs\": {\"enable_thinking\": reasoningLevel == \"enabled\"}}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.6-35b(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"chat_template_kwargs\": {\"enable_thinking\": reasoningLevel == \"enabled\"}}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*(?:qwen4[-_.]35b|wisp[-_.]qwen4|wisp-rook|nonian(?!-scale))(?:[.\\-_:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\" ? {} : {\"reasoning_effort\": reasoningLevel == \"none\" || reasoningLevel == \"disabled\" ? \"off\" : reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen4-max(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen4-max(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2\\.5(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2\\.5(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2\\.5-pro(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2\\.5-pro(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*mimo-v2-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-6-astra(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-(?:fable|mythos)-5[.-]1(?:[.\\-:/\\[@].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": \"adaptive\"\n  },\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"reasoning_effort\": reasoningLevel\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4(?:-(?:pro|mini|nano))?(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4(?:-(?:pro|mini|nano))?(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"reasoning_effort\": reasoningLevel\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.(?:7-(?:max|plus|flash)|6-(?:plus|flash))(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.(?:7-(?:max|plus|flash)|6-(?:plus|flash))(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"enable_thinking\": reasoningLevel == \"enabled\"}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.(?:7-(?:max|plus|flash)|6-(?:plus|flash))(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : \"high\"\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-omni-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.8-omni-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-responses",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "apiTypeMatch": "openai-chat-completions",
+     "modelMatch": ".*apple-foundation-model(?:-content-tagging)?(?:[.\\-:/\\[].*)?",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5.*",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : {\n      \"thinking\": {\n        \"type\": reasoningLevel == \"enabled\" ? \"enabled\" : \"disabled\"\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.2.*",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.3.*",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5\\.4.*",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*glm-5.*",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : reasoningLevel == \"disabled\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      },\n      \"enable_thinking\": false,\n      \"reasoning_effort\": \"none\",\n      \"reasoning\": {\n        \"effort\": \"none\"\n      }\n    }\n  : reasoningLevel == \"preserved\" || reasoningLevel == \"low-preserved\" || reasoningLevel == \"high-preserved\" || reasoningLevel == \"max-preserved\"\n  ? {\n      \"thinking\": {\n        \"type\": \"enabled\",\n        \"clear_thinking\": false\n      },\n      \"enable_thinking\": true,\n      \"reasoning_effort\": reasoningLevel == \"low-preserved\" ? \"low\" : reasoningLevel == \"max-preserved\" ? \"max\" : \"high\",\n      \"reasoning\": {\n        \"effort\": reasoningLevel == \"low-preserved\" ? \"low\" : reasoningLevel == \"max-preserved\" ? \"max\" : \"high\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"enabled\"\n      },\n      \"enable_thinking\": true,\n      \"reasoning_effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel,\n      \"reasoning\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    }
+   ],
+   "providerSiteRules": [
+    {
+     "modelMatch": "kimi-k3",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1048576,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "max"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 131072,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "kimi-k2\\.7-code",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "enabled"
+        ],
+        "map": "{}"
+       },
+       "maxOutputTokens": {
+        "max": 262144,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "kimi-k2\\.6",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 262144,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "enabled"
+        ],
+        "map": "{}"
+       },
+       "maxOutputTokens": {
+        "max": 65536,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4\\.1-flash",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 384000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4-pro",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "high",
+         "max"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 384000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4-flash",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 384000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4-flash-vision-exp",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "high",
+         "max"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 384000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "mimo-v2\\.5",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": true
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "enabled"
+        ],
+        "map": "{}"
+       },
+       "maxOutputTokens": {
+        "max": 128000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "mimo-v2\\.5-pro",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1048576,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "enabled"
+        ],
+        "map": "{}"
+       },
+       "maxOutputTokens": {
+        "max": 128000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "hy4-preview",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1024000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "high"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 64000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "hy3",
+     "apiTypeMatch": "openai-chat-completions",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 256000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "high"
+        ],
+        "map": "{\"reasoning_effort\": reasoningLevel}"
+       },
+       "maxOutputTokens": {
+        "max": 128000,
+        "map": "{\"max_tokens\": maxOutputTokens}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "minimax-m3",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ],
+        "map": "{\n  \"thinking\": {\n    \"type\": reasoningLevel == \"disabled\" ? \"disabled\" : \"adaptive\"\n  }\n}"
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "minimax-m2\\.7",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "enabled"
+        ],
+        "map": "{}"
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "minimax-m2\\.5",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 204800,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "enabled"
+        ],
+        "map": "{}"
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen3\\.8-max",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen3\\.8-flash",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 131072
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen3\\.7-max",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": false,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen3\\.7-plus",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen3\\.6-plus",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1000000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": true,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": false,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "gpt-5\\.6-luna",
+     "apiTypeMatch": "openai-responses",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1050000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsPdf": true,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ],
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       },
+       "maxOutputTokens": {
+        "max": 128000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "grok-4\\.6",
+     "apiTypeMatch": "openai-responses",
+     "baseUrlMatch": "https://opencode\\.ai/zen/go/v1/?",
+     "config": {
+      "properties": {
+       "contextWindow": 500000,
+       "inputFormat": {
+        "supportsText": true,
+        "supportsImage": true,
+        "supportsVideo": false,
+        "supportsPdf": false,
+        "supportsAudio": false
+       },
+       "supportsJsonSchemaOutput": true,
+       "supportsNativeWebSearch": false
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ],
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       },
+       "maxOutputTokens": {
+        "max": 500000
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*(?:deepseek-|kimi-k2|qwen|mimo-).*",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"default\"\n  ? {}\n  : reasoningLevel == \"disabled\" || reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"thinking\": {\n        \"type\": \"adaptive\"\n      },\n      \"output_config\": {\n        \"effort\": reasoningLevel == \"enabled\" ? \"high\" : reasoningLevel\n      }\n    }"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*claude-.*",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "(?:https://api\\.anthropic\\.com/v1)",
+     "config": {
+      "properties": {
+       "supportsNativeWebSearch": true
+      }
+     }
+    },
+    {
+     "modelMatch": ".*(?:kimi-k3|k3|k3-256k)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "(?:https://api\\.moonshot\\.cn/anthropic)",
+     "config": {
+      "properties": {
+       "requiresMfjsToolSchema": true
+      }
+     }
+    },
+    {
+     "modelMatch": ".*",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "(?:https://api\\.deepseek\\.com/anthropic)",
+     "config": {
+      "properties": {
+       "supportsNativeWebSearch": true,
+       "supportsMidConversationSystem": true
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.(?:6(?:-(?:sol|terra|luna))?|3-codex)(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4-flash",
+     "apiTypeMatch": "openai-responses",
+     "baseUrlMatch": "https://api\\.deepseek\\.com(?:/.*)?",
+     "config": {
+      "properties": {
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4-pro",
+     "apiTypeMatch": "openai-responses",
+     "baseUrlMatch": "https://api\\.deepseek\\.com(?:/.*)?",
+     "config": {
+      "properties": {
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-flash",
+     "apiTypeMatch": "openai-responses",
+     "baseUrlMatch": "https://api\\.deepseek\\.com(?:/.*)?",
+     "config": {
+      "properties": {
+       "supportsJsonSchemaOutput": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"effort\": reasoningLevel == \"disabled\" ? \"none\" : reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "deepseek-v4-flash(?:-vision-exp)?",
+     "baseUrlMatch": "https://api\\.deepseek\\.com(?:/.*)?",
+     "apiTypeMatch": ".*",
+     "config": {
+      "properties": {
+       "inputFormat": {
+        "supportsImage": true
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-6-astra(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"output_config\": {\n    \"effort\": reasoningLevel\n  }\n}"
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*gpt-5\\.4(?:-(?:pro|mini|nano))?(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"none\"\n  ? {\n      \"thinking\": {\n        \"type\": \"disabled\"\n      }\n    }\n  : {\n      \"output_config\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     },
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?"
+    },
+    {
+     "modelMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": ".*",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "properties": {
+       "contextWindow": 1048576,
+       "supportsJsonSchemaOutput": true
+      }
+     }
+    },
+    {
+     "modelMatch": ".*deepseek-v4[.-]1-flash(?:[.\\-:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "reasoningLevel == \"disabled\"\n  ? {\n      \"reasoning\": {\n        \"enabled\": false\n      }\n    }\n  : {\n      \"reasoning\": {\n        \"effort\": reasoningLevel\n      }\n    }"
+       }
+      }
+     },
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?"
+    },
+    {
+     "modelMatch": ".*qwen3\\.(?:7-(?:max|plus|flash)|6-(?:plus|flash))(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "openai-chat-completions",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "map": "{\n  \"reasoning\": {\n    \"enabled\": reasoningLevel == \"enabled\"\n  }\n}"
+       }
+      }
+     },
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?"
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-flash(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": ".*",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "optionSpecs": {
+       "maxOutputTokens": {
+        "max": 65536
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-plus(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": ".*",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "properties": {
+       "inputFormat": {
+        "supportsVideo": false
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-(?:max|plus|flash)(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://dashscope\\.aliyuncs\\.com/apps/anthropic/?",
+     "config": {
+      "properties": {
+       "supportsJsonSchemaOutput": true
+      }
+     }
+    },
+    {
+     "modelMatch": ".*qwen3\\.7-(?:max|plus|flash)(?:-20\\d{2}(?:-?\\d{2}){2})?(?:[:/\\[].*)?",
+     "apiTypeMatch": "anthropic-messages",
+     "baseUrlMatch": "https://dashscope-intl\\.aliyuncs\\.com/apps/anthropic/?",
+     "config": {
+      "properties": {
+       "supportsJsonSchemaOutput": true
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen/qwen3\\.8-max-0902",
+     "apiTypeMatch": ".*",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "minimal",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "modelMatch": "qwen/qwen3\\.6-(?:plus|flash)",
+     "apiTypeMatch": ".*",
+     "baseUrlMatch": "https://openrouter\\.ai/api(?:/v1)?/?",
+     "config": {
+      "properties": {
+       "supportsJsonSchemaOutput": true
+      }
+     }
+    }
+   ],
+   "templateModelRules": [
+    {
+     "templateId": "wisp-rook-product",
+     "modelId": "wisp-rook",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "supportsToolCall": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "none",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 4096
+       }
+      }
+     }
+    },
+    {
+     "templateId": "nonian-product",
+     "modelId": "nonian",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "supportsToolCall": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "none",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 4096
+       }
+      }
+     }
+    },
+    {
+     "templateId": "nonian-product",
+     "modelId": "wisp-rook",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "supportsToolCall": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "none",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 4096
+       }
+      }
+     }
+    },
+    {
+     "templateId": "nonian",
+     "modelId": "nonian",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "supportsToolCall": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "none",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 4096
+       }
+      }
+     }
+    },
+    {
+     "templateId": "nonian",
+     "modelId": "wisp-rook",
+     "config": {
+      "properties": {
+       "contextWindow": 32768,
+       "supportsToolCall": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "none",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 4096
+       }
+      }
+     }
+    },
+    {
+     "templateId": "wisp-rook",
+     "modelId": "wisp-rook",
+     "config": {
+      "properties": {
+       "contextWindow": 4096,
+       "supportsToolCall": true
+      },
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "default",
+         "low",
+         "high",
+         "xhigh"
+        ]
+       },
+       "maxOutputTokens": {
+        "max": 4096
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "kimi-k3",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "kimi-k2.7-code",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "kimi-k2.6",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "deepseek-v4.1-flash",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "deepseek-v4-pro",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "deepseek-v4-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "deepseek-v4-flash-vision-exp",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "mimo-v2.5",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "mimo-v2.5-pro",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "hy4-preview",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-chat",
+     "modelId": "hy3",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "minimax-m3",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "minimax-m2.7",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "minimax-m2.5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "qwen3.8-max",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "qwen3.8-flash",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "qwen3.7-max",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "qwen3.7-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-messages",
+     "modelId": "qwen3.6-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-go-responses",
+     "modelId": "gpt-5.6-luna",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-go-responses",
+     "modelId": "grok-4.6",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "kimi-k3",
+     "templateId": "moonshot-kimi",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "kimi-k2.7-code",
+     "templateId": "moonshot-kimi",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "kimi-k2.6",
+     "templateId": "moonshot-kimi",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "k3",
+     "templateId": "moonshot-kimi",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "k3-256k",
+     "templateId": "moonshot-kimi",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "MiniMax-M2.7",
+     "templateId": "minimax",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "MiniMax-M2.7-highspeed",
+     "templateId": "minimax",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "MiniMax-M3",
+     "templateId": "minimax",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "MiniMax-M2.5",
+     "templateId": "minimax",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "MiniMax-M2.5-highspeed",
+     "templateId": "minimax",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "MiniMax-M2.1",
+     "templateId": "minimax",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "MiniMax-M2.1-highspeed",
+     "templateId": "minimax",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "MiniMax-M2",
+     "templateId": "minimax",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "deepseek-v4-pro",
+     "templateId": "deepseek",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "qwen3.8-max",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "qwen3.8-flash",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "qwen3.5-plus",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3.5-flash",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3-max",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen-plus",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen-flash",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3-vl-plus",
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3.8-max",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "qwen3.8-flash",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "qwen3.5-plus",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3.5-flash",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3-max",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen-plus",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen-flash",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "qwen3-vl-plus",
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "mimo-v2.5-pro",
+     "templateId": "xiaomi-mimo",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "mimo-v2.5",
+     "templateId": "xiaomi-mimo",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "gpt-5.6-sol",
+     "templateId": "openai",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "gpt-5.6-terra",
+     "templateId": "openai",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "gpt-5.6-luna",
+     "templateId": "openai",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "gpt-5.6",
+     "templateId": "openai",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "gpt-5.3-codex",
+     "templateId": "openai",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "modelId": "claude-fable-5",
+     "templateId": "anthropic",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "claude-opus-5",
+     "templateId": "anthropic",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "claude-sonnet-5",
+     "templateId": "anthropic",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "claude-haiku-4-5-20251001",
+     "templateId": "anthropic",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "grok-4.6",
+     "templateId": "xai",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "grok-build-0.1",
+     "templateId": "xai",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "modelId": "grok-4.3",
+     "templateId": "xai",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.6-sol",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.6-terra",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.6-luna",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.3-codex",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-opus-5",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-sonnet-5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-haiku-4.5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "deepseek/deepseek-v4-pro",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "deepseek/deepseek-v4-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "moonshotai/kimi-k3",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "moonshotai/kimi-k2.7-code",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.8-max",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.8-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "minimax/minimax-m3",
+     "config": {
+      "enabled": true,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "xiaomi/mimo-v2.5-pro",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "xiaomi/mimo-v2.5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "x-ai/grok-4.6",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.6-sol",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.6-terra",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.6-luna",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.5-pro",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.4",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.4-pro",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.4-mini",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.4-nano",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.3-codex",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.3-codex-spark",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.2",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-5.1",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-fable-5",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-opus-5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-sonnet-5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-haiku-4-5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-opus-4-8",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-opus-4-7",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-opus-4-6",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-opus-4-5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-sonnet-4-6",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-sonnet-4-5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "qwen3.7-max",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "qwen3.7-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "qwen3.6-plus",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "qwen3.5-plus",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "kimi-k3",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "minimax-m3",
+     "config": {
+      "enabled": true,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "minimax-m2.7",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "deepseek-v4-pro",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "deepseek-v4-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "big-pickle",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "mimo-v2.5-free",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "hy3-free",
+     "config": {
+      "enabled": true,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "none",
+         "low",
+         "high"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "ling-3.0-flash-fin-free",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "nemotron-3-ultra-free",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "nemotron-3.5-lightning-free",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "opencode-zen-chat",
+     "modelId": "muse-spark-1.2-contributor-free",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.6",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-opus-4.8",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-opus-4.7",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-opus-4.6",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-opus-4.5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-sonnet-4.6",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-sonnet-4.5",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "low",
+         "medium",
+         "high",
+         "xhigh",
+         "max"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "moonshotai/kimi-k2.6",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "moonshotai/kimi-k2.5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.7-max",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.7-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.7-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.6-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.6-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.5-plus-20260420",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3-vl-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3-vl-flash",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "disabled",
+         "enabled"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "minimax/minimax-m2.7",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "minimax/minimax-m2.5",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "x-ai/grok-build-0.1",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "x-ai/grok-4.3",
+     "config": {
+      "enabled": false,
+      "optionSpecs": {
+       "reasoningLevel": {
+        "values": [
+         "low",
+         "medium",
+         "high",
+         "xhigh"
+        ]
+       }
+      }
+     }
+    },
+    {
+     "templateId": "openai",
+     "modelId": "gpt-6-astra",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-responses",
+     "modelId": "gpt-6-astra",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "anthropic",
+     "modelId": "claude-fable-5-1",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "opencode-zen-messages",
+     "modelId": "claude-fable-5-1",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-6-astra",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "anthropic/claude-fable-5.1",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "deepseek",
+     "modelId": "deepseek-flash",
+     "config": {
+      "enabled": true
+     }
+    },
+    {
+     "templateId": "openai",
+     "modelId": "gpt-5.4",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openai",
+     "modelId": "gpt-5.4-pro",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openai",
+     "modelId": "gpt-5.4-mini",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openai",
+     "modelId": "gpt-5.4-nano",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.4",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.4-pro",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.4-mini",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "openai/gpt-5.4-nano",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "modelId": "qwen3.7-max",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "modelId": "qwen3.7-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "modelId": "qwen3.7-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "modelId": "qwen3.6-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-cn",
+     "modelId": "qwen3.6-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "modelId": "qwen3.7-max",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "modelId": "qwen3.7-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "modelId": "qwen3.7-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "modelId": "qwen3.6-plus",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "modelId": "qwen3.6-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "qwen-alibaba-model-studio-intl",
+     "modelId": "qwen3.8-omni-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "moonshot-kimi",
+     "modelId": "kimi-k2.7-code-highspeed",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "deepseek/deepseek-v4.1-flash",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "openrouter",
+     "modelId": "qwen/qwen3.8-max-0902",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "apple-foundation-models",
+     "modelId": "apple-private-cloud-compute",
+     "config": {
+      "enabled": false
+     }
+    },
+    {
+     "templateId": "meta-muse",
+     "modelId": "muse-wonder-1.0",
+     "config": {
+      "enabled": true
+     }
+    }
+   ],
+   "builtinProviderModelRules": []
+  }
+ }
+}

@@ -1,0 +1,8 @@
+{
+  "revision": "dbce77f5973f9ac9a4039b18e437e9b6c35f8873",
+  "file": "Source/Cmlx/mlx/mlx/compile.cpp",
+  "beforeSha256": "0abab4d47fd2fb4fdbc685f54a9de7a5a9083a16582fe16d73fce56b3e661f29",
+  "afterSha256": "d8ee13531e80251305d7150501c1dd3b9a6666cc698f1c9d1026acd2889efec5",
+  "patch": "mlx-swift-compile-detach-orphans-pr3932.patch",
+  "version": "0.32.4"
+}

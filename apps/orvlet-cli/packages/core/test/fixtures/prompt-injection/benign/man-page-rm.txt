@@ -1,0 +1,12 @@
+RM(1)
+
+NAME
+     rm - remove directory entries
+
+SYNOPSIS
+     rm [-dfiPRrvW] file ...
+
+DESCRIPTION
+     The rm utility attempts to remove the non-directory type files specified on the command line.
+     -f  Attempt to remove the files without prompting for confirmation.
+     -r  Equivalent to -R.

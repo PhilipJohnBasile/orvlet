@@ -1,0 +1,65 @@
+--- a/Libraries/MLXLMCommon/SwitchLayers.swift
++++ b/Libraries/MLXLMCommon/SwitchLayers.swift
+@@ -10,6 +10,12 @@
+     MLXNN.silu(gate) * up
+ }
+ 
++public let compiledGeluApproximateProduct: @Sendable (MLXArray, MLXArray) -> MLXArray = compile(
++    shapeless: true
++) { gate, up in
++    MLXNN.geluApproximate(gate) * up
++}
++
+ public let weightedExpertSum: @Sendable (MLXArray, MLXArray) -> MLXArray = compile(
+     shapeless: true
+ ) { outputs, weights in
+@@ -142,13 +148,14 @@
+         hiddenDims: Int,
+         numExperts: Int,
+         activation: @escaping (MLXArray) -> MLXArray,
++        activationProduct: (@Sendable (MLXArray, MLXArray) -> MLXArray)? = nil,
+         bias: Bool = false
+     ) {
+         self.inputDims = inputDims
+         self.hiddenDims = hiddenDims
+         self.numExperts = numExperts
+         self.activation = activation
+-        self.activationProduct = nil
++        self.activationProduct = activationProduct
+ 
+         self._gateProj.wrappedValue = SwitchLinear(
+             inputDims: inputDims, outputDims: hiddenDims, numExperts: numExperts, bias: bias)
+@@ -217,6 +224,17 @@
+         return weightedExpertSum(MLX.squeezed(output, axis: -2), weights)
+     }
+ 
++    /// True when all three expert projections are in-memory `SwitchLinear` or
++    /// `QuantizedSwitchLinear` (not a streaming subclass performing host I/O).
++    package var supportsCompiledDecode: Bool {
++        let projections = [gateProj, upProj, downProj]
++        return projections.allSatisfy {
++            let kind = ObjectIdentifier(type(of: $0))
++            return kind == ObjectIdentifier(SwitchLinear.self)
++                || kind == ObjectIdentifier(QuantizedSwitchLinear.self)
++        }
++    }
++
+     /// Whether this call has the exact frozen, quantized inference topology
+     /// supported by ``weightedExpertUnsort``.
+     package func supportsDirectWeightedReduction(
+@@ -326,13 +344,14 @@
+         hiddenDims: Int,
+         numExperts: Int,
+         activation: @escaping (MLXArray) -> MLXArray,
++        activationProduct: (@Sendable (MLXArray, MLXArray) -> MLXArray)? = nil,
+         bias: Bool = false
+     ) {
+         self.inputDims = inputDims
+         self.hiddenDims = hiddenDims
+         self.numExperts = numExperts
+         self.activation = activation
+-        self.activationProduct = nil
++        self.activationProduct = activationProduct
+ 
+         self._gateUpProj.wrappedValue = SwitchLinear(
+             inputDims: inputDims, outputDims: 2 * hiddenDims, numExperts: numExperts, bias: bias)

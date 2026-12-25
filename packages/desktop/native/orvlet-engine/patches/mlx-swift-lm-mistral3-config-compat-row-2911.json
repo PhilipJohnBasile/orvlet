@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXVLM/Models/Mistral3.swift",
+  "beforeSha256": "c839cd0b1e5834bbe08f85b7969ad6065b6625aba6a155c9bf054c1b5bc3b0ce",
+  "afterSha256": "3b42324d9358d6d750f7fd81fc3d8cc07265108c0a057abdda32a525b3c0d8a6",
+  "patch": "mlx-swift-lm-mistral3-config-compat-row-2911.patch"
+}

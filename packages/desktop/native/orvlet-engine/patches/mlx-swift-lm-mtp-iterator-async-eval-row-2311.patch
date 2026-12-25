@@ -1,0 +1,37 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -56,6 +56,11 @@
+ 
+     /// Orvlet row 504 marker so the engine fails to compile against an unpatched checkout.
+     public static let orvletSeededSequentialVerifyRevision = 1
++
++    /// Orvlet row 2311 marker: batched rounds start their draft and seeded commit work
++    /// with `asyncEval` so the GPU runs while the CPU builds the verify graph and the
++    /// caller drains pending tokens. Scheduling only; no values or ordering change.
++    public static let orvletMTPAsyncEvalRevision = 1
+ 
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+@@ -497,6 +502,10 @@
+         }
+         // draftTokens shape [B, numDraft] -> flatten to [numDraft].
+         let flatDraftTokens = draftTokens.flattened()
++        // Orvlet row 2311: start the draft (and the previous round's commit) on the GPU
++        // now; the verify graph builds on the CPU below while it runs. Values are read
++        // later, exactly as before.
++        asyncEval(flatDraftTokens)
+ 
+         if sequentialSeededVerify {
+             sequentialVerifyRound(
+@@ -621,6 +630,11 @@
+         kvCachePlan.apply(to: mainCacheStorage)
+ 
+         y = .init(tokens: emittedFinalToken)
++        // Orvlet row 2311: the commit above seeded the next round's first candidate;
++        // evaluate it while the caller drains this round's pending tokens.
++        if let seed = drafterState?.seedToken {
++            asyncEval(seed)
++        }
+     }
+ 
+     /// Orvlet row 504: seeded verification. Feeds `[bonus, draft_1, ...]` to the target one

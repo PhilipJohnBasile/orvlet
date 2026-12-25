@@ -1,0 +1,1219 @@
+> web@1.0.0 test
+> jest --ci
+
+PASS src/components/widget0.test.tsx
+  ✓ renders widget 0 (23 ms)
+PASS src/components/widget1.test.tsx
+  ✓ renders widget 1 (11 ms)
+PASS src/components/widget2.test.tsx
+  ✓ renders widget 2 (21 ms)
+PASS src/components/widget3.test.tsx
+  ✓ renders widget 3 (39 ms)
+PASS src/components/widget4.test.tsx
+  ✓ renders widget 4 (26 ms)
+PASS src/components/widget5.test.tsx
+  ✓ renders widget 5 (21 ms)
+PASS src/components/widget6.test.tsx
+  ✓ renders widget 6 (34 ms)
+PASS src/components/widget7.test.tsx
+  ✓ renders widget 7 (36 ms)
+PASS src/components/widget8.test.tsx
+  ✓ renders widget 8 (2 ms)
+PASS src/components/widget9.test.tsx
+  ✓ renders widget 9 (39 ms)
+PASS src/components/widget10.test.tsx
+  ✓ renders widget 10 (8 ms)
+PASS src/components/widget11.test.tsx
+  ✓ renders widget 11 (7 ms)
+PASS src/components/widget12.test.tsx
+  ✓ renders widget 12 (39 ms)
+PASS src/components/widget13.test.tsx
+  ✓ renders widget 13 (2 ms)
+PASS src/components/widget14.test.tsx
+  ✓ renders widget 14 (15 ms)
+PASS src/components/widget15.test.tsx
+  ✓ renders widget 15 (1 ms)
+PASS src/components/widget16.test.tsx
+  ✓ renders widget 16 (2 ms)
+PASS src/components/widget17.test.tsx
+  ✓ renders widget 17 (26 ms)
+PASS src/components/widget18.test.tsx
+  ✓ renders widget 18 (36 ms)
+PASS src/components/widget19.test.tsx
+  ✓ renders widget 19 (32 ms)
+PASS src/components/widget20.test.tsx
+  ✓ renders widget 20 (29 ms)
+PASS src/components/widget21.test.tsx
+  ✓ renders widget 21 (2 ms)
+PASS src/components/widget22.test.tsx
+  ✓ renders widget 22 (24 ms)
+PASS src/components/widget23.test.tsx
+  ✓ renders widget 23 (19 ms)
+PASS src/components/widget24.test.tsx
+  ✓ renders widget 24 (8 ms)
+PASS src/components/widget25.test.tsx
+  ✓ renders widget 25 (35 ms)
+PASS src/components/widget26.test.tsx
+  ✓ renders widget 26 (2 ms)
+PASS src/components/widget27.test.tsx
+  ✓ renders widget 27 (32 ms)
+PASS src/components/widget28.test.tsx
+  ✓ renders widget 28 (5 ms)
+PASS src/components/widget29.test.tsx
+  ✓ renders widget 29 (1 ms)
+PASS src/components/widget30.test.tsx
+  ✓ renders widget 30 (28 ms)
+PASS src/components/widget31.test.tsx
+  ✓ renders widget 31 (29 ms)
+PASS src/components/widget32.test.tsx
+  ✓ renders widget 32 (34 ms)
+PASS src/components/widget33.test.tsx
+  ✓ renders widget 33 (32 ms)
+PASS src/components/widget34.test.tsx
+  ✓ renders widget 34 (33 ms)
+PASS src/components/widget35.test.tsx
+  ✓ renders widget 35 (29 ms)
+PASS src/components/widget36.test.tsx
+  ✓ renders widget 36 (1 ms)
+PASS src/components/widget37.test.tsx
+  ✓ renders widget 37 (13 ms)
+PASS src/components/widget38.test.tsx
+  ✓ renders widget 38 (6 ms)
+PASS src/components/widget39.test.tsx
+  ✓ renders widget 39 (26 ms)
+PASS src/components/widget40.test.tsx
+  ✓ renders widget 40 (15 ms)
+PASS src/components/widget41.test.tsx
+  ✓ renders widget 41 (11 ms)
+PASS src/components/widget42.test.tsx
+  ✓ renders widget 42 (31 ms)
+PASS src/components/widget43.test.tsx
+  ✓ renders widget 43 (12 ms)
+PASS src/components/widget44.test.tsx
+  ✓ renders widget 44 (34 ms)
+PASS src/components/widget45.test.tsx
+  ✓ renders widget 45 (22 ms)
+PASS src/components/widget46.test.tsx
+  ✓ renders widget 46 (8 ms)
+PASS src/components/widget47.test.tsx
+  ✓ renders widget 47 (18 ms)
+PASS src/components/widget48.test.tsx
+  ✓ renders widget 48 (22 ms)
+PASS src/components/widget49.test.tsx
+  ✓ renders widget 49 (16 ms)
+PASS src/components/widget50.test.tsx
+  ✓ renders widget 50 (11 ms)
+PASS src/components/widget51.test.tsx
+  ✓ renders widget 51 (33 ms)
+PASS src/components/widget52.test.tsx
+  ✓ renders widget 52 (24 ms)
+PASS src/components/widget53.test.tsx
+  ✓ renders widget 53 (14 ms)
+PASS src/components/widget54.test.tsx
+  ✓ renders widget 54 (28 ms)
+PASS src/components/widget55.test.tsx
+  ✓ renders widget 55 (23 ms)
+PASS src/components/widget56.test.tsx
+  ✓ renders widget 56 (15 ms)
+PASS src/components/widget57.test.tsx
+  ✓ renders widget 57 (22 ms)
+PASS src/components/widget58.test.tsx
+  ✓ renders widget 58 (9 ms)
+PASS src/components/widget59.test.tsx
+  ✓ renders widget 59 (3 ms)
+PASS src/components/widget60.test.tsx
+  ✓ renders widget 60 (23 ms)
+PASS src/components/widget61.test.tsx
+  ✓ renders widget 61 (21 ms)
+PASS src/components/widget62.test.tsx
+  ✓ renders widget 62 (18 ms)
+PASS src/components/widget63.test.tsx
+  ✓ renders widget 63 (11 ms)
+PASS src/components/widget64.test.tsx
+  ✓ renders widget 64 (18 ms)
+PASS src/components/widget65.test.tsx
+  ✓ renders widget 65 (3 ms)
+PASS src/components/widget66.test.tsx
+  ✓ renders widget 66 (30 ms)
+PASS src/components/widget67.test.tsx
+  ✓ renders widget 67 (8 ms)
+PASS src/components/widget68.test.tsx
+  ✓ renders widget 68 (4 ms)
+PASS src/components/widget69.test.tsx
+  ✓ renders widget 69 (34 ms)
+PASS src/components/widget70.test.tsx
+  ✓ renders widget 70 (24 ms)
+PASS src/components/widget71.test.tsx
+  ✓ renders widget 71 (24 ms)
+PASS src/components/widget72.test.tsx
+  ✓ renders widget 72 (37 ms)
+PASS src/components/widget73.test.tsx
+  ✓ renders widget 73 (9 ms)
+PASS src/components/widget74.test.tsx
+  ✓ renders widget 74 (19 ms)
+PASS src/components/widget75.test.tsx
+  ✓ renders widget 75 (15 ms)
+PASS src/components/widget76.test.tsx
+  ✓ renders widget 76 (25 ms)
+PASS src/components/widget77.test.tsx
+  ✓ renders widget 77 (27 ms)
+PASS src/components/widget78.test.tsx
+  ✓ renders widget 78 (9 ms)
+PASS src/components/widget79.test.tsx
+  ✓ renders widget 79 (7 ms)
+PASS src/components/widget80.test.tsx
+  ✓ renders widget 80 (24 ms)
+PASS src/components/widget81.test.tsx
+  ✓ renders widget 81 (0 ms)
+PASS src/components/widget82.test.tsx
+  ✓ renders widget 82 (11 ms)
+PASS src/components/widget83.test.tsx
+  ✓ renders widget 83 (31 ms)
+PASS src/components/widget84.test.tsx
+  ✓ renders widget 84 (30 ms)
+PASS src/components/widget85.test.tsx
+  ✓ renders widget 85 (17 ms)
+PASS src/components/widget86.test.tsx
+  ✓ renders widget 86 (14 ms)
+PASS src/components/widget87.test.tsx
+  ✓ renders widget 87 (20 ms)
+PASS src/components/widget88.test.tsx
+  ✓ renders widget 88 (10 ms)
+PASS src/components/widget89.test.tsx
+  ✓ renders widget 89 (11 ms)
+PASS src/components/widget90.test.tsx
+  ✓ renders widget 90 (33 ms)
+PASS src/components/widget91.test.tsx
+  ✓ renders widget 91 (11 ms)
+PASS src/components/widget92.test.tsx
+  ✓ renders widget 92 (23 ms)
+PASS src/components/widget93.test.tsx
+  ✓ renders widget 93 (2 ms)
+PASS src/components/widget94.test.tsx
+  ✓ renders widget 94 (35 ms)
+PASS src/components/widget95.test.tsx
+  ✓ renders widget 95 (27 ms)
+PASS src/components/widget96.test.tsx
+  ✓ renders widget 96 (17 ms)
+PASS src/components/widget97.test.tsx
+  ✓ renders widget 97 (6 ms)
+PASS src/components/widget98.test.tsx
+  ✓ renders widget 98 (33 ms)
+PASS src/components/widget99.test.tsx
+  ✓ renders widget 99 (11 ms)
+PASS src/components/widget100.test.tsx
+  ✓ renders widget 100 (8 ms)
+PASS src/components/widget101.test.tsx
+  ✓ renders widget 101 (18 ms)
+PASS src/components/widget102.test.tsx
+  ✓ renders widget 102 (30 ms)
+PASS src/components/widget103.test.tsx
+  ✓ renders widget 103 (14 ms)
+PASS src/components/widget104.test.tsx
+  ✓ renders widget 104 (0 ms)
+PASS src/components/widget105.test.tsx
+  ✓ renders widget 105 (16 ms)
+PASS src/components/widget106.test.tsx
+  ✓ renders widget 106 (4 ms)
+PASS src/components/widget107.test.tsx
+  ✓ renders widget 107 (39 ms)
+PASS src/components/widget108.test.tsx
+  ✓ renders widget 108 (11 ms)
+PASS src/components/widget109.test.tsx
+  ✓ renders widget 109 (23 ms)
+PASS src/components/widget110.test.tsx
+  ✓ renders widget 110 (23 ms)
+PASS src/components/widget111.test.tsx
+  ✓ renders widget 111 (35 ms)
+PASS src/components/widget112.test.tsx
+  ✓ renders widget 112 (28 ms)
+PASS src/components/widget113.test.tsx
+  ✓ renders widget 113 (38 ms)
+PASS src/components/widget114.test.tsx
+  ✓ renders widget 114 (10 ms)
+PASS src/components/widget115.test.tsx
+  ✓ renders widget 115 (9 ms)
+PASS src/components/widget116.test.tsx
+  ✓ renders widget 116 (19 ms)
+PASS src/components/widget117.test.tsx
+  ✓ renders widget 117 (15 ms)
+PASS src/components/widget118.test.tsx
+  ✓ renders widget 118 (31 ms)
+PASS src/components/widget119.test.tsx
+  ✓ renders widget 119 (20 ms)
+PASS src/components/widget120.test.tsx
+  ✓ renders widget 120 (37 ms)
+PASS src/components/widget121.test.tsx
+  ✓ renders widget 121 (31 ms)
+PASS src/components/widget122.test.tsx
+  ✓ renders widget 122 (20 ms)
+PASS src/components/widget123.test.tsx
+  ✓ renders widget 123 (36 ms)
+PASS src/components/widget124.test.tsx
+  ✓ renders widget 124 (15 ms)
+PASS src/components/widget125.test.tsx
+  ✓ renders widget 125 (23 ms)
+PASS src/components/widget126.test.tsx
+  ✓ renders widget 126 (35 ms)
+PASS src/components/widget127.test.tsx
+  ✓ renders widget 127 (18 ms)
+PASS src/components/widget128.test.tsx
+  ✓ renders widget 128 (13 ms)
+PASS src/components/widget129.test.tsx
+  ✓ renders widget 129 (29 ms)
+PASS src/components/widget130.test.tsx
+  ✓ renders widget 130 (35 ms)
+PASS src/components/widget131.test.tsx
+  ✓ renders widget 131 (34 ms)
+PASS src/components/widget132.test.tsx
+  ✓ renders widget 132 (7 ms)
+PASS src/components/widget133.test.tsx
+  ✓ renders widget 133 (9 ms)
+PASS src/components/widget134.test.tsx
+  ✓ renders widget 134 (13 ms)
+PASS src/components/widget135.test.tsx
+  ✓ renders widget 135 (1 ms)
+PASS src/components/widget136.test.tsx
+  ✓ renders widget 136 (5 ms)
+PASS src/components/widget137.test.tsx
+  ✓ renders widget 137 (26 ms)
+PASS src/components/widget138.test.tsx
+  ✓ renders widget 138 (32 ms)
+PASS src/components/widget139.test.tsx
+  ✓ renders widget 139 (9 ms)
+PASS src/components/widget140.test.tsx
+  ✓ renders widget 140 (22 ms)
+PASS src/components/widget141.test.tsx
+  ✓ renders widget 141 (11 ms)
+PASS src/components/widget142.test.tsx
+  ✓ renders widget 142 (7 ms)
+PASS src/components/widget143.test.tsx
+  ✓ renders widget 143 (24 ms)
+PASS src/components/widget144.test.tsx
+  ✓ renders widget 144 (25 ms)
+PASS src/components/widget145.test.tsx
+  ✓ renders widget 145 (36 ms)
+PASS src/components/widget146.test.tsx
+  ✓ renders widget 146 (36 ms)
+PASS src/components/widget147.test.tsx
+  ✓ renders widget 147 (9 ms)
+PASS src/components/widget148.test.tsx
+  ✓ renders widget 148 (27 ms)
+PASS src/components/widget149.test.tsx
+  ✓ renders widget 149 (4 ms)
+PASS src/components/widget150.test.tsx
+  ✓ renders widget 150 (32 ms)
+PASS src/components/widget151.test.tsx
+  ✓ renders widget 151 (13 ms)
+PASS src/components/widget152.test.tsx
+  ✓ renders widget 152 (12 ms)
+PASS src/components/widget153.test.tsx
+  ✓ renders widget 153 (27 ms)
+PASS src/components/widget154.test.tsx
+  ✓ renders widget 154 (4 ms)
+PASS src/components/widget155.test.tsx
+  ✓ renders widget 155 (33 ms)
+PASS src/components/widget156.test.tsx
+  ✓ renders widget 156 (14 ms)
+PASS src/components/widget157.test.tsx
+  ✓ renders widget 157 (11 ms)
+PASS src/components/widget158.test.tsx
+  ✓ renders widget 158 (24 ms)
+PASS src/components/widget159.test.tsx
+  ✓ renders widget 159 (18 ms)
+PASS src/components/widget160.test.tsx
+  ✓ renders widget 160 (22 ms)
+PASS src/components/widget161.test.tsx
+  ✓ renders widget 161 (37 ms)
+PASS src/components/widget162.test.tsx
+  ✓ renders widget 162 (17 ms)
+PASS src/components/widget163.test.tsx
+  ✓ renders widget 163 (39 ms)
+PASS src/components/widget164.test.tsx
+  ✓ renders widget 164 (2 ms)
+PASS src/components/widget165.test.tsx
+  ✓ renders widget 165 (23 ms)
+PASS src/components/widget166.test.tsx
+  ✓ renders widget 166 (26 ms)
+PASS src/components/widget167.test.tsx
+  ✓ renders widget 167 (6 ms)
+PASS src/components/widget168.test.tsx
+  ✓ renders widget 168 (24 ms)
+PASS src/components/widget169.test.tsx
+  ✓ renders widget 169 (30 ms)
+PASS src/components/widget170.test.tsx
+  ✓ renders widget 170 (23 ms)
+PASS src/components/widget171.test.tsx
+  ✓ renders widget 171 (2 ms)
+PASS src/components/widget172.test.tsx
+  ✓ renders widget 172 (35 ms)
+PASS src/components/widget173.test.tsx
+  ✓ renders widget 173 (19 ms)
+PASS src/components/widget174.test.tsx
+  ✓ renders widget 174 (17 ms)
+PASS src/components/widget175.test.tsx
+  ✓ renders widget 175 (33 ms)
+PASS src/components/widget176.test.tsx
+  ✓ renders widget 176 (30 ms)
+PASS src/components/widget177.test.tsx
+  ✓ renders widget 177 (6 ms)
+PASS src/components/widget178.test.tsx
+  ✓ renders widget 178 (35 ms)
+PASS src/components/widget179.test.tsx
+  ✓ renders widget 179 (12 ms)
+PASS src/components/widget180.test.tsx
+  ✓ renders widget 180 (3 ms)
+PASS src/components/widget181.test.tsx
+  ✓ renders widget 181 (8 ms)
+PASS src/components/widget182.test.tsx
+  ✓ renders widget 182 (2 ms)
+PASS src/components/widget183.test.tsx
+  ✓ renders widget 183 (30 ms)
+PASS src/components/widget184.test.tsx
+  ✓ renders widget 184 (30 ms)
+PASS src/components/widget185.test.tsx
+  ✓ renders widget 185 (23 ms)
+PASS src/components/widget186.test.tsx
+  ✓ renders widget 186 (0 ms)
+PASS src/components/widget187.test.tsx
+  ✓ renders widget 187 (16 ms)
+PASS src/components/widget188.test.tsx
+  ✓ renders widget 188 (32 ms)
+PASS src/components/widget189.test.tsx
+  ✓ renders widget 189 (17 ms)
+PASS src/components/widget190.test.tsx
+  ✓ renders widget 190 (7 ms)
+PASS src/components/widget191.test.tsx
+  ✓ renders widget 191 (8 ms)
+PASS src/components/widget192.test.tsx
+  ✓ renders widget 192 (6 ms)
+PASS src/components/widget193.test.tsx
+  ✓ renders widget 193 (23 ms)
+PASS src/components/widget194.test.tsx
+  ✓ renders widget 194 (23 ms)
+PASS src/components/widget195.test.tsx
+  ✓ renders widget 195 (12 ms)
+PASS src/components/widget196.test.tsx
+  ✓ renders widget 196 (26 ms)
+PASS src/components/widget197.test.tsx
+  ✓ renders widget 197 (4 ms)
+PASS src/components/widget198.test.tsx
+  ✓ renders widget 198 (34 ms)
+PASS src/components/widget199.test.tsx
+  ✓ renders widget 199 (4 ms)
+PASS src/components/widget200.test.tsx
+  ✓ renders widget 200 (39 ms)
+PASS src/components/widget201.test.tsx
+  ✓ renders widget 201 (5 ms)
+PASS src/components/widget202.test.tsx
+  ✓ renders widget 202 (10 ms)
+PASS src/components/widget203.test.tsx
+  ✓ renders widget 203 (3 ms)
+PASS src/components/widget204.test.tsx
+  ✓ renders widget 204 (27 ms)
+PASS src/components/widget205.test.tsx
+  ✓ renders widget 205 (17 ms)
+PASS src/components/widget206.test.tsx
+  ✓ renders widget 206 (27 ms)
+PASS src/components/widget207.test.tsx
+  ✓ renders widget 207 (1 ms)
+PASS src/components/widget208.test.tsx
+  ✓ renders widget 208 (2 ms)
+PASS src/components/widget209.test.tsx
+  ✓ renders widget 209 (0 ms)
+PASS src/components/widget210.test.tsx
+  ✓ renders widget 210 (4 ms)
+PASS src/components/widget211.test.tsx
+  ✓ renders widget 211 (19 ms)
+FAIL src/api/client.test.ts
+  ● ApiClient › retries a 503 once
+    expect(received).toBe(expected) // Object.is equality
+    Expected: 2
+    Received: 1
+      at Object.<anonymous> (src/api/client.test.ts:88:21)
+      at processTicksAndRejections (node:internal/process/task_queues:95:5)
+PASS src/components/widget212.test.tsx
+  ✓ renders widget 212 (2 ms)
+PASS src/components/widget213.test.tsx
+  ✓ renders widget 213 (39 ms)
+PASS src/components/widget214.test.tsx
+  ✓ renders widget 214 (12 ms)
+PASS src/components/widget215.test.tsx
+  ✓ renders widget 215 (6 ms)
+PASS src/components/widget216.test.tsx
+  ✓ renders widget 216 (8 ms)
+PASS src/components/widget217.test.tsx
+  ✓ renders widget 217 (12 ms)
+PASS src/components/widget218.test.tsx
+  ✓ renders widget 218 (18 ms)
+PASS src/components/widget219.test.tsx
+  ✓ renders widget 219 (20 ms)
+PASS src/components/widget220.test.tsx
+  ✓ renders widget 220 (39 ms)
+PASS src/components/widget221.test.tsx
+  ✓ renders widget 221 (28 ms)
+PASS src/components/widget222.test.tsx
+  ✓ renders widget 222 (23 ms)
+PASS src/components/widget223.test.tsx
+  ✓ renders widget 223 (6 ms)
+PASS src/components/widget224.test.tsx
+  ✓ renders widget 224 (11 ms)
+PASS src/components/widget225.test.tsx
+  ✓ renders widget 225 (31 ms)
+PASS src/components/widget226.test.tsx
+  ✓ renders widget 226 (30 ms)
+PASS src/components/widget227.test.tsx
+  ✓ renders widget 227 (19 ms)
+PASS src/components/widget228.test.tsx
+  ✓ renders widget 228 (3 ms)
+PASS src/components/widget229.test.tsx
+  ✓ renders widget 229 (29 ms)
+PASS src/components/widget230.test.tsx
+  ✓ renders widget 230 (29 ms)
+PASS src/components/widget231.test.tsx
+  ✓ renders widget 231 (2 ms)
+PASS src/components/widget232.test.tsx
+  ✓ renders widget 232 (4 ms)
+PASS src/components/widget233.test.tsx
+  ✓ renders widget 233 (12 ms)
+PASS src/components/widget234.test.tsx
+  ✓ renders widget 234 (8 ms)
+PASS src/components/widget235.test.tsx
+  ✓ renders widget 235 (10 ms)
+PASS src/components/widget236.test.tsx
+  ✓ renders widget 236 (25 ms)
+PASS src/components/widget237.test.tsx
+  ✓ renders widget 237 (22 ms)
+PASS src/components/widget238.test.tsx
+  ✓ renders widget 238 (34 ms)
+PASS src/components/widget239.test.tsx
+  ✓ renders widget 239 (21 ms)
+PASS src/components/widget240.test.tsx
+  ✓ renders widget 240 (34 ms)
+PASS src/components/widget241.test.tsx
+  ✓ renders widget 241 (20 ms)
+PASS src/components/widget242.test.tsx
+  ✓ renders widget 242 (5 ms)
+PASS src/components/widget243.test.tsx
+  ✓ renders widget 243 (25 ms)
+PASS src/components/widget244.test.tsx
+  ✓ renders widget 244 (20 ms)
+PASS src/components/widget245.test.tsx
+  ✓ renders widget 245 (21 ms)
+PASS src/components/widget246.test.tsx
+  ✓ renders widget 246 (31 ms)
+PASS src/components/widget247.test.tsx
+  ✓ renders widget 247 (39 ms)
+PASS src/components/widget248.test.tsx
+  ✓ renders widget 248 (24 ms)
+PASS src/components/widget249.test.tsx
+  ✓ renders widget 249 (27 ms)
+PASS src/components/widget250.test.tsx
+  ✓ renders widget 250 (35 ms)
+PASS src/components/widget251.test.tsx
+  ✓ renders widget 251 (13 ms)
+PASS src/components/widget252.test.tsx
+  ✓ renders widget 252 (36 ms)
+PASS src/components/widget253.test.tsx
+  ✓ renders widget 253 (19 ms)
+PASS src/components/widget254.test.tsx
+  ✓ renders widget 254 (35 ms)
+PASS src/components/widget255.test.tsx
+  ✓ renders widget 255 (38 ms)
+PASS src/components/widget256.test.tsx
+  ✓ renders widget 256 (37 ms)
+PASS src/components/widget257.test.tsx
+  ✓ renders widget 257 (34 ms)
+PASS src/components/widget258.test.tsx
+  ✓ renders widget 258 (21 ms)
+PASS src/components/widget259.test.tsx
+  ✓ renders widget 259 (1 ms)
+PASS src/components/widget260.test.tsx
+  ✓ renders widget 260 (28 ms)
+PASS src/components/widget261.test.tsx
+  ✓ renders widget 261 (3 ms)
+PASS src/components/widget262.test.tsx
+  ✓ renders widget 262 (24 ms)
+PASS src/components/widget263.test.tsx
+  ✓ renders widget 263 (1 ms)
+PASS src/components/widget264.test.tsx
+  ✓ renders widget 264 (38 ms)
+PASS src/components/widget265.test.tsx
+  ✓ renders widget 265 (0 ms)
+PASS src/components/widget266.test.tsx
+  ✓ renders widget 266 (33 ms)
+PASS src/components/widget267.test.tsx
+  ✓ renders widget 267 (33 ms)
+PASS src/components/widget268.test.tsx
+  ✓ renders widget 268 (1 ms)
+PASS src/components/widget269.test.tsx
+  ✓ renders widget 269 (17 ms)
+PASS src/components/widget270.test.tsx
+  ✓ renders widget 270 (4 ms)
+PASS src/components/widget271.test.tsx
+  ✓ renders widget 271 (20 ms)
+PASS src/components/widget272.test.tsx
+  ✓ renders widget 272 (2 ms)
+PASS src/components/widget273.test.tsx
+  ✓ renders widget 273 (13 ms)
+PASS src/components/widget274.test.tsx
+  ✓ renders widget 274 (8 ms)
+PASS src/components/widget275.test.tsx
+  ✓ renders widget 275 (16 ms)
+PASS src/components/widget276.test.tsx
+  ✓ renders widget 276 (31 ms)
+PASS src/components/widget277.test.tsx
+  ✓ renders widget 277 (31 ms)
+PASS src/components/widget278.test.tsx
+  ✓ renders widget 278 (37 ms)
+PASS src/components/widget279.test.tsx
+  ✓ renders widget 279 (14 ms)
+PASS src/components/widget280.test.tsx
+  ✓ renders widget 280 (32 ms)
+PASS src/components/widget281.test.tsx
+  ✓ renders widget 281 (21 ms)
+PASS src/components/widget282.test.tsx
+  ✓ renders widget 282 (20 ms)
+PASS src/components/widget283.test.tsx
+  ✓ renders widget 283 (5 ms)
+PASS src/components/widget284.test.tsx
+  ✓ renders widget 284 (22 ms)
+PASS src/components/widget285.test.tsx
+  ✓ renders widget 285 (21 ms)
+PASS src/components/widget286.test.tsx
+  ✓ renders widget 286 (3 ms)
+PASS src/components/widget287.test.tsx
+  ✓ renders widget 287 (10 ms)
+PASS src/components/widget288.test.tsx
+  ✓ renders widget 288 (0 ms)
+PASS src/components/widget289.test.tsx
+  ✓ renders widget 289 (6 ms)
+PASS src/components/widget290.test.tsx
+  ✓ renders widget 290 (12 ms)
+PASS src/components/widget291.test.tsx
+  ✓ renders widget 291 (12 ms)
+PASS src/components/widget292.test.tsx
+  ✓ renders widget 292 (21 ms)
+PASS src/components/widget293.test.tsx
+  ✓ renders widget 293 (39 ms)
+PASS src/components/widget294.test.tsx
+  ✓ renders widget 294 (21 ms)
+PASS src/components/widget295.test.tsx
+  ✓ renders widget 295 (23 ms)
+PASS src/components/widget296.test.tsx
+  ✓ renders widget 296 (36 ms)
+PASS src/components/widget297.test.tsx
+  ✓ renders widget 297 (37 ms)
+PASS src/components/widget298.test.tsx
+  ✓ renders widget 298 (37 ms)
+PASS src/components/widget299.test.tsx
+  ✓ renders widget 299 (22 ms)
+PASS src/components/widget300.test.tsx
+  ✓ renders widget 300 (29 ms)
+PASS src/components/widget301.test.tsx
+  ✓ renders widget 301 (3 ms)
+PASS src/components/widget302.test.tsx
+  ✓ renders widget 302 (6 ms)
+PASS src/components/widget303.test.tsx
+  ✓ renders widget 303 (18 ms)
+PASS src/components/widget304.test.tsx
+  ✓ renders widget 304 (37 ms)
+PASS src/components/widget305.test.tsx
+  ✓ renders widget 305 (26 ms)
+PASS src/components/widget306.test.tsx
+  ✓ renders widget 306 (0 ms)
+PASS src/components/widget307.test.tsx
+  ✓ renders widget 307 (7 ms)
+PASS src/components/widget308.test.tsx
+  ✓ renders widget 308 (30 ms)
+PASS src/components/widget309.test.tsx
+  ✓ renders widget 309 (31 ms)
+PASS src/components/widget310.test.tsx
+  ✓ renders widget 310 (29 ms)
+PASS src/components/widget311.test.tsx
+  ✓ renders widget 311 (31 ms)
+PASS src/components/widget312.test.tsx
+  ✓ renders widget 312 (16 ms)
+PASS src/components/widget313.test.tsx
+  ✓ renders widget 313 (1 ms)
+PASS src/components/widget314.test.tsx
+  ✓ renders widget 314 (8 ms)
+PASS src/components/widget315.test.tsx
+  ✓ renders widget 315 (26 ms)
+PASS src/components/widget316.test.tsx
+  ✓ renders widget 316 (27 ms)
+PASS src/components/widget317.test.tsx
+  ✓ renders widget 317 (17 ms)
+PASS src/components/widget318.test.tsx
+  ✓ renders widget 318 (24 ms)
+PASS src/components/widget319.test.tsx
+  ✓ renders widget 319 (9 ms)
+PASS src/components/widget320.test.tsx
+  ✓ renders widget 320 (11 ms)
+PASS src/components/widget321.test.tsx
+  ✓ renders widget 321 (0 ms)
+PASS src/components/widget322.test.tsx
+  ✓ renders widget 322 (35 ms)
+PASS src/components/widget323.test.tsx
+  ✓ renders widget 323 (37 ms)
+PASS src/components/widget324.test.tsx
+  ✓ renders widget 324 (3 ms)
+PASS src/components/widget325.test.tsx
+  ✓ renders widget 325 (15 ms)
+PASS src/components/widget326.test.tsx
+  ✓ renders widget 326 (13 ms)
+PASS src/components/widget327.test.tsx
+  ✓ renders widget 327 (30 ms)
+PASS src/components/widget328.test.tsx
+  ✓ renders widget 328 (35 ms)
+PASS src/components/widget329.test.tsx
+  ✓ renders widget 329 (4 ms)
+PASS src/components/widget330.test.tsx
+  ✓ renders widget 330 (8 ms)
+PASS src/components/widget331.test.tsx
+  ✓ renders widget 331 (4 ms)
+PASS src/components/widget332.test.tsx
+  ✓ renders widget 332 (27 ms)
+PASS src/components/widget333.test.tsx
+  ✓ renders widget 333 (12 ms)
+PASS src/components/widget334.test.tsx
+  ✓ renders widget 334 (20 ms)
+PASS src/components/widget335.test.tsx
+  ✓ renders widget 335 (39 ms)
+PASS src/components/widget336.test.tsx
+  ✓ renders widget 336 (9 ms)
+PASS src/components/widget337.test.tsx
+  ✓ renders widget 337 (27 ms)
+PASS src/components/widget338.test.tsx
+  ✓ renders widget 338 (39 ms)
+PASS src/components/widget339.test.tsx
+  ✓ renders widget 339 (38 ms)
+PASS src/components/widget340.test.tsx
+  ✓ renders widget 340 (25 ms)
+PASS src/components/widget341.test.tsx
+  ✓ renders widget 341 (27 ms)
+PASS src/components/widget342.test.tsx
+  ✓ renders widget 342 (23 ms)
+PASS src/components/widget343.test.tsx
+  ✓ renders widget 343 (33 ms)
+PASS src/components/widget344.test.tsx
+  ✓ renders widget 344 (25 ms)
+PASS src/components/widget345.test.tsx
+  ✓ renders widget 345 (21 ms)
+PASS src/components/widget346.test.tsx
+  ✓ renders widget 346 (31 ms)
+PASS src/components/widget347.test.tsx
+  ✓ renders widget 347 (20 ms)
+PASS src/components/widget348.test.tsx
+  ✓ renders widget 348 (4 ms)
+PASS src/components/widget349.test.tsx
+  ✓ renders widget 349 (11 ms)
+PASS src/components/widget350.test.tsx
+  ✓ renders widget 350 (39 ms)
+PASS src/components/widget351.test.tsx
+  ✓ renders widget 351 (34 ms)
+PASS src/components/widget352.test.tsx
+  ✓ renders widget 352 (39 ms)
+PASS src/components/widget353.test.tsx
+  ✓ renders widget 353 (26 ms)
+PASS src/components/widget354.test.tsx
+  ✓ renders widget 354 (5 ms)
+PASS src/components/widget355.test.tsx
+  ✓ renders widget 355 (26 ms)
+PASS src/components/widget356.test.tsx
+  ✓ renders widget 356 (10 ms)
+PASS src/components/widget357.test.tsx
+  ✓ renders widget 357 (39 ms)
+PASS src/components/widget358.test.tsx
+  ✓ renders widget 358 (25 ms)
+PASS src/components/widget359.test.tsx
+  ✓ renders widget 359 (7 ms)
+PASS src/components/widget360.test.tsx
+  ✓ renders widget 360 (37 ms)
+PASS src/components/widget361.test.tsx
+  ✓ renders widget 361 (20 ms)
+PASS src/components/widget362.test.tsx
+  ✓ renders widget 362 (6 ms)
+PASS src/components/widget363.test.tsx
+  ✓ renders widget 363 (30 ms)
+PASS src/components/widget364.test.tsx
+  ✓ renders widget 364 (1 ms)
+PASS src/components/widget365.test.tsx
+  ✓ renders widget 365 (1 ms)
+PASS src/components/widget366.test.tsx
+  ✓ renders widget 366 (14 ms)
+PASS src/components/widget367.test.tsx
+  ✓ renders widget 367 (27 ms)
+PASS src/components/widget368.test.tsx
+  ✓ renders widget 368 (32 ms)
+PASS src/components/widget369.test.tsx
+  ✓ renders widget 369 (5 ms)
+PASS src/components/widget370.test.tsx
+  ✓ renders widget 370 (23 ms)
+PASS src/components/widget371.test.tsx
+  ✓ renders widget 371 (24 ms)
+PASS src/components/widget372.test.tsx
+  ✓ renders widget 372 (21 ms)
+PASS src/components/widget373.test.tsx
+  ✓ renders widget 373 (6 ms)
+PASS src/components/widget374.test.tsx
+  ✓ renders widget 374 (19 ms)
+PASS src/components/widget375.test.tsx
+  ✓ renders widget 375 (14 ms)
+PASS src/components/widget376.test.tsx
+  ✓ renders widget 376 (6 ms)
+PASS src/components/widget377.test.tsx
+  ✓ renders widget 377 (26 ms)
+PASS src/components/widget378.test.tsx
+  ✓ renders widget 378 (11 ms)
+PASS src/components/widget379.test.tsx
+  ✓ renders widget 379 (5 ms)
+PASS src/components/widget380.test.tsx
+  ✓ renders widget 380 (4 ms)
+PASS src/components/widget381.test.tsx
+  ✓ renders widget 381 (33 ms)
+PASS src/components/widget382.test.tsx
+  ✓ renders widget 382 (20 ms)
+PASS src/components/widget383.test.tsx
+  ✓ renders widget 383 (33 ms)
+PASS src/components/widget384.test.tsx
+  ✓ renders widget 384 (35 ms)
+PASS src/components/widget385.test.tsx
+  ✓ renders widget 385 (37 ms)
+PASS src/components/widget386.test.tsx
+  ✓ renders widget 386 (7 ms)
+PASS src/components/widget387.test.tsx
+  ✓ renders widget 387 (38 ms)
+PASS src/components/widget388.test.tsx
+  ✓ renders widget 388 (7 ms)
+PASS src/components/widget389.test.tsx
+  ✓ renders widget 389 (18 ms)
+PASS src/components/widget390.test.tsx
+  ✓ renders widget 390 (12 ms)
+PASS src/components/widget391.test.tsx
+  ✓ renders widget 391 (23 ms)
+PASS src/components/widget392.test.tsx
+  ✓ renders widget 392 (3 ms)
+PASS src/components/widget393.test.tsx
+  ✓ renders widget 393 (3 ms)
+PASS src/components/widget394.test.tsx
+  ✓ renders widget 394 (17 ms)
+PASS src/components/widget395.test.tsx
+  ✓ renders widget 395 (6 ms)
+PASS src/components/widget396.test.tsx
+  ✓ renders widget 396 (38 ms)
+PASS src/components/widget397.test.tsx
+  ✓ renders widget 397 (26 ms)
+PASS src/components/widget398.test.tsx
+  ✓ renders widget 398 (27 ms)
+PASS src/components/widget399.test.tsx
+  ✓ renders widget 399 (2 ms)
+PASS src/components/widget400.test.tsx
+  ✓ renders widget 400 (24 ms)
+PASS src/components/widget401.test.tsx
+  ✓ renders widget 401 (18 ms)
+PASS src/components/widget402.test.tsx
+  ✓ renders widget 402 (7 ms)
+PASS src/components/widget403.test.tsx
+  ✓ renders widget 403 (5 ms)
+PASS src/components/widget404.test.tsx
+  ✓ renders widget 404 (25 ms)
+PASS src/components/widget405.test.tsx
+  ✓ renders widget 405 (2 ms)
+PASS src/components/widget406.test.tsx
+  ✓ renders widget 406 (24 ms)
+PASS src/components/widget407.test.tsx
+  ✓ renders widget 407 (34 ms)
+PASS src/components/widget408.test.tsx
+  ✓ renders widget 408 (26 ms)
+PASS src/components/widget409.test.tsx
+  ✓ renders widget 409 (22 ms)
+PASS src/components/widget410.test.tsx
+  ✓ renders widget 410 (5 ms)
+PASS src/components/widget411.test.tsx
+  ✓ renders widget 411 (9 ms)
+PASS src/components/widget412.test.tsx
+  ✓ renders widget 412 (4 ms)
+PASS src/components/widget413.test.tsx
+  ✓ renders widget 413 (4 ms)
+PASS src/components/widget414.test.tsx
+  ✓ renders widget 414 (0 ms)
+PASS src/components/widget415.test.tsx
+  ✓ renders widget 415 (1 ms)
+PASS src/components/widget416.test.tsx
+  ✓ renders widget 416 (22 ms)
+PASS src/components/widget417.test.tsx
+  ✓ renders widget 417 (4 ms)
+PASS src/components/widget418.test.tsx
+  ✓ renders widget 418 (18 ms)
+PASS src/components/widget419.test.tsx
+  ✓ renders widget 419 (1 ms)
+PASS src/components/widget420.test.tsx
+  ✓ renders widget 420 (36 ms)
+PASS src/components/widget421.test.tsx
+  ✓ renders widget 421 (6 ms)
+PASS src/components/widget422.test.tsx
+  ✓ renders widget 422 (13 ms)
+PASS src/components/widget423.test.tsx
+  ✓ renders widget 423 (4 ms)
+PASS src/components/widget424.test.tsx
+  ✓ renders widget 424 (39 ms)
+PASS src/components/widget425.test.tsx
+  ✓ renders widget 425 (30 ms)
+PASS src/components/widget426.test.tsx
+  ✓ renders widget 426 (0 ms)
+PASS src/components/widget427.test.tsx
+  ✓ renders widget 427 (17 ms)
+PASS src/components/widget428.test.tsx
+  ✓ renders widget 428 (33 ms)
+PASS src/components/widget429.test.tsx
+  ✓ renders widget 429 (7 ms)
+PASS src/components/widget430.test.tsx
+  ✓ renders widget 430 (7 ms)
+PASS src/components/widget431.test.tsx
+  ✓ renders widget 431 (37 ms)
+PASS src/components/widget432.test.tsx
+  ✓ renders widget 432 (38 ms)
+PASS src/components/widget433.test.tsx
+  ✓ renders widget 433 (19 ms)
+PASS src/components/widget434.test.tsx
+  ✓ renders widget 434 (30 ms)
+PASS src/components/widget435.test.tsx
+  ✓ renders widget 435 (24 ms)
+PASS src/components/widget436.test.tsx
+  ✓ renders widget 436 (33 ms)
+PASS src/components/widget437.test.tsx
+  ✓ renders widget 437 (26 ms)
+PASS src/components/widget438.test.tsx
+  ✓ renders widget 438 (26 ms)
+PASS src/components/widget439.test.tsx
+  ✓ renders widget 439 (14 ms)
+PASS src/components/widget440.test.tsx
+  ✓ renders widget 440 (31 ms)
+PASS src/components/widget441.test.tsx
+  ✓ renders widget 441 (5 ms)
+PASS src/components/widget442.test.tsx
+  ✓ renders widget 442 (14 ms)
+PASS src/components/widget443.test.tsx
+  ✓ renders widget 443 (39 ms)
+PASS src/components/widget444.test.tsx
+  ✓ renders widget 444 (37 ms)
+PASS src/components/widget445.test.tsx
+  ✓ renders widget 445 (11 ms)
+PASS src/components/widget446.test.tsx
+  ✓ renders widget 446 (6 ms)
+PASS src/components/widget447.test.tsx
+  ✓ renders widget 447 (12 ms)
+PASS src/components/widget448.test.tsx
+  ✓ renders widget 448 (22 ms)
+PASS src/components/widget449.test.tsx
+  ✓ renders widget 449 (27 ms)
+PASS src/components/widget450.test.tsx
+  ✓ renders widget 450 (15 ms)
+PASS src/components/widget451.test.tsx
+  ✓ renders widget 451 (26 ms)
+PASS src/components/widget452.test.tsx
+  ✓ renders widget 452 (35 ms)
+PASS src/components/widget453.test.tsx
+  ✓ renders widget 453 (24 ms)
+PASS src/components/widget454.test.tsx
+  ✓ renders widget 454 (35 ms)
+PASS src/components/widget455.test.tsx
+  ✓ renders widget 455 (27 ms)
+PASS src/components/widget456.test.tsx
+  ✓ renders widget 456 (18 ms)
+PASS src/components/widget457.test.tsx
+  ✓ renders widget 457 (5 ms)
+PASS src/components/widget458.test.tsx
+  ✓ renders widget 458 (36 ms)
+PASS src/components/widget459.test.tsx
+  ✓ renders widget 459 (16 ms)
+PASS src/components/widget460.test.tsx
+  ✓ renders widget 460 (12 ms)
+PASS src/components/widget461.test.tsx
+  ✓ renders widget 461 (5 ms)
+PASS src/components/widget462.test.tsx
+  ✓ renders widget 462 (11 ms)
+PASS src/components/widget463.test.tsx
+  ✓ renders widget 463 (30 ms)
+PASS src/components/widget464.test.tsx
+  ✓ renders widget 464 (36 ms)
+PASS src/components/widget465.test.tsx
+  ✓ renders widget 465 (23 ms)
+PASS src/components/widget466.test.tsx
+  ✓ renders widget 466 (25 ms)
+PASS src/components/widget467.test.tsx
+  ✓ renders widget 467 (31 ms)
+PASS src/components/widget468.test.tsx
+  ✓ renders widget 468 (10 ms)
+PASS src/components/widget469.test.tsx
+  ✓ renders widget 469 (35 ms)
+PASS src/components/widget470.test.tsx
+  ✓ renders widget 470 (21 ms)
+PASS src/components/widget471.test.tsx
+  ✓ renders widget 471 (16 ms)
+PASS src/components/widget472.test.tsx
+  ✓ renders widget 472 (0 ms)
+PASS src/components/widget473.test.tsx
+  ✓ renders widget 473 (9 ms)
+PASS src/components/widget474.test.tsx
+  ✓ renders widget 474 (20 ms)
+PASS src/components/widget475.test.tsx
+  ✓ renders widget 475 (14 ms)
+PASS src/components/widget476.test.tsx
+  ✓ renders widget 476 (27 ms)
+PASS src/components/widget477.test.tsx
+  ✓ renders widget 477 (37 ms)
+PASS src/components/widget478.test.tsx
+  ✓ renders widget 478 (12 ms)
+PASS src/components/widget479.test.tsx
+  ✓ renders widget 479 (0 ms)
+PASS src/components/widget480.test.tsx
+  ✓ renders widget 480 (15 ms)
+PASS src/components/widget481.test.tsx
+  ✓ renders widget 481 (0 ms)
+PASS src/components/widget482.test.tsx
+  ✓ renders widget 482 (11 ms)
+PASS src/components/widget483.test.tsx
+  ✓ renders widget 483 (2 ms)
+PASS src/components/widget484.test.tsx
+  ✓ renders widget 484 (5 ms)
+PASS src/components/widget485.test.tsx
+  ✓ renders widget 485 (29 ms)
+PASS src/components/widget486.test.tsx
+  ✓ renders widget 486 (6 ms)
+PASS src/components/widget487.test.tsx
+  ✓ renders widget 487 (6 ms)
+FAIL src/store/cart.test.ts
+  ● Cart › totals › rounds to cents
+    TypeError: Cannot read properties of undefined (reading 'price')
+      at total (src/store/cart.ts:41:30)
+      at Object.<anonymous> (src/store/cart.test.ts:19:12)
+PASS src/components/widget488.test.tsx
+  ✓ renders widget 488 (23 ms)
+PASS src/components/widget489.test.tsx
+  ✓ renders widget 489 (6 ms)
+PASS src/components/widget490.test.tsx
+  ✓ renders widget 490 (25 ms)
+PASS src/components/widget491.test.tsx
+  ✓ renders widget 491 (39 ms)
+PASS src/components/widget492.test.tsx
+  ✓ renders widget 492 (36 ms)
+PASS src/components/widget493.test.tsx
+  ✓ renders widget 493 (29 ms)
+PASS src/components/widget494.test.tsx
+  ✓ renders widget 494 (14 ms)
+PASS src/components/widget495.test.tsx
+  ✓ renders widget 495 (24 ms)
+PASS src/components/widget496.test.tsx
+  ✓ renders widget 496 (27 ms)
+PASS src/components/widget497.test.tsx
+  ✓ renders widget 497 (26 ms)
+PASS src/components/widget498.test.tsx
+  ✓ renders widget 498 (27 ms)
+PASS src/components/widget499.test.tsx
+  ✓ renders widget 499 (29 ms)
+PASS src/components/widget500.test.tsx
+  ✓ renders widget 500 (1 ms)
+PASS src/components/widget501.test.tsx
+  ✓ renders widget 501 (1 ms)
+PASS src/components/widget502.test.tsx
+  ✓ renders widget 502 (1 ms)
+PASS src/components/widget503.test.tsx
+  ✓ renders widget 503 (15 ms)
+PASS src/components/widget504.test.tsx
+  ✓ renders widget 504 (10 ms)
+PASS src/components/widget505.test.tsx
+  ✓ renders widget 505 (37 ms)
+PASS src/components/widget506.test.tsx
+  ✓ renders widget 506 (11 ms)
+PASS src/components/widget507.test.tsx
+  ✓ renders widget 507 (36 ms)
+PASS src/components/widget508.test.tsx
+  ✓ renders widget 508 (35 ms)
+PASS src/components/widget509.test.tsx
+  ✓ renders widget 509 (14 ms)
+PASS src/components/widget510.test.tsx
+  ✓ renders widget 510 (26 ms)
+PASS src/components/widget511.test.tsx
+  ✓ renders widget 511 (7 ms)
+PASS src/components/widget512.test.tsx
+  ✓ renders widget 512 (12 ms)
+PASS src/components/widget513.test.tsx
+  ✓ renders widget 513 (36 ms)
+PASS src/components/widget514.test.tsx
+  ✓ renders widget 514 (28 ms)
+PASS src/components/widget515.test.tsx
+  ✓ renders widget 515 (22 ms)
+PASS src/components/widget516.test.tsx
+  ✓ renders widget 516 (24 ms)
+PASS src/components/widget517.test.tsx
+  ✓ renders widget 517 (20 ms)
+PASS src/components/widget518.test.tsx
+  ✓ renders widget 518 (15 ms)
+PASS src/components/widget519.test.tsx
+  ✓ renders widget 519 (11 ms)
+PASS src/components/widget520.test.tsx
+  ✓ renders widget 520 (14 ms)
+PASS src/components/widget521.test.tsx
+  ✓ renders widget 521 (39 ms)
+PASS src/components/widget522.test.tsx
+  ✓ renders widget 522 (1 ms)
+PASS src/components/widget523.test.tsx
+  ✓ renders widget 523 (16 ms)
+PASS src/components/widget524.test.tsx
+  ✓ renders widget 524 (30 ms)
+PASS src/components/widget525.test.tsx
+  ✓ renders widget 525 (1 ms)
+PASS src/components/widget526.test.tsx
+  ✓ renders widget 526 (37 ms)
+PASS src/components/widget527.test.tsx
+  ✓ renders widget 527 (29 ms)
+PASS src/components/widget528.test.tsx
+  ✓ renders widget 528 (29 ms)
+PASS src/components/widget529.test.tsx
+  ✓ renders widget 529 (16 ms)
+PASS src/components/widget530.test.tsx
+  ✓ renders widget 530 (2 ms)
+PASS src/components/widget531.test.tsx
+  ✓ renders widget 531 (24 ms)
+PASS src/components/widget532.test.tsx
+  ✓ renders widget 532 (17 ms)
+PASS src/components/widget533.test.tsx
+  ✓ renders widget 533 (5 ms)
+PASS src/components/widget534.test.tsx
+  ✓ renders widget 534 (19 ms)
+PASS src/components/widget535.test.tsx
+  ✓ renders widget 535 (5 ms)
+PASS src/components/widget536.test.tsx
+  ✓ renders widget 536 (10 ms)
+PASS src/components/widget537.test.tsx
+  ✓ renders widget 537 (33 ms)
+PASS src/components/widget538.test.tsx
+  ✓ renders widget 538 (36 ms)
+PASS src/components/widget539.test.tsx
+  ✓ renders widget 539 (11 ms)
+PASS src/components/widget540.test.tsx
+  ✓ renders widget 540 (6 ms)
+PASS src/components/widget541.test.tsx
+  ✓ renders widget 541 (8 ms)
+PASS src/components/widget542.test.tsx
+  ✓ renders widget 542 (2 ms)
+PASS src/components/widget543.test.tsx
+  ✓ renders widget 543 (28 ms)
+PASS src/components/widget544.test.tsx
+  ✓ renders widget 544 (23 ms)
+PASS src/components/widget545.test.tsx
+  ✓ renders widget 545 (26 ms)
+PASS src/components/widget546.test.tsx
+  ✓ renders widget 546 (13 ms)
+PASS src/components/widget547.test.tsx
+  ✓ renders widget 547 (22 ms)
+PASS src/components/widget548.test.tsx
+  ✓ renders widget 548 (1 ms)
+PASS src/components/widget549.test.tsx
+  ✓ renders widget 549 (19 ms)
+PASS src/components/widget550.test.tsx
+  ✓ renders widget 550 (22 ms)
+PASS src/components/widget551.test.tsx
+  ✓ renders widget 551 (14 ms)
+PASS src/components/widget552.test.tsx
+  ✓ renders widget 552 (0 ms)
+PASS src/components/widget553.test.tsx
+  ✓ renders widget 553 (29 ms)
+PASS src/components/widget554.test.tsx
+  ✓ renders widget 554 (16 ms)
+PASS src/components/widget555.test.tsx
+  ✓ renders widget 555 (6 ms)
+PASS src/components/widget556.test.tsx
+  ✓ renders widget 556 (15 ms)
+PASS src/components/widget557.test.tsx
+  ✓ renders widget 557 (19 ms)
+PASS src/components/widget558.test.tsx
+  ✓ renders widget 558 (13 ms)
+PASS src/components/widget559.test.tsx
+  ✓ renders widget 559 (6 ms)
+PASS src/components/widget560.test.tsx
+  ✓ renders widget 560 (13 ms)
+PASS src/components/widget561.test.tsx
+  ✓ renders widget 561 (14 ms)
+PASS src/components/widget562.test.tsx
+  ✓ renders widget 562 (29 ms)
+PASS src/components/widget563.test.tsx
+  ✓ renders widget 563 (35 ms)
+PASS src/components/widget564.test.tsx
+  ✓ renders widget 564 (26 ms)
+PASS src/components/widget565.test.tsx
+  ✓ renders widget 565 (18 ms)
+PASS src/components/widget566.test.tsx
+  ✓ renders widget 566 (12 ms)
+PASS src/components/widget567.test.tsx
+  ✓ renders widget 567 (37 ms)
+PASS src/components/widget568.test.tsx
+  ✓ renders widget 568 (4 ms)
+PASS src/components/widget569.test.tsx
+  ✓ renders widget 569 (6 ms)
+PASS src/components/widget570.test.tsx
+  ✓ renders widget 570 (30 ms)
+PASS src/components/widget571.test.tsx
+  ✓ renders widget 571 (22 ms)
+PASS src/components/widget572.test.tsx
+  ✓ renders widget 572 (27 ms)
+PASS src/components/widget573.test.tsx
+  ✓ renders widget 573 (0 ms)
+PASS src/components/widget574.test.tsx
+  ✓ renders widget 574 (9 ms)
+PASS src/components/widget575.test.tsx
+  ✓ renders widget 575 (26 ms)
+PASS src/components/widget576.test.tsx
+  ✓ renders widget 576 (12 ms)
+PASS src/components/widget577.test.tsx
+  ✓ renders widget 577 (31 ms)
+PASS src/components/widget578.test.tsx
+  ✓ renders widget 578 (24 ms)
+PASS src/components/widget579.test.tsx
+  ✓ renders widget 579 (32 ms)
+PASS src/components/widget580.test.tsx
+  ✓ renders widget 580 (9 ms)
+PASS src/components/widget581.test.tsx
+  ✓ renders widget 581 (20 ms)
+PASS src/components/widget582.test.tsx
+  ✓ renders widget 582 (13 ms)
+PASS src/components/widget583.test.tsx
+  ✓ renders widget 583 (36 ms)
+PASS src/components/widget584.test.tsx
+  ✓ renders widget 584 (32 ms)
+PASS src/components/widget585.test.tsx
+  ✓ renders widget 585 (27 ms)
+PASS src/components/widget586.test.tsx
+  ✓ renders widget 586 (37 ms)
+PASS src/components/widget587.test.tsx
+  ✓ renders widget 587 (14 ms)
+PASS src/components/widget588.test.tsx
+  ✓ renders widget 588 (24 ms)
+PASS src/components/widget589.test.tsx
+  ✓ renders widget 589 (17 ms)
+PASS src/components/widget590.test.tsx
+  ✓ renders widget 590 (2 ms)
+PASS src/components/widget591.test.tsx
+  ✓ renders widget 591 (6 ms)
+PASS src/components/widget592.test.tsx
+  ✓ renders widget 592 (1 ms)
+PASS src/components/widget593.test.tsx
+  ✓ renders widget 593 (16 ms)
+PASS src/components/widget594.test.tsx
+  ✓ renders widget 594 (29 ms)
+PASS src/components/widget595.test.tsx
+  ✓ renders widget 595 (26 ms)
+PASS src/components/widget596.test.tsx
+  ✓ renders widget 596 (12 ms)
+PASS src/components/widget597.test.tsx
+  ✓ renders widget 597 (37 ms)
+PASS src/components/widget598.test.tsx
+  ✓ renders widget 598 (31 ms)
+PASS src/components/widget599.test.tsx
+  ✓ renders widget 599 (32 ms)
+
+Test Suites: 2 failed, 598 passed, 600 total
+Tests:       2 failed, 598 passed, 600 total
+Time:        41.2 s

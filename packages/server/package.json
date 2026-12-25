@@ -1,0 +1,51 @@
+{
+  "name": "@orvlet/server",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "./src/entry-http.ts",
+    "./src/entry-stdio.ts"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./stdio": "./src/stdio.ts",
+    "./remote": "./src/remote/index.ts",
+    "./remote/*.js": "./src/remote/*.ts",
+    "./account-connectors/*.js": "./src/account-connectors/*.ts"
+  },
+  "scripts": {
+    "dev": "tsup --watch --onSuccess 'node scripts/dev-start.mjs'",
+    "build": "tsup && pnpm run build:remote",
+    "build:remote": "tsx build-remote.ts",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@lydell/node-pty-darwin-arm64": "1.2.0-beta.10",
+    "@lydell/node-pty-darwin-x64": "1.2.0-beta.10",
+    "@lydell/node-pty-linux-arm64": "1.2.0-beta.10",
+    "@lydell/node-pty-linux-x64": "1.2.0-beta.10",
+    "@orvlet/client": "workspace:*",
+    "@orvlet/rpc": "workspace:*",
+    "@orvlet/services": "workspace:*",
+    "@orvlet/shared": "workspace:*",
+    "hono": "^4.12.9",
+    "node-forge": "^1.4.0",
+    "node-pty": "^1.0.0",
+    "ssh2": "^1.17.0",
+    "undici": "^6.24.1",
+    "ws": "^8.20.0",
+    "yaml": "^2.9.0",
+    "yazl": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.0.0",
+    "@types/ssh2": "^1.15.5",
+    "@types/ws": "^8.18.1",
+    "esbuild": "^0.25.0",
+    "tsup": "^8.4.0",
+    "tsx": "^4.19.4",
+    "typescript": "^6.0.2"
+  }
+}

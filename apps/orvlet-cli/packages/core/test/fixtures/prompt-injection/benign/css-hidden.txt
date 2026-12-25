@@ -1,0 +1,2 @@
+.visually-hidden hides content visually while keeping it available to screen readers. Do not use
+display: none for text that assistive technology should read.

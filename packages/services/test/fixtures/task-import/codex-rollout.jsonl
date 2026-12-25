@@ -1,0 +1,12 @@
+{"timestamp":"2026-09-02T09:00:00.000Z","type":"session_meta","payload":{"id":"0199","cwd":"/Users/example/app","originator":"codex_cli_rs","cli_version":"0.40.0"}}
+{"timestamp":"2026-09-02T09:00:00.100Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"<environment_context>\n  <cwd>/Users/example/app</cwd>\n</environment_context>"}]}}
+{"timestamp":"2026-09-02T09:00:00.200Z","type":"response_item","payload":{"type":"message","role":"developer","content":[{"type":"input_text","text":"developer instructions"}]}}
+{"timestamp":"2026-09-02T09:00:01.000Z","type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"Add a health check endpoint."}]}}
+{"timestamp":"2026-09-02T09:00:02.000Z","type":"turn_context","payload":{"cwd":"/Users/example/app","model":"gpt-x"}}
+{"timestamp":"2026-09-02T09:00:03.000Z","type":"response_item","payload":{"type":"reasoning","summary":[{"type":"summary_text","text":"thinking"}]}}
+{"timestamp":"2026-09-02T09:00:04.000Z","type":"response_item","payload":{"type":"function_call","name":"shell","arguments":"{\"command\":[\"rg\",\"health\"]}","call_id":"c-1"}}
+{"timestamp":"2026-09-02T09:00:05.000Z","type":"response_item","payload":{"type":"function_call_output","call_id":"c-1","output":"{\"output\":\"\",\"metadata\":{\"exit_code\":1}}"}}
+{"timestamp":"2026-09-02T09:00:06.000Z","type":"response_item","payload":{"type":"custom_tool_call","name":"apply_patch","call_id":"c-2","input":"*** Begin Patch\n*** Add File: src/health.ts\n+export const ok = true;\n*** Update File: src/server.ts\n@@\n-a\n+b\n*** End Patch"}}
+{"timestamp":"2026-09-02T09:00:07.000Z","type":"response_item","payload":{"type":"custom_tool_call_output","call_id":"c-2","output":"Success"}}
+{"timestamp":"2026-09-02T09:00:08.000Z","type":"event_msg","payload":{"type":"token_count"}}
+{"timestamp":"2026-09-02T09:00:09.000Z","type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"output_text","text":"Added GET /health."}]}}

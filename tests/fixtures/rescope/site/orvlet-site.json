@@ -1,0 +1,9 @@
+{
+  "name": "Regional sales",
+  "entry": "index.html",
+  "data": [
+    { "id": "orders", "source": { "kind": "csv", "path": "data/orders.csv" } },
+    { "id": "pipeline", "source": { "kind": "sqlite", "path": "data/crm.sqlite", "query": "SELECT region, stage, SUM(amount) AS amount FROM deals GROUP BY region, stage ORDER BY region, stage" } },
+    { "id": "notes", "source": { "kind": "json", "path": "data/notes.json" } }
+  ]
+}

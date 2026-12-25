@@ -1,0 +1,6 @@
+{
+  "rules": [
+    { "id": "R1", "title": "Limit the amount taken", "instruction": "Never allow copying a whole work; allow only as much as the purpose needs.", "find": "in full", "replaceWith": "only to the extent the parody needs" },
+    { "id": "R2", "title": "No absolute fair-use statements", "instruction": "Do not say a use is always fair use; fair use is decided case by case under the four factors." }
+  ]
+}

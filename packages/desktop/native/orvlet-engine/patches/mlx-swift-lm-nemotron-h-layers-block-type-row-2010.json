@@ -1,0 +1,48 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLLM/Models/NemotronH.swift",
+  "beforeSha256": "b4e2f1a105b9a04958ef4251088b6eaba3ccd05a17007db834cb45b4d22c8f4b",
+  "afterSha256": "8393640db1b514c587308ede3b6bfc2c52a24e270d29be636e6232e31e9ee1ac",
+  "patch": "mlx-swift-lm-nemotron-h-layers-block-type-row-2010.patch",
+  "upgrades": [
+    {
+      "beforeSha256": "b4e2f1a105b9a04958ef4251088b6eaba3ccd05a17007db834cb45b4d22c8f4b",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-nemotron-h-layers-block-type-row-2010.patch",
+          "afterSha256": "672af078009db231f97ecc59be96bd75098d8da033e7bc55d8b20e8d3f31faba"
+        },
+        {
+          "patch": "mlx-swift-lm-nemotron-h-mtp-head-row-2010.patch",
+          "afterSha256": "5c43fe813c0d16406390880b6a4eac0efd196a0378d9526c2b25d47f6b68961b"
+        },
+        {
+          "patch": "mlx-swift-lm-nemotron-h-bf16-compiled-decode.patch",
+          "afterSha256": "8393640db1b514c587308ede3b6bfc2c52a24e270d29be636e6232e31e9ee1ac"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "672af078009db231f97ecc59be96bd75098d8da033e7bc55d8b20e8d3f31faba",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-nemotron-h-mtp-head-row-2010.patch",
+          "afterSha256": "5c43fe813c0d16406390880b6a4eac0efd196a0378d9526c2b25d47f6b68961b"
+        },
+        {
+          "patch": "mlx-swift-lm-nemotron-h-bf16-compiled-decode.patch",
+          "afterSha256": "8393640db1b514c587308ede3b6bfc2c52a24e270d29be636e6232e31e9ee1ac"
+        }
+      ]
+    },
+    {
+      "beforeSha256": "5c43fe813c0d16406390880b6a4eac0efd196a0378d9526c2b25d47f6b68961b",
+      "patches": [
+        {
+          "patch": "mlx-swift-lm-nemotron-h-bf16-compiled-decode.patch",
+          "afterSha256": "8393640db1b514c587308ede3b6bfc2c52a24e270d29be636e6232e31e9ee1ac"
+        }
+      ]
+    }
+  ]
+}

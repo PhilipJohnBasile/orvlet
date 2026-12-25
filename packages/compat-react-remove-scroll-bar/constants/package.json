@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "main": "../constants.cjs",
+  "module": "../constants.mjs",
+  "types": "../constants.d.ts"
+}

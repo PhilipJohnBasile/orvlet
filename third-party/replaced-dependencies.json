@@ -1,0 +1,299 @@
+{
+  "scope": "Original unresolved notice records of npm packages that Orvlet replaced with in-repo code on 2026-10-20 (ledger row 1607; specs/release-provenance-sbom.md, \"In-repo replacements\"). None of these package versions is installed or locked any more, so they are no longer distributed. The records are kept as history; removing a package from the distribution is a scope change, not a claim that its missing upstream notice was obtained. Reassess a record if its package comes back.",
+  "checkedOn": "2026-12-09",
+  "replacements": {
+    "@hono/node-ws@1.3.0": "packages/server/src/nodeWebSocketUpgrade.ts (WebSocket upgrades of the local web server, built on ws)",
+    "ansi-to-react@6.2.6": "packages/ui/src/components/ai-elements/ansiText.ts (ANSI output of the ai-elements Terminal; also drops anser@2.3.5, escape-carriage@1.3.1, linkify-it@3.0.3 and uc.micro@1.0.6)",
+    "boolbase@1.0.0": "packages/compat-boolbase (pnpm override file:./packages/compat-boolbase for css-select, nth-check and cheerio-select)",
+    "semaphore@1.1.0": "packages/compat-semaphore (pnpm override file:./packages/compat-semaphore for http-mitm-proxy in the workspace debug proxy)",
+    "unsafe-pointer@0.2.0": "packages/compat-unsafe-pointer (pnpm override file:./packages/compat-unsafe-pointer for @mbears/opentui-core in the CLI TUI)",
+    "tier1-retired-renderers": "Removed 10 retired dependencies (@extend-ai/react-xlsx, @extend-ai/react-docx, docx-preview, @aiden0z/pptx-renderer, three, @pixiv/three-vrm, maplibre-gl, pdfjs-dist, react-pdf, @lmstudio/sdk) already replaced by macOS-native subsystems; drops @napi-rs/canvas (Skia) and jszip",
+    "jimp": "apps/orvlet-cli/packages/adapters/src/image/bitmap-codec.ts + packages/desktop/native/image (ImageIO + vImage SIMD + Vision)",
+    "proxy-agent": "apps/orvlet-cli/packages/adapters/src/network/native-proxy-agent.ts (Node CONNECT/SOCKS5 proxy; drops quickjs-wasi & QuickJS-NG)",
+    "cheerio": "apps/orvlet-cli/packages/core/src/tool/merchant/markup-parser.ts (first-party XML/HTML & JSON-LD extractor)",
+    "ripgrep@0.3.1": "packages/desktop/native/orvlet-search/orvlet_search.mm (Apple Silicon ARM64 NEON SIMD + GCD + mmap) + apps/orvlet-cli/packages/adapters/src/fs/native-search-fallback.ts",
+    "react-remove-scroll-bar@2.3.8": "packages/compat-react-remove-scroll-bar (pnpm override file:./packages/compat-react-remove-scroll-bar using Chromium 146 overscroll-behavior & scrollbar-gutter)",
+    "tier5-markdown-syntax-charts-flow": "packages/shared/src/native-syntax/{orvletSyntax,orvletMathML,orvletMermaid}.ts + packages/ui/src/lib/{orvletMarkdown,orvletCharts,orvletFlow}.tsx (replaces streamdown, @streamdown/*, shiki, katex, mermaid, recharts, @xyflow/react, remark-cjk-friendly-gfm-strikethrough)"
+  },
+  "packages": [
+    {
+      "package": "@hono/node-ws@1.3.0",
+      "repo": "honojs/middleware",
+      "refs": [
+        "2c026b9d5bfff006dc9abdc1b33c53856d2d784f"
+      ],
+      "file": "third-party/upstream/c681d64256e752c1435814cf045f4467720a8473e425ea54103a0f5128bfc817.txt",
+      "sha256": "c681d64256e752c1435814cf045f4467720a8473e425ea54103a0f5128bfc817",
+      "source": "https://registry.npmjs.org/@hono%2fnode-ws/1.3.0",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "48b94f87b85ca84428491d7275f0fad16450254bd49d9b2b4f621539fda8a2af",
+        "sourceRevision": "2c026b9d5bfff006dc9abdc1b33c53856d2d784f",
+        "sourceTreeUrl": "https://api.github.com/repos/honojs/middleware/git/trees/2c026b9d5bfff006dc9abdc1b33c53856d2d784f?recursive=1",
+        "upstreamLicenseFiles": []
+      }
+    },
+    {
+      "package": "semaphore@1.1.0",
+      "repo": "abrkn/semaphore.js",
+      "refs": [
+        "88a33875b168cc7b5943d7fe987c36d08321d252"
+      ],
+      "file": "third-party/upstream/1b8910ad1a22011c632f7ff544708be6cf08818ef80e8d4b45b6808ee8b05c17.txt",
+      "sha256": "1b8910ad1a22011c632f7ff544708be6cf08818ef80e8d4b45b6808ee8b05c17",
+      "source": "https://registry.npmjs.org/semaphore/1.1.0",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "72002cc502d607af8e2dbcbdafa3495bf4efe34394e1a037b92038d157f077a2",
+        "sourceRevision": "88a33875b168cc7b5943d7fe987c36d08321d252",
+        "sourceTreeUrl": "https://api.github.com/repos/abrkn/semaphore.js/git/trees/88a33875b168cc7b5943d7fe987c36d08321d252?recursive=1",
+        "upstreamLicenseFiles": []
+      }
+    },
+    {
+      "package": "boolbase@1.0.0",
+      "repo": "fb55/boolbase",
+      "refs": [
+        "v1.0.0",
+        "boolbase@1.0.0",
+        "1.0.0"
+      ],
+      "file": "third-party/upstream/2d2349188616c4b64ceeae33e1386bb546b0658864b4f7f8c9785757cb065b5d.txt",
+      "sha256": "2d2349188616c4b64ceeae33e1386bb546b0658864b4f7f8c9785757cb065b5d",
+      "source": "https://registry.npmjs.org/boolbase/1.0.0",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "ISC",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "69628ff8092c5ff940ea4a0f29da98d520615bae138755c9e059033606c6caa8"
+      }
+    },
+    {
+      "package": "ansi-to-react@6.2.6",
+      "repo": "nteract/ansi-to-react",
+      "refs": [
+        "145140971e9d83ccac32265f24b1c55dea437896"
+      ],
+      "file": "third-party/upstream/2c88816684a40c718113a10062a8335b665cec00d3c7b32e2b3fe9c620a3e03e.txt",
+      "sha256": "2c88816684a40c718113a10062a8335b665cec00d3c7b32e2b3fe9c620a3e03e",
+      "source": "https://registry.npmjs.org/ansi-to-react/6.2.6",
+      "evidenceKind": "publisher-license-identifier-and-standard-terms",
+      "license": "BSD-3-Clause",
+      "reviewEvidence": {
+        "checkedOn": "2026-09-21",
+        "result": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+        "npmArchiveSha256": "e06fc6be19323cf447f0058975cfcf41923d3422ea613cff2e67d8fd8ee1d655",
+        "sourceRevision": "145140971e9d83ccac32265f24b1c55dea437896",
+        "sourceTreeUrl": "https://api.github.com/repos/nteract/ansi-to-react/git/trees/145140971e9d83ccac32265f24b1c55dea437896?recursive=1",
+        "upstreamLicenseFiles": []
+      }
+    },
+    {
+      "package": "unsafe-pointer@0.2.0",
+      "replacedBy": "packages/compat-unsafe-pointer",
+      "reason": "The versioned npm archive contains no standalone complete LICENSE; existing publisher declaration and original README license sections remain preserved. Upstream authorization/copyright material is still required to close this review.",
+      "replacedOn": "2026-11-13"
+    },
+    {
+      "package": "victory-vendor@37.3.6",
+      "file": "third-party/upstream/34dee5fd5e5cc756efb5ad4d64652bce719bdf5e900ca5d7538253e737930bc4.txt",
+      "sha256": "34dee5fd5e5cc756efb5ad4d64652bce719bdf5e900ca5d7538253e737930bc4",
+      "source": "https://raw.githubusercontent.com/FormidableLabs/victory/v37.3.6/LICENSE.txt",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "parse-bmfont-ascii@1.0.6",
+      "file": "third-party/upstream/59c38e93a395817bc9d674d868af7c062fcea8b37468af8b3f6f075133eb1756.txt",
+      "sha256": "59c38e93a395817bc9d674d868af7c062fcea8b37468af8b3f6f075133eb1756",
+      "source": "https://raw.githubusercontent.com/mattdesl/parse-bmfont-ascii/5f22b037ae7460f629dd681db23cd9b543a76b06/LICENSE.md",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "react-remove-scroll-bar@2.3.8",
+      "repo": "theKashey/react-remove-scroll-bar",
+      "refs": [
+        "b3b1287aad81def2e2ae707274b74531b61ddbaf",
+        "8ca9ba5ea52de03308fe8ced94f7b159a44d28ff"
+      ],
+      "file": "third-party/upstream/a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84.txt",
+      "sha256": "a79aae0c0f21990d9d963bb3c5a79cdcea9a46f8523ba55c58d7fe776b6ebc84",
+      "source": "https://raw.githubusercontent.com/theKashey/react-remove-scroll-bar/8ca9ba5ea52de03308fe8ced94f7b159a44d28ff/LICENSE",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-11-13",
+        "result": "The 2.3.8 npm archive and every published tag omit a LICENSE file. The publisher added a complete MIT LICENSE to the repository (commit 8ca9ba5ea52de03308fe8ced94f7b159a44d28ff, copyright 2025 Anton Korzunov); that exact text is recorded here as the applicable complete grant for this project. The npm archive hash remains preserved.",
+        "npmArchiveSha256": "ccc872d7a2dc007cbf9d755f30d56b8d80eabdbe22c44c95a709129bfdc46f01"
+      },
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "quickjs-wasi@2.2.0",
+      "repo": "vercel-labs/quickjs-wasi",
+      "refs": [
+        "v2.2.0",
+        "quickjs-wasi@2.2.0",
+        "2.2.0",
+        "2d8504c47bbb22bced32ec3c9e93e8c51ed73cac"
+      ],
+      "file": "third-party/upstream/f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184.txt",
+      "sha256": "f7735da3b2531ddf451937117343cfadb853fd8054b499e7a70695dc57ffd184",
+      "source": "https://raw.githubusercontent.com/vercel-labs/quickjs-wasi/2d8504c47bbb22bced32ec3c9e93e8c51ed73cac/LICENSE",
+      "license": "MIT",
+      "reviewEvidence": {
+        "checkedOn": "2026-11-13",
+        "result": "The 2.2.0 npm archive contains no standalone LICENSE. The publisher added a complete MIT LICENSE to the repository (commit 2d8504c47bbb22bced32ec3c9e93e8c51ed73cac, copyright 2026 Vercel, Inc.); that exact text is recorded as the applicable complete grant. The npm archive hash remains preserved.",
+        "npmArchiveSha256": "f4dd386c2e705ffb8692a8afdc1e3b8ff09c6b8ef3aee48d0537ff71d8839cd1"
+      },
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "omggif@1.0.10",
+      "file": "third-party/upstream/fc7d762e0ebf8720d0a03cf00058aaa3a198347e9651be2f50a25e3b3ec13985.txt",
+      "sha256": "fc7d762e0ebf8720d0a03cf00058aaa3a198347e9651be2f50a25e3b3ec13985",
+      "source": "node_modules/omggif/README",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "remark-math@6.0.0",
+      "file": "third-party/upstream/cb992262f361a5359e6771c28740d33c7041e15332ae8537fae40538992591a9.txt",
+      "sha256": "cb992262f361a5359e6771c28740d33c7041e15332ae8537fae40538992591a9",
+      "source": "https://raw.githubusercontent.com/remarkjs/remark-math/d5d0660b150810a535bbb07eac6cc96a4510aa24/license",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@tokenizer/token@0.3.0",
+      "file": "third-party/upstream/c5adaf9051f20a1bbeecfb39de415cac1fef591d4fcda2b55d66b31354fdba1e.txt",
+      "sha256": "c5adaf9051f20a1bbeecfb39de415cac1fef591d4fcda2b55d66b31354fdba1e",
+      "source": "node_modules/@tokenizer/token/README.md",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-darwin-arm64@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-linux-x64-gnu@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-linux-x64-musl@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-win32-arm64-msvc@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-win32-x64-msvc@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-linux-arm64-musl@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-darwin-x64@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@napi-rs/canvas-linux-arm64-gnu@0.1.100",
+      "file": "third-party/upstream/8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6.txt",
+      "sha256": "8802fecf9da4367bc23bcf20b21cc143785fc6c92b152f3fa7fbe6ce08d344d6",
+      "source": "https://raw.githubusercontent.com/Brooooooklyn/canvas/db337893b9b53483050ca7b24c6d306e4da06741/LICENSE",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "rehype-katex@7.0.1",
+      "file": "third-party/upstream/cb992262f361a5359e6771c28740d33c7041e15332ae8537fae40538992591a9.txt",
+      "sha256": "cb992262f361a5359e6771c28740d33c7041e15332ae8537fae40538992591a9",
+      "source": "https://raw.githubusercontent.com/remarkjs/remark-math/88a9497e1ede93b958237c85edbf5651faeca7af/license",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "isarray@1.0.0",
+      "file": "third-party/upstream/66aa9feab8bb39aceebd69f2a357015d57ceab486d3c7a19ff8d3d4110a6d101.txt",
+      "sha256": "66aa9feab8bb39aceebd69f2a357015d57ceab486d3c7a19ff8d3d4110a6d101",
+      "source": "node_modules/isarray/README.md",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "@dukelib/sheets-wasm@0.1.21",
+      "file": "third-party/upstream/ebb2e920800c6353474e3e23d84f714ee8aaecd8f5a71851aa03594a4129d855.txt",
+      "sha256": "ebb2e920800c6353474e3e23d84f714ee8aaecd8f5a71851aa03594a4129d855",
+      "source": "https://raw.githubusercontent.com/guseggert/duke-sheets/6a749bbfbd82f4f662dc7106781dfacf7e32f2a8/LICENSE",
+      "referenceRevision": "6a749bbfbd82f4f662dc7106781dfacf7e32f2a8",
+      "evidence": "License from the exact upstream release tag.",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "exif-parser@0.1.12",
+      "license": "MIT",
+      "evidence": "The package does not declare a license field; its LICENSE.md contains the MIT grant and copyright notice.",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "khroma@2.1.0",
+      "license": "MIT",
+      "evidence": "The package does not declare a license field; its license contains the MIT grant and copyright notice.",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "package": "murmurhash-js@1.0.0",
+      "file": "third-party/upstream/0439b967686bd53ae0f059314fdcf140bbc08002891c54b0ee7597a6bb5ef215.txt",
+      "sha256": "0439b967686bd53ae0f059314fdcf140bbc08002891c54b0ee7597a6bb5ef215",
+      "source": "node_modules/murmurhash-js/README.md",
+      "replacedOn": "2026-12-09"
+    }
+  ],
+  "removedEmbeddedComponents": [
+    {
+      "id": "Skia",
+      "parentPackage": "@napi-rs/canvas@0.1.100",
+      "revision": "fe2718df5f53a681087be6f0539045ca1b4b8c09",
+      "replacedOn": "2026-12-09"
+    },
+    {
+      "id": "QuickJS-NG",
+      "parentPackage": "quickjs-wasi@2.2.0",
+      "revision": "dec012362bd93876449f3ecff4f835b2eba89bab",
+      "replacedOn": "2026-12-09"
+    }
+  ],
+  "removedCopiedComponents": [
+    {
+      "id": "ripgrep WASM module (pithings/ripgrep-node)",
+      "roots": [
+        "packages/desktop/resources/ripgrep-wasm-notices"
+      ],
+      "replacedOn": "2026-12-09"
+    }
+  ]
+}

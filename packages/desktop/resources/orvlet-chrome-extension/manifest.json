@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Orvlet Browser Use",
+  "version": "1.0.0",
+  "minimum_chrome_version": "116",
+  "description": "Connect your everyday Chrome profile to Orvlet for approved browser tasks.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0cDUdlLNWq+GtRDbskqKlPu5oOWzzqS6ZbnclPMUpDqR3PVhHd7jOJnqwTRhsdMbhepdDw+zWi+9M8bec16f/BYU7BrClFmZg3s5+fxyVoYABIlPadCBSE5R7wSJ0kUtM2ak1WiUqrHwKh8tWqQV4NgFDRwIL/1LR2LSQSpKwlhuDERRQ+qq7blk9q/LP5oz5OpLh3UPjiy9DOfL+dMt+IYz0ttA4CEQnf4FF9K2wZ3xCrV0PhyRHejNWoZ9wOCwQ2ccR1rNW4qjfdCezwWSulkSqgL/Uk4qK9EMQ9KWeRB+AtniuHxDVqh7dyQg/0bIatVu+LbVA3gwqGKNymRv7QIDAQAB",
+  "permissions": ["debugger", "contextMenus"],
+  "optional_permissions": ["tabs", "scripting"],
+  "optional_host_permissions": ["<all_urls>"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "service-worker.js" },
+  "action": { "default_title": "Connect Orvlet Browser Use", "default_popup": "popup.html" }
+}

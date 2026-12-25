@@ -1,0 +1,24 @@
+{
+  "format": "orvlet-encounter-guideline/1",
+  "id": "synthetic-htn-visit",
+  "version": "2026.1",
+  "title": "Synthetic hypertension follow-up visit",
+  "citation": "Synthetic test guideline written for Orvlet tests (row 1535). Not clinical guidance.",
+  "sections": [
+    { "id": "2.1", "title": "Blood pressure measurement", "text": "Record a systolic blood pressure within two hours of the start of the visit. A systolic pressure above 140 mm[Hg] should be brought to the clinician's attention." },
+    { "id": "2.2", "title": "Body weight", "text": "Record body weight at each follow-up visit." },
+    { "id": "3.1", "title": "Medication review", "text": "The note documents that current medications were reviewed." },
+    { "id": "3.2", "title": "Allergy check with new prescriptions", "text": "When a new medication is discussed, the note documents the allergy check." }
+  ],
+  "checkpoints": [
+    { "id": "pre-sign", "title": "Before signing", "noteStatuses": ["preliminary"] },
+    { "id": "after-sign", "title": "After signing", "noteStatuses": ["final", "amended"] }
+  ],
+  "rules": [
+    { "id": "sbp-recorded", "kind": "observation-recorded", "section": "2.1", "checkpoints": ["pre-sign", "after-sign"], "title": "Systolic pressure recorded", "code": { "system": "http://loinc.org", "code": "8480-6" }, "display": "Systolic blood pressure", "withinMinutesOfStart": 120 },
+    { "id": "sbp-range", "kind": "observation-in-range", "section": "2.1", "checkpoints": ["pre-sign", "after-sign"], "title": "Systolic pressure at most 140 mm[Hg]", "code": { "system": "http://loinc.org", "code": "8480-6" }, "display": "Systolic blood pressure", "unit": "mm[Hg]", "high": 140, "withinMinutesOfStart": 120, "advice": "A systolic pressure above 140 mm[Hg] should be brought to the clinician's attention." },
+    { "id": "weight-recorded", "kind": "observation-in-range", "section": "2.2", "checkpoints": ["pre-sign"], "title": "Body weight recorded in kg", "code": { "system": "http://loinc.org", "code": "29463-7" }, "display": "Body weight", "unit": "kg", "low": 20, "high": 300 },
+    { "id": "med-review", "kind": "note-documents", "section": "3.1", "checkpoints": ["pre-sign", "after-sign"], "title": "Medication review documented", "anyOf": ["medications reviewed", "medication review", "med rec"] },
+    { "id": "allergy-with-new-med", "kind": "note-term-requires", "section": "3.2", "checkpoints": ["pre-sign"], "title": "Allergy check when a new medication is discussed", "whenAnyOf": ["started on", "new prescription", "prescribed"], "requireAnyOf": ["allergies", "allergy"] }
+  ]
+}

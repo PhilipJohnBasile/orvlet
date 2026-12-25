@@ -1,0 +1,165 @@
+--- a/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
++++ b/Libraries/MLXLMCommon/MTPSpeculativeTokenIterator.swift
+@@ -49,6 +49,14 @@ public struct MTPSpeculativeTokenIterator: TokenIteratorProtocol {
+     var processor: LogitProcessor?
+     let sampler: LogitSampler
+ 
++    /// Orvlet row 504: a request carrying a seed is a reproducibility request, so its rounds
++    /// verify with single-token forwards (see `sequentialVerifyRound`) and reproduce plain
++    /// decoding's logits bit for bit. Unseeded rounds keep the batched verify pass.
++    let sequentialSeededVerify: Bool
++
++    /// Orvlet row 504 marker so the engine fails to compile against an unpatched checkout.
++    public static let orvletSeededSequentialVerifyRevision = 1
++
+     public var tokenCount: Int { telemetry.emittedTokenCount }
+     public let maxTokens: Int?
+     /// Total tokens proposed per round (`blockSize - 1` drafted, plus the
+@@ -128,6 +136,7 @@ public struct MTPSpeculativeTokenIterator: TokenIteratorProtocol {
+             .makeState(parameters: parameters)
+ 
+         self.sampler = parameters.sampler()
++        self.sequentialSeededVerify = parameters.seed != nil
+         try components.validate(parameters: parameters)
+         self.processor = components.logitProcessor(parameters: parameters)
+ 
+@@ -408,10 +417,12 @@ public struct MTPSpeculativeTokenIterator: TokenIteratorProtocol {
+             nativeRewindDepth >= numDraft
+             && mainCache.contains { $0 is MambaCache }
+             && mainCache.allSatisfy { $0.isTrimmable || $0 is MambaCache }
++        // Orvlet row 504: seeded rounds verify on the main cache directly, one token per
++        // forward, and never feed a rejected token, so they stage nothing and rewind nothing.
+         let round =
+-            nativeHybridRewind
++            nativeHybridRewind || sequentialSeededVerify
+             ? nil : mainCacheStorage.beginRound(maximumPositions: numDraft + 1)
+-        guard nativeHybridRewind || round != nil else {
++        guard nativeHybridRewind || sequentialSeededVerify || round != nil else {
+             switchToPassthrough(
+                 reason: "main KV cache cannot stage a speculative round; continuing without "
+                     + "speculation")
+@@ -487,6 +498,13 @@ public struct MTPSpeculativeTokenIterator: TokenIteratorProtocol {
+         // draftTokens shape [B, numDraft] -> flatten to [numDraft].
+         let flatDraftTokens = draftTokens.flattened()
+ 
++        if sequentialSeededVerify {
++            sequentialVerifyRound(
++                numDraft: numDraft, bonusToken: bonusToken, draftTokens: draftTokens,
++                flatDraftTokens: flatDraftTokens, state: state, lastHidden: lastHidden)
++            return
++        }
++
+         // Verify pass: main model evaluates [bonus, draft_1, ..., draft_numDraft]
+         // in one forward call, emitting state for next round.
+         var verifyState = state
+@@ -605,6 +623,110 @@ public struct MTPSpeculativeTokenIterator: TokenIteratorProtocol {
+         y = .init(tokens: emittedFinalToken)
+     }
+ 
++    /// Orvlet row 504: seeded verification. Feeds `[bonus, draft_1, ...]` to the target one
++    /// token per forward on the main cache, sampling after each forward and stopping at the
++    /// first mismatch, so every sampled logit row is the one ordinary single-token decoding
++    /// computes for that position. Rejected candidates are never fed: the cache only ever
++    /// holds emitted tokens, and no staging, checkpoint or rewind is involved. Sampler draws
++    /// and processor notifications happen once per emitted token, in emission order, exactly
++    /// as the batched pass and plain decoding do.
++    mutating func sequentialVerifyRound(
++        numDraft: Int, bonusToken: MLXArray, draftTokens: MLXArray,
++        flatDraftTokens: MLXArray, state: LMOutput.State, lastHidden: MLXArray
++    ) {
++        eval(flatDraftTokens)
++        let draftTokensList = flatDraftTokens.asArray(Int.self)
++
++        var accepted = 0
++        var finalToken: MLXArray?
++        var hiddens = [MLXArray]()
++        var nextState: LMOutput.State? = state
++        var input = bonusToken
++        // The bonus forward predicts draft_1, each accepted draft predicts the next candidate,
++        // and when every candidate matches, the last accepted draft predicts the bonus token.
++        for i in 0 ... numDraft {
++            var verifyState = nextState
++            verifyState?[mtpEmitFlagKey] = true
++            verifyState?[mtpCacheCheckpointIndexKey] = nil
++            let result = mainModel(
++                LMInput.Text(tokens: input)[text: .newAxis], cache: mainCache,
++                state: verifyState)
++            nextState = result.state
++            if let hidden = result.state?[mtpLastHiddenStatesKey] {
++                hiddens.append(hidden)
++            }
++            var logits = result.logits[0..., -1, 0...]
++            logits = processor?.process(logits: logits) ?? logits
++            let targetToken = sampler.sample(logits: logits)
++            eval(targetToken)
++            let targetTokenValue = targetToken.item(Int.self)
++            processor?.didSample(token: targetToken)
++            pendingTokens.append(targetTokenValue)
++            if i == numDraft || targetTokenValue != draftTokensList[i] {
++                finalToken = targetToken
++                break
++            }
++            accepted += 1
++            input = flatDraftTokens[i ..< (i + 1)]
++        }
++        let emittedFinalToken = finalToken!
++        committedPendingTokenCount = accepted
++
++        proposedCount += numDraft
++        acceptedCount += accepted
++        lastRoundAccepted = accepted
++        telemetry.recordRound(
++            drafted: numDraft,
++            accepted: accepted,
++            targetVerified: accepted + 1,
++            targetModelCalls: accepted + 1,
++            draftModelCalls: 1
++        )
++
++        // Leave state as the batched pass leaves it: the last forward's state, with one hidden
++        // row per consumed position, so the next round slices the bonus slot at
++        // `lastRoundAccepted` the same way. A target that skipped a row leaves no usable
++        // hidden; the next round then stands down instead of slicing a guess.
++        mainState = nextState
++        if hiddens.count == accepted + 1 {
++            mainState?[mtpLastHiddenStatesKey] =
++                hiddens.count == 1 ? hiddens[0] : concatenated(hiddens, axis: 1)
++        } else {
++            mainState?[mtpLastHiddenStatesKey] = nil
++        }
++
++        if let statefulDrafter = drafter as? any StatefulMTPDrafterModel,
++            var currentDrafterState = drafterState
++        {
++            statefulDrafter.commitDrafterState(
++                target: mainModel,
++                targetHidden: mainState?[mtpLastHiddenStatesKey] ?? lastHidden,
++                draftTokens: draftTokens,
++                acceptedCount: accepted,
++                finalToken: emittedFinalToken,
++                positionDeltas: mainState?[mtpPositionDeltasKey],
++                state: &currentDrafterState,
++                sampler: sampler)
++            drafterState = currentDrafterState
++        }
++
++        mainCacheStorage.commitProcessedTokens(accepted + 1)
++        // The last forward's snapshot spans only emitted tokens: nothing trails to discard.
++        let snapshotPlaced = reconcileSharedKVState(
++            &mainState, discarding: 0,
++            lengths: mainCacheStorage.emittedLength(forLeaf:))
++        guard snapshotPlaced else {
++            switchToPassthrough(reason: Self.missingSharedKVSourcesReason)
++            mainState = nil
++            y = .init(tokens: emittedFinalToken)
++            return
++        }
++
++        kvCachePlan.apply(to: mainCacheStorage)
++
++        y = .init(tokens: emittedFinalToken)
++    }
++
+     /// Switch to single-token generation for the remainder of the stream.
+     /// Sticky — once flipped, `next()` never returns to speculation.
+     private mutating func switchToPassthrough(reason: String) {

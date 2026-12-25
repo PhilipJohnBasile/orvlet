@@ -1,0 +1,96 @@
+name: Bug report
+description: Something in Orvlet does not work as expected.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Do not paste API keys, tokens, passwords or private code.** Replace them with placeholders, and review exported logs before attaching them.
+        Security problems belong in a private report; see SECURITY.md.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a project…
+        2. Ask the agent to…
+        3. See…
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Orvlet version or commit
+      description: From Settings → Diagnostics → About, or `git rev-parse --short HEAD` for a source build.
+    validations:
+      required: true
+  - type: dropdown
+    id: build
+    attributes:
+      label: How are you running Orvlet?
+      options:
+        - Released app (Orvlet.app from GitHub)
+        - Source build (pnpm dev:desktop)
+        - Local preview app (Orvlet Preview.app)
+        - CLI (orvlet)
+        - Self-hosted web UI
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac
+      placeholder: macOS 27.0, MacBook Pro M4
+    validations:
+      required: true
+  - type: dropdown
+    id: runtime
+    attributes:
+      label: Model runtime
+      options:
+        - Ollama
+        - LM Studio
+        - llama.cpp
+        - MLX LM / oMLX / Osaurus
+        - Apple Foundation Models
+        - Other local OpenAI-compatible server
+        - Cloud provider
+        - Not model-related
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model and API type
+      description: For example "qwen3:8b via Ollama, Chat Completions". Name the provider, never its key.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Startup or settings
+        - Models and providers
+        - Agent tasks, tools or approvals
+        - Command sandbox
+        - Git, worktrees or GitHub
+        - Browser Use
+        - Computer Use
+        - Plugins, skills or MCP
+        - Automations
+        - Remote workspaces (SSH/WSL/Docker)
+        - CLI or TUI
+        - Other
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Relevant excerpts only. Logs can contain prompts and code; remove anything private first.
+      render: text

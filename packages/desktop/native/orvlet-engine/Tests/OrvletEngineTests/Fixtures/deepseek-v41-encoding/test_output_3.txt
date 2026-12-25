@@ -1,0 +1,41 @@
+<@BAR@begin@SP@of@SP@sentence@BAR@><@BAR@System@BAR@>The assistant is DeepSeek.<@BAR@latest_reminder@BAR@>2026-02-21,Saturday,Guangzhou,App,English<@BAR@System@BAR@>CITATION FORMAT: [{cursor_id}#L{start_line_id}]
+
+## Tools
+
+You have access to a set of tools to help answer the user's question. You can invoke tools by writing a "<@BAR@DSML@BAR@ calls>" block like the following:
+
+<@BAR@DSML@BAR@ calls>
+<@BAR@DSML@BAR@ invoke name="$TOOL_NAME">
+<@BAR@DSML@BAR@ parameter name="$PARAMETER_NAME" string="true|false">$PARAMETER_VALUE</@BAR@DSML@BAR@ parameter>
+...
+</@BAR@DSML@BAR@ invoke>
+<@BAR@DSML@BAR@ invoke name="$TOOL_NAME2">
+...
+</@BAR@DSML@BAR@ invoke>
+</@BAR@DSML@BAR@ calls>
+
+String parameters should be specified as is and set `string="true"`. For all other types (numbers, booleans, arrays, objects), pass the value in JSON format and set `string="false"`.
+
+If thinking_mode is enabled (triggered by <think>), you MUST output your complete reasoning inside <think>...</think> BEFORE any tool calls or final response.
+
+Otherwise, output directly after </think> with tool calls or final response.
+
+### Available Tool Schemas
+
+{"name": "search", "description": "Web search. Split multiple queries with '||'.", "parameters": {"type": "object", "properties": {"queries": {"type": "string", "description": "query1||query2"}}, "required": ["queries"], "additionalProperties": false}}
+{"name": "maps::route", "description": "Plan a route.", "parameters": {"type": "object", "properties": {"stops": {"type": "array", "items": {"type": "string"}}, "days": {"type": "integer", "default": 1}}, "required": ["stops"], "additionalProperties": false}}
+
+You MUST strictly follow the above defined tool name and parameter schemas to invoke tool calls.
+<@BAR@User@BAR@>Can I take ibuprofen together with a herbal cold remedy?<@BAR@Assistant@BAR@></think>
+
+<@BAR@DSML@BAR@ calls>
+<@BAR@DSML@BAR@ invoke name="search">
+<@BAR@DSML@BAR@ parameter name="queries" string="true">ibuprofen herbal cold remedy interaction</@BAR@DSML@BAR@ parameter>
+</@BAR@DSML@BAR@ invoke>
+<@BAR@DSML@BAR@ invoke name="maps::route">
+<@BAR@DSML@BAR@ parameter name="stops" string="false">["pharmacy", "clinic"]</@BAR@DSML@BAR@ parameter>
+<@BAR@DSML@BAR@ parameter name="days" string="false">1</@BAR@DSML@BAR@ parameter>
+</@BAR@DSML@BAR@ invoke>
+</@BAR@DSML@BAR@ calls><@BAR@end@SP@of@SP@sentence@BAR@><@BAR@User@BAR@><tool_result>[0] interaction notes</tool_result>
+
+<tool_result>[route: 2 stops]</tool_result><@BAR@Assistant@BAR@></think>Please ask a pharmacist.<@BAR@end@SP@of@SP@sentence@BAR@>

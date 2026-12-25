@@ -1,0 +1,11 @@
+;; macOS sandbox profile for the owner's genuine-provider run of
+;; tests/fixtures/provider-accounts-real-app.row477.mjs (ROW477_GENUINE_BASE_URL set): outbound
+;; connections are refused except loopback, Unix domain sockets (including DNS through
+;; mDNSResponder) and TCP port 443. The run's audit then requires every connection outside loopback
+;; to go to the chosen provider's host.
+(version 1)
+(allow default)
+(deny network-outbound)
+(allow network-outbound (remote ip "localhost:*"))
+(allow network-outbound (remote unix-socket))
+(allow network-outbound (remote tcp "*:443"))

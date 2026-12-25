@@ -1,0 +1,33 @@
+--- a/Libraries/MLXLLM/Models/Qwen35.swift
++++ b/Libraries/MLXLLM/Models/Qwen35.swift
+@@ -1307,6 +1307,19 @@
+         }
+     }
+ 
++    /// Named storage views owned by prepared physical GDN projections. Replacing any
++    /// of these views invalidates fusion and can change the target's arithmetic.
++    public var preparedGDNProjectionSourcePaths: Set<String> {
++        var paths = Set<String>()
++        for (index, layer) in model.layers.enumerated() {
++            guard layer.linearAttn?.hasFusedInputProjection == true else { continue }
++            for name in ["in_proj_qkv", "in_proj_z", "in_proj_b", "in_proj_a"] {
++                paths.insert("model.layers.\(index).linear_attn.\(name)")
++            }
++        }
++        return paths
++    }
++
+     public func prepare() throws {
+         for layer in model.layers {
+             if let linearAttn = layer.linearAttn {
+@@ -1419,6 +1432,10 @@
+         try languageModel.newCache(parameters: parameters)
+     }
+ 
++    public var preparedGDNProjectionSourcePaths: Set<String> {
++        Set(languageModel.preparedGDNProjectionSourcePaths.map { "language_model." + $0 })
++    }
++
+     public func prepare() throws {
+         try languageModel.prepare()
+     }

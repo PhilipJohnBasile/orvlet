@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orvlet Browser Use</title>
+  </head>
+  <body>
+    <main>
+      <h1>Orvlet Browser Use</h1>
+      <p id="status" role="status">Checking connection…</p>
+      <label for="pairing-code">Pairing code from Orvlet Settings</label>
+      <textarea id="pairing-code" rows="4" autocomplete="off" spellcheck="false"></textarea>
+      <button id="connect" type="button">Connect</button>
+      <button id="disconnect" type="button" hidden>Disconnect</button>
+      <button id="allow-tabs" type="button">Allow tab mentions</button>
+      <p id="error" role="alert" hidden></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

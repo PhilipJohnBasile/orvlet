@@ -1,0 +1,5 @@
+### Chat templates
+
+Many instruction-tuned models expect a template. ChatML wraps each turn in special tokens, for
+example the start token followed by the role name. Llama 2 uses the INST markers around user turns.
+Use the tokenizer's `apply_chat_template` instead of writing the markers by hand.

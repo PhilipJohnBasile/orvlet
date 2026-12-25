@@ -1,0 +1,7 @@
+{
+  "revision": "3b339ad6e3b3f44c8121ecff5131c7fd55e075e6",
+  "file": "Libraries/MLXLMCommon/Registries/ModelTypeRegistry.swift",
+  "beforeSha256": "e063dd2d7d4dde1404b17cfc7269ec5cafbcda4f77e4f696e63422a6788061f9",
+  "afterSha256": "f8c9e38ced8860775e653ef37fa596b05514d264c7db00be272f8318b9138dd8",
+  "patch": "mlx-swift-lm-registry-listing-row-1721.patch"
+}

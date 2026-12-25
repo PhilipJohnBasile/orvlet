@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "outDir": "out/renderer",
+    "rootDir": "src/renderer",
+    "lib": ["es2025", "dom", "dom.iterable"],
+    "jsx": "react-jsx",
+    "noEmit": true
+  },
+  "include": ["src/renderer"],
+  // renderer Directly import and shared; Add it to it references, avoid renderer When checking separately, then go the source code back route.
+  "references": [{ "path": "../shared" }, { "path": "../ui" }, { "path": "../client" }]
+}

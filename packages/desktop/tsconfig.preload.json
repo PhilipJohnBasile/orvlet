@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "outDir": "out/preload",
+    "rootDir": "src",
+    "lib": ["es2025", "dom"]
+  },
+  "include": ["src/preload"],
+  "references": [{ "path": "../shared" }]
+}

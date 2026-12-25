@@ -1,0 +1,3 @@
+DROP TABLE removes a table definition and all its data. Use it with care: there is no undo.
+To remove only rows, use DELETE or TRUNCATE. Always take a backup before running destructive
+statements in production.
