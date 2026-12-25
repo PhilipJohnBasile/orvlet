@@ -31,7 +31,7 @@
     "@orvlet/services": "workspace:*",
     "@orvlet/shared": "workspace:*",
     "hono": "^4.12.9",
-    "node-forge": "^1.4.0",
+    "node-forge": "^1.4.4",
     "node-pty": "^1.0.0",
     "ssh2": "^1.17.0",
     "undici": "^6.24.1",
