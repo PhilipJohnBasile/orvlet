@@ -63,7 +63,7 @@
     "hyparquet": "1.31.2",
     "hyparquet-compressors": "1.1.2",
     "lib0": "0.2.117",
-    "node-forge": "^1.4.0",
+    "node-forge": "^1.4.4",
     "node-pty": "^1.0.0",
     "playwright-core": "1.59.1",
     "react": "^19.2.4",

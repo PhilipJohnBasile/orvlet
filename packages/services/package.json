@@ -190,7 +190,7 @@
     "ajv-formats": "3.0.1",
     "croner": "^10.0.1",
     "ignore": "^5.3.2",
-    "node-forge": "^1.4.0",
+    "node-forge": "^1.4.4",
     "node-pty": "^1.0.0",
     "smol-toml": "^1.6.1",
     "tree-sitter-java": "0.23.5",
