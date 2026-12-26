@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 574" width="1200" height="574" role="img" aria-label="Orvlet local-first architecture and security trust boundaries">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#6B778C"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FF5265"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="572" rx="18" fill="#07090D" stroke="#2D3A4E" stroke-width="1.5"/>
+  <circle cx="38" cy="34" r="4" fill="#E02638"/>
+  <text x="52" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#9CA7B8" letter-spacing="1">ARCHITECTURE // SINGLE-OWNER LOCAL HOST &amp; TRUST BOUNDARIES</text>
+  <text x="1168" y="38" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#6B778C">ZERO CLOUD CONTROL PLANE</text>
+
+  <!-- Layer 1: Surfaces -->
+  <text x="36" y="78" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#38BDF8" letter-spacing="0.8">01 · SURFACES</text>
+  <rect x="36" y="88" width="250" height="62" rx="10" fill="#0E1219" stroke="#38BDF8" stroke-width="1.3"/><text x="161.0" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Electron Desktop App</text><text x="161.0" y="132" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Chat · Code · Terminal · Browser</text>
+  <rect x="304" y="88" width="210" height="62" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="409.0" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">OrvletMac (Preview)</text><text x="409.0" y="132" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Native SwiftUI + WKWebView</text>
+  <rect x="532" y="88" width="200" height="62" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="632.0" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">orvlet CLI &amp; TUI</text><text x="632.0" y="132" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Headless -p · Interactive TUI</text>
+  <rect x="750" y="88" width="200" height="62" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="850.0" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Paired Phone (LAN)</text><text x="850.0" y="132" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Local QR pair · Zero relay</text>
+  <rect x="968" y="88" width="196" height="62" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="1066.0" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">VS Code / Zed ACP</text><text x="1066.0" y="132" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">orvlet acp · Diffs &amp; tasks</text>
+
+  <!-- Arrows 1 -> 2 -->
+  <g stroke="#6B778C" stroke-width="1.4" marker-end="url(#arr)">
+    <line x1="161" y1="150" x2="161" y2="178"/>
+    <line x1="409" y1="150" x2="409" y2="178"/>
+    <line x1="632" y1="150" x2="632" y2="178"/>
+    <line x1="850" y1="150" x2="850" y2="178"/>
+    <line x1="1066" y1="150" x2="1066" y2="178"/>
+  </g>
+
+  <!-- Layer 2: Trust & Isolation Boundary -->
+  <rect x="28" y="182" width="1144" height="94" rx="12" fill="#170E13" stroke="#E02638" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="203" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#FF5265" letter-spacing="0.8">02 · TRUST &amp; ISOLATION BOUNDARY (EVERY ACTION ENFORCED BEFORE EXECUTION)</text>
+  <rect x="44" y="212" width="206" height="54" rx="10" fill="#1E1117" stroke="#5B212A" stroke-width="1.3"/><text x="147.0" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Plain-English Approvals</text><text x="147.0" y="256" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Diffs · Commands · URLs</text>
+  <rect x="264" y="212" width="210" height="54" rx="10" fill="#1E1117" stroke="#5B212A" stroke-width="1.3"/><text x="369.0" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">macOS Seatbelt Sandbox</text><text x="369.0" y="256" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">FS &amp; network allowlist</text>
+  <rect x="488" y="212" width="212" height="54" rx="10" fill="#1E1117" stroke="#5B212A" stroke-width="1.3"/><text x="594.0" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Keychain &amp; Enclave</text><text x="594.0" y="256" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">OS credentials · Audit sig</text>
+  <rect x="714" y="212" width="212" height="54" rx="10" fill="#1E1117" stroke="#5B212A" stroke-width="1.3"/><text x="820.0" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Image Redaction</text><text x="820.0" y="256" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Solid blocks before send</text>
+  <rect x="940" y="212" width="216" height="54" rx="10" fill="#1E1117" stroke="#5B212A" stroke-width="1.3"/><text x="1048.0" y="238" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Folder Trust &amp; Wrappers</text><text x="1048.0" y="256" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Untrusted input isolation</text>
+
+  <!-- Arrows 2 -> 3 -->
+  <g stroke="#FF5265" stroke-width="1.4" marker-end="url(#arrRed)">
+    <line x1="300" y1="276" x2="300" y2="304"/>
+    <line x1="600" y1="276" x2="600" y2="304"/>
+    <line x1="900" y1="276" x2="900" y2="304"/>
+  </g>
+
+  <!-- Layer 3: Local Host & Agent Runtime -->
+  <rect x="28" y="308" width="1144" height="96" rx="12" fill="#131924" stroke="#2D3A4E" stroke-width="1.3"/>
+  <text x="44" y="329" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#A78BFA" letter-spacing="0.8">03 · PER-WINDOW LOCAL HOST &amp; AGENT RUNTIME (STDIO · SINGLE-OWNER LEASES)</text>
+  <rect x="44" y="340" width="214" height="52" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="151.0" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Workspace &amp; Sessions</text><text x="151.0" y="384" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">SQLite in ~/.orvlet · Rewind</text>
+  <rect x="272" y="340" width="214" height="52" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="379.0" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Subagents &amp; Workflows</text><text x="379.0" y="384" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Parallel fan-out · Stall clock</text>
+  <rect x="500" y="340" width="214" height="52" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="607.0" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Knowledge &amp; Memory</text><text x="607.0" y="384" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Hybrid RAG · OCR · Recall</text>
+  <rect x="728" y="340" width="214" height="52" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="835.0" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">MCP 2.x (2026-07-28)</text><text x="835.0" y="384" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Client + Server · /server:skill</text>
+  <rect x="956" y="340" width="200" height="52" rx="10" fill="#0E1219" stroke="#2D3A4E" stroke-width="1.3"/><text x="1056.0" y="366" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Context &amp; Compaction</text><text x="1056.0" y="384" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Tiered profiles · Checkpoints</text>
+
+  <!-- Arrows 3 -> 4 -->
+  <g stroke="#6B778C" stroke-width="1.4" marker-end="url(#arr)">
+    <line x1="206" y1="404" x2="206" y2="430"/>
+    <line x1="514" y1="404" x2="514" y2="430"/>
+    <line x1="775" y1="404" x2="775" y2="430"/>
+    <line x1="1038" y1="404" x2="1038" y2="430"/>
+  </g>
+
+  <!-- Layer 4: Inference, Training & Remote Execution -->
+  <rect x="28" y="434" width="1144" height="120" rx="12" fill="#0B1115" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="44" y="454" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="700" fill="#22C55E" letter-spacing="0.8">04 · ON-DEMAND LOCAL INFERENCE, TRAINING &amp; OPTIONAL REMOTE EXECUTION</text>
+  <rect x="44" y="464" width="326" height="78" rx="10" fill="#121018" stroke="#FF5265" stroke-width="1.3"/><text x="207.0" y="490" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Bundled Orvlet Engine (127.0.0.1)</text><text x="207.0" y="508" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Swift · MLX + llama.cpp · Pinned FIM</text>
+  <text x="207" y="529" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#FF5265">Token-protected · Starts only on demand</text>
+
+  <rect x="386" y="464" width="246" height="78" rx="10" fill="#0E1219" stroke="#38BDF8" stroke-width="1.3"/><text x="509.0" y="490" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Local &amp; Cloud Providers</text><text x="509.0" y="508" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">Ollama · LM Studio · llama.cpp</text>
+  <text x="509" y="529" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#6B778C">Apple FM · OpenAI / Anthropic (BYOK)</text>
+
+  <rect x="648" y="464" width="246" height="78" rx="10" fill="#0E1219" stroke="#F59E0B" stroke-width="1.3"/><text x="771.0" y="490" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Local MLX Trainer &amp; Evals</text><text x="771.0" y="508" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">LoRA · DoRA · DPO · KTO · GRPO</text>
+  <text x="771" y="529" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#6B778C">Sealed holdouts · Exact resume</text>
+
+  <rect x="910" y="464" width="246" height="78" rx="10" fill="#0E1219" stroke="#22C55E" stroke-width="1.3"/><text x="1033.0" y="490" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">Opt-In Remote Execution</text><text x="1033.0" y="508" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.2" fill="#9CA7B8">SSH · Docker · Dev Containers</text>
+  <text x="1033" y="529" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#6B778C">Isolated remote IDs · Pinned LAN TLS</text>
+</svg>

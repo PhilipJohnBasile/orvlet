@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 380" width="1200" height="380" role="img" aria-label="Orvlet: Your machine. Your models. Your code.">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#05070B"/>
+      <stop offset="55%" stop-color="#0B1018"/>
+      <stop offset="100%" stop-color="#120B12"/>
+    </linearGradient>
+    <radialGradient id="redGlow" cx="84%" cy="32%" r="42%">
+      <stop offset="0%" stop-color="#E02638" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#E02638" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#E02638" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cyanGlow" cx="16%" cy="52%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect x="1" y="1" width="1198" height="378" rx="20" fill="url(#bgGrad)" stroke="#2D3A4E" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1198" height="378" rx="20" fill="url(#redGlow)"/>
+  <rect x="1" y="1" width="1198" height="378" rx="20" fill="url(#cyanGlow)"/>
+
+  <!-- Observatory reticle rings -->
+  <g stroke="#747D89" stroke-opacity="0.14" fill="none">
+    <circle cx="1010" cy="155" r="230" stroke-dasharray="4 6"/>
+    <circle cx="1010" cy="155" r="165"/>
+    <circle cx="1010" cy="155" r="100" stroke-dasharray="2 5"/>
+    <line x1="760" y1="155" x2="1198" y2="155"/>
+    <line x1="1010" y1="2" x2="1010" y2="330"/>
+  </g>
+  <circle cx="1010" cy="155" r="4" fill="#E02638"/>
+  <circle cx="920" cy="42" r="1.4" fill="#F2F1ED" opacity="0.5"/>
+<circle cx="968" cy="86" r="1.0" fill="#F2F1ED" opacity="0.35"/>
+<circle cx="1045" cy="55" r="1.8" fill="#F2F1ED" opacity="0.6"/>
+<circle cx="1112" cy="92" r="1.2" fill="#F2F1ED" opacity="0.4"/>
+<circle cx="1150" cy="44" r="1.5" fill="#F2F1ED" opacity="0.45"/>
+<circle cx="860" cy="74" r="1.0" fill="#F2F1ED" opacity="0.3"/>
+<circle cx="1088" cy="148" r="1.3" fill="#F2F1ED" opacity="0.45"/>
+<circle cx="1160" cy="170" r="1.1" fill="#F2F1ED" opacity="0.35"/>
+<circle cx="995" cy="125" r="1.6" fill="#F2F1ED" opacity="0.55"/>
+<circle cx="1030" cy="198" r="1.1" fill="#F2F1ED" opacity="0.3"/>
+<circle cx="1130" cy="215" r="1.4" fill="#F2F1ED" opacity="0.4"/>
+<circle cx="78" cy="52" r="1.2" fill="#F2F1ED" opacity="0.35"/>
+<circle cx="140" cy="38" r="1.0" fill="#F2F1ED" opacity="0.3"/>
+<circle cx="225" cy="48" r="1.5" fill="#F2F1ED" opacity="0.4"/>
+<circle cx="560" cy="40" r="1.1" fill="#F2F1ED" opacity="0.3"/>
+<circle cx="710" cy="52" r="1.3" fill="#F2F1ED" opacity="0.35"/>
+
+  <!-- Top telemetry bar -->
+  <circle cx="44" cy="36" r="4.5" fill="#E02638"/>
+  <text x="58" y="40" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#9CA7B8" letter-spacing="1.2">ORVLET // PUBLIC PREVIEW v2026.12.24.1 // WISP SCIENCE LAB</text>
+  <text x="1156" y="40" text-anchor="end" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" fill="#6B778C" letter-spacing="0.8">127.0.0.1 LOOPBACK · NO ACCOUNT · NO TRACKING</text>
+  <line x1="40" y1="56" x2="1160" y2="56" stroke="#1F2937" stroke-width="1"/>
+
+  <!-- Official Orvlet orbit mark inside tile -->
+  <g transform="translate(56, 88) scale(0.195)">
+    <rect width="1024" height="1024" rx="232" fill="#0B0D12" stroke="#2F3B4F" stroke-width="14"/>
+    <path d="M538.1 213.2 A300 300 0 1 0 741.8 319.2" stroke="#F5F6F8" stroke-width="96" stroke-linecap="round" fill="none"/>
+    <circle cx="654" cy="247" r="70" fill="#E02638"/>
+    <path d="M392 404 L486 512 L392 620" stroke="#F5F6F8" stroke-width="74" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M556 620 H640" stroke="#F5F6F8" stroke-width="74" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- Headline & copy -->
+  <text x="290" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="54" font-weight="800" fill="#F2F1ED" letter-spacing="-1.2">Orvlet</text>
+  <rect x="462" y="106" width="112" height="26" rx="13" fill="#231218" stroke="#E02638" stroke-width="1"/>
+  <text x="518" y="123" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="700" fill="#FF5265">v2026.12.24.1</text>
+
+  <text x="290" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="600" fill="#E2E8F0">Your machine. Your models. Your code.</text>
+  <text x="290" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#9CA7B8">A local-first AI desktop workbench &amp; native Apple Silicon MLX/GGUF engine for macOS.</text>
+  <text x="290" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="15.5" fill="#9CA7B8">Code, terminal, Git worktrees, browser, local RAG, and fine-tuning — with plain-English approvals.</text>
+
+  <!-- Capability pills -->
+  <rect x="290.0" y="248" width="178.4" height="28" rx="14" fill="#2A1218" stroke="#FF5265" stroke-opacity="0.45" stroke-width="1"/><text x="379.2" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#FF5265">macOS 27+ Apple Silicon</text><rect x="476.4" y="248" width="137.6" height="28" rx="14" fill="#0D2230" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/><text x="545.2" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#38BDF8">MLX &amp; GGUF Engine</text><rect x="622.0" y="248" width="69.6" height="28" rx="14" fill="#0D261A" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1"/><text x="656.8" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#22C55E">MCP 2.x</text><rect x="699.6" y="248" width="144.4" height="28" rx="14" fill="#18202E" stroke="#F2F1ED" stroke-opacity="0.45" stroke-width="1"/><text x="771.8" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#F2F1ED">Signed &amp; Notarized</text><rect x="852.0" y="248" width="90.0" height="28" rx="14" fill="#1E1633" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1"/><text x="897.0" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#A78BFA">Apache-2.0</text><rect x="950.0" y="248" width="117.2" height="28" rx="14" fill="#2A200D" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/><text x="1008.6" y="266" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" font-weight="600" fill="#F59E0B">Zero Telemetry</text>
+
+  <!-- Bottom stat strip -->
+  <line x1="40" y1="306" x2="1160" y2="306" stroke="#1F2937" stroke-width="1"/>
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12">
+    <text x="56" y="340" fill="#6B778C">VERIFIED LEDGER</text>
+    <text x="56" y="360" fill="#F2F1ED" font-weight="700">3,189 / 3,502 built (91.1%)</text>
+
+    <text x="315" y="340" fill="#6B778C">NATIVE ENGINE</text>
+    <text x="315" y="360" fill="#38BDF8" font-weight="700">MLX Swift + llama.cpp + FIM Sidecar</text>
+
+    <text x="645" y="340" fill="#6B778C">SIGNED RELEASE</text>
+    <text x="645" y="360" fill="#22C55E" font-weight="700">157 MB DMG · Notarized + SBOM</text>
+
+    <text x="945" y="340" fill="#6B778C">TELEMETRY / ACCOUNTS</text>
+    <text x="945" y="360" fill="#FF5265" font-weight="700">0 bytes · 0 accounts</text>
+  </g>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330" role="img" aria-label="Orvlet verification ledger completion and packaged macOS footprint">
+  <rect x="1" y="1" width="1198" height="328" rx="18" fill="#07090D" stroke="#2D3A4E" stroke-width="1.5"/>
+  <circle cx="38" cy="34" r="4" fill="#E02638"/>
+  <text x="52" y="38" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600" fill="#9CA7B8" letter-spacing="1">VERIFICATION &amp; FOOTPRINT // REAL MEASURED RELEASE RECEIPTS (v2026.12.24.1)</text>
+
+  <!-- LEFT PANEL: Feature Verification Ledger -->
+  <rect x="28" y="56" width="562" height="248" rx="12" fill="#0E1219" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="50" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#F2F1ED">Public Feature Verification Ledger (LEDGER.md)</text>
+  <text x="50" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA7B8">A row counts as built only after running for real in the app, CLI, or model.</text>
+
+  <!-- Big stat callouts -->
+  <text x="50" y="152" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="30" font-weight="800" fill="#22C55E">91.1%</text>
+  <text x="155" y="140" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="700" fill="#F2F1ED">3,189 built &amp; verified</text>
+  <text x="155" y="158" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11" fill="#6B778C">out of 3,502 tracked rows · 0 not started</text>
+
+  <!-- Proportional stacked bar -->
+  <g transform="translate(50, 178)">
+    <rect x="0" y="0" width="469.9" height="24" rx="4" fill="#22C55E"/>
+    <rect x="471.9" y="0" width="27.8" height="24" rx="2" fill="#F59E0B"/>
+    <rect x="501.6" y="0" width="11.0" height="24" rx="2" fill="#A78BFA"/>
+    <rect x="514.6" y="0" width="3.0" height="24" rx="2" fill="#475569"/>
+  </g>
+
+  <!-- Legend rows -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.2">
+    <rect x="50" y="220" width="10" height="10" rx="2" fill="#22C55E"/>
+    <text x="68" y="229" fill="#F2F1ED">3,189 Built &amp; verified</text>
+    <rect x="275" y="220" width="10" height="10" rx="2" fill="#F59E0B"/>
+    <text x="293" y="229" fill="#9CA7B8">202 Partly built</text>
+
+    <rect x="50" y="246" width="10" height="10" rx="2" fill="#A78BFA"/>
+    <text x="68" y="255" fill="#9CA7B8">88 Waiting on maintainers</text>
+    <rect x="275" y="246" width="10" height="10" rx="2" fill="#475569"/>
+    <text x="293" y="255" fill="#6B778C">23 Out of scope · 171 help wanted</text>
+  </g>
+  <text x="50" y="286" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#38BDF8">→ Every open row is a live GitHub issue ready for contributors</text>
+
+  <!-- RIGHT PANEL: Packaged App Footprint & Startup -->
+  <rect x="610" y="56" width="562" height="248" rx="12" fill="#0E1219" stroke="#1F2937" stroke-width="1.2"/>
+  <text x="632" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="700" fill="#F2F1ED">Packaged macOS Footprint &amp; Startup (v2026.12.24.1)</text>
+  <text x="632" y="108" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#9CA7B8">157 MB signed &amp; notarized DMG · 427.7 MB installed · 0 MB bundled weights.</text>
+
+  <!-- KPI strip -->
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">
+    <text x="632" y="146" font-size="22" font-weight="800" fill="#38BDF8">157 MB</text>
+    <text x="632" y="162" font-size="10" fill="#6B778C">NOTARIZED DMG</text>
+
+    <text x="762" y="146" font-size="22" font-weight="800" fill="#F2F1ED">1.04 s</text>
+    <text x="762" y="162" font-size="10" fill="#6B778C">LAUNCH MEDIAN</text>
+
+    <text x="892" y="146" font-size="22" font-weight="800" fill="#F2F1ED">1.41 s</text>
+    <text x="892" y="162" font-size="10" fill="#6B778C">FIRST WINDOW</text>
+
+    <text x="1022" y="146" font-size="22" font-weight="800" fill="#22C55E">2.87 s</text>
+    <text x="1022" y="162" font-size="10" fill="#6B778C">READY WORKSPACE</text>
+  </g>
+
+  <!-- Bundle size breakdown bar -->
+  <g transform="translate(632, 178)">
+    <rect x="0" y="0" width="259.4" height="24" rx="4" fill="#3B82F6"/>
+    <rect x="261.4" y="0" width="110.1" height="24" rx="2" fill="#FF5265"/>
+    <rect x="373.5" y="0" width="75.2" height="24" rx="2" fill="#38BDF8"/>
+    <rect x="450.7" y="0" width="31.3" height="24" rx="2" fill="#22C55E"/>
+    <rect x="484.0" y="0" width="32.0" height="24" rx="2" fill="#F59E0B"/>
+  </g>
+
+  <g font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+    <rect x="632" y="220" width="10" height="10" rx="2" fill="#3B82F6"/>
+    <text x="650" y="229" fill="#9CA7B8">215 MB Electron Runtime</text>
+    <rect x="860" y="220" width="10" height="10" rx="2" fill="#FF5265"/>
+    <text x="878" y="229" fill="#F2F1ED">92.9 MB Swift Orvlet Engine</text>
+
+    <rect x="632" y="246" width="10" height="10" rx="2" fill="#38BDF8"/>
+    <text x="650" y="255" fill="#9CA7B8">64 MB App Bundle</text>
+    <rect x="860" y="246" width="10" height="10" rx="2" fill="#22C55E"/>
+    <text x="878" y="255" fill="#9CA7B8">27.6 MB Agent CLI &amp; Guide</text>
+  </g>
+  <text x="632" y="286" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#F59E0B">+ 28.2 MB signed native Swift helpers (Sandbox, Keychain, OCR, Voice, App Lock)</text>
+</svg>

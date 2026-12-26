@@ -1256,8 +1256,8 @@
     {
       "path": "README.md",
       "mode": "100644",
-      "sha256": "a27b00f9dc9916d768d367cc6e98054a916d10634ea87e015278378e866afefd",
-      "bytes": 5628,
+      "sha256": "f21dbe741e765c84491819b444060cdc941e7cb40bbec88de7910f3184d67f74",
+      "bytes": 19658,
       "generatedOrTransformed": true
     },
     {
@@ -33687,6 +33687,42 @@
       "mode": "100644",
       "sha256": "b5bcd5d50ae5539784d022b7ad190c4eeb48a465c49fda1bdd18fb180824c7d8",
       "bytes": 13300
+    },
+    {
+      "path": "docs/assets/orvlet-architecture.svg",
+      "mode": "100644",
+      "sha256": "ac85ec2ef067b9a463a314bb2ae08296baed11d9b501e6396f2629cf550b68ad",
+      "bytes": 14752
+    },
+    {
+      "path": "docs/assets/orvlet-decode-benchmarks.svg",
+      "mode": "100644",
+      "sha256": "4e269b650ac13bbc68a778c83b3173837352d4d33bc3fa96a05cb74ee3b52840",
+      "bytes": 19685
+    },
+    {
+      "path": "docs/assets/orvlet-hero.svg",
+      "mode": "100644",
+      "sha256": "ed2fd2172453f6005e9ed00daa70f4adc6efc613e1c73cb4b9ab8928c783c602",
+      "bytes": 8170
+    },
+    {
+      "path": "docs/assets/orvlet-memory-tiers.svg",
+      "mode": "100644",
+      "sha256": "ef065e3552f6ffaf3fcee5a72b6608402e7150f4023ddabaab49a25f3750cd89",
+      "bytes": 7047
+    },
+    {
+      "path": "docs/assets/orvlet-pillars.svg",
+      "mode": "100644",
+      "sha256": "1db17f684706ad4fbbbf9ddffae98d5d0dd96603adc8a4dcb9be0a322d3fabfc",
+      "bytes": 12754
+    },
+    {
+      "path": "docs/assets/orvlet-verification-footprint.svg",
+      "mode": "100644",
+      "sha256": "ad28b782ae77dcdda817ea968c2e7062e7e8fe728e138826ff40738d67129cfe",
+      "bytes": 6025
     },
     {
       "path": "docs/dataset-preparation.md",
@@ -157800,7 +157836,7 @@
     }
   ],
   "scan": {
-    "textFilesScanned": 26139,
+    "textFilesScanned": 26145,
     "findings": 0
   }
 }
